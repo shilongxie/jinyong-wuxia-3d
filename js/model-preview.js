@@ -1,5 +1,5 @@
 /* Shares the game's animation mapping and rest-pose retargeting. */
-const MODELS=[['兜帽骑士','assets/models/game/hooded_knight.glb'],['金甲武士','assets/models/game/golden_warrior_unarmed.glb'],...['duanyu_anim','qiaofeng','meichaofeng','duanyanqing','limochou','liqiushui','daiqisi','jinlun'].map((id,i)=>[['段誉','乔峰','梅超风','段延庆','李莫愁','李秋水','黛绮丝','金轮法王'][i],'models/'+id+'.glb'])];
+const MODELS=[['兜帽骑士','assets/models/game/hooded_knight.glb'],['金甲武士','assets/models/game/golden_warrior_grounded.glb'],...['duanyu_anim','qiaofeng','meichaofeng','duanyanqing','limochou','liqiushui','daiqisi','jinlun'].map((id,i)=>[['段誉','乔峰','梅超风','段延庆','李莫愁','李秋水','黛绮丝','金轮法王'][i],'models/'+id+'.glb'])];
 document.getElementById('model').innerHTML=MODELS.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('');
 const WX = {}, Y=new THREE.Vector3(0,1,0);
 THREE.ColorManagement.enabled=true;

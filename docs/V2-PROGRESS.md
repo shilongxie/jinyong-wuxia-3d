@@ -37,6 +37,9 @@ Source: [Three migration guide](https://github.com/mrdoob/three.js/wiki/Migratio
   includes quality, full-frame draw/triangle counts, and an optional live FPS badge.
 - Static scenery is batched by material. Far mountain mesh resolution is reduced;
   distant props no longer consume the arena shadow pass. Existing scene retained.
+- Golden warrior game copy: 88,377 → 71,585 triangles, 3,491,128 → 3,140,824 bytes.
+  Meshopt simplification ratio .81, error .0005, border locks; source files retained.
+  Rechecked sword grip, torso cone and grounded soles.
 - Shared animation time now receives game speed once, matching simulation time.
 - Late model/animation callbacks ignore disposed round views.
 
@@ -48,7 +51,7 @@ Validation:
 - Desktop Chrome: official start/selection/fight path, new gold warrior and original
   Duan Yu/Qiao Feng, movement, attacks, jump, quality switching and persistence checked.
   Observed approximately 120 FPS. Duan Yu vs Qiao Feng high-quality sample: 93 draws,
-  392k triangles including shadow and post passes. These are samples, not maxima
+  392k triangles including shadow and post passes. Gold/Qiao Feng after simplification: 105 draws, 384k triangles. These are samples, not maxima
   across every move or a claim about phone performance.
 - `p1/chrome-battle.webp`: cropped real Chrome screenshot, no browser chrome.
 - **Physical iPhone Safari landscape: NOT TESTED.** No usable phone connection is

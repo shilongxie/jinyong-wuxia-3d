@@ -1,7 +1,7 @@
 /* Additional playable fighters. Original Jin Yong roster remains available. */
 (function(){
 const extras=[['hooded_knight','兜帽骑士',0],['golden_warrior','金甲武士',1]];
-extras.forEach(([id,name,base])=>WX.CHARS.push({...WX.CHARS[base],id,name,book:'new',title:base?'双手大剑':'幽影骑士',model:{url:'assets/models/game/'+(base?'golden_warrior_unarmed':'hooded_knight')+'.glb',ownWeapon:!!base,twoHand:!!base,height:1.15}}));
+extras.forEach(([id,name,base])=>WX.CHARS.push({...WX.CHARS[base],id,name,book:'new',title:base?'双手大剑':'幽影骑士',model:{url:'assets/models/game/'+(base?'golden_warrior_grounded':'hooded_knight')+'.glb',ownWeapon:!!base,twoHand:!!base,height:1.15}}));
   // The trial warrior uses his swords, rather than Duan Yanqing's staff/finger moves.
   const gold = WX.CHARS.at(-1);
   const cut = (f, heavy, opts={}) => {
