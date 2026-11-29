@@ -176,7 +176,7 @@ function animKey(v, f) {
     if (A.alt % 2 && (k === 'punch' || k === 'kick')) k += '2'; return k; }
   if (f.p.y > 0.15) return 'jump';
   if (f.state === 'walk') return Math.hypot(f.v.x, f.v.z) > 0.13 ? 'run' : 'walk';
-  return 'idle';
+  return v.twoHand?'swordIdle':'idle';
 }
 function updateAnim(v, f, dt) {
   const A = v.anim; if (!A) return false;
@@ -222,6 +222,7 @@ function attachModel(v, d) {
     m.traverse(o=>{ if(o.isBone && /right(?:hand)?index[34]$/i.test(o.name))finger=o; });
     v.model = { holder, B, finger, ok: !!(B.armR && B.foreR && B.thighR && B.shinR) };
     if (!v.model.ok) console.warn('没认出这个模型的手臂/腿骨，改为整体显示：', d.model.url, Object.keys(B).filter(k => B[k]).join(','));
+    if(d.model.twoHand){if(v.rig.weapon)v.rig.weapon.visible=false;const h=RigConstraints.attach(v,m);if(h){v.rig.tip=h.tip;v.rig.base=h.base;}}
     if (!d.model.noClips) setupAnim(v, m);
     if (d.model.useClips && gl.animations.length) { v.mixer = new THREE.AnimationMixer(m); v.clips = {}; gl.animations.forEach(c => v.clips[c.name] = v.mixer.clipAction(c)); }
   }, undefined, e => { if (++ui < urls.length) return tryLoad(); console.warn('模型加载失败，继续用程序人物：', d.model.url, e); });
@@ -283,7 +284,7 @@ const AURA = [['parry', '#e8f4ff'], ['counter', '#c9a0ff'], ['superArmor', '#ffd
 const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
 function syncViews(dt) {
   views.forEach(v => {
-    const f = v.f; poseRig(v.rig, f); updateAnim(v, f, dt); retarget(v, f); playClip(v, f); if (v.mixer && !G.hitstop) v.mixer.update(dt*(G.slow ? .4 : 1));
+    const f = v.f; poseRig(v.rig, f); if(v.anim)v.rig.body.rotation.z=0; updateAnim(v, f, dt); RigConstraints.apply(v); retarget(v, f); playClip(v, f); if (v.mixer && !G.hitstop) v.mixer.update(dt*(G.slow ? .4 : 1));
     v.rig.root.visible = !(f.inv > 0 && f.ghostT <= 0 && G.frame % 4 < 2 && !f.dead);
     const a = AURA.find(x => f.b(x[0])); v.aura.visible = !!a; if (a) { v.aura.material.color.set(a[1]); const s = 1.5 + Math.sin(G.frame * 0.25) * 0.12; v.aura.scale.set(s * 0.8, s * 1.15, 1); }
     v.handGlow.visible = !!(f.glow && f.glow.t > 0); if (v.handGlow.visible) { v.handGlow.material.color.set(f.glow.c).multiplyScalar(2); v.handGlow.material.opacity = Math.min(1, f.glow.t / 12); }

@@ -125,7 +125,7 @@ body.touch #joy{pointer-events:auto}
     <div class="slot" data-s="1"><span>电脑</span><b id="s1">未选</b></div>
     <button class="b" id="rndBtn">随机对手</button>
    </div>
-      <div id="grid"></div>
+      <div class="row"><button class="b" id="newGold">新侠 · 金甲武士</button><button class="b" id="newHood">新侠 · 兜帽骑士</button></div><div id="grid"></div>
    <div id="detail"></div>
    <button class="b big cal" id="startBtn" disabled>开 战</button>
    <p class="keys">地面 360 度走位，两人始终互相锁定。推杆/WASD：前后=靠近远离，左右=绕着对手转圈。<br>
@@ -143,7 +143,7 @@ body.touch #joy{pointer-events:auto}
    <p id="endQ"></p>
    <div id="endFighters"></div>
    <div class="row" style="margin-top:20px">
-    <button class="b big cal" id="againBtn">再 战</button>
+    <button class="b big cal" id="nextBtn" hidden>挑战下一位</button><button class="b big cal" id="againBtn">再 战</button>
     <button class="b" id="reselBtn">重新选人</button>
    </div>
   </div>
@@ -171,7 +171,7 @@ body.touch #joy{pointer-events:auto}
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
 <script src="lib/meshopt_decoder.js"></script>
-<script src="js/rig-animation.js?v=20261129-swords2"></script>
+<script src="js/rig-constraints.js?v=20261129-bind2"></script><script src="js/rig-animation.js?v=20261129-bind2"></script>
 <script src="lib/CopyShader.js"></script>
 <script src="lib/LuminosityHighPassShader.js"></script>
 <script src="lib/FXAAShader.js"></script>
@@ -181,15 +181,15 @@ body.touch #joy{pointer-events:auto}
 <script src="lib/ShaderPass.js"></script>
 <script src="lib/MaskPass.js"></script>
 <script src="lib/UnrealBloomPass.js"></script>
-<script src="js/core.js?v=20261129-swords2"></script>
+<script src="js/core.js?v=20261129-bind2"></script>
 <script src="js/chars.js"></script>
-<script src="js/model-trials.js?v=20261129-swords2"></script>
+<script src="js/model-trials.js?v=20261129-bind2"></script>
 <script src="js/fx2.js"></script>
 <script src="js/fx.js"></script>
-<script src="js/view.js?v=20261129-swords2"></script>
+<script src="js/view.js?v=20261129-bind2"></script>
 <script src="js/world.js"></script>
 <script src="js/audio-files.js?v=2"></script>
 <script src="js/audio.js?v=2"></script>
-<script src="js/ui.js?v=20261129-swords2"></script>
+<script src="js/ui.js?v=20261129-bind2"></script>
 </body>
 </html>

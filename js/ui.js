@@ -113,6 +113,8 @@ function refresh() {
   $('s0').textContent = sel[0] == null ? '未选' : CHARS[sel[0]].name; $('s1').textContent = sel[1] == null ? '未选' : CHARS[sel[1]].name;
   document.querySelectorAll('.slot').forEach(s => s.classList.toggle('cur', +s.dataset.s === picking)); $('startBtn').disabled = sel[0] == null || sel[1] == null;
 }
+$('newGold').onclick=()=>{picking=0;grid.querySelector('[data-i="'+CHARS.findIndex(d=>d.id==='golden_warrior')+'"]').click();$('detail').scrollIntoView({block:'nearest',behavior:'smooth'});};
+$('newHood').onclick=()=>{picking=0;grid.querySelector('[data-i="'+CHARS.findIndex(d=>d.id==='hooded_knight')+'"]').click();$('detail').scrollIntoView({block:'nearest',behavior:'smooth'});};
 grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (!c) return; const i = +c.dataset.i; sel[picking] = i; showDetail(i); if (picking === 0 && sel[1] == null) picking = 1; refresh(); });
 document.querySelectorAll('.slot').forEach(s => s.addEventListener('click', () => { picking = +s.dataset.s; refresh(); }));
 $('rndBtn').onclick = () => { sel[1] = Math.floor(Math.random() * CHARS.length); showDetail(sel[1]); refresh(); };
@@ -131,6 +133,7 @@ function go() {
   padSkill($('kU'),d.ult,'绝技');padSkill($('kM'),d.mini,'小绝');
   EV.emit('sfx','skill');WX.startMatch();
 }
+$('nextBtn').onclick=()=>{sel[1]=(sel[1]+1)%CHARS.length;if(sel[1]===sel[0])sel[1]=(sel[1]+1)%CHARS.length;refresh();go();};
 $('startBtn').onclick = go; $('againBtn').onclick = go;
 function toMenu() {
   G.paused=false; WX.toMenu();
@@ -149,6 +152,7 @@ addEventListener('keydown',e=>{
   if(e.code==='Escape' && !e.repeat && ['intro','fight','ko'].includes(G.phase)) pause(!G.paused);
 });
 EV.on('matchEnd',({w})=>{
+  $('nextBtn').hidden=w!==0;
   $('endT').textContent=w<0?'平　局':(w===0?'胜！ ':'败…… ')+G.F[w].def.name+' 胜出';
   $('endQ').textContent=w<0?'不分高下，改日再战。':'「'+G.F[w].def.quote+'」';
   $('endFighters').innerHTML=G.F.map((f,i)=>'<article class="resultCard">'+
