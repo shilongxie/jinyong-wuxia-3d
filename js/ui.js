@@ -32,6 +32,15 @@ document.querySelectorAll('#pad .k').forEach(el => {
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => el.addEventListener(t, up)); el.addEventListener('contextmenu', e => e.preventDefault());
 });
 
+/* iPhone Safari 会无视 user-scalable=no：摇杆+按键两指同按被当成"双指缩放"，连点被当成"双击放大"，
+   页面一放大就触发 pointercancel，按键全部失灵。这里把这些系统手势全部拦掉（菜单 .ov 里仍可上下滚动） */
+const inPlay = e => !!(e.target.closest && e.target.closest('#pad, #c3, #hud'));
+['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchstart', e => { if (e.touches.length > 1 || inPlay(e)) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 || inPlay(e)) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchend', e => { if (inPlay(e)) e.preventDefault(); }, { passive: false });
+document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
+
 /* 选人 */
 const sel = [null, null]; let picking = 0;
 const grid = $('grid');
