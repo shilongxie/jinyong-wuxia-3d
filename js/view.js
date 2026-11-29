@@ -167,11 +167,11 @@ function animKey(v, f) {
   const A = v.anim;
   if (f.dead) return 'ko';
   if ((G.phase === 'ko' || G.phase === 'end') && G.winner === f.side) return 'win';
-  if (G.cine && G.cine.f === f) return 'cast';
+  if (G.cine && G.cine.f === f) return f.action?.clip || 'cast';
   if (f.state === 'tumble') return 'tumble';
   if (f.state === 'hit' || f.state === 'freeze') return A.hitAlt ? 'hit2' : 'hit';
   if (f.state === 'block') return 'block';
-  if (f.state === 'act' && f.action) { let k = POSE2CLIP[f.action.pose] || 'punch';
+  if (f.state === 'act' && f.action) { let k = f.action.clip || POSE2CLIP[f.action.pose] || 'punch';
     if (f.action.pose === 'dash') { const sp = Math.hypot(f.v.x, f.v.z); k = f.inv > 0 && sp > 0.15 ? 'dodge' : 'run'; }
     if (A.alt % 2 && (k === 'punch' || k === 'kick')) k += '2'; return k; }
   if (f.p.y > 0.15) return 'jump';
@@ -187,13 +187,18 @@ function updateAnim(v, f, dt) {
   if (key !== A.key || restart) {
     act.reset(); act.enabled = true; act.setEffectiveWeight(1);
     const clipLen = act.getClip().duration;
-    if (f.state === 'act' && f.action) act.timeScale = THREE.MathUtils.clamp(clipLen / Math.max(0.15, f.action.dur / 60), 0.7, 3); else act.timeScale = 1;
+    if (f.state === 'act' && f.action) act.timeScale = clipLen / Math.max(0.15, f.action.dur / 60); else act.timeScale = 1;
     act.play(); if (A.cur && A.cur !== act) A.cur.crossFadeTo(act, key === 'hit' || key === 'hit2' ? 0.06 : 0.14, false);
     A.cur = act; A.key = key; A.startedFor = f.action;
   }
   if (key === 'walk' || key === 'run') act.timeScale = THREE.MathUtils.clamp(Math.hypot(f.v.x, f.v.z) / (key === 'run' ? 0.16 : 0.08), 0.6, 1.6);
   const slow = G.cine ? (G.cine.f === f ? 0.6 : 0) : G.hitstop > 0 ? 0 : G.slow > 0 ? 0.4 : f.state === 'freeze' ? 0 : 1;
-  A.mixer.update(dt * slow); return true;
+  // Sample attacks from simulation frames so windup, blade contact and recovery
+  // stay aligned through game speed, hitstop and cinematic pauses.
+  const timed = f.state === 'act' && f.action && (!G.cine || f.action.clip);
+  act.paused = !!timed;
+  if (timed) act.time = Math.min(act.getClip().duration, f.action.t / f.action.dur * act.getClip().duration);
+  A.mixer.update(dt * WX.GAME_SPEED * slow); return true;
 }
 function attachModel(v, d) {
   if (!d.model || !loader) return;

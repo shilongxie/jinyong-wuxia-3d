@@ -4,6 +4,7 @@ window.__ANIM = null; const ANIM = window.__ANIM = { url: 'models/duanyu_anim.gl
 const CLIPS = {
   idle: ['idle', 0, 15.3, 1], walk: ['walk', 0, 2.33, 1], run: ['run', 0, 1.25, 1], jump: ['jump', 0.2, 1.6],
   punch: ['box_03', 0.15, 1.15], punch2: ['box_02', 1.05, 2.2], kick: ['front_kick_01', 0.05, 1.3], kick2: ['front_kick_02', 0, 1.2],
+  swordLight: ['slash', 1.55, 2.65], swordHeavy: ['slash', 1.15, 2.8],
   sword: ['slash', 1.15, 2.6], dodge: ['flip', 1.4, 2.8], hit: ['hit_to_body_01', 0, 0.9], hit2: ['hit_to_head', 0, 1.0],
   tumble: ['fall', 0.8, 3.0], ko: ['defeat_02', 1.2, 8.4], win: ['cheer', 6.5, 10.5, 1], cast: ['cheer', 9.4, 10.6], palm: ['box_02', 1.05, 2.2], finger: ['box_03', 0.15, 1.15], block: ['box_03', 0, 0.3]
 };

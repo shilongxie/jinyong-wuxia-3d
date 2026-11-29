@@ -120,6 +120,7 @@ document.querySelectorAll('#diffRow .b').forEach(b => b.onclick = () => { G.diff
 function go() {
   const d=CHARS[sel[0]];
   G.sel = [...sel]; G.paused=false;
+  ['L','H'].forEach((key,i)=>{const b=document.querySelector('#pad [data-k="'+key+'"]');if(d.basicLabels)padSkill(b,{name:'剑斩'},d.basicLabels[i]);else{b.querySelector('canvas')?.remove();b.querySelector('span').textContent=i?'腿':'拳';}});
   for (const id of ['menu','endOv','pauseOv']) $(id).classList.add('hide');
   $('menuBtn').style.display = 'block';
   for (let i=0;i<5;i++) {

@@ -39,7 +39,7 @@ function callout(f, text, c) { floatText(add(headP(f), v3(0, 0.35, 0)), '「' + 
 /* ---------------- 招式工具 ---------------- */
 function act(f, dur, pose, ev = {}, opt = {}) {
   const frame = t => Math.ceil(t * ACTION_SCALE);
-  f.action = { dur: frame(dur), t: 0, pose, ult: f.castingUlt,
+  f.action = { dur: frame(dur), t: 0, pose, clip: opt.clip, ult: f.castingUlt,
     ev: Object.fromEntries(Object.entries(ev).map(([t, fire]) => [frame(t), fire])),
     cancel: frame(opt.cancel ?? dur + 1),
     move: opt.move && (t => opt.move(t / ACTION_SCALE)), end: opt.end };
@@ -192,6 +192,7 @@ class Fighter {
     if (p.L) { delete p.L; this.basic(false); }
   }
   basic(heavy) {
+    if (this.def.basic) return this.def.basic(this, heavy);
     const f = this, wp = f.def.weapon, armed = wp === 'sword' || wp === 'heavy', cat = armed ? 'sword' : 'fist';
     if (!heavy) { const n = f.chainT > 0 ? (f.chain + 1) % 3 : 0, last = n === 2; f.chain = n; f.chainT = 40;
       act(f, 18, armed ? 'sword' : n === 1 ? 'kick' : 'punch', { 5: () => melee(f, { basic: last ? 1.5 : 1, dmg: last ? 34 : 24, r: 0.6, stun: last ? 24 : 14, kb: last ? 0.22 : 0.05, life: 4, cat, fx: armed ? 'slash' : null }) }, { cancel: 9, move: lunge(f, 6) }); }
