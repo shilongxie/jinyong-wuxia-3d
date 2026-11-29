@@ -12,7 +12,8 @@ const V = WX.V = {};
 const stageEl = document.getElementById('stage'), hud = document.getElementById('hud'), hctx = hud.getContext('2d');
 let R, scene, camera, sun, post;
 const T3 = p => new THREE.Vector3(p.x, p.y, p.z);
-const LOW = /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent); // 手机降一点画质保帧率
+const LOW = WX.LOW = /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent) || matchMedia('(pointer:coarse)').matches ||
+  (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4; // 手机降一点画质保帧率
 
 /* ---------------- 材质 ---------------- */
 const col = (hex, amt) => { const c = new THREE.Color(hex); if (amt) c.offsetHSL(0, 0, amt); return c; };
@@ -237,7 +238,7 @@ function updateAnim(v, f, dt) {
     A.cur = act; A.key = key; A.startedFor = f.action;
   }
   if (key === 'walk' || key === 'run') act.timeScale = THREE.MathUtils.clamp(Math.hypot(f.v.x, f.v.z) / (key === 'run' ? 0.16 : 0.08), 0.6, 1.6);
-  const slow = G.cine ? (G.cine.f === f ? 0.6 : 0) : G.hitstop > 0 ? 0.08 : G.slow > 0 ? 0.35 : f.state === 'freeze' ? 0 : 1;
+  const slow = G.cine ? (G.cine.f === f ? 0.6 : 0) : G.hitstop > 0 ? 0 : G.slow > 0 ? 0.4 : f.state === 'freeze' ? 0 : 1;
   A.mixer.update(dt * slow); return true;
 }
 function attachModel(v, d) {
@@ -258,7 +259,9 @@ function attachModel(v, d) {
     const s = (d.model.height || 1.15) / ((hi - lo) * 1.04 || 1); holder.scale.setScalar(s); [lo] = bonesY(); holder.position.y = -lo + 0.02;
     v.rig.hip.visible = false; v.rig.body.add(holder);
     if (v.rig.weapon) { v.rig.root.add(v.rig.weapon); if (d.model.ownWeapon) v.rig.weapon.visible = false; } // 武器改为跟着模型的右手；模型自带武器就藏掉程序武器
-    v.model = { holder, B, ok: !!(B.armR && B.foreR && B.thighR && B.shinR) };
+    let finger;
+    m.traverse(o=>{ if(o.isBone && /right(?:hand)?index[34]$/i.test(o.name))finger=o; });
+    v.model = { holder, B, finger, ok: !!(B.armR && B.foreR && B.thighR && B.shinR) };
     if (!v.model.ok) console.warn('没认出这个模型的手臂/腿骨，改为整体显示：', d.model.url, Object.keys(B).filter(k => B[k]).join(','));
     if (!d.model.noClips) setupAnim(v, m);
     if (d.model.useClips && gl.animations.length) { v.mixer = new THREE.AnimationMixer(m); v.clips = {}; gl.animations.forEach(c => v.clips[c.name] = v.mixer.clipAction(c)); }
@@ -291,6 +294,12 @@ function playClip(v, f) {
 
 /* ---------------- 角色视图：模型、残影、光环、冰冻、剑光拖尾 ---------------- */
 let views = []; window.__getViews = () => views;
+V.fingertip = f => {
+  const v=views.find(view=>view.f===f);
+  if (!v) return T3(WX.hand(f));
+  const tip=v.model?.finger || v.rig.armF.hand;
+  return tip.getWorldPosition(new THREE.Vector3());
+};
 const TRAIL_N = 18;
 function makeTrail(c) {
   const pos = new Float32Array(TRAIL_N * 2 * 3), colr = new Float32Array(TRAIL_N * 2 * 3), idx = [];
@@ -315,7 +324,7 @@ const AURA = [['parry', '#e8f4ff'], ['counter', '#c9a0ff'], ['superArmor', '#ffd
 const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
 function syncViews(dt) {
   views.forEach(v => {
-    const f = v.f; poseRig(v.rig, f); updateAnim(v, f, dt); retarget(v, f); playClip(v, f); if (v.mixer) v.mixer.update(dt);
+    const f = v.f; poseRig(v.rig, f); updateAnim(v, f, dt); retarget(v, f); playClip(v, f); if (v.mixer && !G.hitstop) v.mixer.update(dt*(G.slow ? .4 : 1));
     v.rig.root.visible = !(f.inv > 0 && f.ghostT <= 0 && G.frame % 4 < 2 && !f.dead);
     const a = AURA.find(x => f.b(x[0])); v.aura.visible = !!a; if (a) { v.aura.material.color.set(a[1]); const s = 1.5 + Math.sin(G.frame * 0.25) * 0.12; v.aura.scale.set(s * 0.8, s * 1.15, 1); }
     v.handGlow.visible = !!(f.glow && f.glow.t > 0); if (v.handGlow.visible) { v.handGlow.material.color.set(f.glow.c).multiplyScalar(2); v.handGlow.material.opacity = Math.min(1, f.glow.t / 12); }
@@ -324,7 +333,11 @@ function syncViews(dt) {
     if (v.trail) {
       const tr = v.trail, swing = f.state === 'act' && f.action && ['sword', 'counter'].includes(f.action.pose);
       v.rig.root.updateMatrixWorld(true);
-      if (swing) { v.rig.tip.getWorldPosition(tmpA); v.rig.base.getWorldPosition(tmpB); tr.hist.unshift([tmpB.clone(), tmpA.clone()]); } else if (tr.hist.length) tr.hist.pop();
+      if (swing) {
+        v.rig.tip.getWorldPosition(tmpA); v.rig.base.getWorldPosition(tmpB);
+        const speed=tr.hist.length ? tmpA.distanceTo(tr.hist[0][1]) : .04;
+        tr.hist.unshift([tmpA.clone().lerp(tmpB,clamp(speed*3,.16,.94)),tmpA.clone()]);
+      } else if (tr.hist.length) tr.hist.pop();
       if (tr.hist.length > TRAIL_N) tr.hist.length = TRAIL_N;
       const P = tr.m.geometry.attributes.position.array, C = tr.m.geometry.attributes.color.array, cc = tr.c;
       for (let i = 0; i < TRAIL_N; i++) { const h = tr.hist[Math.min(i, tr.hist.length - 1)], k = tr.hist.length ? Math.pow(Math.max(0, 1 - i / Math.max(1, tr.hist.length)), 1.6) : 0;
@@ -336,6 +349,32 @@ function syncViews(dt) {
 
 /* ---------------- 镜头（地面版）：侧面 3/4 跟拍两人，人物占满画面；放绝技时特写 ---------------- */
 const cam = { p: new THREE.Vector3(0, 3, 14), l: new THREE.Vector3(0, 1, 0), side: 1, post: 0 };
+function fitFighters() {
+  const points=[];
+  for(const v of views) {
+    const f=v.f, p=f.p, r=.42*f.scale;
+    for(const x of [-r,r]) for(const z of [-r,r]) for(const y of [0,1.5*f.scale])
+      points.push(new THREE.Vector3(p.x+x,p.y+y,p.z+z));
+    v.rig.root.updateMatrixWorld(true);
+    const bones = v.model && Object.values(v.model.B).filter(Boolean);
+    if(bones) for(const b of bones) points.push(b.getWorldPosition(new THREE.Vector3()));
+    if(v.rig.tip && v.rig.weapon.visible)points.push(v.rig.tip.getWorldPosition(new THREE.Vector3()));
+  }
+  if(!points.length)return;
+  const away=camera.position.clone().sub(cam.l).normalize();
+  for(let i=0;i<6;i++){
+    camera.updateMatrixWorld();
+    let spread=0;
+    for(const p of points) {
+      const q=p.clone().project(camera);
+      if(q.z < -1 || q.z > 1) {spread=Math.max(2,spread);continue;}
+      spread=Math.max(spread,Math.abs(q.x)/.91,Math.abs(q.y+.06)/.76);
+    }
+    if(spread<=1)break;
+    camera.position.addScaledVector(away,(spread-1)*camera.position.distanceTo(cam.l)*.9+.04);
+    camera.lookAt(cam.l);
+  }
+}
 function updateCamera() {
   if (window.__cam) { camera.position.copy(window.__cam.p); camera.lookAt(window.__cam.l); return; } // 调试用：固定机位
   const wantP = new THREE.Vector3(Math.sin(G.frame * 0.0015) * 9, 2.0 + Math.sin(G.frame * 0.003) * 0.4, Math.cos(G.frame * 0.0015) * 9), wantL = new THREE.Vector3(0, 1, 0);
@@ -364,11 +403,16 @@ function updateCamera() {
       const dc = T3(center(dead)); wantP.copy(dc).addScaledVector(right, cam.side * 2.0).addScaledVector(flat, dead === f ? -0.6 : 0.6).add(new THREE.Vector3(0, 0.9, 0)); wantL.copy(dc); k = 0.04; fov = 36;
     }
   }
+  const focus=WX.FX2.focus;
+  if(focus&&G.F.length&&!G.cine){
+    wantL.lerp(focus,.12);wantP.lerp(focus,.045);
+  }
   const now = performance.now(), fdt = Math.min(30, (now - (cam.t || now)) / 16.67) || 1; cam.t = now; k = 1 - Math.pow(1 - k, Math.max(1, fdt));
   cam.p.lerp(wantP, k); cam.l.lerp(wantL, k);
   if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * 0.15; camera.updateProjectionMatrix(); }
   const sh = G.shake * 0.004; camera.position.set(cam.p.x + (Math.random() - 0.5) * sh, Math.max(0.2, cam.p.y + (Math.random() - 0.5) * sh), cam.p.z + (Math.random() - 0.5) * sh);
   camera.lookAt(cam.l);
+  if (views.length && G.phase!=='select') fitFighters();
   const mid = G.F.length ? T3(center(G.F[0])).lerp(T3(center(G.F[1])), 0.5) : new THREE.Vector3();
   sun.position.copy(mid).addScaledVector(V.SUN_DIR, 40); sun.target.position.copy(mid); sun.target.updateMatrixWorld();
   const fl = V.world.fill; if (fl) { fl.position.copy(camera.position).add(new THREE.Vector3(0, 3, 0)); fl.target.position.copy(mid); fl.target.updateMatrixWorld(); }
@@ -383,10 +427,10 @@ function drawHUD() {
   if (!G.F.length || G.phase === 'select') return;
   const touch = document.body.classList.contains('touch'), [a, b] = G.F;
   [a, b].forEach((f, i) => {
-    // 三层血条（龙珠式）：黄 → 橙 → 红，每层是总血量的三分之一；打空一层就露出下一层的颜色
+    // 四层血条，打空一层就露出下一层的颜色。
     const bw = 380, bh = 30, x = i ? W - 22 - bw : 22, y = 12, L = WX.HPX || 3, per = f.maxHp / L, sk = 14;
     const layer = Math.max(1, Math.ceil(f.hp / per - 1e-6)), fr = f.hp <= 0 ? 0 : (f.hp - (layer - 1) * per) / per, lagL = Math.ceil(f.hpLag / per - 1e-6), lagFr = lagL > layer ? 1 : Math.max(fr, (f.hpLag - (layer - 1) * per) / per);
-    const COLS = [['#ff4a3a', '#b8140c'], ['#ffa030', '#e0600c'], ['#ffe44a', '#f0a81a']];
+    const COLS = [['#ff4a3a', '#b8140c'], ['#ffa030', '#e0600c'], ['#ffe44a', '#f0a81a'], ['#c8f89a', '#57a350']];
     const bar = (x0, w, c0, c1) => { if (w <= 0) return; const g = hctx.createLinearGradient(0, y, 0, y + bh); g.addColorStop(0, c0); g.addColorStop(0.5, c1); g.addColorStop(1, c0); hctx.fillStyle = g; hctx.fillRect(x0, y, w, bh); };
     hctx.save(); hctx.beginPath(); // 斜切角外框
     if (i) { hctx.moveTo(x, y); hctx.lineTo(x + bw, y); hctx.lineTo(x + bw - sk, y + bh); hctx.lineTo(x - sk, y + bh); } else { hctx.moveTo(x, y); hctx.lineTo(x + bw, y); hctx.lineTo(x + bw + sk, y + bh); hctx.lineTo(x + sk, y + bh); }
@@ -397,7 +441,9 @@ function drawHUD() {
     const cc = COLS[layer - 1], [fx, fw] = fill(fr); bar(fx, fw, cc[0], cc[1]);
     hctx.fillStyle = 'rgba(255,255,255,.35)'; hctx.fillRect(X0, y + 3, BW, 3);           // 高光
     hctx.restore();
-    hctx.lineWidth = 3; hctx.strokeStyle = '#1a120a'; hctx.beginPath();
+    const metal=hctx.createLinearGradient(0,y,0,y+bh);
+    metal.addColorStop(0,'#fff1c2');metal.addColorStop(.28,'#ac7e42');metal.addColorStop(.7,'#503021');metal.addColorStop(1,'#e7b569');
+    hctx.lineWidth=4;hctx.strokeStyle=metal; hctx.beginPath();
     if (i) { hctx.moveTo(x, y); hctx.lineTo(x + bw, y); hctx.lineTo(x + bw - sk, y + bh); hctx.lineTo(x - sk, y + bh); } else { hctx.moveTo(x, y); hctx.lineTo(x + bw, y); hctx.lineTo(x + bw + sk, y + bh); hctx.lineTo(x + sk, y + bh); }
     hctx.closePath(); hctx.stroke();
     // 剩余层数：小菱形
@@ -406,19 +452,25 @@ function drawHUD() {
     txt(f.def.name, i ? x + bw - 70 : x + 70, y + bh + 30, 24, '#fff', i ? 'right' : 'left', 4);
     hctx.font = '12px "Noto Serif SC",serif'; hctx.fillStyle = '#ffe9c0'; hctx.textAlign = i ? 'right' : 'left'; hctx.fillText(Math.ceil(f.hp) + ' / ' + f.maxHp, i ? x + bw - 70 - f.def.name.length * 25 - 8 : x + 70 + f.def.name.length * 25 + 8, y + bh + 28);
     const qw = 230, qx = i ? W - 22 - qw : 22, qy = y + bh + 40, full = f.qi >= 100;
-    hctx.fillStyle = 'rgba(0,0,0,.6)'; hctx.fillRect(qx - 2, qy - 2, qw + 4, 12);
+    hctx.fillStyle='#16100e';hctx.fillRect(qx-2,qy-2,qw+4,12);
+    hctx.strokeStyle='#aa7946';hctx.lineWidth=1;hctx.strokeRect(qx-2,qy-2,qw+4,12);
+    hctx.save();hctx.shadowBlur=8;hctx.shadowColor=full?'#ffbb42':'#66d8ff';
     hctx.fillStyle = full ? (G.frame % 20 < 10 ? '#ffe38a' : '#ff9b3b') : '#4fb3ff'; hctx.fillRect(i ? qx + qw * (1 - f.qi / 100) : qx, qy, qw * f.qi / 100, 8);
+    hctx.restore();
     hctx.font = '13px "Noto Serif SC",serif'; hctx.fillStyle = full ? '#ffe38a' : '#cfe7ff'; hctx.textAlign = i ? 'right' : 'left';
     hctx.fillText((full ? '内力已满 · ' + f.def.ult.name : '内力（绝技）') , i ? qx + qw : qx, qy + 24);
     // 小绝技气：两格，平A攒
     const sw = 150, sx0 = i ? W - 22 - sw : 22, sy0 = qy + 32, SM = WX.SPMAX || 100, SC = WX.SPCOST || 50, segs = Math.round(SM / SC);
     for (let k = 0; k < segs; k++) { const gx = i ? sx0 + sw - (k + 1) * (sw / segs) : sx0 + k * (sw / segs), gw = sw / segs - 4, fr = Math.max(0, Math.min(1, (f.sp - k * SC) / SC));
       hctx.fillStyle = 'rgba(0,0,0,.6)'; hctx.fillRect(gx - 1, sy0 - 1, gw + 2, 9);
-      hctx.fillStyle = fr >= 1 ? (G.frame % 24 < 12 ? '#9ff0ff' : '#39c6ff') : '#2a7fa8'; hctx.fillRect(i ? gx + gw * (1 - fr) : gx, sy0, gw * fr, 7); }
+      hctx.save();hctx.shadowBlur=6;hctx.shadowColor='#43d5ff';hctx.fillStyle = fr >= 1 ? (G.frame % 24 < 12 ? '#9ff0ff' : '#39c6ff') : '#2a7fa8'; hctx.fillRect(i ? gx + gw * (1 - fr) : gx, sy0, gw * fr, 7);hctx.restore(); }
     hctx.font = '12px "Noto Serif SC",serif'; hctx.fillStyle = f.sp >= SC ? '#9ff0ff' : '#8fb8c8'; hctx.textAlign = i ? 'right' : 'left';
     hctx.fillText('小绝技 ×' + Math.floor(f.sp / SC) + (f.def.mini ? ' · ' + f.def.mini.name : ''), i ? sx0 - 8 : sx0 + sw + 8, sy0 + 8);
     for (let k = 0; k < G.wins[i]; k++) { hctx.fillStyle = '#c8312b'; hctx.beginPath(); hctx.arc(i ? W / 2 + 44 + k * 18 : W / 2 - 44 - k * 18, 62, 7, 0, 7); hctx.fill(); }
-    if (f.combo >= 2 && f.comboT > 0) txt(f.combo + ' 连击', i ? W - 60 : 60, 190, 34, '#ffd86b', i ? 'right' : 'left', 5);
+    if (f.combo >= 2 && f.comboT > 0) {
+      const age=70-f.comboT, bounce=age<18 ? Math.sin(age/18*Math.PI)*12 : 0;
+      txt(f.combo+' 连击',i?W-60:60,190-bounce,34+bounce*.6,'#ffd86b',i?'right':'left',5);
+    }
     if (!touch && i === 0) {
       const keys = ['U', 'I', 'O', 'P', 'Y']; hctx.font = '12px "Noto Serif SC",serif';
       const items = f.def.skills.map((s, k) => ({ n: s.name, p: f.cd[k] / (s.cd * 60), key: keys[k] })).concat(f.def.mini ? [{ n: f.def.mini.name, p: f.sp >= (WX.SPCOST || 50) ? 0 : 1 - f.sp / (WX.SPCOST || 50), key: 'M' }] : []).concat([{ n: f.def.ult.name, p: 1 - f.qi / 100, key: 'L', u: true }]); let cx = 20;
@@ -428,13 +480,15 @@ function drawHUD() {
         hctx.fillStyle = it.p > 0 ? '#9c8a6a' : '#fff4d6'; hctx.textAlign = 'left'; hctx.fillText(label, cx + 6, by + 16); cx += wd + 6; });
     }
   });
-  hctx.fillStyle = 'rgba(0,0,0,.6)'; hctx.fillRect(W / 2 - 34, 10, 68, 40); txt(Math.ceil(Math.max(0, G.timer) / 60) + '', W / 2, 44, 38, '#fff');
+  hctx.beginPath();hctx.arc(W/2,39,33,0,Math.PI*2);
+  hctx.fillStyle='#1d1510';hctx.fill();hctx.strokeStyle='#d2a460';hctx.lineWidth=3;hctx.stroke();
+  txt(String(Math.ceil(Math.max(0,G.timer)/60)),W/2,51,33,'#ffebbc');
   // 锁定标记 + 距离
   const [sx, sy, ok] = toScreen(center(b));
   if (ok && !G.cine) { hctx.strokeStyle = 'rgba(255,90,60,.85)'; hctx.lineWidth = 2; hctx.beginPath(); hctx.arc(sx, sy, 22, 0, 7); hctx.stroke();
     [0, 1, 2, 3].forEach(k => { const an = k * Math.PI / 2 + G.frame * 0.03; hctx.beginPath(); hctx.moveTo(sx + Math.cos(an) * 16, sy + Math.sin(an) * 16); hctx.lineTo(sx + Math.cos(an) * 30, sy + Math.sin(an) * 30); hctx.stroke(); });
     hctx.font = '12px "Noto Serif SC",serif'; hctx.fillStyle = '#ffd0c0'; hctx.textAlign = 'center'; hctx.fillText(WX.dist(a, b).toFixed(1) + ' 米', sx, sy + 44); }
-  G.texts.forEach(t => { const [x, y, vis] = toScreen(t.p); if (!vis) return; hctx.globalAlpha = Math.min(1, t.life / 15); txt(t.text, x, y, t.size, t.c, null, 4); }); hctx.globalAlpha = 1;
+  G.texts.forEach(t => { const [x, y, vis] = toScreen(t.p); if (!vis) return; hctx.globalAlpha = Math.min(1, t.life / 15); txt(t.text, x, Math.max(134,y), t.size, t.c, null, 4); }); hctx.globalAlpha = 1;
   // 破招大字：朱砂印章 + 一道斜劈白光
   if (G.bigText) { const bt = G.bigText, p = 1 - bt.t / bt.max, al = Math.min(1, bt.t / 10);
     hctx.save(); hctx.globalAlpha = al;
@@ -443,11 +497,23 @@ function drawHUD() {
     hctx.fillStyle = 'rgba(180,30,24,.9)'; hctx.fillRect(-130, -58, 260, 100); hctx.strokeStyle = '#f6e7c8'; hctx.lineWidth = 3; hctx.strokeRect(-122, -50, 244, 84);
     txt(bt.text, 0, 18, 70, '#f6e7c8'); txt(bt.sub, 0, 72, 20, '#ffffff', null, 4); hctx.restore(); }
   if (G.cine) { const c = G.cine, p = 1 - c.t / c.max, al = Math.min(1, p * 5, c.t / 8), bh = 110, by = H - bh - 40;
-    hctx.save(); hctx.globalAlpha = al; const vg = hctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.7); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.7)'); hctx.fillStyle = vg; hctx.fillRect(0, 0, W, H);
+    hctx.save(); hctx.globalAlpha=al;hctx.fillStyle='#070503';
+    hctx.fillRect(0,0,W,34);hctx.fillRect(0,H-34,W,34);
+    for(let i=0;i<36;i++){
+      const a=i*Math.PI/18+G.frame*.02, r=181+45*Math.sin(i*17+G.frame*.3);
+      hctx.beginPath();hctx.moveTo(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r);
+      hctx.lineTo(W/2+Math.cos(a)*500,H/2+Math.sin(a)*500);
+      hctx.lineWidth=1+(i%3);hctx.strokeStyle='rgba(255,200,115,.18)';hctx.stroke();
+    }
+    const vg = hctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.7); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.7)'); hctx.fillStyle = vg; hctx.fillRect(0, 0, W, H);
     const g = hctx.createLinearGradient(0, by, 0, by + bh); g.addColorStop(0, 'rgba(120,20,15,0)'); g.addColorStop(0.5, 'rgba(150,25,18,.9)'); g.addColorStop(1, 'rgba(120,20,15,0)'); hctx.fillStyle = g; hctx.fillRect(0, by, W, bh);
     const sz = c.name.length > 6 ? 50 : 66; txt(c.name, W / 2 + (1 - Math.min(1, p * 4)) * 200 * (c.f.side ? -1 : 1), by + bh / 2 + sz * 0.35, sz, '#ffe9a8', null, 6); txt(c.f.def.name + ' · 绝技', W / 2, by - 4, 22, '#fff', null, 4); hctx.restore(); }
   if (G.banner) { const bn = G.banner, al = Math.min(1, bn.t / 12, (bn.max - bn.t) / 8 + 0.2); hctx.globalAlpha = al; txt(bn.text, W / 2, H / 2 - 10, bn.text === 'K.O.' ? 110 : 80, bn.text === 'K.O.' ? '#ff4a3a' : '#fff4d6', null, 8); if (bn.sub) txt(bn.sub, W / 2, H / 2 + 44, 30, '#ffd86b', null, 5); hctx.globalAlpha = 1; }
-  if (touch) { const f = G.F[0]; for (let i = 0; i < f.def.skills.length; i++) { const el = document.querySelector('[data-k="S' + i + '"] .cd'); if (el) el.style.setProperty('--p', (100 * f.cd[i] / (f.def.skills[i].cd * 60)).toFixed(1)); } const u = document.getElementById('kU'); if (u) u.classList.toggle('ready', f.qi >= 100); const m = document.getElementById('kM'); if (m) { const SC = WX.SPCOST || 50; m.classList.toggle('ready', f.sp >= SC); m.classList.toggle('ready2', f.sp >= SC * 2); m.style.display = f.def.mini ? '' : 'none'; } }
+  if (touch) { const f = G.F[0]; for (let i = 0; i < f.def.skills.length; i++) { const el = document.querySelector('[data-k="S' + i + '"] .cd'); if (el) {
+      el.style.setProperty('--p',(100*f.cd[i]/(f.def.skills[i].cd*60)).toFixed(1));
+      const number=el.parentElement.querySelector('.seconds');
+      if(number)number.textContent=f.cd[i]>0?Math.ceil(f.cd[i]/60):'';
+    } } const u = document.getElementById('kU'); if (u) u.classList.toggle('ready', f.qi >= 100); const m = document.getElementById('kM'); if (m) { const SC = WX.SPCOST || 50; m.classList.toggle('ready', f.sp >= SC); m.classList.toggle('ready2', f.sp >= SC * 2); m.style.display = f.def.mini ? '' : 'none'; } }
 }
 
 /* ---------------- 选人头像 ---------------- */
@@ -477,11 +543,20 @@ V.init = () => {
   resize(); addEventListener('resize', resize); if (window.ResizeObserver) new ResizeObserver(resize).observe(stageEl);
   EV.on('roundStart', () => { clearViews(); views = G.F.map(makeView); WX.FX.clear(); });
   let last = performance.now(), acc = 0, fpsN = 0, fpsT = last;
-  const loop = now => { const dt = Math.min(100, now - last); acc += dt; last = now;
-    while (acc >= 1000 / 60) { WX.step(); WX.FX.tick(); V.tickWorld(G.frame); acc -= 1000 / 60; }
+  let whiteFrame=-1;
+  const loop = now => { const dt = Math.min(100, now - last); acc += dt * WX.GAME_SPEED; last = now;
+    while (acc >= 1000 / 60) { if (!G.paused) { WX.step(); WX.FX.tick(); V.tickWorld(G.frame); } acc -= 1000 / 60; }
     if (G.phase === 'select' && views.length) { clearViews(); WX.FX.clear(); }
-    syncViews(dt / 1000); WX.FX.sync(); updateCamera();
-    if (post) { post.grade.uniforms.flash.value = G.flash * 0.6; post.composer.render(); } else R.render(scene, camera);
+    syncViews(G.paused ? 0 : dt/1000*WX.GAME_SPEED);
+    WX.FX.sync(); updateCamera(); WX.FX2.depth(R,camera);
+    const white=G.whiteFlash!==undefined&&G.whiteFlash!==whiteFrame;
+    if(white)whiteFrame=G.whiteFlash;
+    if (post) {
+      WX.FX2.post(camera);post.refraction.uniforms.warp.value.copy(WX.FX2.distort);
+      post.refraction.enabled=WX.FX2.distort.z>0;
+      post.grade.uniforms.flash.value=white ? .74 : G.flash*.6;
+      post.composer.render();
+    } else R.render(scene,camera);
     drawHUD(); fpsN++; if (now - fpsT > 1000) { window.__fps = fpsN; fpsN = 0; fpsT = now; } requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 };

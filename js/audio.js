@@ -1,20 +1,9 @@
-/* =====================================================================
- * audio.js —— 飞天版音乐与音效（全部现场合成，不用任何音频文件）
- *
- * 背景音乐：古筝 + 笛子 + 战鼓，羽调式五声音阶（A C D E G），每小节随机生成旋律，不会循环重复。
- *   随战况自动变化（0~3 级）：选人/开场 = 古筝慢拨；交手 = 加笛子旋律；有人血少或连击 = 加战鼓、提速；
- *   放绝技 = 锣声 + 鼓点密集。
- * 音效：拳脚闷响、刀剑破风、金铁交鸣（格挡/破招）、龙吟（降龙十八掌）、光束、锣（绝技）、倒地。
- *
- * 换成真实音乐：在 index.html 里、audio.js 之前定义 window.AUDIO_FILES，例如
- *   window.AUDIO_FILES = { bgm: ['audio/bgm_battle1.mp3', 'audio/bgm_battle2.mp3'], menu: 'audio/bgm_menu.mp3',
- *                          ult: 'audio/ult.mp3', ko: 'audio/ko.mp3', hit: 'audio/hit.mp3', ... };
- *   有文件就用文件，没有的仍用合成音。注意：只能用有授权的音乐（原创、买断、免版税），不能用电视剧原声。
- * ===================================================================== */
+/* Layered Web Audio score with synthesized fallback. */
 (function () {
 const { G, EV } = WX;
 let AC = null, master, musicBus, sfxBus, noiseBuf, muted = false, started = false;
-const FILES = window.AUDIO_FILES || {}, buffers = {};
+const FILES = window.AUDIO_FILES || {}, buffers = {}, tracks = {};
+let musicEpoch;
 function init() {
   if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
   try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
@@ -27,7 +16,7 @@ function init() {
   for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.8); }
   conv.buffer = ir; const wet = AC.createGain(); wet.gain.value = 0.32; conv.connect(wet); wet.connect(comp); musicBus.reverb = conv;
   noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const nd = noiseBuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-  Object.entries(FILES).forEach(([k, v]) => [].concat(v).forEach((url, i) => fetch(url).then(r => r.arrayBuffer()).then(b => AC.decodeAudioData(b)).then(buf => { (buffers[k] = buffers[k] || [])[i] = buf; }).catch(() => {})));
+  Object.entries(FILES).forEach(([k, v]) => [].concat(v).forEach((url, i) => fetch(url).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(b => AC.decodeAudioData(b)).then(buf => { (buffers[k] = buffers[k] || [])[i] = buf; }).catch(() => {})));
   if (!started) { started = true; setInterval(schedule, 25); }
 }
 ['pointerdown', 'keydown', 'touchend'].forEach(t => addEventListener(t, init, { passive: true }));
@@ -76,7 +65,14 @@ function intensity() {
 }
 function schedule() {
   if (!AC || muted) return;
-  if (buffers.bgm && buffers.bgm.length && G.phase !== 'select') return fileBgm();
+  const inMenu=G.phase==='select';
+  const active=G.phase==='fight'||G.phase==='intro';
+  const energy=intensity();
+  const levelTargets={menu:inMenu ? .74 : 0,strings:active ? .75 : 0,flute:active ? .56 : 0,
+    drums:active ? Math.max(0,(energy-1.7)*.52):0,climax:active && G.cine ? .57 : 0,
+    bgm:active && !buffers.strings?.[0] ? .74 : 0};
+  for(const [key,target] of Object.entries(levelTargets)) loopLayer(key,G.paused?target*.32:target);
+  if ((inMenu&&buffers.menu?.[0])||(!inMenu&&(buffers.strings?.[0]||buffers.bgm?.[0]))||!active&&!inMenu) return;
   const target = Math.max(intensity(), override > AC.currentTime ? 3 : 0); levelSmooth += (target - levelSmooth) * 0.05; level = Math.round(levelSmooth);
   const bpm = 84 + level * 14, sixteenth = 60 / bpm / 4;
   if (nextT < AC.currentTime) nextT = AC.currentTime + 0.05;
@@ -99,8 +95,24 @@ function schedule() {
     nextT += sixteenth; step++;
   }
 }
-let bgmNode = null;
-function fileBgm() { if (bgmNode) return; const list = buffers.bgm.filter(Boolean); if (!list.length) return; const src = AC.createBufferSource(); src.buffer = list[Math.floor(Math.random() * list.length)]; src.connect(musicBus); src.onended = () => { bgmNode = null; }; src.start(); bgmNode = src; }
+function loopLayer(key,target) {
+  const buffer=buffers[key]?.[0];
+  const t=AC.currentTime;
+  let track=tracks[key];
+  if(!track&&buffer){
+    const gain=AC.createGain(), src=AC.createBufferSource();
+    gain.gain.value=0;src.buffer=buffer;src.loop=true;
+    src.connect(gain);gain.connect(musicBus);
+    musicEpoch ??= t+.08;
+    const start=Math.max(t+.025,musicEpoch);
+    src.start(start,(start-musicEpoch)%buffer.duration);
+    track=tracks[key]={gain,target:-1};
+  }
+  if(track&&Math.abs(track.target-target)>.015){
+    track.gain.gain.setTargetAtTime(target,t,.27);
+    track.target=target;
+  }
+}
 function playFile(k) { const b = buffers[k] && buffers[k].filter(Boolean); if (!b || !b.length) return false; const s = AC.createBufferSource(); s.buffer = b[Math.floor(Math.random() * b.length)]; s.connect(sfxBus); s.start(); return true; }
 
 /* ---------------- 音效 ---------------- */
@@ -120,15 +132,25 @@ const SFX = {
   roar: t => { tone(t, 'sawtooth', 120, 70, 0.8, 0.22); tone(t, 'square', 180, 90, 0.7, 0.08); noise(t, 0.8, 'lowpass', 900, 200, 0.3); }
 };
 function zhengGliss(t) { for (let k = 0; k < 8; k++) zheng(note(14 - k), t + k * 0.03, 0.12, 0.9); }
-EV.on('sfx', type => { init(); if (!AC || muted) return; if (playFile(type)) return; const f = SFX[type]; if (f) f(AC.currentTime); });
+EV.on('sfx', type => { if (!AC || muted) return; if (playFile(type)) return; const f = SFX[type]; if (f) f(AC.currentTime); });
 // 降龙十八掌：出掌时一声龙吟
-EV.on('ult', () => {});
-const seen = new Set();
-setInterval(() => { if (!AC || muted) return; G.hits.forEach(h => { if (h.fx === 'dragon' && !seen.has(h.id)) { seen.add(h.id); SFX.roar(AC.currentTime); } }); if (seen.size > 200) seen.clear(); }, 50);
-EV.on('roundStart', () => { if (!AC) return; const t = AC.currentTime + 0.05; drum(t, true, 0.6); drum(t + 0.35, true, 0.6); drum(t + 0.6, false, 0.4); });
+EV.on('projectile',h=>{
+  if(!AC||muted)return;
+  if(h.fx==='dragon') { if(!playFile('roar')) SFX.roar(AC.currentTime); }
+  else if(['palm','qi','swordwave','spiritSword'].includes(h.fx)) playFile('whoosh');
+});
+EV.on('impact',({h})=>{
+  if(!AC||muted)return;
+  if(h.freeze||h.fx==='ice') playFile('ice');
+  else if(h.cat==='sword'||h.cat==='staff') playFile('sword');
+});
+EV.on('roundStart',()=>{
+  if(!AC||muted||playFile('ko'))return;
+  drum(AC.currentTime+.05,true,.5);
+});
 
 /* ---------------- 静音按钮 ---------------- */
 const btn = document.getElementById('muteBtn');
-if (btn) btn.onclick = e => { e.stopPropagation(); init(); muted = !muted; if (master) master.gain.value = muted ? 0 : 0.9; btn.textContent = muted ? '🔇' : '🔊'; if (bgmNode && muted) { try { bgmNode.stop(); } catch (_) { } bgmNode = null; } };
-WX.audio = { init, get muted() { return muted; } };
+if (btn) btn.onclick = e => { e.stopPropagation(); init(); muted = !muted; if (master) master.gain.value = muted ? 0 : 0.9; btn.textContent = muted ? '🔇' : '🔊';  };
+WX.audio = { init, get layers(){ return Object.keys(tracks); }, get muted() { return muted; } };
 })();

@@ -164,7 +164,7 @@ V.buildWorld = scene => {
   // 红枫、石灯
   for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2 + rnd() * 0.2, r = ARENA + 6 + rnd() * 6, t = maple(mats); t.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); scene.add(t); }
   for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + 0.2, l = stoneLantern(mats); l.position.set(Math.cos(a) * (ARENA + 2.2), 0, Math.sin(a) * (ARENA + 2.2)); scene.add(l); }
-  scene.add(leaves(160));
+  scene.add(leaves(WX.LOW ? 80 : 160));
   // 地面外圈的地坪（栏杆外到殿宇）
   const yard = new THREE.Mesh(new THREE.RingGeometry(ARENA + 4, 60, 64), std('#6e675b', { roughness: 1 })); yard.rotation.x = -Math.PI / 2; yard.position.y = -0.21; yard.receiveShadow = true; scene.add(yard);
   // 光照：黄昏逆光 + 天空补光 + 镜头侧冷色补光
@@ -193,6 +193,7 @@ V.makePost = (R, scene, camera, low) => {
   const rt = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType });
   P.composer = new THREE.EffectComposer(R, rt);
   P.composer.addPass(new THREE.RenderPass(scene, camera));
+  P.refraction = new THREE.ShaderPass(WX.FX2.shader); P.refraction.enabled = false; P.composer.addPass(P.refraction);
   P.bloom = new THREE.UnrealBloomPass(new THREE.Vector2(512, 256), 0.5, 0.6, 0.92); P.composer.addPass(P.bloom);
   P.grade = new THREE.ShaderPass(GradeShader); P.composer.addPass(P.grade);
   if (!low && THREE.FXAAShader) { P.fxaa = new THREE.ShaderPass(THREE.FXAAShader); P.composer.addPass(P.fxaa); }

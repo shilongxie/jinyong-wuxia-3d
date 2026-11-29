@@ -12,7 +12,7 @@ const inp = () => WX.IN[0];
 const keys = new Set();
 const PRESS = { KeyJ: 'L', KeyK: 'H', KeyU: 'S0', KeyI: 'S1', KeyO: 'S2', KeyP: 'S3', KeyY: 'S4', KeyL: 'U', KeyM: 'M', KeyN: 'M', ShiftLeft: 'D', ShiftRight: 'D' };
 function syncKeys() { const i = inp(); if (joy.active) return; i.mx = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0); i.my = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0); i.up = keys.has('Space'); i.down = keys.has('KeyC'); i.guard = keys.has('KeyF'); }
-addEventListener('keydown', e => { if (G.phase === 'select') return; const watched = PRESS[e.code] || ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyC', 'KeyF', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code); if (!watched) return; e.preventDefault(); keys.add(e.code); if (PRESS[e.code] && !e.repeat) inp().press[PRESS[e.code]] = 8; syncKeys(); });
+addEventListener('keydown', e => { if (G.phase === 'select' || G.paused) return; const watched = PRESS[e.code] || ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyC', 'KeyF', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code); if (!watched) return; e.preventDefault(); keys.add(e.code); if (PRESS[e.code] && !e.repeat) inp().press[PRESS[e.code]] = WX.INPUT_BUFFER; syncKeys(); });
 addEventListener('keyup', e => { keys.delete(e.code); syncKeys(); });
 addEventListener('blur', () => { keys.clear(); syncKeys(); });
 
@@ -27,7 +27,7 @@ const joyEnd = () => { joy.active = false; const i = inp(); i.mx = 0; i.my = 0; 
 ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => jz.addEventListener(t, joyEnd));
 document.querySelectorAll('#pad .k').forEach(el => {
   const h = el.dataset.h, k = el.dataset.k;
-  el.addEventListener('pointerdown', e => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (_) { } el.classList.add('pressed'); if (h) inp()[h] = true; else inp().press[k] = 8; });
+  el.addEventListener('pointerdown', e => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (_) { } el.classList.add('pressed'); if (h) inp()[h] = true; else inp().press[k] = WX.INPUT_BUFFER; });
   const up = () => { el.classList.remove('pressed'); if (h) inp()[h] = false; };
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => el.addEventListener(t, up)); el.addEventListener('contextmenu', e => e.preventDefault());
 });
@@ -49,15 +49,55 @@ grid.innerHTML = CHARS.map((d, i) => '<button type="button" class="card" data-i=
   (d.hidden ? '<span class="tag">隐世高手</span>' : '') + '<div class="face">' +
   (d.model ? portrait(d, 'bust') : '<canvas width="160" height="160"></canvas>') +
   '</div><div class="n">' + d.name + '</div><div class="t">' + d.title + '</div><div class="st">' + '★'.repeat(d.stars) + '</div></button>').join('');
+function skillArt(skill) {
+  const name = skill.name;
+  if (/龙/.test(name)) return ['dragon','#ffab60'];
+  if (/剑|斩|刀/.test(name)) return ['sword','#b9e6ff'];
+  if (/指|脉|针/.test(name)) return ['finger','#ffe095'];
+  if (/冰|寒|雪|霜|生死/.test(name)) return ['ice','#9deeff'];
+  if (/毒|蛇|蛛/.test(name)) return ['poison','#b6e58a'];
+  return ['palm','#e8b7ff'];
+}
+function icon(canvas, skill) {
+  const [shape,color] = skillArt(skill), c=canvas.getContext('2d');
+  c.clearRect(0,0,32,32); c.strokeStyle=color;c.lineWidth=2;c.lineJoin='round';c.lineCap='round';
+  const line=(...pts)=>{c.beginPath();c.moveTo(...pts[0]);for(const pt of pts.slice(1)) c.lineTo(...pt);c.stroke();};
+  if (shape==='sword') {line([8,24],[22,7],[27,5],[26,11],[11,25]);line([7,20],[15,27]);line([10,24],[5,29]);}
+  else if (shape==='finger') {line([8,28],[8,19],[16,13],[16,5],[19,4],[21,7],[21,15],[25,16],[25,23],[19,28],[8,28]);line([25,8],[29,6]);}
+  else if (shape==='dragon') {line([5,26],[10,22],[18,24],[23,20],[20,15],[14,16],[10,13],[11,8],[16,5],[25,9],[28,7],[27,13],[20,12]);line([16,6],[15,3]);}
+  else if (shape==='ice') {line([16,3],[23,13],[18,29],[9,17],[16,3],[16,24]);line([16,12],[26,15],[24,22],[18,29]);}
+  else if (shape==='poison') {c.beginPath();c.arc(16,20,7,0,7);c.stroke();line([12,10],[16,5],[20,10]);}
+  else {line([10,28],[5,17],[8,15],[12,20],[12,8],[15,6],[16,17],[18,5],[21,6],[20,17],[24,9],[27,11],[24,24],[19,28],[10,28]);}
+}
+function skillLabel(skill,prefix='') {
+  return '<b><canvas class="skillIcon" width="32" height="32"></canvas>'+prefix+skill.name+'</b>';
+}
+function shortName(name) {
+  const parts=name.split('·');
+  return Array.from(parts.at(-1).replace(/[^\p{Script=Han}]/gu,'')).slice(0,2).join('') || '武功';
+}
+function padSkill(button,skill,label) {
+  if (!skill) return;
+  let art=button.querySelector('canvas');
+  if (!art) { art=document.createElement('canvas');art.width=art.height=32;button.prepend(art); }
+  icon(art,skill);
+  button.querySelector('span').textContent=label||shortName(skill.name);
+  button.title=skill.name;
+  if (button.querySelector('.cd') && !button.querySelector('.seconds')) {
+    const seconds=document.createElement('output');seconds.className='seconds';button.append(seconds);
+  }
+}
 function showDetail(i) {
   const d = CHARS[i], detail = $('detail');
   detail.innerHTML = '<div class="figure">' + (d.model ? portrait(d, 'full') : '<canvas width="160" height="160"></canvas>') +
     '</div><div class="profile"><h3>' + d.name + ' <span class="sub">' + d.title + (d.hidden ? ' · 隐世高手' : '') +
     '</span></h3><div>' + d.desc + '</div><div class="stat">体力 ' + d.hp + ' · 力量 ' + Math.round(d.pow * 100) +
     ' · 速度 ' + d.spd + '</div><div class="sk">' +
-    d.skills.map(s => '<b>' + s.name + '</b><span>' + s.desc + '（冷却 ' + s.cd + ' 秒）</span>').join('') +
-    (d.mini ? '<b>小·' + d.mini.name + '</b><span>' + d.mini.desc + '（平A攒满一格）</span>' : '') +
-    '<b class="u">绝·' + d.ult.name + '</b><span>' + d.ult.desc + '（内力满）</span></div></div>';
+    d.skills.map(s => skillLabel(s) + '<span>' + s.desc + '（冷却 ' + s.cd + ' 秒）</span>').join('') +
+    (d.mini ? skillLabel(d.mini,'小·') + '<span>' + d.mini.desc + '（平A攒满一格）</span>' : '') +
+    skillLabel(d.ult,'绝·') + '<span>' + d.ult.desc + '（内力满）</span></div></div>';
+  const moves=d.skills.concat(d.mini ? [d.mini,d.ult] : [d.ult]);
+  detail.querySelectorAll('.skillIcon').forEach((canvas,i)=>icon(canvas,moves[i]));
   if (!d.model) {
     const source = grid.querySelector('[data-i="' + i + '"] canvas');
     detail.querySelector('canvas').getContext('2d').drawImage(source, 0, 0);
@@ -77,11 +117,49 @@ grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (!
 document.querySelectorAll('.slot').forEach(s => s.addEventListener('click', () => { picking = +s.dataset.s; refresh(); }));
 $('rndBtn').onclick = () => { sel[1] = Math.floor(Math.random() * CHARS.length); showDetail(sel[1]); refresh(); };
 document.querySelectorAll('#diffRow .b').forEach(b => b.onclick = () => { G.diff = +b.dataset.d; document.querySelectorAll('#diffRow .b').forEach(x => x.classList.toggle('on', x === b)); });
-function go() { G.sel = [sel[0], sel[1]]; $('menu').classList.add('hide'); $('endOv').classList.add('hide'); $('menuBtn').style.display = 'block'; for (let i = 0; i < 5; i++) { const s = CHARS[sel[0]].skills[i], b = document.querySelector('[data-k="S' + i + '"]'); if (b) { b.style.visibility = s ? 'visible' : 'hidden'; if (s) $('kS' + i).textContent = s.name; } } EV.emit('sfx', 'skill'); WX.startMatch(); }
+function go() {
+  const d=CHARS[sel[0]];
+  G.sel = [...sel]; G.paused=false;
+  for (const id of ['menu','endOv','pauseOv']) $(id).classList.add('hide');
+  $('menuBtn').style.display = 'block';
+  for (let i=0;i<5;i++) {
+    const skill=d.skills[i], button=document.querySelector('[data-k="S'+i+'"]');
+    button.style.visibility=skill?'visible':'hidden';
+    padSkill(button,skill);
+  }
+  padSkill($('kU'),d.ult,'绝技');padSkill($('kM'),d.mini,'小绝');
+  EV.emit('sfx','skill');WX.startMatch();
+}
 $('startBtn').onclick = go; $('againBtn').onclick = go;
-const toMenu = () => { WX.toMenu(); $('endOv').classList.add('hide'); $('menu').classList.remove('hide'); $('menuBtn').style.display = 'none'; };
-$('reselBtn').onclick = toMenu; $('menuBtn').onclick = toMenu;
-EV.on('matchEnd', ({ w }) => { $('endT').textContent = w < 0 ? '平　局' : (w === 0 ? '胜！ ' : '败…… ') + G.F[w].def.name + ' 胜出'; $('endQ').textContent = w < 0 ? '不分高下，改日再战。' : '「' + G.F[w].def.quote + '」'; $('endOv').classList.remove('hide'); $('menuBtn').style.display = 'none'; });
+function toMenu() {
+  G.paused=false; WX.toMenu();
+  for (const id of ['endOv','pauseOv']) $(id).classList.add('hide');
+  $('menu').classList.remove('hide'); $('menuBtn').style.display = 'none';
+}
+function pause(value) {
+  G.paused=value;keys.clear();joyEnd();syncKeys();
+  Object.keys(inp().press).forEach(k=>delete inp().press[k]);
+  $('pauseOv').classList.toggle('hide',!value);
+  $('menuBtn').style.display=value?'none':'block';
+}
+$('reselBtn').onclick=toMenu; $('pauseResel').onclick=toMenu;
+$('menuBtn').onclick=()=>pause(true); $('resumeBtn').onclick=()=>pause(false);
+addEventListener('keydown',e=>{
+  if(e.code==='Escape' && !e.repeat && ['intro','fight','ko'].includes(G.phase)) pause(!G.paused);
+});
+EV.on('matchEnd',({w})=>{
+  $('endT').textContent=w<0?'平　局':(w===0?'胜！ ':'败…… ')+G.F[w].def.name+' 胜出';
+  $('endQ').textContent=w<0?'不分高下，改日再战。':'「'+G.F[w].def.quote+'」';
+  $('endFighters').innerHTML=G.F.map((f,i)=>'<article class="resultCard">'+
+    (f.def.model?portrait(f.def,'bust'):'<canvas width="160" height="160"></canvas>')+
+    '<h3 class="cal">'+f.def.name+' · '+(w<0?'平':w===i?'胜':'负')+'</h3><p>'+
+    G.wins[i]+' 回合胜 · 最高 '+G.bestCombo[i]+' 连击</p></article>').join('');
+  G.F.forEach((f,i)=>{
+    const canvas=$('endFighters').children[i].querySelector('canvas');
+    if(canvas)canvas.getContext('2d').drawImage(grid.querySelector('[data-i="'+G.sel[i]+'"] canvas'),0,0);
+  });
+  $('endOv').classList.remove('hide');$('menuBtn').style.display='none';
+});
 refresh();
 if (!window.THREE) { $('detail').innerHTML = '<b style="color:#ff8a6a">3D 引擎没能加载（需要联网加载 three.js），请刷新重试。</b>'; return; }
 WX.V.init();

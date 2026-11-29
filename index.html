@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="icon" href="data:,">
 <title>金庸群侠·江湖对决</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
@@ -131,9 +132,15 @@ body.touch #joy{pointer-events:auto}
    手机：左边任意处按住拖动当摇杆，右边按键，横屏更爽。<br>
    独孤九剑·破招：架势中挨打，会按来招自动出对应的破法——气劲掌风暗器原样打回去，刀剑拳脚闪身反刺。</p>
   </div>
+  <div id="pauseOv" class="ov hide">
+   <h2 class="cal">暂停</h2>
+   <button class="b big cal" id="resumeBtn">继续对决</button>
+   <button class="b" id="pauseResel">返回选人</button>
+  </div>
   <div id="endOv" class="ov hide">
    <h2 class="cal" id="endT"></h2>
    <p id="endQ"></p>
+   <div id="endFighters"></div>
    <div class="row" style="margin-top:20px">
     <button class="b big cal" id="againBtn">再 战</button>
     <button class="b" id="reselBtn">重新选人</button>
@@ -173,9 +180,11 @@ body.touch #joy{pointer-events:auto}
 <script src="lib/UnrealBloomPass.js"></script>
 <script src="js/core.js"></script>
 <script src="js/chars.js"></script>
+<script src="js/fx2.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/view.js"></script>
 <script src="js/world.js"></script>
+<script src="js/audio-files.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/ui.js"></script>
 </body>

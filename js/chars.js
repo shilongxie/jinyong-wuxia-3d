@@ -46,12 +46,12 @@ WX.CHARS = [
     const o = f.opp, ev = {}, per = o.maxHp / (WX.HPX || 3) * 0.5 / 6 / f.mul() * 1.06; // 六剑全中 ≈ 对方一层血的一半多（相当于原来一整条血的一半）
     if (Math.random() < 0.5) {
       ev[2] = () => floatText(top(f), '六脉神剑·灵！', '#ffe066', 30);
-      LM.forEach((n, i) => { ev[10 + i * 9] = () => { beam(f, { dmg: per, color: LC[i], r: 0.18, stun: 16, kb: 0.04, unblock: true, life: 10 }); floatText(add(center(f), v3(0, 0.9 + i * 0.08, 0)), n, LC[i], 20); sfx('skill'); }; });
+      LM.forEach((n, i) => { ev[10 + i * 9] = () => { beam(f, { dmg: per, meridian: i, color: LC[i], r: 0.18, stun: 16, kb: 0.04, unblock: true, life: 10 }); floatText(add(center(f), v3(0, 0.9 + i * 0.08, 0)), n, LC[i], 20); sfx('skill'); }; });
       act(f, 70, 'finger', ev);
     } else {
       const n = Math.random() < 0.5 ? 2 : 3, ks = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - 0.5).slice(0, n);
       ev[2] = () => floatText(top(f), '时灵时不灵……只出了' + '二三'[n - 2] + '脉', '#d0d0d0', 24);
-      ks.forEach((k, i) => { ev[12 + i * 10] = () => { beam(f, { dmg: per / 3, color: LC[k], r: 0.12, stun: 14, kb: 0.04, chip: 0.25, life: 10 }); floatText(add(center(f), v3(0, 0.9 + i * 0.08, 0)), LM[k], LC[k], 20); sfx('skill'); }; });
+      ks.forEach((k, i) => { ev[12 + i * 10] = () => { beam(f, { dmg: per / 3, meridian: k, color: LC[k], r: 0.12, stun: 14, kb: 0.04, chip: 0.25, life: 10 }); floatText(add(center(f), v3(0, 0.9 + i * 0.08, 0)), LM[k], LC[k], 20); sfx('skill'); }; });
       act(f, 24 + n * 10, 'finger', ev);
     } } } },
 { id: 'duanyanqing', book: 'tlbb', name: '段延庆', title: '恶贯满盈', model: { url: 'models/duanyanqing.glb', alt: '/_blob/82a32dc4980c764a711c4fa2f0a8e90a' }, robe: '#6b4a2a', trim: '#c8312b', pants: '#3a2a1a', skin: '#b8a070', hair: 'long', hairC: '#2a2018', hp: 1240, spd: 4.8, pow: 1.59, stars: 4,
@@ -78,7 +78,7 @@ WX.CHARS = [
     { name: '寒袖拂穴', cd: 3.2, ai: 'near', desc: '长袖一拂，点中穴道定住对手（自拟）', use: f => act(f, 24, 'palm', { 10: () => melee(f, { dmg: 40, reach: 1.2, r: 0.7, stun: 20, kb: 0.05, freeze: 45, cat: 'palm', fx: 'slash', color: '#e8f0ff' }) }, { move: lunge(f, 8) }) },
     { name: '凌虚步', cd: 3, ai: 'def', cats: ['sword', 'blade', 'staff', 'hidden'], desc: '身法飘忽闪开，再闪到背后', use: (f, o) => { evade(f, 0.42, 16); f.action.ev[13] = () => teleportBehind(f, o); } }],
   ult: { name: '白虹贯日', desc: '三道白虹交错贯穿，防不住（自拟招名）', use: (f, o) => act(f, 48, 'cast', { 12: () => { fan(f, 3, 0.5, { dmg: 70, speed: 0.75, r: 0.45, homing: 0.05, fx: 'qi', color: '#ffffff', stun: 30, kb: 0.4, unblock: true, cat: 'palm' }); shake(10); sfx('big'); } }) } },
-{ id: 'daiqisi', book: 'yttl', name: '黛绮丝', title: '紫衫龙王', model: { url: 'models/daiqisi.glb', ownWeapon: true }, robe: '#222', trim: '#e88aa8', pants: '#2a1a1a', skin: '#f6e3d6', hair: 'long', hairC: '#e8d8a8', weapon: 'sword', scale: 0.96, hp: 1130, spd: 6.1, pow: 1.83, stars: 4,
+{ id: 'daiqisi', book: 'yttl', name: '黛绮丝', title: '紫衫龙王', model: { url: 'models/daiqisi.glb', ownWeapon: true }, robe: '#222', trim: '#e88aa8', pants: '#2a1a1a', skin: '#f6e3d6', hair: 'long', hairC: '#e8d8a8', weapon: 'sword', scale: 0.96, hp: 1180, spd: 6.1, pow: 1.9, stars: 4,
   desc: '明教四大护教法王之首，波斯混血。刀快如电，水性天下第一。', quote: '紫衫龙王在此。',
   skills: [
     { name: '龙王刀·一闪', cd: 2.2, ai: 'mid', desc: '拔刀突进一斩（自拟）', use: f => act(f, 22, 'sword', { 9: () => { slash(f, { dmg: 60, reach: 1.2, r: 0.8, stun: 24, kb: 0.35, color: '#ffd0e0' }); } }, { move: lunge(f, 10, 0.32) }) },
@@ -86,7 +86,7 @@ WX.CHARS = [
     { name: '寒潭水影', cd: 2.6, ai: 'far', desc: '刀气卷起寒水，冻住对手（自拟）', use: f => act(f, 24, 'sword', { 10: () => proj(f, { dmg: 44, speed: 0.6, r: 0.4, fx: 'ice', color: '#bfefff', stun: 18, kb: 0.1, freeze: 30, cat: 'blade' }) }) },
     { name: '波斯迷踪步', cd: 2.6, ai: 'def', cats: ['qi', 'palm', 'hidden', 'sword'], desc: '侧身闪开', use: f => evade(f, 0.48, 14) }],
   ult: { name: '紫衫龙吟', desc: '绕身七刀，刀光成龙，防不住（自拟招名）', use: (f, o) => { const ev = {}; for (let i = 0; i < 7; i++) { ev[3 + i * 7] = () => orbit(f, o, i * 2.6, ((i % 3) - 1) * 0.3, 1.25); ev[5 + i * 7] = () => slash(f, { dmg: i === 6 ? 80 : 30, stun: i === 6 ? 40 : 12, kb: i === 6 ? 0.6 : 0.02, unblock: true, noBreak: true, color: '#ffb0c8' }); } act(f, 56, 'sword', ev); } } },
-{ id: 'jinlun', book: 'sdxl', name: '金轮法王', title: '蒙古国师', model: { url: 'models/jinlun.glb' }, robe: '#c8202a', trim: '#e8d8b0', pants: '#5a5a5a', skin: '#d8b89a', hair: 'short', hairC: '#dcdcdc', scale: 1.08, hp: 1580, spd: 4.6, pow: 1.94, stars: 5,
+{ id: 'jinlun', book: 'sdxl', name: '金轮法王', title: '蒙古国师', model: { url: 'models/jinlun.glb' }, robe: '#c8202a', trim: '#e8d8b0', pants: '#5a5a5a', skin: '#d8b89a', hair: 'short', hairC: '#dcdcdc', scale: 1.08, hp: 1500, spd: 4.6, pow: 1.85, stars: 5,
   desc: '龙象般若功练到第十层，五只金轮飞出会拐弯，近身一掌开碑裂石。', quote: '本座的金轮，还没人接得住五只。',
   skills: [
     { name: '金轮飞旋', cd: 1.8, ai: 'far', desc: '飞出一只金轮，绕回来追人', use: f => act(f, 22, 'cast', { 9: () => proj(f, { dmg: 48, speed: 0.55, r: 0.45, homing: 0.07, fx: 'qi', color: '#ffd24a', stun: 20, kb: 0.25, cat: 'hidden' }) }) },
@@ -110,7 +110,7 @@ WX.CHARS = [
     { name: '北冥神功', cd: 8, ai: 'near', desc: '近身吸血吸内力，防不住', use: f => act(f, 34, 'palm', { 10: () => grab(f, { dmg: 70, drain: 1, qiSteal: 40 }) }, { move: lunge(f, 10, 0.18) }) },
     { name: '生死符', cd: 8, ai: 'far', desc: '一片冰符入体：持续掉血，不时定身', use: f => act(f, 22, 'finger', { 7: () => proj(f, { dmg: 28, speed: 0.8, r: 0.22, fx: 'ice', color: '#e0f7ff', stun: 14, kb: 0.04, shengsi: { t: 420, v: 26 }, cat: 'hidden' }) }) }],
   ult: { name: '生死符·满天', desc: '六片冰符从四面八方飞来', use: (f, o) => act(f, 40, 'cast', { 12: () => surround(f, o, 6, 4.5, { dmg: 30, speed: 0.35, r: 0.25, fx: 'ice', color: '#e0f7ff', stun: 16, kb: 0.04, shengsi: { t: 420, v: 20 }, cat: 'hidden' }) }) } },
-{ id: 'murong', book: 'tlbb', name: '慕容复', title: '姑苏慕容', robe: '#2f4f6f', trim: '#d8c38a', pants: '#1f3247', skin: '#f3d5b2', hair: 'bun', hairC: '#15110d', weapon: 'sword', hp: 1250, spd: 5.3, pow: 1.55, stars: 3,
+{ id: 'murong', book: 'tlbb', name: '慕容复', title: '姑苏慕容', robe: '#2f4f6f', trim: '#d8c38a', pants: '#1f3247', skin: '#f3d5b2', hair: 'bun', hairC: '#15110d', weapon: 'sword', hp: 1320, spd: 5.3, pow: 1.67, stars: 3,
   desc: '斗转星移把飞来的气劲原样打回去，近身招式反震。绝技借用对手的绝技。', quote: '姑苏慕容，岂是浪得虚名。',
   skills: [
     { name: '参合指', cd: 1.2, ai: 'far', desc: '快速指劲', use: f => act(f, 20, 'finger', { 7: () => fingerP(f, { dmg: 46, color: '#c9a0ff' }) }) },
@@ -126,7 +126,7 @@ WX.CHARS = [
     { name: '大金刚拳', cd: 3.5, ai: 'near', desc: '少林七十二绝技之一：刚猛三连拳', use: f => combo(f, 2, 9, 32, 58, '#ffcf6b', 'fist') },
     { name: '拈花指', cd: 2.5, ai: 'far', desc: '两道指劲', use: f => act(f, 26, 'finger', { 7: () => fingerP(f, { dmg: 34, color: '#ffd0a0' }), 15: () => fingerP(f, { dmg: 34, color: '#ffd0a0', spread: v3(0, 0.06, 0) }) }) }],
   ult: { name: '火焰刀阵', desc: '五道火焰刀从天而降（自拟招名）', use: (f, o) => { const ev = {}; for (let k = 0; k < 5; k++) ev[10 + k * 6] = () => { const c = center(o), p = add(c, v3(rand(-1.2, 1.2), 7, rand(-1.2, 1.2))); proj(f, { pos: p, vel: mul(norm(sub(c, p)), 0.4), dmg: 56, r: 0.5, fx: 'fire', color: '#ff8a3d', stun: 22, kb: 0.15, life: 60, poison: { dur: 120, dps: 12, color: '#ff8a3d' }, cat: 'palm' }); }; act(f, 56, 'cast', ev); } } },
-{ id: 'tonglao', book: 'tlbb', name: '天山童姥', title: '灵鹫宫主', hidden: true, robe: '#7b2d4f', trim: '#f0c2d6', pants: '#4a1b30', skin: '#f6dcc0', hair: 'long', hairC: '#141010', scale: 0.78, hp: 920, spd: 5.8, pow: 1.18, stars: 5,
+{ id: 'tonglao', book: 'tlbb', name: '天山童姥', title: '灵鹫宫主', hidden: true, robe: '#7b2d4f', trim: '#f0c2d6', pants: '#4a1b30', skin: '#f6dcc0', hair: 'long', hairC: '#141010', scale: 0.78, hp: 1150, spd: 5.8, pow: 1.5, stars: 5,
   desc: '身形矮小难打中，速度极快。绝技回血、加攻、冰封四周。', quote: '姥姥练功九十年，你还嫩着呢！',
   skills: [
     { name: '天山六阳掌', cd: 1.4, ai: 'far', desc: '寒冰掌力，冻住对手', use: f => act(f, 24, 'palm', { 8: () => proj(f, { dmg: 58, speed: 0.55, r: 0.45, fx: 'ice', color: '#bfefff', stun: 20, kb: 0.2, freeze: 20, cat: 'palm' }) }) },
@@ -136,7 +136,7 @@ WX.CHARS = [
   ult: { name: '八荒六合唯我独尊功', desc: '回 10% 血、8 秒攻击 +40%、冰封冲击波', use: f => act(f, 40, 'cast', { 12: () => {
     f.hp = Math.min(f.maxHp, f.hp + f.maxHp * 0.1); floatText(top(f), '+' + Math.round(f.maxHp * 0.1), '#7bed9f', 24); f.setBuff('power', 480, 0.4);
     melee(f, { dmg: 100, reach: 0, r: 4, fx: 'wave', color: '#bfefff', freeze: 80, stun: 0, kb: 0, unblock: true, noBreak: true, cat: 'qi' }); shake(14); sfx('big'); } }) } },
-{ id: 'saodiseng', book: 'tlbb', name: '扫地僧', title: '少林藏经阁', hidden: true, robe: '#6d6457', trim: '#a8946f', pants: '#3d362c', skin: '#e7c49d', hair: 'bald', monk: true, beard: '#eeeeee', hp: 1300, spd: 4.6, pow: 1.2, stars: 5,
+{ id: 'saodiseng', book: 'tlbb', name: '扫地僧', title: '少林藏经阁', hidden: true, robe: '#6d6457', trim: '#a8946f', pants: '#3d362c', skin: '#e7c49d', hair: 'bald', monk: true, beard: '#eeeeee', hp: 1350, spd: 4.6, pow: 1.27, stars: 5,
   desc: '藏经阁里扫地几十年的无名老僧。血最厚、力最大；狮子吼一声震住四周。', quote: '施主，放下吧。',
   skills: [
     { name: '般若掌', cd: 2, ai: 'far', desc: '巨大佛掌推出', use: f => act(f, 30, 'palm', { 11: () => proj(f, { dmg: 72, speed: 0.4, r: 0.7, fx: 'palm', color: '#ffd56b', stun: 24, kb: 0.35, cat: 'palm' }) }) },
@@ -146,7 +146,7 @@ WX.CHARS = [
   ult: { name: '一掌生死', desc: '闪到身后一掌，防不住（自拟招名）', use: (f, o) => act(f, 50, 'palm', { 4: () => teleportBehind(f, o), 16: () => { palmHit(f, { dmg: 330, r: 1, stun: 70, kb: 0.8, unblock: true, color: '#ffe9a8', fx: 'palmhit' }); shake(22); sfx('big'); } }) } },
 
 /* ============================ 笑傲江湖 ============================ */
-{ id: 'linghuchong', book: 'xajh', name: '令狐冲', title: '华山大弟子', robe: '#56708a', trim: '#e8e2d0', pants: '#2c3a48', skin: '#efcfae', hair: 'long', hairC: '#16120e', weapon: 'sword', hp: 1260, spd: 5.4, pow: 1.65, stars: 4,
+{ id: 'linghuchong', book: 'xajh', name: '令狐冲', title: '华山大弟子', robe: '#56708a', trim: '#e8e2d0', pants: '#2c3a48', skin: '#efcfae', hair: 'long', hairC: '#16120e', weapon: 'sword', hp: 1310, spd: 5.4, pow: 1.73, stars: 4,
   desc: '独孤九剑四式各破一类：破剑式破兵刃，破掌式破拳掌，破气式破气劲光束，破箭式·破索式破暗器擒拿。用对了才破得了，用错照样挨打。', quote: '喝酒喝酒，打完再喝！',
   skills: [
     { name: '冲灵剑法', cd: 2, ai: 'mid', desc: '突进两剑', use: f => act(f, 28, 'sword', { 8: () => slash(f, { dmg: 46 }), 16: () => slash(f, { dmg: 58, stun: 24, kb: 0.3 }) }, { move: t => { if (t < 14 && WX.dist(f, f.opp) > 1.1) f.v = mul(dirTo(f, f.opp), 0.3); } }) },
@@ -158,7 +158,7 @@ WX.CHARS = [
     const ev = {}, N = ['总诀式', '破剑式', '破刀式', '破枪式', '破鞭式', '破索式', '破掌式', '破箭式', '破气式'];
     N.forEach((n, i) => { ev[4 + i * 7] = () => orbit(f, o, i * 2.1, ((i % 3) - 1) * 0.7); ev[6 + i * 7] = () => { const last = i === 8; slash(f, { dmg: last ? 80 : 32, stun: last ? 36 : 12, kb: last ? 0.6 : 0.02, unblock: true, noBreak: true }); floatText(add(center(o), v3(0, 0.8, 0)), n, '#e8f4ff', 20); }; });
     act(f, 72, 'sword', ev); } } },
-{ id: 'fengqingyang', book: 'xajh', name: '风清扬', title: '华山隐士', hidden: true, passive: 'wuzhao', robe: '#e3e6e8', trim: '#6d7f8c', pants: '#4c5862', skin: '#eccaa6', hair: 'white', hairC: '#e8e8e8', beard: '#eeeeee', weapon: 'sword', hp: 980, spd: 5.2, pow: 1.21, stars: 5,
+{ id: 'fengqingyang', book: 'xajh', name: '风清扬', title: '华山隐士', hidden: true, passive: 'wuzhao', robe: '#e3e6e8', trim: '#6d7f8c', pants: '#4c5862', skin: '#eccaa6', hair: 'white', hairC: '#e8e8e8', beard: '#eeeeee', weapon: 'sword', hp: 1120, spd: 5.2, pow: 1.38, stars: 5,
   desc: '被动「剑意自生」：不出招时挨打，四分之一几率自动破招（8 秒一次）。剑气能破掉任何气劲。', quote: '无招，便破不了。',
   skills: [
     { name: '破气式', cd: 1.8, ai: 'far', desc: '月牙剑气，撞上任何气劲都能破掉', use: f => act(f, 26, 'sword', { 9: () => proj(f, { dmg: 62, speed: 0.6, r: 0.5, fx: 'swordwave', color: '#e8f4ff', stun: 22, kb: 0.25, breaker: true, cat: 'sword' }) }) },
@@ -168,7 +168,7 @@ WX.CHARS = [
   ult: { name: '无招胜有招', desc: '剑意定住对手，再从四面八方连斩', use: (f, o) => { const ev = { 4: () => melee(f, { dmg: 40, reach: 0, r: 4.5, fx: 'wave', color: '#ffffff', freeze: 60, stun: 0, kb: 0, unblock: true, noBreak: true, cat: 'sword' }) };
     [0, 1, 2, 3].forEach(i => { ev[16 + i * 12] = () => orbit(f, o, i * 1.9 + 0.6, i % 2 ? 0.8 : -0.2); ev[20 + i * 12] = () => { slash(f, { dmg: i === 3 ? 70 : 35, stun: i === 3 ? 40 : 12, kb: i === 3 ? 0.7 : 0, unblock: true, noBreak: true }); if (i === 3) shake(16); }; });
     act(f, 72, 'sword', ev); } } },
-{ id: 'renwoxing', book: 'xajh', name: '任我行', title: '日月神教前教主', robe: '#2a2a2a', trim: '#c8312b', pants: '#1a1a1a', skin: '#e4bf98', hair: 'long', hairC: '#1d1d1d', beard: '#1d1d1d', hp: 1200, spd: 4.8, pow: 1.55, stars: 4,
+{ id: 'renwoxing', book: 'xajh', name: '任我行', title: '日月神教前教主', robe: '#2a2a2a', trim: '#c8312b', pants: '#1a1a1a', skin: '#e4bf98', hair: 'long', hairC: '#1d1d1d', beard: '#1d1d1d', hp: 1150, spd: 4.8, pow: 1.45, stars: 4,
   desc: '吸星大法的正主。隔空把人摄过来，再一口吸光内力。', quote: '老夫纵横天下，岂惧你这后生！',
   skills: [
     { name: '隔空摄物', cd: 8, ai: 'far', desc: '把对手吸到身前并吸一口血（自拟招名）', use: f => act(f, 28, 'palm', { 9: () => proj(f, { dmg: 30, speed: 0.9, r: 0.45, fx: 'qi', color: '#a04aff', stun: 46, kb: 0, pull: true, unblock: true, drain: 0.6, qiSteal: 20, cat: 'grab' }) }) },
@@ -176,7 +176,7 @@ WX.CHARS = [
     { name: '吸星大法', cd: 7, ai: 'near', desc: '近身吸光对方内力，大量回血', use: f => act(f, 32, 'palm', { 10: () => grab(f, { dmg: 56, drain: 0.5, qiSteal: 100, color: '#a04aff', stun: 34 }) }, { move: lunge(f, 10, 0.16) }) },
     { name: '黑木崖·横扫', cd: 4, ai: 'near', desc: '大开大合一掌扫开四周（自拟招名）', use: f => act(f, 30, 'palm', { 12: () => { melee(f, { dmg: 58, reach: 0.4, r: 1.6, fx: 'wave', color: '#ff5a4a', stun: 26, kb: 0.45, cat: 'palm' }); shake(8); } }) }],
   ult: { name: '吸星大法·百川归海', desc: '持续追着对手吸取的光柱（自拟招名）', use: f => act(f, 96, 'palm', { 6: () => beam(f, { dmg: 10, r: 0.32, life: 90, interval: 10, drain: 1, qiSteal: 4, unblock: true, stun: 14, kb: 0, color: '#a04aff', fx: 'drainbeam', track: true, cat: 'grab' }) }) } },
-{ id: 'dongfang', book: 'xajh', name: '东方不败', title: '日月神教教主', robe: '#b8213a', trim: '#f3d27a', pants: '#5a0f1d', skin: '#f6dcc8', hair: 'long', hairC: '#120c0c', scale: 0.96, hp: 1150, spd: 6.4, pow: 1.58, stars: 5,
+{ id: 'dongfang', book: 'xajh', name: '东方不败', title: '日月神教教主', robe: '#b8213a', trim: '#f3d27a', pants: '#5a0f1d', skin: '#f6dcc8', hair: 'long', hairC: '#120c0c', scale: 0.96, hp: 1240, spd: 6.4, pow: 1.68, stars: 5,
   desc: '全场最快，绣花针神出鬼没。血薄，被抓住就危险。', quote: '天下英雄，不过如此。',
   skills: [
     { name: '绣花针', cd: 1.1, ai: 'far', desc: '三枚飞针扇形射出（暗器）', use: f => act(f, 18, 'finger', { 5: () => [-0.15, 0, 0.15].forEach(a => { const d = dirTo(f, f.opp), c = Math.cos(a), s = Math.sin(a); proj(f, { vel: mul(norm(v3(d.x * c - d.z * s, d.y, d.x * s + d.z * c)), 1.05), dmg: 22, r: 0.12, fx: 'needle', color: '#f0f0ff', stun: 10, kb: 0.03, cat: 'hidden' }); }) }) },
@@ -186,7 +186,7 @@ WX.CHARS = [
   ult: { name: '葵花宝典·万针归宗', desc: '十四枚针从四面八方射向对手（自拟招名）', use: (f, o) => act(f, 40, 'cast', { 10: () => surround(f, o, 14, 5, { dmg: 20, speed: 0.4, r: 0.15, fx: 'needle', color: '#ff9ab0', stun: 12, kb: 0.02, cat: 'hidden' }) }) } },
 
 /* ============================ 神雕侠侣 ============================ */
-{ id: 'yangguo', book: 'sdxl', name: '杨过', title: '西狂', robe: '#3d3d46', trim: '#9aa0a8', pants: '#26262c', skin: '#eccaa6', hair: 'long', hairC: '#16120e', weapon: 'heavy', oneArm: true, hp: 1400, spd: 5.2, pow: 1.85, stars: 4,
+{ id: 'yangguo', book: 'sdxl', name: '杨过', title: '西狂', robe: '#3d3d46', trim: '#9aa0a8', pants: '#26262c', skin: '#eccaa6', hair: 'long', hairC: '#16120e', weapon: 'heavy', oneArm: true, hp: 1310, spd: 5.2, pow: 1.71, stars: 4,
   desc: '独臂、玄铁重剑，出剑时打不断。黯然销魂掌四面合围，血越少越强。', quote: '十六年都等了，还怕你这一招？',
   skills: [
     { name: '玄铁重剑', cd: 2.6, ai: 'mid', desc: '重剑无锋：出剑时不会被打断，一剑劈飞', use: f => { f.setBuff('superArmor', 22, 1); act(f, 36, 'sword', { 16: () => { slash(f, { dmg: 95, r: 0.95, reach: 1.1, stun: 32, kb: 0.62, color: '#c8ccd4' }); shake(8); } }, { move: lunge(f, 12, 0.18) }); } },
@@ -207,7 +207,7 @@ WX.CHARS = [
     12: () => slash(f, { dmg: 40, stun: 16 }), 22: () => slash(f, { dmg: 40, stun: 16 }), 32: () => slash(f, { dmg: 60, stun: 30, kb: 0.5 }) }, { move: lunge(f, 34, 0.12) }) } },
 
 /* ============================ 射雕英雄传 ============================ */
-{ id: 'guojing', book: 'sdyx', name: '郭靖', title: '北侠', robe: '#7a5a3a', trim: '#c99a3a', pants: '#3e2e20', skin: '#e0b48a', hair: 'bun', hairC: '#16120e', hp: 1300, spd: 4.8, pow: 1.5, stars: 4,
+{ id: 'guojing', book: 'sdyx', name: '郭靖', title: '北侠', robe: '#7a5a3a', trim: '#c99a3a', pants: '#3e2e20', skin: '#e0b48a', hair: 'bun', hairC: '#16120e', hp: 1420, spd: 4.8, pow: 1.68, stars: 4,
   desc: '降龙十八掌加左右互搏，可以同时打出两条龙；大漠射雕练出的箭法又快又准。', quote: '为国为民，侠之大者。',
   skills: [
     { name: '降龙十八掌', cd: 2.2, ai: 'far', desc: '火焰金龙掌劲', use: f => act(f, 32, 'palm', { 12: () => { dragon(f, { dmg: 88 }); shake(6); } }) },
@@ -215,7 +215,7 @@ WX.CHARS = [
     { name: '易筋锻骨篇', cd: 12, ai: 'buff', desc: '6 秒减伤 35%，并持续回血', use: f => act(f, 24, 'cast', { 6: () => { f.setBuff('armor', 360, 0.35); f.setBuff('regen', 360, 14); } }) },
     { name: '射雕神箭', cd: 2.5, ai: 'far', desc: '大漠射雕的箭法：一支极快的箭（自拟招名）', use: f => act(f, 26, 'finger', { 14: () => proj(f, { dmg: 58, speed: 1.4, r: 0.15, fx: 'arrow', color: '#ffe9c0', stun: 18, kb: 0.15, cat: 'hidden' }) }) }],
   ult: { name: '飞龙在天', desc: '腾空而起，一条巨龙俯冲落地', use: (f, o) => act(f, 52, 'palm', { 1: () => { f.flying = true; f.v.y = 0.3; }, 18: () => { const c = center(o), p = add(center(f), v3(0, 0.5, 0)); dragon(f, { pos: p, vel: mul(norm(sub(c, p)), 0.42), dmg: 240, r: 1.1, size: 2, stun: 50, kb: 0.7, pierce: true, chip: 0.3, homing: 0.04 }); sfx('big'); shake(12); } }) } },
-{ id: 'huangrong', book: 'sdyx', name: '黄蓉', title: '丐帮帮主', robe: '#f2c6d0', trim: '#5a9a6a', pants: '#a86a7a', skin: '#fbe6d6', hair: 'bun', hairC: '#141010', weapon: 'staff', scale: 0.92, hp: 1000, spd: 5.7, pow: 1.38, stars: 4,
+{ id: 'huangrong', book: 'sdyx', name: '黄蓉', title: '丐帮帮主', robe: '#f2c6d0', trim: '#5a9a6a', pants: '#a86a7a', skin: '#fbe6d6', hair: 'bun', hairC: '#141010', weapon: 'staff', scale: 0.92, hp: 1210, spd: 5.7, pow: 1.76, stars: 4,
   desc: '打狗棒绊人，兰花拂穴手点人，落英神剑掌漫天花瓣。软猬甲让近身打她的人自己扎手。', quote: '靖哥哥，这人好笨。',
   skills: [
     { name: '落英神剑掌', cd: 2, ai: 'far', desc: '三片掌风如花瓣飘出', use: f => act(f, 24, 'palm', { 8: () => [-0.2, 0, 0.2].forEach(a => { const d = dirTo(f, f.opp), c = Math.cos(a), s = Math.sin(a); proj(f, { vel: mul(norm(v3(d.x * c - d.z * s, d.y, d.x * s + d.z * c)), 0.45), dmg: 24, r: 0.3, fx: 'petal', color: '#ffb6c8', stun: 12, kb: 0.08, cat: 'palm' }); }) }) },
@@ -223,7 +223,7 @@ WX.CHARS = [
     { name: '软猬甲', cd: 12, ai: 'buff', desc: '6 秒减伤 25%，近身打她的人反被扎伤', use: f => act(f, 22, 'cast', { 6: () => { f.setBuff('armor', 360, 0.25); f.setBuff('thorns', 360, 40); } }) },
     { name: '兰花拂穴手', cd: 5, ai: 'near', desc: '点穴手法，对手定住 1 秒', use: f => act(f, 22, 'palm', { 7: () => palmHit(f, { dmg: 30, freeze: 60, stun: 0, kb: 0, color: '#ffd1ec' }) }, { move: lunge(f, 8, 0.2) }) }],
   ult: { name: '打狗棒法·天下无狗', desc: '棒影四面八方，八连击防不住', use: f => { const ev = {}; for (let i = 0; i < 8; i++) ev[6 + i * 6] = () => slash(f, { dmg: i === 7 ? 60 : 28, r: 0.9, stun: i === 7 ? 34 : 10, kb: i === 7 ? 0.5 : 0.02, unblock: true, color: '#7dd87d', cat: 'staff' }); act(f, 62, 'sword', ev, { move: lunge(f, 48, 0.1) }); } } },
-{ id: 'ouyangfeng', book: 'sdyx', name: '欧阳锋', title: '西毒', robe: '#efe9dc', trim: '#3d6b3a', pants: '#4a4a3a', skin: '#dcb48c', hair: 'long', hairC: '#8a8a8a', beard: '#8a8a8a', weapon: 'staff', hp: 1420, spd: 4.9, pow: 1.73, stars: 4,
+{ id: 'ouyangfeng', book: 'sdyx', name: '欧阳锋', title: '西毒', robe: '#efe9dc', trim: '#3d6b3a', pants: '#4a4a3a', skin: '#dcb48c', hair: 'long', hairC: '#8a8a8a', beard: '#8a8a8a', weapon: 'staff', hp: 1370, spd: 4.9, pow: 1.55, stars: 4,
   desc: '蛤蟆功一推石破天惊。逆练九阴力量暴涨，但可能走火入魔。', quote: '天下第一，舍我其谁！',
   skills: [
     { name: '蛤蟆功', cd: 2.4, ai: 'mid', desc: '蹲身蓄力，猛推一掌', use: f => act(f, 40, 'toad', { 26: () => { proj(f, { dmg: 105, speed: 0.34, r: 0.85, life: 34, fx: 'qi', color: '#9fe870', stun: 30, kb: 0.55, cat: 'palm' }); shake(8); } }) },
@@ -231,7 +231,7 @@ WX.CHARS = [
     { name: '逆练九阴', cd: 10, ai: 'buff', desc: '6 秒伤害 +50%；四分之一几率走火入魔，自己定住', use: f => act(f, 24, 'cast', { 6: () => { f.setBuff('power', 360, 0.5); if (Math.random() < 0.25) { f.setBuff('freeze', 40, 1); floatText(top(f), '走火入魔！', '#ff6a6a', 22); } } }) },
     { name: '灵蛇拳', cd: 3.5, ai: 'near', desc: '手臂像蛇一样拐弯，三连拳', use: f => combo(f, 2, 8, 26, 44, '#9fe870', 'fist') }],
   ult: { name: '蛤蟆功·万钧', desc: '蓄满全力的蛤蟆功（自拟招名）', use: f => act(f, 58, 'toad', { 36: () => { proj(f, { dmg: 290, speed: 0.38, r: 1.3, life: 60, fx: 'qi', color: '#9fe870', stun: 50, kb: 0.7, chip: 0.35, pierce: true, cat: 'palm' }); shake(20); sfx('big'); } }) } },
-{ id: 'meichaofeng', book: 'sdyx', name: '梅超风', title: '铁尸', hidden: false, model: { url: 'models/meichaofeng.glb', alt: '/_blob/35ced2b605faee8ba36c04fa4f0aef77' }, robe: '#e8e2d6', trim: '#2a2a2a', pants: '#3a3430', skin: '#d9a982', hair: 'long', hairC: '#141010', scale: 0.96, hp: 1150, spd: 5.9, pow: 1.62, stars: 4,
+{ id: 'meichaofeng', book: 'sdyx', name: '梅超风', title: '铁尸', hidden: false, model: { url: 'models/meichaofeng.glb', alt: '/_blob/35ced2b605faee8ba36c04fa4f0aef77' }, robe: '#e8e2d6', trim: '#2a2a2a', pants: '#3a3430', skin: '#d9a982', hair: 'long', hairC: '#141010', scale: 0.96, hp: 1180, spd: 5.9, pow: 1.65, stars: 4,
   desc: '九阴白骨爪近身撕抓，摧心掌隔空伤人，鬼影步来去如风。', quote: '贼汉子，你在哪里？',
   skills: [
     { name: '九阴白骨爪', cd: 2.2, ai: 'near', desc: '扑上去连抓三下，最后一爪抓伤经脉（中毒）', use: f => { const ev = {}; [26, 26, 44].forEach((d, i) => ev[6 + i * 7] = () => melee(f, { dmg: d, r: 0.62, stun: i === 2 ? 26 : 12, kb: i === 2 ? 0.3 : 0.03, cat: 'grab', fx: 'slash', color: '#d9d2ff', poison: i === 2 ? { dur: 150, dps: 14, color: '#b9a6ff' } : null })); act(f, 30, 'palm', ev, { move: lunge(f, 14, 0.24) }); } },
@@ -270,5 +270,5 @@ const MINI = {
   ouyangfeng: { name: '灵蛇杖法', range: 12, desc: '蛇杖甩出两条追人的毒蛇', use: f => act(f, 28, 'sword', { 10: () => fan(f, 2, 0.8, { dmg: 44, speed: 0.42, r: 0.35, homing: 0.05, fx: 'poison', color: '#7fd15a', stun: 18, kb: 0.1, poison: { dur: 150, dps: 16, color: '#7fd15a' }, cat: 'staff' }) }) },
 };
 WX.BOOKS = { tlbb: '天龙八部', xajh: '笑傲江湖', sdxl: '神雕侠侣', sdyx: '射雕英雄传', yttl: '倚天屠龙记' };
-WX.CHARS.forEach(d => { d.scale = d.scale || 1; d.mini = d.mini || MINI[d.id]; });
+WX.CHARS.forEach(d => { d.scale = d.scale || 1; d.skills.forEach(s => { s.cd = Number((s.cd * 1.3).toFixed(2)); }); d.mini = d.mini || MINI[d.id]; });
 })();

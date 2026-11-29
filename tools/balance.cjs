@@ -13,7 +13,8 @@ context.seed = Number(process.argv[2] ?? 42) >>> 0;
 const report = vm.runInContext(`
   const { CHARS, AI, G, EV, startMatch, step } = WX;
   const wins = CHARS.map(() => 0);
-  let state, winner, ties = 0, matches = 0;
+  let state, winner, ties = 0, matches = 0, fightStart;
+  const rounds = [];
   Math.random = () => {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
     return state / 4294967296;
@@ -29,10 +30,13 @@ const report = vm.runInContext(`
       G.frame = G.hitstop = G.flash = G.shake = 0;
       winner = undefined;
       startMatch();
-      for (let frame = 0; winner === undefined && frame < 60000; frame++) {
-        if (G.phase === 'fight' && !G.cine && !G.hitstop &&
-            (!G.slow || (G.frame + 1) % 3 === 0)) leftAI.update();
+      for (let frame = 0; winner === undefined && frame < 100000; frame++) {
+        const phase = G.phase;
+        if (phase === 'fight' && !G.cine && !G.hitstop &&
+            (!G.slow || (G.frame + 1) % 5 < 2)) leftAI.update();
         step();
+        if (phase === 'intro' && G.phase === 'fight') fightStart = G.frame;
+        if (phase === 'fight' && G.phase === 'ko') rounds.push((G.frame - fightStart) / (60 * WX.GAME_SPEED));
       }
       if (winner === undefined) throw Error('Match did not end: ' + G.sel);
       if (winner === -1) ties++;
@@ -40,11 +44,14 @@ const report = vm.runInContext(`
       matches++;
     }
   }
-  ({ matches, ties, ranking: CHARS.map((d, i) => ({ id: d.id, name: d.name, wins: wins[i] }))
+  rounds.sort((a,b) => a - b);
+  const middle = Math.floor(rounds.length / 2);
+  const median = (rounds[middle] + rounds[Math.floor((rounds.length - 1) / 2)]) / 2;
+  ({ matches, ties, median, rounds: rounds.length, ranking: CHARS.map((d, i) => ({ id: d.id, name: d.name, wins: wins[i] }))
     .sort((a, b) => b.wins - a.wins) });
 `, context);
 console.table(report.ranking);
 const highest = report.ranking[0].wins;
 const lowest = report.ranking.at(-1).wins;
-console.log({ seed: context.seed, matches: report.matches, ties: report.ties, highest, lowest,
+console.log({ seed: context.seed, matches: report.matches, rounds: report.rounds, medianSeconds: report.median, ties: report.ties, highest, lowest,
   ratio: highest / lowest });

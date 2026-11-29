@@ -31,3 +31,13 @@
 
 ## 授权
 Tripo 免费版生成的模型不能商用（以 Tripo 官网条款为准），公开发布或商用前要开付费版，或换成有商用授权的模型。
+
+## 地面版导入
+
+把自带 Mixamo 蒙皮的 GLB 放到 `~/Downloads/jinyong_models/<英雄 id>.glb`。运行 `node tools/import-models.cjs --scan` 检查待导入文件和 T/A 站姿。已有模型不会被批量覆盖。
+
+运行本地服务器后，可以用 `node tools/import-models.cjs xuzhu` 导入。此命令需要 Playwright，默认访问 `http://localhost:8766/`。可用 `PLAYWRIGHT_MODULE` 指定模块路径，用 `CHROME_PATH` 指定 Chrome 可执行文件。大于 8 MiB 的模型需要 glTF Transform CLI，转换为最大 2048 像素的 WebP 贴图，并检查蒙皮骨骼仍在。模型自带武器可以加 `--own-weapon`，朝向可加 `--yaw=90`、`--yaw=180` 或 `--yaw=-90`，高度可加 `--height=1.15`。命令先预览候选模型、生成头像并检查对战动画片段，全部通过才写入项目。
+
+导入后用 Chrome 检查角色脚底、朝向、身高和武器。实测待机、步行、拳、腿、挥砍、施法、受击、倒地。武器和身体同属一个网格时，以实际对战画面判断是否需要 `ownWeapon`。
+
+有新的 `~/Downloads/jinyong_anims/anims_mixamo.glb` 时，将文件复制到 `models/`，更新 `js/view.js` 的 `ANIM.url` 和 `CLIPS`。按实际导出名称与片段时长绑定，核对 24 fps 的取帧边界，再用段誉和乔峰测试各动作。
