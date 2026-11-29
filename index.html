@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="icon" href="data:,">
 <title>金庸群侠·江湖对决</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,6 +98,7 @@ body.touch #joy{pointer-events:auto}
 @media (orientation:landscape){#joy{width:140px;height:140px;background:rgba(30,22,14,.25)}#ud{grid-template-rows:repeat(2,50px)}#rp{grid-template-columns:repeat(5,52px)!important;grid-template-rows:repeat(2,50px)!important}}
 </style>
 <link rel="stylesheet" href="css/interface.css">
+<link rel="stylesheet" href="css/touch.css?v=20261129-p2">
 </head>
 <body>
 <div id="app">
@@ -129,13 +130,13 @@ body.touch #joy{pointer-events:auto}
       <div class="row"><button class="b" id="newGold">新侠 · 金甲武士</button><button class="b" id="newHood">新侠 · 兜帽骑士</button></div><div id="grid"></div>
    <div id="detail"></div>
    <button class="b big cal" id="startBtn" disabled>开 战</button>
-   <p class="keys">地面 360 度走位，两人始终互相锁定。推杆/WASD：前后=靠近远离，左右=绕着对手转圈。<br>
-   键盘：空格 跳 · Shift 冲刺（向前疾冲 / 左右侧闪 / 向后撤） · F 防御（刚举防就挨打 = 完美格挡） · J 拳（连按三连） · K 腿（打飞） · U/I/O/P/Y 武功 · M 小绝技（平A攒蓝条） · L 绝技（攒满金色内力）<br>
-   手机：左边任意处按住拖动当摇杆，右边按键，横屏更爽。<br>
-   独孤九剑·破招：架势中挨打，会按来招自动出对应的破法——气劲掌风暗器原样打回去，刀剑拳脚闪身反刺。</p>
+   <p class="keys">WASD：相机方向走位，远离对手自动防御；J 攻（按住连击）· K 技 · L 闪 · I 绝 · 空格 跳。<br>
+   手机：左半屏拖动走位，右侧四键；右半屏空白上划跳。攻键下划重击；技键左右划换招、上划小绝。<br>
+   全部招式保留：键盘 1–5 直接出招、Q/E 换招、M 小绝、H 重击、F 防御；暂停菜单可查看完整操作。</p>
   </div>
   <div id="pauseOv" class="ov hide">
    <h2 class="cal">暂停</h2>
+   <details id="control-help"><summary>四键操作说明</summary><p>左半屏拖动走位，远离对手自动防御。右半屏空白上划跳跃。</p><p>攻：点按／按住连击，向对手推杆＋攻突进，下划重击。<br>技：点按当前武功，左右划换招（不出招），上划小绝技。<br>闪：跟随摇杆方向，无方向时后撤。绝：内力满时亮起。</p><p>键盘 WASD 走位，J 攻，K 技，L 闪，I 绝，空格跳；Q/E 换招，1–5 出招，M 小绝，H 重击，F 防御。独孤九剑等原有破招机制保留。</p></details>
    <label class="row">画质 <select id="qualitySelect" class="b" aria-label="画质"><option value="high">高 · 实时阴影与泛光</option><option value="medium">中 · 实时阴影</option><option value="low">低 · 脚底接触阴影</option></select></label>
    <output id="renderStats" style="font-size:13px;color:var(--gold)" aria-live="off"></output>
    <label><input id="showFPS" type="checkbox"> 显示战斗帧率</label>
@@ -152,41 +153,35 @@ body.touch #joy{pointer-events:auto}
    </div>
   </div>
  </div>
- <div id="pad">
-  <div id="lwrap">
-   <div class="grp" id="ud"><div class="k" data-h="up"><span>跳</span></div></div>
-   <div id="joy"><div id="knob"></div><span class="hint">按住拖动</span></div>
-  </div>
-  <div class="grp" id="rp">
-   <div class="k sk" data-k="S0"><i class="cd"></i><span id="kS0">技一</span></div>
-   <div class="k sk" data-k="S1"><i class="cd"></i><span id="kS1">技二</span></div>
-   <div class="k sk" data-k="S2"><i class="cd"></i><span id="kS2">技三</span></div>
-   <div class="k sk" data-k="S3"><i class="cd"></i><span id="kS3">技四</span></div>
-   <div class="k sk" data-k="S4"><i class="cd"></i><span id="kS4">技五</span></div>
-   <div class="k ult" data-k="U" id="kU"><span>绝技</span></div>
-   <div class="k mini" data-k="M" id="kM"><span>小绝</span></div>
-   <div class="k" data-k="L"><span>拳</span></div>
-   <div class="k" data-k="H"><span>腿</span></div>
-   <div class="k" data-k="D"><span>冲</span></div>
-   <div class="k" data-h="guard"><span>防</span></div>
-  </div>
- </div>
 </div>
-<script src="lib/three-r161.bundle.js?v=20261129-p1b"></script>
+<div id="touch-ui" hidden>
+ <div id="joy-zone" aria-label="浮动摇杆"><div id="joy-base"><div id="joy-knob"></div></div><span class="joy-help">拖动走位 · 后拉防御</span></div>
+ <div id="btn-cluster">
+  <button class="tbtn big" data-btn="attack" data-k="L" aria-label="攻击，按住连击，下划重击"><b>攻</b><small>按住连击</small></button>
+  <button class="tbtn skill" data-btn="skill" data-k="S0" aria-label="技能，左右划换招，上划小绝"><canvas width="32" height="32"></canvas><b>技</b><small id="skill-name"></small><i class="cd"></i><output class="seconds"></output></button>
+  <button class="tbtn" data-btn="dodge" data-k="D" aria-label="闪身，无方向时后撤"><b>闪</b><small>方向闪身</small><i class="cd"></i><output class="seconds"></output></button>
+  <button class="tbtn ult" data-btn="ult" data-k="U" id="kU" disabled aria-label="绝招，内力满时可用"><b>绝</b><small>内力蓄积</small><i class="cd"></i><output class="seconds"></output></button>
+ </div>
+ <output id="move-hint" aria-live="polite"></output>
+</div>
+<div id="rotate-tip" hidden><div>⟲</div><p>请把手机横过来</p><small>横屏后继续对决</small></div>
+<script src="lib/three-r161.bundle.js?v=20261129-p2"></script>
 <script src="lib/meshopt_decoder.js"></script>
-<script src="js/rig-constraints.js?v=20261129-p1b"></script><script src="js/rig-animation.js?v=20261129-p1b"></script>
-<script src="js/core.js?v=20261129-p1b"></script>
+<script src="js/rig-constraints.js?v=20261129-p2"></script><script src="js/rig-animation.js?v=20261129-p2"></script>
+<script src="js/core.js?v=20261129-p2"></script>
 <script src="js/chars.js"></script>
-<script src="js/model-trials.js?v=20261129-p1b"></script>
+<script src="js/model-trials.js?v=20261129-p2"></script>
 <script src="js/fx2.js"></script>
 <script src="js/fx.js"></script>
-<script src="js/fx/static-batch.js?v=20261129-p1b"></script>
-<script src="js/fx/shadows.js?v=20261129-p1b"></script>
-<script src="js/fx/grounding.js?v=20261129-p1b"></script>
-<script src="js/view.js?v=20261129-p1b"></script>
-<script src="js/world.js?v=20261129-p1b"></script>
+<script src="js/fx/static-batch.js?v=20261129-p2"></script>
+<script src="js/fx/shadows.js?v=20261129-p2"></script>
+<script src="js/fx/grounding.js?v=20261129-p2"></script>
+<script src="js/camera/framing.js?v=20261129-p2"></script>
+<script src="js/view.js?v=20261129-p2"></script>
+<script src="js/world.js?v=20261129-p2"></script>
 <script src="js/audio-files.js?v=2"></script>
 <script src="js/audio.js?v=2"></script>
-<script src="js/ui.js?v=20261129-p1b"></script>
+<script src="js/input/touch.js?v=20261129-p2"></script>
+<script src="js/ui.js?v=20261129-p2"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@ const { G, EV, getPose, clamp, lerp, center, ARENA } = WX;
 const W = 960, H = 540, FONT = '"Ma Shan Zheng","STKaiti","KaiTi",serif';
 const V = WX.V = {};
 const stageEl = document.getElementById('stage'), hud = document.getElementById('hud'), hctx = hud.getContext('2d');
-let R, scene, camera, sun, sunRig, post;
+let R, scene, camera, sun, sunRig, post, framer;
 const T3 = p => new THREE.Vector3(p.x, p.y, p.z);
 const LOW = WX.LOW = /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent) || matchMedia('(pointer:coarse)').matches ||
   (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4; // 手机降一点画质保帧率
@@ -224,6 +224,7 @@ function attachModel(v, d) {
     if (v.rig.weapon) { v.rig.root.add(v.rig.weapon); if (d.model.ownWeapon) v.rig.weapon.visible = false; } // 武器改为跟着模型的右手；模型自带武器就藏掉程序武器
     let finger;
     m.traverse(o=>{ if(o.isBone && /right(?:hand)?index[34]$/i.test(o.name))finger=o; });
+    v.framingBounds=new WX.Framing.Bounds(m);
     v.model = { holder, B, finger, ok: !!(B.armR && B.foreR && B.thighR && B.shinR) };
     if (!v.model.ok) console.warn('没认出这个模型的手臂/腿骨，改为整体显示：', d.model.url, Object.keys(B).filter(k => B[k]).join(','));
     if(d.model.twoHand){if(v.rig.weapon)v.rig.weapon.visible=false;const h=RigConstraints.attach(v,m);if(h){v.rig.tip=h.tip;v.rig.base=h.base;}}
@@ -275,6 +276,7 @@ function makeTrail(c) {
 function makeView(f) {
   const rig = makeRig(f.def); scene.add(rig.root);
   const v = { f, rig, ghosts: [], mixer: null };
+  v.proceduralBounds=new WX.Framing.RigidBounds(rig.hip);
   WX.Shadows.enableShadows(rig.hip);
   v.contact = new WX.Shadows.ContactShadow(scene, .34*f.scale);
   for (let i = 0; i < 5; i++) { const g = makeRig(f.def, { ghost: true }); g.root.visible = false; scene.add(g.root); v.ghosts.push(g); }
@@ -318,31 +320,18 @@ function syncViews(dt) {
 
 /* ---------------- 镜头（地面版）：侧面 3/4 跟拍两人，人物占满画面；放绝技时特写 ---------------- */
 const cam = { p: new THREE.Vector3(0, 3, 14), l: new THREE.Vector3(0, 1, 0), side: 1, post: 0 };
-function fitFighters() {
+function fitFighters(dt) {
   const points=[];
   for(const v of views) {
-    const f=v.f, p=f.p, r=.42*f.scale;
-    for(const x of [-r,r]) for(const z of [-r,r]) for(const y of [0,1.5*f.scale])
-      points.push(new THREE.Vector3(p.x+x,p.y+y,p.z+z));
     v.rig.root.updateMatrixWorld(true);
-    const bones = v.model && Object.values(v.model.B).filter(Boolean);
-    if(bones) for(const b of bones) points.push(b.getWorldPosition(new THREE.Vector3()));
-    if(v.rig.tip && v.rig.weapon.visible)points.push(v.rig.tip.getWorldPosition(new THREE.Vector3()));
+    if(v.framingBounds)points.push(...v.framingBounds.update());
+    else points.push(...v.proceduralBounds.update());
+    if(v.rig.tip&&(v.twoHand||v.rig.weapon?.visible))points.push(v.rig.tip.getWorldPosition(new THREE.Vector3()));
   }
-  if(!points.length)return;
-  const away=camera.position.clone().sub(cam.l).normalize();
-  for(let i=0;i<6;i++){
-    camera.updateMatrixWorld();
-    let spread=0;
-    for(const p of points) {
-      const q=p.clone().project(camera);
-      if(q.z < -1 || q.z > 1) {spread=Math.max(2,spread);continue;}
-      spread=Math.max(spread,Math.abs(q.x)/.91,Math.abs(q.y+.06)/.76);
-    }
-    if(spread<=1)break;
-    camera.position.addScaledVector(away,(spread-1)*camera.position.distanceTo(cam.l)*.9+.04);
-    camera.lookAt(cam.l);
-  }
+  const touch=document.body.classList.contains('touch'),bounds=stageEl.getBoundingClientRect();
+  const cluster=document.getElementById('btn-cluster').getBoundingClientRect();
+  const rect=WX.Framing.safeRect(bounds.width,bounds.height,touch,cluster.width?cluster.left-bounds.left:undefined);
+  framer.fit(points,cam.l,dt,rect,bounds.width,bounds.height);
 }
 function updateCamera() {
   if (window.__cam) { camera.position.copy(window.__cam.p); camera.lookAt(window.__cam.l); return; } // 调试用：固定机位
@@ -353,10 +342,11 @@ function updateCamera() {
     const flat = oc.clone().sub(fc); flat.y = 0; let L = flat.length(); if (L < 1e-3) flat.set(1, 0, 0), L = 0.001; flat.normalize();
     const right = new THREE.Vector3(-flat.z, 0, flat.x), mid = fc.clone().lerp(oc, 0.5);
     // 保持在同一侧，不让镜头突然翻到另一边
-    const D = Math.min(7, Math.max(2.5, (L / 2 + 0.7) * 1.65)), H = 0.32 + D * 0.07;
+    const hfov=2*Math.atan(Math.tan(THREE.MathUtils.degToRad(40)/2)*camera.aspect);
+    const D=Math.max(camera.aspect<1?5.5:2.8,(L/2+.65)/Math.tan(hfov/2)), H=.32+D*.07;
     const cand = s => mid.clone().addScaledVector(right, s * D).addScaledVector(flat, -D * 0.1).add(new THREE.Vector3(0, H, 0));
     const a = cand(cam.side), b = cand(-cam.side); if (b.distanceToSquared(cam.p) < a.distanceToSquared(cam.p) * 0.55) cam.side *= -1;
-    wantP.copy(cand(cam.side)); wantL.copy(mid).add(new THREE.Vector3(0, 0.05 + Math.max(fc.y, oc.y) * 0.3, 0));
+    wantP.copy(cand(cam.side)); wantL.copy(mid);
     const dead = G.F.find(x => x.dead);
     if (G.cine) { // 绝技特写：先正面怼脸，再绕到肩后看向对手
       const c = G.cine.f, cc = T3(center(c)), tc = T3(center(c.opp)), cd = tc.clone().sub(cc); cd.y = 0; cd.normalize();
@@ -381,7 +371,7 @@ function updateCamera() {
   if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * 0.15; camera.updateProjectionMatrix(); }
   const sh = G.shake * 0.004; camera.position.set(cam.p.x + (Math.random() - 0.5) * sh, Math.max(0.2, cam.p.y + (Math.random() - 0.5) * sh), cam.p.z + (Math.random() - 0.5) * sh);
   camera.lookAt(cam.l);
-  if (views.length && G.phase!=='select') fitFighters();
+  if (views.length && G.phase!=='select') fitFighters(fdt/60); else {camera.clearViewOffset();framer.distance=0;}
   const mid = G.F.length ? T3(center(G.F[0])).lerp(T3(center(G.F[1])), 0.5) : new THREE.Vector3();
   sunRig.follow(mid.setY(0), G.F.length ? WX.dist(G.F[0], G.F[1]) : 0);
   const fl = V.world.fill; if (fl) { fl.position.copy(camera.position).add(new THREE.Vector3(0, 3, 0)); fl.target.position.copy(mid); fl.target.updateMatrixWorld(); }
@@ -441,12 +431,17 @@ function drawHUD() {
       txt(f.combo+' 连击',i?W-60:60,190-bounce,34+bounce*.6,'#ffd86b',i?'right':'left',5);
     }
     if (!touch && i === 0) {
-      const keys = ['U', 'I', 'O', 'P', 'Y']; hctx.font = '12px "Noto Serif SC",serif';
-      const items = f.def.skills.map((s, k) => ({ n: s.name, p: f.cd[k] / (s.cd * 60), key: keys[k] })).concat(f.def.mini ? [{ n: f.def.mini.name, p: f.sp >= (WX.SPCOST || 50) ? 0 : 1 - f.sp / (WX.SPCOST || 50), key: 'M' }] : []).concat([{ n: f.def.ult.name, p: 1 - f.qi / 100, key: 'L', u: true }]); let cx = 20;
-      items.forEach(it => { const label = it.key + ' ' + it.n, wd = hctx.measureText(label).width + 12, by = H - 30;
-        hctx.fillStyle = it.u ? (it.p <= 0 ? 'rgba(200,49,43,.9)' : 'rgba(60,20,16,.75)') : 'rgba(20,14,8,.75)'; hctx.fillRect(cx, by, wd, 22);
-        if (it.p > 0) { hctx.fillStyle = 'rgba(0,0,0,.6)'; hctx.fillRect(cx, by, wd * it.p, 22); }
-        hctx.fillStyle = it.p > 0 ? '#9c8a6a' : '#fff4d6'; hctx.textAlign = 'left'; hctx.fillText(label, cx + 6, by + 16); cx += wd + 6; });
+      const selected=WX.controls?.skillIndex||0, items=f.def.skills.map((s,k)=>({label:(k===selected?'K / ':'')+(k+1)+' '+s.name,ratio:f.cd[k]/(s.cd*60),selected:k===selected}));
+      if(f.def.mini)items.push({label:'M '+f.def.mini.name,ratio:Math.max(0,1-f.sp/WX.SPCOST)});
+      items.push({label:'I '+f.def.ult.name,ratio:1-f.qi/100});let left=18;
+      hctx.font='11px "Noto Serif SC",serif';hctx.textAlign='left';
+      for(const it of items){const width=Math.min(140,hctx.measureText(it.label).width+14),by=H-46;
+        hctx.fillStyle='#160e0cd9';hctx.fillRect(left,by,width,21);
+        hctx.fillStyle='#0009';hctx.fillRect(left,by,width*clamp(it.ratio,0,1),21);
+        if(it.selected){hctx.strokeStyle='#d4b36a';hctx.lineWidth=1;hctx.strokeRect(left,by,width,21);}
+        hctx.fillStyle=it.ratio>0?'#b6a081':'#fff1c7';hctx.fillText(it.label,left+5,by+15,width-10);left+=width+5;
+      }
+      txt('J 攻 · K 技 · L 闪 · I 绝 · 空格 跳 · Q/E 换招 · 1–5 武功',W/2,H-10,12,'#ead5ac',null,3);
     }
   });
   hctx.beginPath();hctx.arc(W/2,39,33,0,Math.PI*2);
@@ -478,11 +473,7 @@ function drawHUD() {
     const g = hctx.createLinearGradient(0, by, 0, by + bh); g.addColorStop(0, 'rgba(120,20,15,0)'); g.addColorStop(0.5, 'rgba(150,25,18,.9)'); g.addColorStop(1, 'rgba(120,20,15,0)'); hctx.fillStyle = g; hctx.fillRect(0, by, W, bh);
     const sz = c.name.length > 6 ? 50 : 66; txt(c.name, W / 2 + (1 - Math.min(1, p * 4)) * 200 * (c.f.side ? -1 : 1), by + bh / 2 + sz * 0.35, sz, '#ffe9a8', null, 6); txt(c.f.def.name + ' · 绝技', W / 2, by - 4, 22, '#fff', null, 4); hctx.restore(); }
   if (G.banner) { const bn = G.banner, al = Math.min(1, bn.t / 12, (bn.max - bn.t) / 8 + 0.2); hctx.globalAlpha = al; txt(bn.text, W / 2, H / 2 - 10, bn.text === 'K.O.' ? 110 : 80, bn.text === 'K.O.' ? '#ff4a3a' : '#fff4d6', null, 8); if (bn.sub) txt(bn.sub, W / 2, H / 2 + 44, 30, '#ffd86b', null, 5); hctx.globalAlpha = 1; }
-  if (touch) { const f = G.F[0]; for (let i = 0; i < f.def.skills.length; i++) { const el = document.querySelector('[data-k="S' + i + '"] .cd'); if (el) {
-      el.style.setProperty('--p',(100*f.cd[i]/(f.def.skills[i].cd*60)).toFixed(1));
-      const number=el.parentElement.querySelector('.seconds');
-      if(number)number.textContent=f.cd[i]>0?Math.ceil(f.cd[i]/60):'';
-    } } const u = document.getElementById('kU'); if (u) u.classList.toggle('ready', f.qi >= 100); const m = document.getElementById('kM'); if (m) { const SC = WX.SPCOST || 50; m.classList.toggle('ready', f.sp >= SC); m.classList.toggle('ready2', f.sp >= SC * 2); m.style.display = f.def.mini ? '' : 'none'; } }
+
 }
 
 /* ---------------- 选人头像 ---------------- */
@@ -504,6 +495,7 @@ function resize() {
 V.init = () => {
   R = new THREE.WebGLRenderer({ canvas: document.getElementById('c3'), antialias: !LOW, powerPreference: 'high-performance' }); WX.Shadows.setupRenderer(R); R.info.autoReset = false;
   scene = V.scene = new THREE.Scene(); camera = V.camera = new THREE.PerspectiveCamera(48, 16 / 9, 0.1, 1200);
+  framer=new WX.Framing.Framer(camera);
   ({ sun } = V.buildWorld(scene));
   sunRig = WX.Shadows.configureSun(sun);
   try { if (THREE.EffectComposer && THREE.UnrealBloomPass) post = V.makePost(R, scene, camera, LOW); } catch (e) { console.warn('后期效果不可用，改用普通渲染', e); post = null; }
@@ -513,10 +505,10 @@ V.init = () => {
   EV.on('roundStart', () => { clearViews(); views = G.F.map(makeView); WX.FX.clear(); });
   let last = performance.now(), acc = 0, fpsN = 0, fpsT = last;
   let whiteFrame=-1;
-  const loop = now => { const dt = Math.min(100, now - last); acc += dt * WX.GAME_SPEED; last = now;
-    while (acc >= 1000 / 60) { if (!G.paused) { WX.step(); WX.FX.tick(); V.tickWorld(G.frame); } acc -= 1000 / 60; }
+  const loop = now => { const dt = Math.min(100, now - last); WX.controls?.update(dt/1000); acc += dt * WX.GAME_SPEED; last = now;
+    while (acc >= 1000 / 60) { if (!G.paused && !G.orientationHold) { WX.step(); WX.FX.tick(); V.tickWorld(G.frame); } acc -= 1000 / 60; }
     if (G.phase === 'select' && views.length) { clearViews(); WX.FX.clear(); }
-    syncViews(G.paused ? 0 : dt/1000*WX.GAME_SPEED);
+    syncViews(G.paused || G.orientationHold ? 0 : dt/1000*WX.GAME_SPEED);
     R.info.reset(); WX.FX.sync(); updateCamera(); if(WX.Quality.config.post)WX.FX2.depth(R,camera);
     const white=G.whiteFlash!==undefined&&G.whiteFlash!==whiteFrame;
     if(white)whiteFrame=G.whiteFlash;

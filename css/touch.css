@@ -1,0 +1,44 @@
+/* P2: four controls, safe-area aware landscape play. */
+#touch-ui[hidden], #rotate-tip[hidden] { display:none !important; }
+#touch-ui { position:fixed;inset:0;z-index:20;pointer-events:none; }
+#joy-zone { position:absolute;left:0;top:28%;bottom:0;width:45%;pointer-events:auto;touch-action:none; }
+#joy-base { position:absolute;width:22vmin;height:22vmin;margin:-11vmin 0 0 -11vmin;border-radius:50%;opacity:0;
+ border:1px solid #dfd4a77a;background:radial-gradient(circle,#a4dbb126,#1e58434d 65%,#07342788);
+ box-shadow:inset 0 0 0 4px #e3ecc91c,inset 0 0 14px #abd3a43b;transition:opacity .12s;pointer-events:none; }
+#joy-base.on { opacity:1; }
+#joy-knob { position:absolute;left:50%;top:50%;width:9vmin;height:9vmin;margin:-4.5vmin;border-radius:50%;border:1px solid #e3dba0a1;
+ background:radial-gradient(circle at 35% 28%,#c4e1b8b0,#56866e8c 50%,#123c35b0);box-shadow:inset 0 0 9px #c7e8b34d,0 3px 9px #0006; }
+.joy-help { position:absolute;bottom:calc(env(safe-area-inset-bottom) + 4vmin);left:calc(env(safe-area-inset-left) + 4vmin);font:12px system-ui;color:#f5ebd8a1;pointer-events:none; }
+#btn-cluster { position:absolute;right:calc(env(safe-area-inset-right) + 3vmin);bottom:calc(env(safe-area-inset-bottom) + 3vmin);width:32vmin;height:32vmin;pointer-events:none; }
+.tbtn { position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;width:13vmin;height:13vmin;
+ display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.2vmin;overflow:hidden;
+ color:#f5e7bd;border:1px solid #d2ba7e99;background:radial-gradient(ellipse at 35% 24%,#d7e8c54d,transparent 52%),linear-gradient(150deg,#57755a99,#163d34ad 60%,#081f1ac9);
+ box-shadow:inset 0 0 0 2px #f2dfa322,inset 0 -5px 10px #05181188,0 3px 8px #0005;
+ text-shadow:0 1px 2px #000;transition:transform .1s,filter .1s;opacity:.85; }
+.tbtn b { font:400 5.5vmin/1 "Ma Shan Zheng","STKaiti",serif;pointer-events:none; }
+.tbtn small { font:clamp(8px,2vmin,12px)/1.1 system-ui;max-width:96%;white-space:nowrap;pointer-events:none; }
+.tbtn.big { width:18vmin;height:18vmin;right:0;bottom:0; }
+.tbtn.big b { font-size:8vmin; }
+.tbtn[data-btn=skill] { right:18.5vmin;bottom:0; }
+.tbtn[data-btn=dodge] { right:0;bottom:18.5vmin; }
+.tbtn.ult { right:16.5vmin;bottom:16.5vmin;background:radial-gradient(ellipse at 35% 24%,#ffdc7869,transparent 52%),linear-gradient(150deg,#9a573b99,#60231cbb 65%,#2a110edb); }
+.tbtn.skill canvas { position:absolute;inset:1vmin auto auto 1vmin;width:3.5vmin;height:3.5vmin;opacity:.7;pointer-events:none; }
+.tbtn:active,.tbtn.down { transform:scale(.91);filter:brightness(1.3);opacity:1; }
+.tbtn .cd { position:absolute;inset:0;border-radius:50%;background:conic-gradient(#040709aa calc(var(--p,0)*1%),transparent 0);pointer-events:none; }
+.tbtn .seconds { position:absolute;bottom:1.2vmin;right:1.7vmin;font:700 2.8vmin system-ui;color:#ffd77b;pointer-events:none; }
+.tbtn:disabled { opacity:.27;filter:grayscale(1); }
+.tbtn.ready { animation:p2-ult-glow 1s infinite alternate; }
+@keyframes p2-ult-glow { to { box-shadow:inset 0 0 15px #ffd67b8c,0 0 3vmin #ffbb608c; } }
+#move-hint { position:absolute;bottom:calc(env(safe-area-inset-bottom) + 2vmin);left:50%;transform:translateX(-50%);color:#ffe0a3;font:12px system-ui;text-shadow:0 1px 3px #000; }
+#rotate-tip { position:fixed;inset:0;z-index:99;background:#0d0a07f5;color:#f2dfb2;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3vmin;font:6vmin "STKaiti",serif; }
+#rotate-tip div { font-size:22vmin;color:#d9ae63;animation:p2-rotate 1.6s infinite; }
+#rotate-tip small { font:3.5vmin system-ui;opacity:.65; }
+@keyframes p2-rotate { 50% { transform:rotate(90deg); } }
+body.touch.in-fight #stage { width:100vw;height:100dvh;aspect-ratio:auto;border:0; }
+body.touch.in-fight #app { justify-content:flex-start; }
+body.touch #menuBtn { top:16%;font-size:clamp(11px,2.5vmin,15px); }
+body.touch #muteBtn { width:28px;height:28px;top:20%;left:calc(env(safe-area-inset-left) + 1%);transform:none;font-size:13px; }
+#control-help { max-width:620px;width:min(90%,620px);font:13px/1.6 system-ui;color:#ddc7a6; }
+#control-help summary { cursor:pointer;text-align:center;color:#f2d18c; }
+#control-help p { margin:6px 0; }
+@media (prefers-reduced-motion:reduce) { .tbtn,#joy-base { transition:none; }.tbtn.ready,#rotate-tip div { animation:none; } }

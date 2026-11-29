@@ -23,7 +23,7 @@ locally into the existing `THREE` global. `tools/three-entry.js` uses official a
 imports; rebuild with `npm ci && npm run build:three`. No CDN is required at runtime.
 Source: [Three migration guide](https://github.com/mrdoob/three.js/wiki/Migration-Guide).
 
-## P1: implemented, phone acceptance pending
+## P1: published; user authorized the next phase
 
 - Real-time directional shadows follow the fighter midpoint; adaptive 7–14m shadow
   bounds cover knockback at arena edges. Phone map limit 1024 and DPR limit 1.5.
@@ -55,15 +55,57 @@ Validation:
   across every move or a claim about phone performance.
 - `p1/chrome-battle.webp`: cropped real Chrome screenshot, no browser chrome.
 - **Physical iPhone Safari landscape: NOT TESTED.** No usable phone connection is
-  available in this session. The 50 FPS phone requirement is not yet accepted.
+  available in this session. No measured phone FPS was provided. The user explicitly authorized starting P2 after the P1 handoff.
 
 Phone check: open the versioned full game, rotate landscape, choose two fighters,
 check idle/walk/attack/hit/jump soles, then pause → enable FPS → resume. Try medium
 and low quality. Record device, iOS, FPS, any floating/clipping or crash.
 
-## Next phases (not implemented in this change)
+## P2: implemented; iPhone Safari acceptance pending
 
-P2 landscape/four buttons → P3 combos/cinematics → P4 Huashan+bamboo →
-P5 selection/arcade → P4 remaining four stages. Each phase gets its own commit/push
-and requires desktop Chrome plus physical iPhone Safari landscape acceptance before
-the next phase, as requested. No Tripo credits spent in P1.
+- Four touch buttons: attack (hold to repeat), skill, directional dodge, ultimate.
+  All original skills retained: swipe skill horizontally to select (no cast), tap to
+  cast, swipe up for mini; swipe attack down for heavy. Desktop 1–5/M/H retain direct
+  access. J/K/L/I/Space follow the requested mapping; Q/E selects the skill shown in HUD.
+- Floating joystick starts wherever a finger lands in the lower left 45% zone.
+  Camera-relative movement maps to the existing opponent-relative core input.
+  Retreat direction guards while moving slowly; attack/jump/dodge can leave guard.
+  Forward attack lunges; dodge without direction backsteps. Right blank-area swipe jumps.
+- Pointer IDs/capture are independent. Cancellation, blur, pause, round change and
+  portrait rotation clear held inputs. Command/Ctrl/Alt browser shortcuts pass through.
+- Landscape fills the phone viewport, with safe-area inset padding. Portrait shows
+  a rotate prompt and suspends simulation; Android attempts landscape/fullscreen
+  from the start gesture. iOS uses the prompt if orientation lock is unavailable.
+- Framing accounts for horizontal FOV/aspect, both characters, and weapon tips.
+  The entire right control strip is excluded from fighter projections. Model bounds
+  use per-bone bind-space boxes (conservative under weighted skinning), rather than
+  one stale rest AABB. Procedural characters use animated mesh/cloth boxes.
+  Zoom-out is immediate; zoom-in is smoothed. Normal look target is body midpoint.
+  Far-apart/airborne fighters necessarily appear smaller to keep both fully visible.
+- The original roster, best-of-three rounds, win/next-opponent button, effects,
+  shared animations, quality setting, music/mute and original character abilities remain.
+
+Validation:
+
+- `node tools/check-controls.cjs`: production input handlers exercised in a fake
+  device: movement/guard, lunge, no-direction dodge, keyboard, independent pointers,
+  held attack/release, all skill gestures, heavy buffer, jump, rotation, pause and blur.
+- `node tools/check-framing.cjs`: 10 imported rigs × 5 actions × 5 time samples ×
+  5 viewport ratios = 1,250 projection checks, plus actual animated skin sample containment.
+- `node tools/check-procedural-framing.cjs`: all 24 procedural/fallback rigs,
+  360 poses including cloth, weapon, kicks and airborne tumble.
+- Desktop Chrome: main menu → selection → full match checked using gold/hood and
+  Duan Yu/procedural Xu Zhu. Held J, K, Q/E, L, jump, guard and HUD tested; about 120 FPS
+  observed locally. This is not an iPhone FPS measurement.
+- Chrome device toolbar, iPhone 16 size: portrait rotate prompt → landscape four
+  buttons → joystick drag/held attack → skill swipe changed 大剑横斩 to 破阵重斩 →
+  rotate back to portrait verified. `p2/chrome-portrait.webp` is a cropped real Chrome
+  emulator screenshot, **not physical Safari**. No new test-only game page was added.
+- Physical iPhone Safari remains unavailable to the agent (the P1 mirror connection
+  attempt failed). Publish P2 for user phone testing; wait for that acceptance before P3.
+
+## Next phases
+
+P3 combos/cinematics → P4 Huashan+bamboo → P5 selection/arcade → P4 remaining four
+stages. Each gets its own commit/push and desktop plus user phone acceptance before
+advancing. No Tripo credits spent in P1 or P2.

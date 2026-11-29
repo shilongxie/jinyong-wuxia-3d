@@ -1,0 +1,1 @@
+PASS: 24 procedural/fallback rigs, 360 projection cases including kick, weapon, cloth and airborne tumble

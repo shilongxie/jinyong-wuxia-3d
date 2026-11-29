@@ -3,6 +3,8 @@
   "scripts": {
     "build:three": "esbuild tools/three-entry.js --bundle --format=iife --minify --legal-comments=eof --outfile=lib/three-r161.bundle.js",
     "test:grounding": "node tools/check-grounding.cjs",
+    "test:controls": "node tools/check-controls.cjs",
+    "test:framing": "node tools/check-framing.cjs && node tools/check-procedural-framing.cjs",
     "test:rigs": "node tools/check-rigs.cjs"
   },
   "dependencies": { "three": "0.161.0" },

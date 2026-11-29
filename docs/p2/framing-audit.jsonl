@@ -1,0 +1,11 @@
+{"file":"models/duanyu_anim.glb","groups":53,"cases":125}
+{"file":"models/qiaofeng.glb","groups":52,"cases":250}
+{"file":"models/meichaofeng.glb","groups":52,"cases":375}
+{"file":"models/duanyanqing.glb","groups":46,"cases":500}
+{"file":"models/limochou.glb","groups":52,"cases":625}
+{"file":"models/liqiushui.glb","groups":52,"cases":750}
+{"file":"models/daiqisi.glb","groups":52,"cases":875}
+{"file":"models/jinlun.glb","groups":52,"cases":1000}
+{"file":"assets/models/game/hooded_knight.glb","groups":52,"cases":1125}
+{"file":"assets/models/game/golden_warrior_grounded.glb","groups":36,"cases":1250}
+PASS projection and animated skin bounds: 1250 cases

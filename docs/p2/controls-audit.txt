@@ -1,0 +1,1 @@
+PASS: camera-relative directions, back guard, forward attack, default dodge, keyboard mapping, multi-pointer cancellation, held attack, all skill gestures, heavy buffer, jump, rotation, pause and blur

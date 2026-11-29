@@ -146,7 +146,14 @@ class Fighter {
     } else free = true;
     if (free) {
       const fd = flatDir(this, o), rt = rightOf(fd), mx = clamp(inp.mx || 0, -1, 1), my = clamp(inp.my || 0, -1, 1);
-      if (inp.guard) { if (this.state !== 'block') this.guardT = 0; this.guardT++; this.state = 'block'; this.v = mul(this.v, 0.7); }
+      if ((inp.guard || inp.autoGuard) && !inp.up) { if (this.state !== 'block') this.guardT = 0; this.guardT++; this.state = 'block';
+        if (inp.autoGuard && !inp.guard) {
+          const spd=.04*this.def.spd/5*(this.b('slow')?.5:1);
+          const tv=add(mul(fd,my*spd),mul(rt,mx*spd));this.v.x=lerp(this.v.x,tv.x,.25);this.v.z=lerp(this.v.z,tv.z,.25);
+        } else this.v=mul(this.v,.7);
+        if(inp.press.D){delete inp.press.D;const d=inp.dodgeDir||{mx,my};delete inp.dodgeDir;if(this.dashCd<=0)this.startDash(d.mx,d.my);}
+        if(!this.action)this.tryInputs(false);
+      }
       else {
         const spd = (this.flying ? 0.13 : 0.1) * this.def.spd / 5 * (this.b('haste') ? 1.35 : 1) * (this.b('slow') ? 0.5 : 1);
         let tv = add(mul(fd, my * spd), mul(rt, mx * spd));
@@ -157,7 +164,7 @@ class Fighter {
         if (!inp.up) this.jumpHeld = false;
         this.moving = Math.hypot(mx, my);
         this.state = this.flying ? (this.moving > 0.2 ? 'flyMove' : 'fly') : (this.moving > 0.2 ? 'walk' : 'idle');
-        if (inp.press.D) { delete inp.press.D; if (this.dashCd <= 0) this.startDash(mx, my); }
+        if (inp.press.D) { delete inp.press.D; const d=inp.dodgeDir||{mx,my};delete inp.dodgeDir;if (this.dashCd <= 0) this.startDash(d.mx, d.my); }
         if (!this.action) this.tryInputs(false);
       }
     }
@@ -189,7 +196,10 @@ class Fighter {
     for (let i = 0; i < this.def.skills.length; i++) if (p['S' + i]) { delete p['S' + i]; if (this.cd[i] <= 0 && !ns) { this.useSkill(i); return; } }
     if (cancel) return;
     if (p.H) { delete p.H; this.basic(true); return; }
-    if (p.L) { delete p.L; this.basic(false); }
+    if (p.L) { delete p.L; this.basic(false);
+      if(this.input.forwardAttack && this.action){const move=this.action.move,advance=lunge(this,10,.19);this.action.move=t=>{if(move)move(t);advance(t/1.3);};}
+      delete this.input.forwardAttack;
+    }
   }
   basic(heavy) {
     if (this.def.basic) return this.def.basic(this, heavy);
