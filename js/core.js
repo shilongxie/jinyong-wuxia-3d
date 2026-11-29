@@ -41,10 +41,11 @@ function act(f, dur, pose, ev = {}, opt = {}) {
   const frame = t => Math.ceil(t * ACTION_SCALE);
   f.action = { dur: frame(dur), t: 0, pose, clip: opt.clip, ult: f.castingUlt,
     ev: Object.fromEntries(Object.entries(ev).map(([t, fire]) => [frame(t), fire])),
-    cancel: frame(opt.cancel ?? dur + 1),
+    cancel: frame(opt.cancel ?? dur * .65),
     move: opt.move && (t => opt.move(t / ACTION_SCALE)), end: opt.end };
 }
-function addHit(h) { h.ult = h.owner.castingUlt || h.owner.action?.ult; h.hitList = new Set(); h.t = 0; h.max = h.life; h.trail = []; h.seed = Math.random() * 99; h.id = ++addHit.n; G.hits.push(h); return h; }
+function addHit(h) { h.action = h.owner.action; if(h.basic && h.action?.rush<4){h.stun=Math.max(h.stun||0,Math.ceil(h.action.dur*.72)+12);h.kb=Math.min(h.kb||0,.025);}
+  h.ult = h.owner.castingUlt || h.owner.action?.ult; h.ultToken = h.owner.ultToken; h.hitList = new Set(); h.t = 0; h.max = h.life; h.trail = []; h.seed = Math.random() * 99; h.id = ++addHit.n; G.hits.push(h); return h; }
 addHit.n = 0;
 // melee：出招者面前的球形判定（自动对准对手）。reach 前伸距离、r 半径、dy 高度（按身高比例）
 function melee(f, o) { return addHit(Object.assign({ owner: f, kind: 'melee', reach: 0.9, r: 0.6, dy: 0.62, life: 5, dmg: 30, stun: 16, kb: 0.08, cat: 'fist' }, o)); }
@@ -191,15 +192,31 @@ class Fighter {
   }
   tryInputs(cancel) {
     const p = this.input.press, ns = this.b('noSkill');
+    const current=this.action;
+    if(cancel && !current?.confirmed) {
+      if(p.L && current?.rush && current.rush<3){delete p.L;this.rush(current.rush+1);}
+      return;
+    }
+    if(cancel && current?.ult)return;
     if (p.U) { delete p.U; if (this.qi >= 100 && !ns) { this.useUlt(); return; } }
     if (p.M) { delete p.M; if (this.sp >= SPCOST && !ns && this.def.mini) { this.useMini(); return; } }
     for (let i = 0; i < this.def.skills.length; i++) if (p['S' + i]) { delete p['S' + i]; if (this.cd[i] <= 0 && !ns) { this.useSkill(i); return; } }
-    if (cancel) return;
+    if(cancel){if(p.L && current?.rush && current.rush<4){delete p.L;this.rush(current.rush+1);}return;}
     if (p.H) { delete p.H; this.basic(true); return; }
-    if (p.L) { delete p.L; this.basic(false);
+    if (p.L) { delete p.L; this.rush(1);
       if(this.input.forwardAttack && this.action){const move=this.action.move,advance=lunge(this,10,.19);this.action.move=t=>{if(move)move(t);advance(t/1.3);};}
       delete this.input.forwardAttack;
     }
+  }
+  // Both players and AI enter exactly the same action/cancel path.
+  rush(stage) {
+    if(this.def.basic){this.def.basic(this,stage===4);this.action.rush=stage;this.action.cancel=Math.min(this.action.cancel,Math.ceil(this.action.dur*.72));return;}
+    const f=this, armed=['sword','heavy','staff'].includes(f.def.weapon), last=stage===4;
+    act(f,last?36:22,armed?'sword':stage===3?'kick':'punch',{
+      [last?11:5]:()=>melee(f,{basic:last?2:1,dmg:[0,24,27,32,52][stage],stun:last?40:26,
+        kb:last?.5:.025,r:.7,reach:1,life:4,cat:armed?'sword':'fist',fx:armed?'slash':null,finisher:last})
+    },{clip:armed?(last?'swordHeavy':'swordLight'):['','punch','punch2','kick','kick2'][stage],cancel:last?30:10,move:lunge(f,8,.16)});
+    f.action.rush=stage;
   }
   basic(heavy) {
     if (this.def.basic) return this.def.basic(this, heavy);
@@ -210,7 +227,11 @@ class Fighter {
   }
   useSkill(i) { const s = this.def.skills[i]; this.cd[i] = Math.round(s.cd * 60); this.glow = { c: this.def.trim, t: 24 }; callout(this, s.name, this.side ? '#ffb3a0' : '#bfe0ff'); sfx('skill'); s.use(this, this.opp); }
   useMini() { this.sp -= SPCOST; this.inv = Math.max(this.inv, 8); this.glow = { c: '#7fe3ff', t: 36 }; G.hitstop = 4; floatText(add(headP(this), v3(0, 0.55, 0)), '小绝技', '#7fe3ff', 18); callout(this, this.def.mini.name, '#9ff0ff'); sfx('skill'); EV.emit('mini', { f: this }); this.def.mini.use(this, this.opp); }
-  useUlt() { if (GROUND) G.slow = Math.max(G.slow || 0, 24); this.qi = 0; this.inv = Math.max(this.inv, 14); this.glow = { c: '#ffd86b', t: 60 }; G.cine = { t: 58, max: 58, f: this, name: this.def.ult.name }; sfx('ult'); EV.emit('ult', { f: this }); this.castingUlt = true; try { this.def.ult.use(this, this.opp); } finally { this.castingUlt = false; } }
+  useUlt() {
+    this.qi=0;this.inv=Math.max(this.inv,14);this.glow={c:'#ffd86b',t:60};
+    this.ultToken={shown:false};sfx('ult');EV.emit('ult',{f:this});
+    this.castingUlt=true;try{this.def.ult.use(this,this.opp);}finally{this.castingUlt=false;}
+  }
 }
 function snap(f) { return { def: f.def, p: cp(f.p), yaw: f.yaw, scale: f.scale, state: f.state, flying: f.flying, action: f.action ? { pose: f.action.pose, t: f.action.t, dur: f.action.dur } : null, alpha: 0.55 }; }
 function ko(t, dir) { if (t.dead) return; t.dead = true; t.hp = 0; t.state = 'ko'; t.action = null; t.flying = false; t.v = add(mul(dir, 0.3), v3(0, 0.25, 0)); t.buffs = {}; sfx('ko'); G.shake = 16; G.slow = 40; }
@@ -251,17 +272,25 @@ function applyHit(h, t) {
     const d = h.dmg * a.mul() * (h.chip || 0.12); t.hp -= d; t.blockstun = 12; t.v = add(t.v, mul(from, -0.08)); t.gainQi(1.5); a.gainQi(0.5); if (h.basic) a.gainSp(h.basic * 3);
     burst(hp, '#9fd0ff', 8); sfx('block'); if (t.hp <= 0) ko(t, mul(from, -1)); return 'block';
   }
+  if(h.action)h.action.confirmed=true;
+  if(h.ult && h.ultToken && !h.ultToken.shown){
+    h.ultToken.shown=true;G.cine={t:189,max:189,f:a,name:a.def.ult.name,impact:()=>hurt(t,(h.pctCur?Math.min(t.hp*h.pctCur,h.pctMax?t.maxHp*h.pctMax:Infinity):h.dmg*a.mul()),a,h,hp)};
+    EV.emit('cineStart',{f:a});return 'hit';
+  }
   hurt(t, (h.pctCur ? Math.min(t.hp * h.pctCur, h.pctMax ? t.maxHp * h.pctMax : Infinity) : h.dmg * a.mul()), a, h, hp); return 'hit';
 }
 function hurt(t, dmg, a, h, hp) {
   dmg *= (h.pctCur ? 1 : DAMAGE_SCALE) * (1 - t.b('armor')); const away = norm(sub(center(t), hitSource(h.kind ? h : { kind: 'x', owner: a }) || center(a)));
   const wasStun = t.hitstun > 0 || t.b('freeze') > 0;
+  dmg*=Math.max(.4,1-.1*(wasStun?(a.combo||0):0));
+  a.comboDmg=(wasStun?(a.comboDmg||0):0)+Math.round(dmg);
   t.hp -= dmg; a.gainQi(dmg * 0.02); t.gainQi(dmg * 0.018); if (h.basic) a.gainSp(h.basic * 8);
   a.combo = wasStun ? a.combo + 1 : 1; a.comboT = 70; G.bestCombo[a.side] = Math.max(G.bestCombo[a.side], a.combo);
   floatText(add(hp, v3(0, 0.3, 0)), Math.round(dmg) + '', '#ffffff', dmg > 100 ? 26 : 18);
   burst(hp, h.color || '#ffe3a0', dmg > 80 ? 26 : 12);
   const heavy = h.basic === 2 || (h.dmg ?? dmg / DAMAGE_SCALE) > 75;
   G.hitstop = Math.max(G.hitstop, h.ult ? 12 : heavy ? 8 : 4);
+  if(h.finisher || (h.action?.rush===4)){G.finisher={f:a,t:27,max:27};G.slow=Math.max(G.slow,27);}
   if (heavy && !h.ult) G.slow = Math.max(G.slow, Math.round(.15 * 60 * GAME_SPEED));
   if (h.cat === 'sword' || h.cat === 'staff') G.whiteFlash = G.frame;
   EV.emit('impact', { h, p: hp, target: t, heavy });
@@ -299,6 +328,7 @@ function updateHits() {
     if (h.life > 0 && tg && !h.hitList.has(tg) && hitTest(h, tg)) {
       h.hitList.add(tg); const r = applyHit(h, tg);
       if (h.kind === 'proj' && !h.pierce && r !== 'reflect' && r !== 'miss') h.life = 0;
+      if(G.cine)break;
     }
   }
   const P = G.hits.filter(h => h.kind === 'proj' && h.life > 0 && !h.noClash);
@@ -360,6 +390,12 @@ class AI {
     const D = this.diff; this.t = Math.round(1.4 * ([24, 14, 8][D] + Math.floor(rand(0, 6))));
     const d = dist(f, o), canAttack = !f.action && this.rest === 0, desire = D === 1 ? .75 : 1;
     const press = k => { inp.press[k] = 8; if (k.startsWith('S')) this.lastSkill = k; };
+    if(f.action?.confirmed && f.action.t>=f.action.cancel){
+      if(f.qi>=100 && Math.random()<[.08,.3,.65][D])press('U');
+      else if(Math.random()<[.12,.4,.7][D]){const i=f.cd.findIndex((cd,i)=>cd<=0&&f.def.skills[i].ai!=='def');if(i>=0)press('S'+i);}
+      else if(f.action.rush<4 && Math.random()<[.4,.7,.95][D])press('L');
+      return;
+    }
     const threat = G.hits.some(h => h.owner === o && h.kind === 'proj' && len(sub(h.pos, center(f))) < 9 && dot(norm(h.vel), norm(sub(center(f), h.pos))) > 0.7) || (o.action && d < 2.6 && o.action.t < 12);
     if (threat && Math.random() < [0.25, 0.5, 0.78][D]) {
       // 判断来招类别，优先用对得上的破法；对不上就闪或挡
@@ -391,7 +427,7 @@ function startRound() {
   IN[0] = blank();
   const C = WX.CHARS, a = new Fighter(C[G.sel[0]], 0, IN[0]), b = new Fighter(C[G.sel[1]], 1, blank());
   a.opp = b; b.opp = a; G.F = [a, b]; ai = new AI(b, G.diff);
-  G.hits = []; G.texts = []; G.cine = null; G.bigText = null; G.slow = G.hitstop = 0; G.timer = 150 * 60; G.phase = 'intro'; G.introT = 110;
+  G.hits = []; G.texts = []; G.cine = null; G.finisher=null; G.bigText = null; G.slow = G.hitstop = 0; G.timer = 150 * 60; G.phase = 'intro'; G.introT = 110;
   G.banner = { text: '第' + '一二三四五'[G.round - 1] + '回合', sub: a.def.name + '　对　' + b.def.name, t: 60, max: 60 };
   EV.emit('roundStart');
 }
@@ -413,9 +449,9 @@ function step() {
   if (G.banner && --G.banner.t <= 0) G.banner = null;
   if (G.bigText && --G.bigText.t <= 0) G.bigText = null;
   if (G.phase === 'select' || G.phase === 'end' || G.paused) return;
-  if (G.cine) { if (--G.cine.t <= 0) G.cine = null; return; }
+  if (G.cine) {if(!G.cine.impact && G.frame%4===0)G.cine.f.opp.update();return;}
   if (G.hitstop > 0) { G.hitstop--; return; }
-  if (G.slow > 0) { G.slow--; if (G.frame % 5 >= 2) return; }
+  if (G.slow > 0) { G.slow--; if (G.finisher ? G.frame % 4 !== 0 : G.frame % 5 >= 2) return; }
   if (G.phase === 'intro') { if (--G.introT === 50) G.banner = { text: '开　战！', t: 50, max: 50 }; if (G.introT <= 0) G.phase = 'fight'; return; }
   if (ai && G.phase === 'fight') ai.update();
   if (G.phase === 'ko') { G.F[1].input = blank(); if (G.frame % 2) return; }
@@ -426,9 +462,17 @@ function step() {
     else if (G.timer <= 0) { G.phase = 'ko'; G.koT = 120; const ra = a.hp / a.maxHp, rb = b.hp / b.maxHp; G.winner = Math.abs(ra - rb) < 0.005 ? -1 : ra > rb ? 0 : 1; G.banner = { text: '时间到', t: 90, max: 90 }; }
   } else if (G.phase === 'ko' && --G.koT <= 0) endRound();
 }
-function toMenu() { G.phase = 'select'; G.F = []; G.hits = []; G.cine = null; G.banner = null; G.bigText = null; }
+function advanceCinematic(dt){
+  if(G.paused||G.orientationHold)return;
+  if(G.finisher && (G.finisher.t-=Math.min(dt,.05)*60)<=0)G.finisher=null;
+  if(!G.cine)return;
+  const c=G.cine;c.t-=Math.min(dt,.05)*60;
+  if(c.t<=87 && c.impact){const impact=c.impact;c.impact=null;impact();if(!c.f.opp.dead){c.f.opp.state=c.f.opp.tumble?'tumble':'hit';c.f.opp.hitstun=Math.max(c.f.opp.hitstun,90);}}
+  if(c.t<=0){G.cine=null;EV.emit('cineEnd',{});}
+}
+function toMenu() { G.finisher=null; G.phase = 'select'; G.F = []; G.hits = []; G.cine = null; G.banner = null; G.bigText = null; }
 
 Object.assign(WX, { GROUND, GAME_SPEED, INPUT_BUFFER, HPX, SPMAX, SPCOST, ARENA, CEIL, G, EV, IN, blank, rand, clamp, lerp, pick, v3, add, sub, mul, dot, len, norm, cp, UP, center, headP, dirTo, flatDir, hand, dist,
   act, melee, meleeCenter, proj, beam, teleportNear, teleportBehind, lunge, combo, surround, floatText, callout, burst, sfx, BREAK,
-  Fighter, AI, getPose, startMatch, startRound, step, toMenu });
+  advanceCinematic, Fighter, AI, getPose, startMatch, startRound, step, toMenu });
 })();

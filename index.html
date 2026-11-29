@@ -96,9 +96,10 @@ body.touch #joy{pointer-events:auto}
 @media(min-width:700px){#grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;width:min(100%,1000px)!important}}
 #rp{grid-template-columns:repeat(5,56px)!important;grid-template-rows:repeat(2,56px)!important}
 @media (orientation:landscape){#joy{width:140px;height:140px;background:rgba(30,22,14,.25)}#ud{grid-template-rows:repeat(2,50px)}#rp{grid-template-columns:repeat(5,52px)!important;grid-template-rows:repeat(2,50px)!important}}
+body.cine #touch-ui{opacity:0;pointer-events:none}body.cine #btn-cluster,body.cine #joy-zone{pointer-events:none}
 </style>
 <link rel="stylesheet" href="css/interface.css">
-<link rel="stylesheet" href="css/touch.css?v=20261129-p2">
+<link rel="stylesheet" href="css/touch.css?v=20261129-p3">
 </head>
 <body>
 <div id="app">
@@ -165,23 +166,23 @@ body.touch #joy{pointer-events:auto}
  <output id="move-hint" aria-live="polite"></output>
 </div>
 <div id="rotate-tip" hidden><div>⟲</div><p>请把手机横过来</p><small>横屏后继续对决</small></div>
-<script src="lib/three-r161.bundle.js?v=20261129-p2"></script>
+<script src="lib/three-r161.bundle.js?v=20261129-p3"></script>
 <script src="lib/meshopt_decoder.js"></script>
-<script src="js/rig-constraints.js?v=20261129-p2"></script><script src="js/rig-animation.js?v=20261129-p2"></script>
-<script src="js/core.js?v=20261129-p2"></script>
+<script src="js/rig-constraints.js?v=20261129-p3"></script><script src="js/rig-animation.js?v=20261129-p3"></script>
+<script src="js/core.js?v=20261129-p3"></script>
 <script src="js/chars.js"></script>
-<script src="js/model-trials.js?v=20261129-p2"></script>
+<script src="js/model-trials.js?v=20261129-p3"></script>
 <script src="js/fx2.js"></script>
 <script src="js/fx.js"></script>
-<script src="js/fx/static-batch.js?v=20261129-p2"></script>
-<script src="js/fx/shadows.js?v=20261129-p2"></script>
-<script src="js/fx/grounding.js?v=20261129-p2"></script>
-<script src="js/camera/framing.js?v=20261129-p2"></script>
-<script src="js/view.js?v=20261129-p2"></script>
-<script src="js/world.js?v=20261129-p2"></script>
+<script src="js/fx/static-batch.js?v=20261129-p3"></script>
+<script src="js/fx/shadows.js?v=20261129-p3"></script>
+<script src="js/fx/grounding.js?v=20261129-p3"></script>
+<script src="js/camera/framing.js?v=20261129-p3"></script>
+<script src="js/view.js?v=20261129-p3"></script>
+<script src="js/world.js?v=20261129-p3"></script>
 <script src="js/audio-files.js?v=2"></script>
 <script src="js/audio.js?v=2"></script>
-<script src="js/input/touch.js?v=20261129-p2"></script>
-<script src="js/ui.js?v=20261129-p2"></script>
+<script src="js/input/touch.js?v=20261129-p3"></script>
+<script src="js/ui.js?v=20261129-p3"></script>
 </body>
 </html>

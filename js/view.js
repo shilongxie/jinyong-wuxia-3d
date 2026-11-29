@@ -173,7 +173,7 @@ function animKey(v, f) {
   if (f.state === 'block') return 'block';
   if (f.state === 'act' && f.action) { let k = f.action.clip || POSE2CLIP[f.action.pose] || 'punch';
     if (f.action.pose === 'dash') { const sp = Math.hypot(f.v.x, f.v.z); k = f.inv > 0 && sp > 0.15 ? 'dodge' : 'run'; }
-    if (A.alt % 2 && (k === 'punch' || k === 'kick')) k += '2'; return k; }
+    if (!f.action.clip && A.alt % 2 && (k === 'punch' || k === 'kick')) k += '2'; return k; }
   if (f.p.y > 0.15) return 'jump';
   if (f.state === 'walk') return Math.hypot(f.v.x, f.v.z) > 0.13 ? 'run' : 'walk';
   return v.twoHand?'swordIdle':'idle';
@@ -192,7 +192,7 @@ function updateAnim(v, f, dt) {
     A.cur = act; A.key = key; A.startedFor = f.action;
   }
   if (key === 'walk' || key === 'run') act.timeScale = THREE.MathUtils.clamp(Math.hypot(f.v.x, f.v.z) / (key === 'run' ? 0.16 : 0.08), 0.6, 1.6);
-  const slow = G.cine ? (G.cine.f === f ? 0.6 : 0) : G.hitstop > 0 ? 0 : G.slow > 0 ? 0.4 : f.state === 'freeze' ? 0 : 1;
+  const slow = G.cine ? (G.cine.f === f ? 0.6 : G.cine.impact ? 0 : .25) : G.hitstop > 0 ? 0 : G.finisher ? .25 : G.slow > 0 ? 0.4 : f.state === 'freeze' ? 0 : 1;
   // Sample attacks from simulation frames so windup, blade contact and recovery
   // stay aligned through game speed, hitstop and cinematic pauses.
   const timed = f.state === 'act' && f.action && (!G.cine || f.action.clip);
@@ -296,7 +296,7 @@ function syncViews(dt) {
     // After every animation/IK path; physics jumps and knockback retain their real height.
     if (v.grounder) v.grounder.update(dt, f.p.y > .015 || f.v.y > .02 || f.dead || f.state === 'tumble');
     v.contact.update(f.p, 0, f.yaw);
-    v.rig.root.visible = !(f.inv > 0 && f.ghostT <= 0 && G.frame % 4 < 2 && !f.dead);
+    v.rig.root.visible = G.cine ? (G.cine.t/G.cine.max<=.72 || G.cine.f===f) : !(f.inv > 0 && f.ghostT <= 0 && G.frame % 4 < 2 && !f.dead);
     const a = AURA.find(x => f.b(x[0])); v.aura.visible = !!a; if (a) { v.aura.material.color.set(a[1]); const s = 1.5 + Math.sin(G.frame * 0.25) * 0.12; v.aura.scale.set(s * 0.8, s * 1.15, 1); }
     v.handGlow.visible = !!(f.glow && f.glow.t > 0); if (v.handGlow.visible) { v.handGlow.material.color.set(f.glow.c).multiplyScalar(2); v.handGlow.material.opacity = Math.min(1, f.glow.t / 12); }
     v.ice.visible = f.b('freeze') > 0;
@@ -350,11 +350,12 @@ function updateCamera() {
     const dead = G.F.find(x => x.dead);
     if (G.cine) { // 绝技特写：先正面怼脸，再绕到肩后看向对手
       const c = G.cine.f, cc = T3(center(c)), tc = T3(center(c.opp)), cd = tc.clone().sub(cc); cd.y = 0; cd.normalize();
-      const cr = new THREE.Vector3(-cd.z, 0, cd.x).multiplyScalar(cam.side), q = 1 - G.cine.t / G.cine.max, head = cc.clone().add(new THREE.Vector3(0, 0.38 * c.scale, 0));
-      if (q < 0.55) { const e = q / 0.55; wantP.copy(head).addScaledVector(cd, 1.05 - e * 0.25).addScaledVector(cr, 0.35 + e * 0.25).add(new THREE.Vector3(0, -0.12 + e * 0.05, 0)); wantL.copy(head).add(new THREE.Vector3(0, -0.05, 0)); fov = 34; }
-      else { const e = (q - 0.55) / 0.45; wantP.copy(cc).addScaledVector(cd, -1.5 - e * 0.4).addScaledVector(cr, 0.75).add(new THREE.Vector3(0, 0.45, 0)); wantL.copy(tc).lerp(cc, 0.35); fov = 42; }
+      const cr = new THREE.Vector3(-cd.z, 0, cd.x).multiplyScalar(cam.side), q = 1 - G.cine.t / G.cine.max, head = cc.clone().add(new THREE.Vector3(0, 0.63 * c.scale, 0));
+      const hb=views.find(v=>v.f===c)?.model?.B.head;if(hb)hb.getWorldPosition(head);
+      if (q < 0.28) { const e = q / 0.28; wantP.copy(head).addScaledVector(cd, 1.05 - e * 0.25).addScaledVector(cr, 0.35 + e * 0.25).add(new THREE.Vector3(0, -0.12 + e * 0.05, 0)); wantL.copy(head).add(new THREE.Vector3(0, -0.05, 0)); fov = 34; }
+      else if(q<.54){const e=(q-.28)/.26;wantP.copy(cc).addScaledVector(cd,2.2*Math.cos(e)).addScaledVector(cr,2.2*Math.sin(e)).add(new THREE.Vector3(0,.5,0));wantL.copy(cc);fov=42;} else if(q<.72){wantP.copy(tc).addScaledVector(cd,-1.5).addScaledVector(cr,-.8).add(new THREE.Vector3(0,.2,0));wantL.copy(tc);fov=34;k=.3;} else {const d=Math.max(3,cc.distanceTo(tc)*.8+1.4);wantP.copy(cc).lerp(tc,.5).addScaledVector(cr,d).add(new THREE.Vector3(0,.7,0));wantL.copy(cc).lerp(tc,.5);fov=50;}
       k = q < 0.05 ? 1 : 0.18; cam.post = 70;
-    } else if (cam.post > 0) { // 绝技打出后：低机位跟着招式，慢动作
+    } else if(G.finisher){const tc=T3(center(G.finisher.f.opp));wantP.copy(tc).addScaledVector(right,cam.side*2.8).addScaledVector(flat,-1).add(new THREE.Vector3(0,.1,0));wantL.copy(tc);fov=38;k=.16;} else if (cam.post > 0) { // 绝技打出后：低机位跟着招式，慢动作
       cam.post--; const c = G.F.find(x => x.glow && x.glow.c === '#ffd86b' && x.glow.t > 0) || f, cc = T3(center(c)), tc = T3(center(c.opp)), cd = tc.clone().sub(cc); cd.y = 0; cd.normalize();
       const cr = new THREE.Vector3(-cd.z, 0, cd.x).multiplyScalar(cam.side);
       wantP.copy(cc).lerp(tc, 0.5).addScaledVector(cr, Math.max(2.6, L * 0.7 + 1.4)).add(new THREE.Vector3(0, 0.25, 0)); wantL.copy(cc).lerp(tc, 0.5).add(new THREE.Vector3(0, 0.3, 0)); k = 0.08; fov = 46;
@@ -371,7 +372,7 @@ function updateCamera() {
   if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * 0.15; camera.updateProjectionMatrix(); }
   const sh = G.shake * 0.004; camera.position.set(cam.p.x + (Math.random() - 0.5) * sh, Math.max(0.2, cam.p.y + (Math.random() - 0.5) * sh), cam.p.z + (Math.random() - 0.5) * sh);
   camera.lookAt(cam.l);
-  if (views.length && G.phase!=='select') fitFighters(fdt/60); else {camera.clearViewOffset();framer.distance=0;}
+  if (views.length && G.phase!=='select' && !G.cine && !G.finisher) fitFighters(fdt/60); else {camera.clearViewOffset();framer.distance=0;}
   const mid = G.F.length ? T3(center(G.F[0])).lerp(T3(center(G.F[1])), 0.5) : new THREE.Vector3();
   sunRig.follow(mid.setY(0), G.F.length ? WX.dist(G.F[0], G.F[1]) : 0);
   const fl = V.world.fill; if (fl) { fl.position.copy(camera.position).add(new THREE.Vector3(0, 3, 0)); fl.target.position.copy(mid); fl.target.updateMatrixWorld(); }
@@ -380,10 +381,25 @@ function toScreen(p) { const v = T3(p).project(camera); return [(v.x + 1) / 2 * 
 
 /* ---------------- HUD ---------------- */
 function txt(s, x, y, size, c, align, stroke) { hctx.font = size + 'px ' + FONT; hctx.textAlign = align || 'center'; if (stroke) { hctx.lineWidth = stroke; hctx.strokeStyle = 'rgba(0,0,0,.85)'; hctx.strokeText(s, x, y); } hctx.fillStyle = c; hctx.fillText(s, x, y); }
+function drawCinematicHUD(){
+  if (G.cine) { const c = G.cine, p = 1 - c.t / c.max, al = Math.min(1, .25 + p * 5, c.t / 8), bh = 110, by = H - bh - 40;
+    hctx.save(); hctx.globalAlpha=al;hctx.fillStyle='#070503';
+    hctx.fillRect(0,0,W,59);hctx.fillRect(0,H-59,W,59);
+    for(let i=0;i<36;i++){
+      const a=i*Math.PI/18+G.frame*.02, r=181+45*Math.sin(i*17+G.frame*.3);
+      hctx.beginPath();hctx.moveTo(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r);
+      hctx.lineTo(W/2+Math.cos(a)*500,H/2+Math.sin(a)*500);
+      hctx.lineWidth=1+(i%3);hctx.strokeStyle='rgba(255,200,115,.18)';hctx.stroke();
+    }
+    const vg = hctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.7); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.7)'); hctx.fillStyle = vg; hctx.fillRect(0, 0, W, H);
+    const g = hctx.createLinearGradient(0, by, 0, by + bh); g.addColorStop(0, 'rgba(120,20,15,0)'); g.addColorStop(0.5, 'rgba(150,25,18,.9)'); g.addColorStop(1, 'rgba(120,20,15,0)'); hctx.fillStyle = g; hctx.fillRect(0, by, W, bh);
+    const sz = c.name.length > 6 ? 50 : 66; txt(c.name, W / 2 + (1 - Math.min(1, p * 4)) * 200 * (c.f.side ? -1 : 1), by + bh / 2 + sz * 0.35, sz, '#ffe9a8', null, 6); txt(c.f.def.name + ' · 绝技', W / 2, by - 4, 22, '#fff', null, 4); hctx.restore(); }
+}
 function drawHUD() {
   const dpr = hud.width / W; hctx.setTransform(dpr, 0, 0, dpr, 0, 0); hctx.clearRect(0, 0, W, H);
   if (G.flash > 0 && !post) { hctx.fillStyle = 'rgba(255,255,255,' + G.flash * 0.7 + ')'; hctx.fillRect(0, 0, W, H); }
   if (!G.F.length || G.phase === 'select') return;
+  if(G.cine){drawCinematicHUD();return;}
   const touch = document.body.classList.contains('touch'), [a, b] = G.F;
   [a, b].forEach((f, i) => {
     // 四层血条，打空一层就露出下一层的颜色。
@@ -427,6 +443,7 @@ function drawHUD() {
     hctx.fillText('小绝技 ×' + Math.floor(f.sp / SC) + (f.def.mini ? ' · ' + f.def.mini.name : ''), i ? sx0 - 8 : sx0 + sw + 8, sy0 + 8);
     for (let k = 0; k < G.wins[i]; k++) { hctx.fillStyle = '#c8312b'; hctx.beginPath(); hctx.arc(i ? W / 2 + 44 + k * 18 : W / 2 - 44 - k * 18, 62, 7, 0, 7); hctx.fill(); }
     if (f.combo >= 2 && f.comboT > 0) {
+      txt(Math.round(f.comboDmg||0)+' 伤害',i?W-60:60,219,17,'#fff',i?'right':'left',3);
       const age=70-f.comboT, bounce=age<18 ? Math.sin(age/18*Math.PI)*12 : 0;
       txt(f.combo+' 连击',i?W-60:60,190-bounce,34+bounce*.6,'#ffd86b',i?'right':'left',5);
     }
@@ -460,18 +477,6 @@ function drawHUD() {
     const sc = 1 + Math.max(0, 0.4 - p * 2); hctx.translate(W / 2, H / 2); hctx.scale(sc, sc);
     hctx.fillStyle = 'rgba(180,30,24,.9)'; hctx.fillRect(-130, -58, 260, 100); hctx.strokeStyle = '#f6e7c8'; hctx.lineWidth = 3; hctx.strokeRect(-122, -50, 244, 84);
     txt(bt.text, 0, 18, 70, '#f6e7c8'); txt(bt.sub, 0, 72, 20, '#ffffff', null, 4); hctx.restore(); }
-  if (G.cine) { const c = G.cine, p = 1 - c.t / c.max, al = Math.min(1, p * 5, c.t / 8), bh = 110, by = H - bh - 40;
-    hctx.save(); hctx.globalAlpha=al;hctx.fillStyle='#070503';
-    hctx.fillRect(0,0,W,34);hctx.fillRect(0,H-34,W,34);
-    for(let i=0;i<36;i++){
-      const a=i*Math.PI/18+G.frame*.02, r=181+45*Math.sin(i*17+G.frame*.3);
-      hctx.beginPath();hctx.moveTo(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r);
-      hctx.lineTo(W/2+Math.cos(a)*500,H/2+Math.sin(a)*500);
-      hctx.lineWidth=1+(i%3);hctx.strokeStyle='rgba(255,200,115,.18)';hctx.stroke();
-    }
-    const vg = hctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.7); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.7)'); hctx.fillStyle = vg; hctx.fillRect(0, 0, W, H);
-    const g = hctx.createLinearGradient(0, by, 0, by + bh); g.addColorStop(0, 'rgba(120,20,15,0)'); g.addColorStop(0.5, 'rgba(150,25,18,.9)'); g.addColorStop(1, 'rgba(120,20,15,0)'); hctx.fillStyle = g; hctx.fillRect(0, by, W, bh);
-    const sz = c.name.length > 6 ? 50 : 66; txt(c.name, W / 2 + (1 - Math.min(1, p * 4)) * 200 * (c.f.side ? -1 : 1), by + bh / 2 + sz * 0.35, sz, '#ffe9a8', null, 6); txt(c.f.def.name + ' · 绝技', W / 2, by - 4, 22, '#fff', null, 4); hctx.restore(); }
   if (G.banner) { const bn = G.banner, al = Math.min(1, bn.t / 12, (bn.max - bn.t) / 8 + 0.2); hctx.globalAlpha = al; txt(bn.text, W / 2, H / 2 - 10, bn.text === 'K.O.' ? 110 : 80, bn.text === 'K.O.' ? '#ff4a3a' : '#fff4d6', null, 8); if (bn.sub) txt(bn.sub, W / 2, H / 2 + 44, 30, '#ffd86b', null, 5); hctx.globalAlpha = 1; }
 
 }
@@ -502,10 +507,11 @@ V.init = () => {
   if (!post) { R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; }
   WX.Quality.onChange(() => { WX.Shadows.setupRenderer(R); if(post)R.toneMapping=THREE.NoToneMapping; resize(); });
   resize(); addEventListener('resize', resize); if (window.ResizeObserver) new ResizeObserver(resize).observe(stageEl);
+  EV.on('cineStart',()=>WX.controls?.reset());
   EV.on('roundStart', () => { clearViews(); views = G.F.map(makeView); WX.FX.clear(); });
   let last = performance.now(), acc = 0, fpsN = 0, fpsT = last;
   let whiteFrame=-1;
-  const loop = now => { const dt = Math.min(100, now - last); WX.controls?.update(dt/1000); acc += dt * WX.GAME_SPEED; last = now;
+  const loop = now => { const dt = Math.min(100, now - last); WX.controls?.update(dt/1000); WX.advanceCinematic(dt/1000); document.body.classList.toggle("cine",!!G.cine); acc += dt * WX.GAME_SPEED; last = now;
     while (acc >= 1000 / 60) { if (!G.paused && !G.orientationHold) { WX.step(); WX.FX.tick(); V.tickWorld(G.frame); } acc -= 1000 / 60; }
     if (G.phase === 'select' && views.length) { clearViews(); WX.FX.clear(); }
     syncViews(G.paused || G.orientationHold ? 0 : dt/1000*WX.GAME_SPEED);

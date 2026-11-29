@@ -34,7 +34,7 @@ const report = vm.runInContext(`
         const phase = G.phase;
         if (phase === 'fight' && !G.cine && !G.hitstop &&
             (!G.slow || (G.frame + 1) % 5 < 2)) leftAI.update();
-        step();
+        WX.advanceCinematic(1/60); step();
         if (phase === 'intro' && G.phase === 'fight') fightStart = G.frame;
         if (phase === 'fight' && G.phase === 'ko') rounds.push((G.frame - fightStart) / (60 * WX.GAME_SPEED));
       }

@@ -109,3 +109,48 @@ Validation:
 P3 combos/cinematics → P4 Huashan+bamboo → P5 selection/arcade → P4 remaining four
 stages. Each gets its own commit/push and desktop plus user phone acceptance before
 advancing. No Tripo credits spent in P1 or P2.
+
+
+## P3 — Rush combos and hit-confirm cinematics (2026-11-29)
+
+P2 accepted by user before starting this phase. Integrated into the existing
+classic-script WX combat/view APIs; no replacement engine or test-only entry.
+
+- `Fighter.rush`: four stages shared by human and AI input; stages 1–3 may link
+  on whiff, stage 4 requires stage 3 to connect. Gold keeps its constrained
+  two-hand Great Sword clips. Longer sword clips receive enough hitstun for
+  the next strike; the full roster passes four successive actual-hit checks.
+- Hits retain their originating action, so old projectiles cannot incorrectly
+  confirm a newly started action. Hit confirmation unlocks skill/mini/ultimate
+  cancels; blocks/parries/misses do not. Original character skills remain.
+- Per-combo damage scales by 10% each additional hit, floor 40%; HUD shows
+  accumulated damage. Stage 4 triggers a 0.45-second quarter-speed camera shot.
+- Ultimate meter spends on input, but its first successful unblocked hit starts
+  one 3.15-second cinematic. That hit's original damage/effects are deferred to
+  the impact shot; remaining original multi-hit behavior resumes afterward.
+  Four shots: head-bone closeup, orbit, defender reaction, wide pullback.
+  Battle HUD/controls hide, letterbox/name/speed lines appear. The defender is
+  hidden only for the opening closeup to prevent near-range occlusion.
+- Cinematic clock uses real delta with pause/orientation guards. Simulation is
+  frozen until impact, then defender reaction/physics runs at quarter speed.
+  Round/menu reset clears the sequence; no temporary invincibility flags leak.
+- Existing KO slow motion, best-of-three, roster, skills and arcade handoff kept.
+
+Validation:
+- `node tools/check-combat.cjs`: whiff/confirm/cancel, fourth-stage gate, deferred
+  damage exactly once, invulnerability, pause/timer/menu behavior; all 24 ults;
+  all 24 held-input four-hit chains; complete AI best-of-three with one matchEnd.
+- `node tools/check-controls.cjs`: existing touch/keyboard/rotation regressions.
+- `node tools/check-rigs.cjs`: all 10 rigs/shared clips, sword lean and hand grip.
+- `node tools/check-framing.cjs`: 1,250 imported-rig projection/skin checks.
+- `node tools/check-procedural-framing.cjs`: 360 fallback projection checks.
+- Native desktop Chrome: title/select/fight, held J produced 4 hits/336 damage;
+  cinematic keyframe seeded through DevTools for reproducible closeup/HUD checks.
+  First-frame occlusion and HUD visibility issues were corrected.
+- Chrome iPhone 16 emulation (852×393): full title/select/fight using gold/hood;
+  held touch Attack produced 4 hits/444 damage; controls remain operable.
+- **Physical iPhone Safari is not available to the agent.** Publish for user
+  landscape acceptance; do not claim real-phone FPS or advance to P4 yet.
+
+Release: `?v=20261129-p3` on the official full-game main URL.
+No new music/assets, Tripo credits or model generation in this phase.
