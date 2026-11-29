@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>金庸群侠·江湖对决</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 武侠街机，热血而有水墨气
+   IDEA: 一卷展开的山水长卷，里面在打擂台
+   PICTURE: 3D 擂台本身就是画面，选人页是一排人物卡
+   COLOUR and TYPE: 宣纸米色、墨黑、朱砂红；马善政毛笔字 + 思源宋体
+   LAYOUT: 竖屏：擂台在上、按键在下；横屏：按键半透明压在擂台两角 */
+:root{color-scheme:dark;--ink:#f3e6c8;--bg:#120f0c;--red:#c8312b;--gold:#e7b84b;--paper:#efe2c4}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif;overflow:hidden;touch-action:none}
+.cal{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif;font-weight:400}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;background:#000;box-shadow:0 0 0 2px #3a2c1c,0 20px 60px #000;overflow:hidden}
+#c3,#hud{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{pointer-events:none}
+#muteBtn{position:absolute;right:1.2%;bottom:3%;z-index:6;background:rgba(0,0,0,.45);color:#fff;border:1px solid #6b5636;border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer}
+body.touch #muteBtn{top:1.2%;bottom:auto;right:auto;left:1.2%;transform:translateY(120%)}
+#menuBtn{position:absolute;top:13.5%;left:50%;transform:translateX(-50%);display:none;background:rgba(0,0,0,.45);color:var(--paper);border:1px solid #6b5636;border-radius:6px;font:13px "Noto Serif SC",serif;padding:4px 10px;cursor:pointer;z-index:3}
+.ov{position:absolute;inset:0;overflow:auto;background:radial-gradient(ellipse at 50% 0%,rgba(40,30,18,.9),rgba(10,8,6,.97));display:flex;flex-direction:column;align-items:center;padding:14px 12px 20px;gap:10px;z-index:5;touch-action:pan-y}
+.ov.hide{display:none}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.05;color:var(--paper);text-shadow:0 2px 0 #000;letter-spacing:2px;text-align:center}
+h1 small{display:block;font-size:.42em;color:var(--gold);letter-spacing:6px;margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.b{background:#2a2117;color:var(--paper);border:1px solid #6b5636;border-radius:8px;padding:8px 13px;font:15px "Noto Serif SC",serif;cursor:pointer;min-height:40px}
+.b.on{background:var(--red);border-color:#f08a6a;color:#fff}
+.b:disabled{opacity:.4}
+.b.big{font-size:22px;padding:8px 36px;background:linear-gradient(#d43a2f,#8e1f19);border-color:#f3a27a}
+.b:focus-visible{outline:2px solid var(--gold)}
+#slots{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.slot{border:2px dashed #6b5636;border-radius:10px;padding:6px 14px;min-width:110px;text-align:center;cursor:pointer;font-size:15px}
+.slot.cur{border-style:solid;border-color:var(--gold);background:rgba(231,184,75,.12)}
+.slot b{font-family:"Ma Shan Zheng",KaiTi,serif;font-size:24px;font-weight:400;display:block;color:#fff}
+#tabs .b{min-height:34px;padding:5px 12px;font-size:14px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(100%,760px)}
+@media(min-width:700px){#grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1000px){#grid{grid-template-columns:repeat(7,minmax(0,1fr));width:min(100%,1180px)}}
+.card{position:relative;background:linear-gradient(#efe2c4,#d8c59c);color:#2a1d10;border-radius:8px;padding:4px 4px 6px;text-align:center;cursor:pointer;border:2px solid transparent;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card canvas{width:100%;aspect-ratio:1;display:block}
+.card .n{font-family:"Ma Shan Zheng",KaiTi,serif;font-size:22px;line-height:1}
+.card .t{font-size:11px;opacity:.75}
+.card .st{font-size:11px;color:var(--red);letter-spacing:1px}
+.card .tag{position:absolute;top:4px;right:4px;background:var(--red);color:#fff;font-size:10px;padding:1px 5px;border-radius:3px}
+.card.p1{box-shadow:0 0 0 3px #3a86ff}.card.p2{box-shadow:0 0 0 3px var(--red)}.card.p1.p2{box-shadow:0 0 0 3px var(--gold)}
+.card .who{position:absolute;top:4px;left:4px;font-size:10px;color:#fff;padding:1px 4px;border-radius:3px}
+#detail{width:min(100%,760px);background:rgba(239,226,196,.07);border:1px solid #4d3d27;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.6}
+#detail h3{font-family:"Ma Shan Zheng",KaiTi,serif;font-weight:400;font-size:26px;color:#fff}
+#detail .sub{font-size:14px;font-family:"Noto Serif SC",serif;color:var(--gold)}
+#detail .stat{font-size:12px;opacity:.7}
+#detail .sk{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 10px;margin-top:6px}
+#detail .sk b{color:var(--gold)}#detail .sk .u{color:#ff8a6a}
+.keys{font-size:12px;opacity:.65;text-align:center;line-height:1.7;max-width:760px}
+#endOv h2{font-size:clamp(34px,7vw,64px);color:#fff;margin-top:8vh;text-align:center}
+#endOv p{font-size:18px;color:var(--gold);text-align:center}
+#pad{display:none;width:100%;justify-content:space-between;align-items:flex-end;padding:10px 12px 14px;gap:10px;touch-action:none}
+body.touch #pad{display:flex}
+.grp{display:grid;gap:8px}
+#lp{grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px)}
+#rp{grid-template-columns:repeat(3,68px);grid-template-rows:repeat(2,64px)}
+.k{position:relative;border-radius:50%;background:rgba(42,33,23,.92);border:2px solid #6b5636;color:var(--paper);display:flex;align-items:center;justify-content:center;text-align:center;font:600 13px/1.15 "Noto Serif SC",serif;touch-action:none;overflow:hidden}
+.k.pressed{background:#6b2a1f;border-color:var(--gold)}
+.k .cd{position:absolute;inset:0;background:conic-gradient(rgba(0,0,0,.7) calc(var(--p,0)*1%),transparent 0);pointer-events:none}
+.k span{position:relative;padding:0 4px}
+.k.sk{border-radius:16px;font-size:11px}
+.k.ult{background:rgba(110,30,22,.9)}
+.k.ult.ready{animation:glow 1s infinite alternate;border-color:#ffd86b}
+.k.mini{background:rgba(20,70,95,.88)}.k.mini.ready{border-color:#7fe3ff;box-shadow:0 0 12px #39c6ff}.k.mini.ready2{border-color:#c9f6ff;box-shadow:0 0 18px #7fe3ff}
+@keyframes glow{to{box-shadow:0 0 18px #ffb43b;background:#b8321f}}
+@media (prefers-reduced-motion:reduce){.k.ult.ready{animation:none;box-shadow:0 0 12px #ffb43b}}
+@media (orientation:landscape){
+ body.touch #pad{position:fixed;left:0;right:0;bottom:0;pointer-events:none;padding:0 14px 10px}
+ body.touch .grp{pointer-events:auto}
+ body.touch .k{background:rgba(30,22,14,.38);border-color:rgba(231,184,75,.55)}
+ body.touch .k.ult{background:rgba(120,30,20,.45)}
+ #lp{grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px)}
+ #rp{grid-template-columns:repeat(3,60px);grid-template-rows:repeat(2,54px)}
+}
+@media (orientation:portrait){#app{justify-content:flex-start}#stage{width:100vw}body.touch #pad{flex:1;align-items:center}}
+
+#lwrap{display:flex;align-items:flex-end;gap:10px}
+#ud{grid-template-columns:56px;grid-template-rows:repeat(2,56px)}
+#joy{position:relative;width:150px;height:150px;border-radius:50%;background:rgba(42,33,23,.5);border:2px dashed #6b5636;touch-action:none}
+#joy .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;opacity:.5;pointer-events:none}
+#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:rgba(231,184,75,.35);border:2px solid var(--gold);transform:translate(-50%,-50%);pointer-events:none}
+#knob.on{background:rgba(231,184,75,.6)}
+body.touch #joy{pointer-events:auto}
+@media(min-width:700px){#grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;width:min(100%,1000px)!important}}
+#rp{grid-template-columns:repeat(5,56px)!important;grid-template-rows:repeat(2,56px)!important}
+@media (orientation:landscape){#joy{width:140px;height:140px;background:rgba(30,22,14,.25)}#ud{grid-template-rows:repeat(2,50px)}#rp{grid-template-columns:repeat(5,52px)!important;grid-template-rows:repeat(2,50px)!important}}
+</style>
+<link rel="stylesheet" href="css/interface.css">
+</head>
+<body>
+<div id="app">
+ <div id="stage">
+  <canvas id="c3"></canvas>
+  <canvas id="hud" width="960" height="540"></canvas>
+  <button id="menuBtn">☰ 菜单</button>
+  <button id="muteBtn" title="音乐开关">🔊</button>
+  <section id="launch" aria-labelledby="launchTitle">
+   <h1 id="launchTitle" class="cal">华山论剑</h1>
+   <button id="enterBtn" class="b cal">点击开始</button>
+  </section>
+  <div id="menu" class="ov hide">
+   <h1 class="cal">选择侠客</h1>
+   <div class="row" id="diffRow">
+    <span style="font-size:14px;opacity:.7">电脑难度</span>
+    <button class="b" data-d="0">初出江湖</button>
+    <button class="b on" data-d="1">名动一方</button>
+    <button class="b" data-d="2">天下第一</button>
+   </div>
+   <div id="slots">
+    <div class="slot cur" data-s="0">1P<b id="s0">未选</b></div>
+    <span class="cal" style="font-size:30px;color:var(--red)">战</span>
+    <div class="slot" data-s="1"><span>电脑</span><b id="s1">未选</b></div>
+    <button class="b" id="rndBtn">随机对手</button>
+   </div>
+      <div id="grid"></div>
+   <div id="detail"></div>
+   <button class="b big cal" id="startBtn" disabled>开 战</button>
+   <p class="keys">地面 360 度走位，两人始终互相锁定。推杆/WASD：前后=靠近远离，左右=绕着对手转圈。<br>
+   键盘：空格 跳 · Shift 冲刺（向前疾冲 / 左右侧闪 / 向后撤） · F 防御（刚举防就挨打 = 完美格挡） · J 拳（连按三连） · K 腿（打飞） · U/I/O/P/Y 武功 · M 小绝技（平A攒蓝条） · L 绝技（攒满金色内力）<br>
+   手机：左边任意处按住拖动当摇杆，右边按键，横屏更爽。<br>
+   独孤九剑·破招：架势中挨打，会按来招自动出对应的破法——气劲掌风暗器原样打回去，刀剑拳脚闪身反刺。</p>
+  </div>
+  <div id="endOv" class="ov hide">
+   <h2 class="cal" id="endT"></h2>
+   <p id="endQ"></p>
+   <div class="row" style="margin-top:20px">
+    <button class="b big cal" id="againBtn">再 战</button>
+    <button class="b" id="reselBtn">重新选人</button>
+   </div>
+  </div>
+ </div>
+ <div id="pad">
+  <div id="lwrap">
+   <div class="grp" id="ud"><div class="k" data-h="up"><span>跳</span></div></div>
+   <div id="joy"><div id="knob"></div><span class="hint">按住拖动</span></div>
+  </div>
+  <div class="grp" id="rp">
+   <div class="k sk" data-k="S0"><i class="cd"></i><span id="kS0">技一</span></div>
+   <div class="k sk" data-k="S1"><i class="cd"></i><span id="kS1">技二</span></div>
+   <div class="k sk" data-k="S2"><i class="cd"></i><span id="kS2">技三</span></div>
+   <div class="k sk" data-k="S3"><i class="cd"></i><span id="kS3">技四</span></div>
+   <div class="k sk" data-k="S4"><i class="cd"></i><span id="kS4">技五</span></div>
+   <div class="k ult" data-k="U" id="kU"><span>绝技</span></div>
+   <div class="k mini" data-k="M" id="kM"><span>小绝</span></div>
+   <div class="k" data-k="L"><span>拳</span></div>
+   <div class="k" data-k="H"><span>腿</span></div>
+   <div class="k" data-k="D"><span>冲</span></div>
+   <div class="k" data-h="guard"><span>防</span></div>
+  </div>
+ </div>
+</div>
+<script src="lib/three.min.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script src="lib/CopyShader.js"></script>
+<script src="lib/LuminosityHighPassShader.js"></script>
+<script src="lib/FXAAShader.js"></script>
+<script src="lib/VignetteShader.js"></script>
+<script src="lib/EffectComposer.js"></script>
+<script src="lib/RenderPass.js"></script>
+<script src="lib/ShaderPass.js"></script>
+<script src="lib/MaskPass.js"></script>
+<script src="lib/UnrealBloomPass.js"></script>
+<script src="js/core.js"></script>
+<script src="js/chars.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/view.js"></script>
+<script src="js/world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

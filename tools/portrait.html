@@ -1,0 +1,53 @@
+<html><body style="margin:0;background:transparent"><script src="../lib/three.min.js"></script><script src="../lib/GLTFLoader.js"></script><script>
+THREE.ColorManagement.legacyMode=false;
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.setClearColor(0,0);document.body.appendChild(R.domElement);
+const S=new THREE.Scene();S.add(new THREE.HemisphereLight('#fff4e4','#3a2c22',0.9));
+const key=new THREE.DirectionalLight('#ffe6c8',2.6);key.position.set(2.2,3,3.4);S.add(key);
+const rim=new THREE.DirectionalLight('#9cc4ff',2.4);rim.position.set(-3,2.4,-2.6);S.add(rim);
+const rim2=new THREE.DirectionalLight('#ffb070',1.4);rim2.position.set(3,1.2,-3);S.add(rim2);
+const cam=new THREE.PerspectiveCamera(24,1,0.05,50);
+window.shoot=(url,mode,w,h)=>new Promise(res=>{new THREE.GLTFLoader().load(url,g=>{
+  const m=g.scene;S.add(m);m.updateMatrixWorld(true);
+  let lo=1e9,hi=-1e9,c=new THREE.Vector3(),n=0,head=null,hips=null,l=null,r=null;
+  m.traverse(o=>{if(o.isBone){const p=o.getWorldPosition(new THREE.Vector3());lo=Math.min(lo,p.y);hi=Math.max(hi,p.y);c.add(p);n++;const k=o.name.toLowerCase();if(/head$/.test(k.replace(/mixamorig:?/,''))&&!head)head=p;if(/hips/.test(k)&&!hips)hips=p;if(/leftupleg/.test(k))l=p;if(/rightupleg/.test(k))r=p;}});
+  c.divideScalar(n);const H=hi-lo;
+  // face +x like game: forward = cross(L-R, up)
+  let fw=new THREE.Vector3(0,0,1);if(l&&r){fw=new THREE.Vector3().crossVectors(l.clone().sub(r).setY(0),new THREE.Vector3(0,1,0)).normalize();}
+  const side=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),fw).normalize();
+  const dir=fw.clone().multiplyScalar(Math.cos(0.42)).addScaledVector(side,Math.sin(0.42));
+  R.setSize(w,h);cam.aspect=w/h;
+  let tgt,dist;
+  if(mode==='bust'){tgt=new THREE.Vector3(c.x,(head?head.y:hi)-H*0.12,c.z);dist=H*1.55;cam.fov=22;}
+  else{tgt=new THREE.Vector3(c.x,lo+H*0.5,c.z);dist=H*3.55;cam.fov=22;}
+  cam.updateProjectionMatrix();cam.position.copy(tgt).addScaledVector(dir,dist).add(new THREE.Vector3(0,H*0.06,0));cam.lookAt(tgt);
+  key.position.copy(tgt).addScaledVector(dir,3).add(new THREE.Vector3(side.x*2,3,side.z*2));
+  rim.position.copy(tgt).addScaledVector(dir,-3).addScaledVector(side,-2).add(new THREE.Vector3(0,2.5,0));
+  R.render(S,cam);
+  if(mode==='full'){
+    // 长武器和披风有时比骨骼的取景范围宽。给轮廓留出边距。
+    const gl=R.getContext(), pixels=new Uint8Array(w*h*4), margin=Math.ceil(w*0.045);
+    for(let attempt=0;attempt<8;attempt++){
+      gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+      const clipped=pixels.some((alpha,i)=>{
+        if(i%4!==3||alpha<32)return false;
+        const p=(i-3)/4,x=p%w,y=Math.floor(p/w);
+        return x<margin||x>=w-margin||y<margin||y>=h-margin;
+      });
+      if(!clipped)break;
+      cam.position.sub(tgt).multiplyScalar(1.13).add(tgt);cam.lookAt(tgt);R.render(S,cam);
+    }
+  }
+  const d=R.domElement.toDataURL('image/png');
+  S.remove(m);
+  m.traverse(o=>{
+    if(!o.isMesh)return;
+    o.geometry.dispose();
+    const materials=Array.isArray(o.material)?o.material:[o.material];
+    materials.forEach(mat=>{
+      Object.values(mat).forEach(v=>{if(v&&v.isTexture)v.dispose();});
+      mat.dispose();
+    });
+  });
+  res(d);},undefined,e=>res('ERR'+e));});
+window.ok=1;
+</script></body></html>
