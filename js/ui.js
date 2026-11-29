@@ -146,6 +146,13 @@ function pause(value) {
   $('pauseOv').classList.toggle('hide',!value);
   $('menuBtn').style.display=value?'none':'block';
 }
+const qualitySelect = $('qualitySelect'); qualitySelect.value = WX.Quality.value;
+qualitySelect.onchange = () => WX.Quality.set(qualitySelect.value);
+$('showFPS').onchange=()=>{ $('perfBadge').hidden=!$('showFPS').checked; };
+WX.V.onMetrics = m => {
+  if(G.paused) $('renderStats').textContent = m.fps+' FPS · '+m.calls+' 绘制 · '+Math.round(m.triangles/1000)+' 千面';
+  if(!$('perfBadge').hidden) $('perfBadge').textContent=m.fps+' FPS';
+};
 $('reselBtn').onclick=toMenu; $('pauseResel').onclick=toMenu;
 $('menuBtn').onclick=()=>pause(true); $('resumeBtn').onclick=()=>pause(false);
 addEventListener('keydown',e=>{

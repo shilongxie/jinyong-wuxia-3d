@@ -1,7 +1,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const dir=path.resolve(__dirname,'..');
 const ctx=vm.createContext({console,ArrayBuffer,TextDecoder,TextEncoder,URL,Blob,setTimeout,clearTimeout,atob:s=>Buffer.from(s,'base64').toString('binary')});ctx.window=ctx;
-for(const file of ['lib/three.min.js','lib/GLTFLoader.js','lib/meshopt_decoder.js','js/rig-animation.js','js/rig-constraints.js'])vm.runInContext(fs.readFileSync(dir+'/'+file,'utf8'),ctx);
+for(const file of ['lib/three-r161.bundle.js','lib/meshopt_decoder.js','js/rig-animation.js','js/rig-constraints.js'])vm.runInContext(fs.readFileSync(dir+'/'+file,'utf8'),ctx);
 function data(p){const b=fs.readFileSync(dir+'/'+p),j=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));delete j.materials;delete j.textures;delete j.images;(j.meshes||[]).forEach(m=>m.primitives.forEach(p=>delete p.material));let js=Buffer.from(JSON.stringify(j));js=Buffer.concat([js,Buffer.alloc((4-js.length%4)%4,32)]);const bin=b.subarray(20+b.readUInt32LE(12)),head=Buffer.alloc(20);head.write('glTF');head.writeUInt32LE(2,4);head.writeUInt32LE(20+js.length+bin.length,8);head.writeUInt32LE(js.length,12);head.write('JSON',16);const o=Buffer.concat([head,js,bin]);return o.buffer.slice(o.byteOffset,o.byteOffset+o.byteLength)}
 ctx.process=process;ctx.read=data;ctx.models=process.argv.slice(2);if(!ctx.models.length)ctx.models=['models/duanyu_anim.glb','models/qiaofeng.glb','models/meichaofeng.glb','models/duanyanqing.glb','models/limochou.glb','models/liqiushui.glb','models/daiqisi.glb','models/jinlun.glb','assets/models/game/hooded_knight.glb','assets/models/game/golden_warrior_unarmed.glb'];
 vm.runInContext(`

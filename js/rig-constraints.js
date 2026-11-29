@@ -7,10 +7,10 @@ function skinPalm(root,hand,points){
  // The Tripo warrior's hand skin is largely weighted to the forearm. Select
  // actual palm surface landmarks in its authored rest mesh, not bone weights.
  const sum=V();let count=0;const side=/Left/i.test(hand.name)?1:-1;root.updateMatrixWorld(true);
- root.traverse(mesh=>{if(!mesh.isSkinnedMesh)return;mesh.skeleton.update();for(let i=0;i<mesh.geometry.attributes.position.count;i++){const p=V().fromBufferAttribute(mesh.geometry.attributes.position,i);mesh.boneTransform(i,p).applyMatrix4(mesh.matrixWorld);const local=root.worldToLocal(p.clone());if(local.x*side<.175||local.x*side>.235||local.y<.425||local.y>.493||local.z<.015||local.z>.095)continue;sum.add(hand.worldToLocal(p));count++;if(points)points.push({mesh,index:i});}});
+ root.traverse(mesh=>{if(!mesh.isSkinnedMesh)return;mesh.skeleton.update();for(let i=0;i<mesh.geometry.attributes.position.count;i++){const p=V().fromBufferAttribute(mesh.geometry.attributes.position,i);mesh.applyBoneTransform(i,p).applyMatrix4(mesh.matrixWorld);const local=root.worldToLocal(p.clone());if(local.x*side<.175||local.x*side>.235||local.y<.425||local.y>.493||local.z<.015||local.z>.095)continue;sum.add(hand.worldToLocal(p));count++;if(points)points.push({mesh,index:i});}});
  return count?sum.multiplyScalar(1/count):palm(hand);
 }
-function surface(points){const sum=V();for(const mesh of new Set(points.map(p=>p.mesh)))mesh.skeleton.update();for(const {mesh,index} of points){const p=V().fromBufferAttribute(mesh.geometry.attributes.position,index);mesh.boneTransform(index,p).applyMatrix4(mesh.matrixWorld);sum.add(p);}return sum.multiplyScalar(1/points.length);}
+function surface(points){const sum=V();for(const mesh of new Set(points.map(p=>p.mesh)))mesh.skeleton.update();for(const {mesh,index} of points){const p=V().fromBufferAttribute(mesh.geometry.attributes.position,index);mesh.applyBoneTransform(index,p).applyMatrix4(mesh.matrixWorld);sum.add(p);}return sum.multiplyScalar(1/points.length);}
 
 function attach(v,root){
  const b={};root.traverse(o=>{if(o.isBone)b[o.name.toLowerCase().replace(/mixamorig\d*[:_]?/,'')]=o;});

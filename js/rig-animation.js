@@ -52,7 +52,7 @@ function bake(entry,key,T,a,b){
  if(sq.length)tracks.push(new THREE.QuaternionKeyframeTrack('greatSwordSocket.quaternion',times,sq));
  tracks.push(new THREE.VectorKeyframeTrack(T.bones.hips.name+'.position',times,hp));return new THREE.AnimationClip(key,source.duration,tracks);
 }
-function setupAnim(v,root){loadAnimLib(()=>{const T=rig(root);if(!T.bones.hips||!T.bones.rightarm)return;const mixer=new THREE.AnimationMixer(root),acts={};
+function setupAnim(v,root){loadAnimLib(()=>{if(v.disposed)return;const T=rig(root);if(!T.bones.hips||!T.bones.rightarm)return;const mixer=new THREE.AnimationMixer(root),acts={};
  for(const key in CLIPS){const [name,a,b,loop]=CLIPS[key],entry=ANIM.src[name];if(!entry)continue;const action=mixer.clipAction(bake(entry,key,T,a,b));action.loop=loop?THREE.LoopRepeat:THREE.LoopOnce;action.clampWhenFinished=!loop;acts[key]=action;}
  // Hold the same two-hand guard while locomotion animates the legs.
  if(v.twoHand&&acts.swordIdle){const guard=acts.swordIdle.getClip().tracks.filter(t=>/Spine|Shoulder|Arm|Hand|greatSwordSocket/i.test(t.name)&&t.name.endsWith('.quaternion'));

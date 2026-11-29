@@ -104,6 +104,7 @@ body.touch #joy{pointer-events:auto}
  <div id="stage">
   <canvas id="c3"></canvas>
   <canvas id="hud" width="960" height="540"></canvas>
+  <output id="perfBadge" hidden style="position:absolute;left:1%;top:25%;z-index:4;background:#100d09b8;padding:4px 8px;border:1px solid #a8804a;border-radius:5px;font:12px system-ui;pointer-events:none"></output>
   <button id="menuBtn">☰ 菜单</button>
   <button id="muteBtn" title="音乐开关">🔊</button>
   <section id="launch" aria-labelledby="launchTitle">
@@ -135,6 +136,9 @@ body.touch #joy{pointer-events:auto}
   </div>
   <div id="pauseOv" class="ov hide">
    <h2 class="cal">暂停</h2>
+   <label class="row">画质 <select id="qualitySelect" class="b" aria-label="画质"><option value="high">高 · 实时阴影与泛光</option><option value="medium">中 · 实时阴影</option><option value="low">低 · 脚底接触阴影</option></select></label>
+   <output id="renderStats" style="font-size:13px;color:var(--gold)" aria-live="off"></output>
+   <label><input id="showFPS" type="checkbox"> 显示战斗帧率</label>
    <button class="b big cal" id="resumeBtn">继续对决</button>
    <button class="b" id="pauseResel">返回选人</button>
   </div>
@@ -168,28 +172,21 @@ body.touch #joy{pointer-events:auto}
   </div>
  </div>
 </div>
-<script src="lib/three.min.js"></script>
-<script src="lib/GLTFLoader.js"></script>
+<script src="lib/three-r161.bundle.js?v=20261129-p1"></script>
 <script src="lib/meshopt_decoder.js"></script>
-<script src="js/rig-constraints.js?v=20261129-bind2"></script><script src="js/rig-animation.js?v=20261129-bind2"></script>
-<script src="lib/CopyShader.js"></script>
-<script src="lib/LuminosityHighPassShader.js"></script>
-<script src="lib/FXAAShader.js"></script>
-<script src="lib/VignetteShader.js"></script>
-<script src="lib/EffectComposer.js"></script>
-<script src="lib/RenderPass.js"></script>
-<script src="lib/ShaderPass.js"></script>
-<script src="lib/MaskPass.js"></script>
-<script src="lib/UnrealBloomPass.js"></script>
-<script src="js/core.js?v=20261129-bind2"></script>
+<script src="js/rig-constraints.js?v=20261129-p1"></script><script src="js/rig-animation.js?v=20261129-p1"></script>
+<script src="js/core.js?v=20261129-p1"></script>
 <script src="js/chars.js"></script>
-<script src="js/model-trials.js?v=20261129-bind2"></script>
+<script src="js/model-trials.js?v=20261129-p1"></script>
 <script src="js/fx2.js"></script>
 <script src="js/fx.js"></script>
-<script src="js/view.js?v=20261129-bind2"></script>
-<script src="js/world.js"></script>
+<script src="js/fx/static-batch.js?v=20261129-p1"></script>
+<script src="js/fx/shadows.js?v=20261129-p1"></script>
+<script src="js/fx/grounding.js?v=20261129-p1"></script>
+<script src="js/view.js?v=20261129-p1"></script>
+<script src="js/world.js?v=20261129-p1"></script>
 <script src="js/audio-files.js?v=2"></script>
 <script src="js/audio.js?v=2"></script>
-<script src="js/ui.js?v=20261129-bind2"></script>
+<script src="js/ui.js?v=20261129-p1"></script>
 </body>
 </html>

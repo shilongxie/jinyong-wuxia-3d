@@ -59,7 +59,7 @@ function cloudSea() {
 }
 /* ---------- 群山：程序生成的嶙峋山峰，由近到远一圈圈 ---------- */
 function peak(r, h, col) {
-  const g = new THREE.ConeGeometry(r, h, 28, 18, false), p = g.attributes.position, c = new THREE.Color(col), rock = new THREE.Color('#9a958b'), pine = new THREE.Color('#3f5a3a'), cols = [];
+  const g = new THREE.ConeGeometry(r, h, 14, 8, false), p = g.attributes.position, c = new THREE.Color(col), rock = new THREE.Color('#9a958b'), pine = new THREE.Color('#3f5a3a'), cols = [];
   const ph = rnd() * 6, ph2 = rnd() * 6;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), y = p.getY(i), k = 1 - (y / h + 0.5), ang = Math.atan2(z, x);
     const ridge = Math.sin(ang * 5 + ph) * 0.18 + Math.sin(ang * 11 + ph2) * 0.08 + Math.sin(y * 0.15 + ang * 3) * 0.06; // 山脊沟壑
@@ -171,6 +171,10 @@ V.buildWorld = scene => {
   const hemi = new THREE.HemisphereLight('#c4d4ea', '#6b5a44', 0.8); scene.add(hemi);
   const sun = new THREE.DirectionalLight('#ffd2a0', 2.1); sun.castShadow = true; scene.add(sun); scene.add(sun.target);
   const fill = new THREE.DirectionalLight('#dfe6f2', 1.1); scene.add(fill); scene.add(fill.target); // 补光跟着镜头，避免逆光时人物全黑
+  // Distant scenery cannot cast a useful shadow into the active arena. Keep
+  // the stone posts, and reserve the shadow pass for the fighters and weapons.
+  scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh) o.castShadow = false; });
+  WX.batchScenery(scene);
   W.sun = sun; W.fill = fill; return { sun, hemi, fill };
 };
 V.SUN_DIR = SUN_DIR;

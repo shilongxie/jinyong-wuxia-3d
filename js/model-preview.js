@@ -2,10 +2,10 @@
 const MODELS=[['兜帽骑士','assets/models/game/hooded_knight.glb'],['金甲武士','assets/models/game/golden_warrior_unarmed.glb'],...['duanyu_anim','qiaofeng','meichaofeng','duanyanqing','limochou','liqiushui','daiqisi','jinlun'].map((id,i)=>[['段誉','乔峰','梅超风','段延庆','李莫愁','李秋水','黛绮丝','金轮法王'][i],'models/'+id+'.glb'])];
 document.getElementById('model').innerHTML=MODELS.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('');
 const WX = {}, Y=new THREE.Vector3(0,1,0);
-THREE.ColorManagement.legacyMode=false;
+THREE.ColorManagement.enabled=true;
 const loader=new THREE.GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const scene=new THREE.Scene();scene.background=new THREE.Color('#151722');
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;document.getElementById('viewer').append(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;document.getElementById('viewer').append(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xeaf2ff,0x494032,1.8));
 const light=new THREE.DirectionalLight(0xffe5c5,2.4);light.position.set(3,5,5);scene.add(light);
 const rim=new THREE.DirectionalLight(0x9abfff,1.6);rim.position.set(-3,3,-3);scene.add(rim);

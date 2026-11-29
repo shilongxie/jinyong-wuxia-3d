@@ -2,3 +2,5 @@
 /assets/models/source/
 /docs/pose-check/*-front.png
 /docs/pose-check/*-side.png
+
+/node_modules/

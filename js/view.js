@@ -1,16 +1,16 @@
 /* =====================================================================
- * view.js —— 飞天版 3D 画面（Three.js r147，本地 lib/）
+ * view.js —— 飞天版 3D 画面（Three.js r161，本地 lib/）
  * 人物（程序生成写实化小人：分片衣摆、大袖、飘带、发带都会随风和动作摆动）、残影、剑光、镜头、HUD、主循环。
  * 场景与后期在 world.js。只读 core.js 状态。
  * 美术替换：给角色填 def.model（GLB）即可整体替换下面的程序人物，见交接说明。
  * ===================================================================== */
 (function () {
-THREE.ColorManagement.legacyMode = false; // 颜色按 sRGB 正确换算（之前偏灰偏粉就是这个原因）
+THREE.ColorManagement.enabled = true; // 颜色按 sRGB 正确换算（之前偏灰偏粉就是这个原因）
 const { G, EV, getPose, clamp, lerp, center, ARENA } = WX;
 const W = 960, H = 540, FONT = '"Ma Shan Zheng","STKaiti","KaiTi",serif';
 const V = WX.V = {};
 const stageEl = document.getElementById('stage'), hud = document.getElementById('hud'), hctx = hud.getContext('2d');
-let R, scene, camera, sun, post;
+let R, scene, camera, sun, sunRig, post;
 const T3 = p => new THREE.Vector3(p.x, p.y, p.z);
 const LOW = WX.LOW = /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent) || matchMedia('(pointer:coarse)').matches ||
   (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4; // 手机降一点画质保帧率
@@ -20,7 +20,7 @@ const col = (hex, amt) => { const c = new THREE.Color(hex); if (amt) c.offsetHSL
 const std = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: col(c), roughness: 0.8, metalness: 0 }, o || {}));
 const silk = c => new THREE.MeshPhysicalMaterial({ color: col(c), roughness: 0.6, sheen: 0.9, sheenRoughness: 0.45, sheenColor: col(c).lerp(new THREE.Color('#ffffff'), 0.45), side: THREE.DoubleSide });
 const ghostMat = c => new THREE.MeshBasicMaterial({ color: col(c, 0.15), transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
-V.canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t; };
+V.canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 const GLOW = V.GLOW = V.canvasTex(128, 128, (g, w) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.35, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w); });
 V.sprite = (color, size, opacity, map, normal) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: map || GLOW, color: col(color), blending: normal ? THREE.NormalBlending : THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: opacity ?? 1 })); s.scale.set(size, size, 1); return s; };
 V.col = col;
@@ -198,13 +198,14 @@ function updateAnim(v, f, dt) {
   const timed = f.state === 'act' && f.action && (!G.cine || f.action.clip);
   act.paused = !!timed;
   if (timed) act.time = Math.min(act.getClip().duration, f.action.t / f.action.dur * act.getClip().duration);
-  A.mixer.update(dt * WX.GAME_SPEED * slow); return true;
+  A.mixer.update(dt * slow); return true;
 }
 function attachModel(v, d) {
   if (!d.model || !loader) return;
   const urls = [d.model.url, d.model.alt].filter(Boolean); let ui = 0;
   const tryLoad = () => loader.load(urls[ui], gl => {
-    const m = gl.scene, holder = new THREE.Group(); holder.add(m); m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
+    if (v.disposed) return;
+    const m = gl.scene, holder = new THREE.Group(); holder.add(m); WX.Shadows.enableShadows(m); m.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
     const B = findBones(m);
     // 朝向：让模型面朝 +X（游戏约定）
     let fw = d.model.forward;
@@ -217,6 +218,9 @@ function attachModel(v, d) {
     let [lo, hi] = bonesY(); if (!isFinite(lo)) { const bx = new THREE.Box3().setFromObject(holder); lo = bx.min.y; hi = bx.max.y; }
     const s = (d.model.height || 1.15) / ((hi - lo) * 1.04 || 1); holder.scale.setScalar(s); [lo] = bonesY(); holder.position.y = -lo + 0.02;
     v.rig.hip.visible = false; v.rig.body.add(holder);
+    v.rig.body.rotation.z = 0;
+    WX.Grounding.snapModelToGround(holder, v.rig.root.getWorldPosition(new THREE.Vector3()).y);
+    v.grounder = new WX.Grounding.FootGrounder(holder, {height: d.model.height || 1.15});
     if (v.rig.weapon) { v.rig.root.add(v.rig.weapon); if (d.model.ownWeapon) v.rig.weapon.visible = false; } // 武器改为跟着模型的右手；模型自带武器就藏掉程序武器
     let finger;
     m.traverse(o=>{ if(o.isBone && /right(?:hand)?index[34]$/i.test(o.name))finger=o; });
@@ -271,6 +275,8 @@ function makeTrail(c) {
 function makeView(f) {
   const rig = makeRig(f.def); scene.add(rig.root);
   const v = { f, rig, ghosts: [], mixer: null };
+  WX.Shadows.enableShadows(rig.hip);
+  v.contact = new WX.Shadows.ContactShadow(scene, .34*f.scale);
   for (let i = 0; i < 5; i++) { const g = makeRig(f.def, { ghost: true }); g.root.visible = false; scene.add(g.root); v.ghosts.push(g); }
   v.aura = V.sprite('#ffffff', 1.6, 0.6); v.aura.position.y = 0.6; rig.root.add(v.aura);
   v.handGlow = V.sprite('#ffffff', 0.35, 1); rig.armF.hand.add(v.handGlow);
@@ -279,12 +285,15 @@ function makeView(f) {
   attachModel(v, f.def); return v;
 }
 function disposeObj(o) { scene.remove(o); o.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) [].concat(x.material).forEach(m => m.dispose()); }); }
-function clearViews() { views.forEach(v => { disposeObj(v.rig.root); v.ghosts.forEach(g => disposeObj(g.root)); if (v.trail) disposeObj(v.trail.m); }); views = []; }
+function clearViews() { views.forEach(v => { v.disposed = true; v.contact.dispose(); if(v.anim) { v.anim.mixer.stopAllAction(); v.anim.mixer.uncacheRoot(v.anim.rig.root); } disposeObj(v.rig.root); v.ghosts.forEach(g => disposeObj(g.root)); if (v.trail) disposeObj(v.trail.m); }); views = []; }
 const AURA = [['parry', '#e8f4ff'], ['counter', '#c9a0ff'], ['superArmor', '#ffd56b'], ['armor', '#ffd56b'], ['thorns', '#ffe066'], ['power', '#ff5a3a'], ['shengsi', '#bfefff'], ['poison', '#9be15d'], ['noSkill', '#8a8a8a'], ['regen', '#7bed9f']];
 const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
 function syncViews(dt) {
   views.forEach(v => {
-    const f = v.f; poseRig(v.rig, f); if(v.anim)v.rig.body.rotation.z=0; updateAnim(v, f, dt); RigConstraints.apply(v); retarget(v, f); playClip(v, f); if (v.mixer && !G.hitstop) v.mixer.update(dt*(G.slow ? .4 : 1));
+    const f = v.f; poseRig(v.rig, f); if(v.model)v.rig.body.rotation.z=0; updateAnim(v, f, dt); RigConstraints.apply(v); retarget(v, f); playClip(v, f); if (v.mixer && !G.hitstop) v.mixer.update(dt*(G.slow ? .4 : 1));
+    // After every animation/IK path; physics jumps and knockback retain their real height.
+    if (v.grounder) v.grounder.update(dt, f.p.y > .015 || f.v.y > .02 || f.dead || f.state === 'tumble');
+    v.contact.update(f.p, 0, f.yaw);
     v.rig.root.visible = !(f.inv > 0 && f.ghostT <= 0 && G.frame % 4 < 2 && !f.dead);
     const a = AURA.find(x => f.b(x[0])); v.aura.visible = !!a; if (a) { v.aura.material.color.set(a[1]); const s = 1.5 + Math.sin(G.frame * 0.25) * 0.12; v.aura.scale.set(s * 0.8, s * 1.15, 1); }
     v.handGlow.visible = !!(f.glow && f.glow.t > 0); if (v.handGlow.visible) { v.handGlow.material.color.set(f.glow.c).multiplyScalar(2); v.handGlow.material.opacity = Math.min(1, f.glow.t / 12); }
@@ -374,7 +383,7 @@ function updateCamera() {
   camera.lookAt(cam.l);
   if (views.length && G.phase!=='select') fitFighters();
   const mid = G.F.length ? T3(center(G.F[0])).lerp(T3(center(G.F[1])), 0.5) : new THREE.Vector3();
-  sun.position.copy(mid).addScaledVector(V.SUN_DIR, 40); sun.target.position.copy(mid); sun.target.updateMatrixWorld();
+  sunRig.follow(mid.setY(0), G.F.length ? WX.dist(G.F[0], G.F[1]) : 0);
   const fl = V.world.fill; if (fl) { fl.position.copy(camera.position).add(new THREE.Vector3(0, 3, 0)); fl.target.position.copy(mid); fl.target.updateMatrixWorld(); }
 }
 function toScreen(p) { const v = T3(p).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H, v.z < 1]; }
@@ -478,7 +487,7 @@ function drawHUD() {
 
 /* ---------------- 选人头像 ---------------- */
 V.renderPortraits = list => {
-  const pr = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); pr.setSize(160, 160); pr.outputEncoding = THREE.sRGBEncoding;
+  const pr = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); pr.setSize(160, 160); pr.outputColorSpace = THREE.SRGBColorSpace;
   const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight('#fff6e6', '#6a5a4a', 0.8)); const dl = new THREE.DirectionalLight('#ffe2c0', 2.2); dl.position.set(2, 3, 4); sc.add(dl); const bl = new THREE.DirectionalLight('#9fc0ff', 1.6); bl.position.set(-3, 2, -3); sc.add(bl); pr.toneMapping = THREE.ACESFilmicToneMapping;
   const pc = new THREE.PerspectiveCamera(30, 1, 0.1, 20); pc.position.set(1.0, 0.95, 2.4); pc.lookAt(0, 0.68, 0);
   list.forEach(({ def, canvas }) => { const r = makeRig(def); sc.add(r.root); poseRig(r, { def, p: { x: 0, y: 0, z: 0 }, yaw: 0.5, state: 'idle', action: null, scale: def.scale });
@@ -489,17 +498,17 @@ V.renderPortraits = list => {
 
 /* ---------------- 初始化 / 主循环 ---------------- */
 function resize() {
-  const w = stageEl.clientWidth, h = stageEl.clientHeight, dpr = Math.min(LOW ? 1.5 : 2, window.devicePixelRatio || 1);
+  const w = stageEl.clientWidth, h = stageEl.clientHeight, dpr = Math.min(WX.Quality.config.dpr, window.devicePixelRatio || 1);
   R.setPixelRatio(dpr); R.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); hud.width = W * dpr; hud.height = H * dpr; if (post) post.setSize(w, h, dpr);
 }
 V.init = () => {
-  R = new THREE.WebGLRenderer({ canvas: document.getElementById('c3'), antialias: !LOW, powerPreference: 'high-performance' }); R.outputEncoding = THREE.sRGBEncoding; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R = new THREE.WebGLRenderer({ canvas: document.getElementById('c3'), antialias: !LOW, powerPreference: 'high-performance' }); WX.Shadows.setupRenderer(R); R.info.autoReset = false;
   scene = V.scene = new THREE.Scene(); camera = V.camera = new THREE.PerspectiveCamera(48, 16 / 9, 0.1, 1200);
   ({ sun } = V.buildWorld(scene));
-  sun.shadow.mapSize.set(LOW ? 1024 : 2048, LOW ? 1024 : 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
-  Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 90 }); sun.shadow.camera.updateProjectionMatrix();
+  sunRig = WX.Shadows.configureSun(sun);
   try { if (THREE.EffectComposer && THREE.UnrealBloomPass) post = V.makePost(R, scene, camera, LOW); } catch (e) { console.warn('后期效果不可用，改用普通渲染', e); post = null; }
   if (!post) { R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; }
+  WX.Quality.onChange(() => { WX.Shadows.setupRenderer(R); if(post)R.toneMapping=THREE.NoToneMapping; resize(); });
   resize(); addEventListener('resize', resize); if (window.ResizeObserver) new ResizeObserver(resize).observe(stageEl);
   EV.on('roundStart', () => { clearViews(); views = G.F.map(makeView); WX.FX.clear(); });
   let last = performance.now(), acc = 0, fpsN = 0, fpsT = last;
@@ -508,16 +517,20 @@ V.init = () => {
     while (acc >= 1000 / 60) { if (!G.paused) { WX.step(); WX.FX.tick(); V.tickWorld(G.frame); } acc -= 1000 / 60; }
     if (G.phase === 'select' && views.length) { clearViews(); WX.FX.clear(); }
     syncViews(G.paused ? 0 : dt/1000*WX.GAME_SPEED);
-    WX.FX.sync(); updateCamera(); WX.FX2.depth(R,camera);
+    R.info.reset(); WX.FX.sync(); updateCamera(); if(WX.Quality.config.post)WX.FX2.depth(R,camera);
     const white=G.whiteFlash!==undefined&&G.whiteFlash!==whiteFrame;
     if(white)whiteFrame=G.whiteFlash;
-    if (post) {
-      WX.FX2.post(camera);post.refraction.uniforms.warp.value.copy(WX.FX2.distort);
+    if (post && WX.Quality.config.post) {
+      R.toneMapping=THREE.NoToneMapping; WX.FX2.post(camera);post.refraction.uniforms.warp.value.copy(WX.FX2.distort);
       post.refraction.enabled=WX.FX2.distort.z>0;
       post.grade.uniforms.flash.value=white ? .74 : G.flash*.6;
       post.composer.render();
-    } else R.render(scene,camera);
-    drawHUD(); fpsN++; if (now - fpsT > 1000) { window.__fps = fpsN; fpsN = 0; fpsT = now; } requestAnimationFrame(loop); };
+    } else { R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=1.05; R.render(scene,camera); }
+    if(post && WX.Quality.config.post)R.toneMapping=THREE.NoToneMapping;
+    drawHUD();
+    V.metrics = {fps: window.__fps || 0, calls: R.info.render.calls, triangles: R.info.render.triangles, quality: WX.Quality.value};
+    if (V.onMetrics) V.onMetrics(V.metrics);
+    fpsN++; if (now - fpsT > 1000) { window.__fps = fpsN; fpsN = 0; fpsT = now; } requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 };
 })();

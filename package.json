@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "build:three": "esbuild tools/three-entry.js --bundle --format=iife --minify --legal-comments=eof --outfile=lib/three-r161.bundle.js",
+    "test:rigs": "node tools/check-rigs.cjs"
+  },
+  "dependencies": { "three": "0.161.0" },
+  "devDependencies": { "esbuild": "0.25.12" }
+}
