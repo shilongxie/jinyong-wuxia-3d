@@ -4,11 +4,10 @@
 
 | 游戏文件 | 曲目和改动 | 录音出处 |
 | --- | --- | --- |
-| `menu.wav` | 《华山·候场》，项目编配。古筝与古琴单音剪辑、移调，制作成 16 秒循环 | nanliu_music 的 [GUZHENG – Single Note](https://freesound.org/people/nanliu_music/sounds/847157/)，CC0 1.0。Charlie Huang 的 [Zheng diao](https://commons.wikimedia.org/wiki/File:Zheng_diao.ogg)，作者释为公有领域 |
-| `strings.wav` | 《华山·试剑》古琴层。裁切、移调，制作成 16 秒循环 | Charlie Huang 的 [Zheng diao](https://commons.wikimedia.org/wiki/File:Zheng_diao.ogg)，作者释为公有领域 |
-| `flute.wav` | 《华山·试剑》竹笛层。裁切、移调，制作成 16 秒循环 | Gorgoroth6669 的 [DiZi Chinese Flute Sample](https://commons.wikimedia.org/wiki/File:DiZi_Chinese_Flute_Sample.ogg)，CC0 1.0 |
-| `drums.wav` | 《华山·试剑》鼓点层。切片编排，制作成 16 秒循环 | karolist 的 [acoustic kick](https://freesound.org/people/karolist/sounds/371192/)，CC0 1.0 |
-| `climax.wav` | 《华山·试剑》大鼓和锣层。切片、移调、编排，制作成 16 秒循环 | YSJ_Sounds 的 [Bass Drum Sample 1](https://freesound.org/people/YSJ_Sounds/sounds/171504/) 和 PDSounds 的 [Gong or bell vibrant (short)](https://commons.wikimedia.org/wiki/File:Gong_or_bell_vibrant_(short).ogg)，均为 CC0 1.0 |
+| `guzheng-solo.m4a` | 选人曲《guzheng solo》，首尾交叠以便循环 | neolein 的 [guzheng solo](https://freesound.org/people/neolein/sounds/472707/)，CC0 1.0 |
+| `chinese-valley.m4a` | 对战曲《A ride through chinese valley》，首尾交叠以便循环 | neolein 的 [A ride through chinese valley](https://freesound.org/people/neolein/sounds/573972/)，CC0 1.0 |
+| `drums.wav` | 鼓点层。切片编排，制作成 16 秒循环 | karolist 的 [acoustic kick](https://freesound.org/people/karolist/sounds/371192/)，CC0 1.0 |
+| `climax.wav` | 绝技鼓锣层。切片、移调、编排，制作成 16 秒循环 | YSJ_Sounds 的 [Bass Drum Sample 1](https://freesound.org/people/YSJ_Sounds/sounds/171504/) 和 PDSounds 的 [Gong or bell vibrant (short)](https://commons.wikimedia.org/wiki/File:Gong_or_bell_vibrant_(short).ogg)，均为 CC0 1.0 |
 
 ## 音效
 

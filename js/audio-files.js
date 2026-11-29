@@ -1,8 +1,7 @@
 /* Local, licensed audio. See audio/LICENSES.md. */
 window.AUDIO_FILES = {
-  menu: 'audio/menu.wav',
-  strings: 'audio/strings.wav',
-  flute: 'audio/flute.wav',
+  menu: 'audio/guzheng-solo.m4a',
+  bgm: 'audio/chinese-valley.m4a',
   drums: 'audio/drums.wav',
   climax: 'audio/climax.wav',
   hit: 'audio/hit.wav',

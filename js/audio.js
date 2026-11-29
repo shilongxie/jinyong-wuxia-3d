@@ -9,7 +9,7 @@ function init() {
   try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
   master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
   const comp = AC.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(master);
-  musicBus = AC.createGain(); musicBus.gain.value = 0.42; musicBus.connect(comp);
+  musicBus = AC.createGain(); musicBus.gain.value = 0.33; musicBus.connect(comp);
   sfxBus = AC.createGain(); sfxBus.gain.value = 0.85; sfxBus.connect(comp);
   // 简易混响：给古筝和笛子加一点空间感
   const conv = AC.createConvolver(), len = AC.sampleRate * 2.2, ir = AC.createBuffer(2, len, AC.sampleRate);
@@ -68,11 +68,11 @@ function schedule() {
   const inMenu=G.phase==='select';
   const active=G.phase==='fight'||G.phase==='intro';
   const energy=intensity();
-  const levelTargets={menu:inMenu ? .74 : 0,strings:active ? .75 : 0,flute:active ? .56 : 0,
-    drums:active ? Math.max(0,(energy-1.7)*.52):0,climax:active && G.cine ? .57 : 0,
-    bgm:active && !buffers.strings?.[0] ? .74 : 0};
+  const levelTargets={menu:inMenu ? .6 : 0,strings:active ? .64 : 0,flute:active ? .4 : 0,
+    drums:active ? Math.max(0,(energy-2)*.16):0,climax:active && G.cine ? .17 : 0,
+    bgm:active && !FILES.strings ? (G.cine ? .38 : .63) : 0};
   for(const [key,target] of Object.entries(levelTargets)) loopLayer(key,G.paused?target*.32:target);
-  if ((inMenu&&buffers.menu?.[0])||(!inMenu&&(buffers.strings?.[0]||buffers.bgm?.[0]))||!active&&!inMenu) return;
+  if (inMenu ? FILES.menu : !active || FILES.strings || FILES.bgm) return;
   const target = Math.max(intensity(), override > AC.currentTime ? 3 : 0); levelSmooth += (target - levelSmooth) * 0.05; level = Math.round(levelSmooth);
   const bpm = 84 + level * 14, sixteenth = 60 / bpm / 4;
   if (nextT < AC.currentTime) nextT = AC.currentTime + 0.05;
