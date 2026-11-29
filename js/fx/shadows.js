@@ -34,12 +34,14 @@ function configureSun(sun) {
     sun.shadow.mapSize.set(size, size); sun.shadow.needsUpdate = true;
   };
   apply(); Quality.onChange(apply);
+  const offset=new THREE.Vector3(-6,12,5);
   return {
+    setDirection(dir){offset.set(...dir).normalize().multiplyScalar(14);},
     follow(center, separation = 0) {
       // Only cover the active fighters, including knockback near the arena edge.
       const extent = Math.max(7, Math.min(14, separation * .5 + 2));
       if (Math.abs(c.right - extent) > .25) { c.left = c.bottom = -extent; c.right = c.top = extent; c.updateProjectionMatrix(); }
-      sun.position.copy(center).add(new THREE.Vector3(-6, 12, 5));
+      sun.position.copy(center).add(offset);
       sun.target.position.copy(center); sun.target.updateMatrixWorld();
     }
   };

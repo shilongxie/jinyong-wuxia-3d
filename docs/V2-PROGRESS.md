@@ -154,3 +154,59 @@ Validation:
 
 Release: `?v=20261129-p3` on the official full-game main URL.
 No new music/assets, Tripo credits or model generation in this phase.
+
+## P4a — Huashan and bamboo arenas (2026-11-29)
+
+User authorized continuation after the P3 release. This phase adds only the first
+P4 pair; P5 and the other four arenas remain separate phases.
+
+Implementation:
+- `js/stage/stages.js`, `StageManager.js`, `particles.js` use the existing global
+  WX/Three r161 bundle and its matching GroundedSkybox/RGBELoader exports.
+- Huashan: 4K CC0 rocky hill panorama projected onto the ground, transparent
+  shadow receiver, HDR environment, stone props/inscribed marker, drifting snow.
+  The reference photograph is Gamrig, not a claim of a real Mount Hua photograph.
+- Bamboo: photographed forest backdrop/HDR, 1K PBR diffuse/OpenGL normal and
+  512px roughness, 300 instanced bamboo stalks with nodes, branches and leaf
+  clusters; fog and analytic GPU leaf weather. Foreground props dither out close
+  to the camera to avoid obstructing fighters. The playable radius stays 11m.
+- Mobile decodes only 2K panorama bitmaps, halves weather to 150 points; desktop
+  uses 4K. First-load deployed bytes: Huashan 2.29 MB, bamboo 3.80 MB (decimal),
+  including HDR and all associated maps, below 4 MB each.
+- Select screen: `对决场景` → automatic/home arena or any finished arena.
+  Automatic mode alternates when a different next opponent has the same home.
+  Pause: `切换场景`, which preserves fighters, health, round and cooldown state.
+  Original cloud temple is kept under `云海寺院（原场景）`; no scenery deleted.
+- Async loading keeps the last playable arena until ready; latest request wins,
+  failed loads preserve it and can retry, requests time out after 15 seconds.
+  Input/simulation freeze while changing arenas. Scene title/subtitle appears
+  when a new match begins. Stage preference uses guarded localStorage.
+- One persistent PMREM generator, cached compressed bytes only; decoded bitmaps,
+  environment render targets, materials and geometry are released on swap.
+  Light direction follows the selected arena and the existing fighter midpoint.
+- Licenses, original download URLs, deployed sizes and hashes live in
+  `assets/stages/LICENSES.md` and `manifest.json`. No paid assets/music changes.
+
+Verification:
+- `node tools/check-stages.cjs`: real Three geometry/HDR parsing with fake GPU;
+  budgets, 20 alternating loads, bitmap/RT ownership, cached requests, stale-load
+  cancellation, failure/retry, legacy preservation and disposal. Its HTTP 503
+  console warning is intentional fault injection.
+- Existing combat/controls and 1,250 imported-rig + 360 procedural framing checks
+  pass. Full 24-character Rush/ultimate and best-of-three checks still pass.
+- Native desktop Chrome: title → selection → full fight; both arenas switched
+  via pause menu; J attacks, four-hit combo and shadow/ground behavior observed.
+  Around 120 FPS observed during play. One 20-swap diagnostic recorded stable
+  per-arena geometry/textures/programs: Huashan 193/37/40, bamboo 194/39/39.
+  Measured full-frame draws/triangles: 28/~311k and 30/~385k with postprocessing.
+- Chrome iPhone 16 **emulation**, 852×393: normal selection/start, joystick,
+  held Attack, pause/arena switching and medium quality checked. Twenty further
+  swaps completed; panorama width always 2048; bounded geometry 292/295 and
+  textures 40/43 with a different fighter pair. No WebGL compile/context error
+  observed. This does not establish real iPhone performance or crash resistance.
+- Original cloud temple was restored and gameplay continued after those swaps.
+- Screenshots in `docs/screenshots/p4a/` are actual game captures cropped only
+  to remove browser/DevTools UI; `*-mobile.webp` are Chrome emulation, not Safari.
+
+Release entry: official full game `?v=20261129-p4a`, no new test-only page.
+Physical iPhone Safari acceptance remains pending with the user before P5.

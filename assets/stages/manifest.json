@@ -1,0 +1,54 @@
+{
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "path": "assets/stages/huashan/bg.jpg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/gamrig.jpg",
+      "bytes": 626277,
+      "sha256": "a80fe13f0d8acd0cd50cc7b223fc28560b8d366872001ebb5ff09595070887e6"
+    },
+    {
+      "path": "assets/stages/huashan/env.hdr",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gamrig_1k.hdr",
+      "bytes": 1609207,
+      "sha256": "117a4a1f687afc5ad32d1a04ccea9a0f5ba0ac4aa86f4a4a34e9cca99f4ac9cc"
+    },
+    {
+      "path": "assets/stages/bamboo/bg.jpg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/forest_slope.jpg",
+      "bytes": 1160632,
+      "sha256": "6e8553db8086f00f2f2b61815c684d5506e89ee5cbb45616eadb7555db621c30"
+    },
+    {
+      "path": "assets/stages/bamboo/env.hdr",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/forest_slope_1k.hdr",
+      "bytes": 1911073,
+      "sha256": "926a6bb81897919b2924f42407162b8d54be91eab2da3fe7fe19daf308cfa09a"
+    },
+    {
+      "path": "assets/stages/bamboo/ground_diff.webp",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_diff_1k.jpg",
+      "bytes": 277418,
+      "sha256": "b01709f0f1186fd68b5bae29b3e95acae81470c7bf325718dfcad9d38365efd7"
+    },
+    {
+      "path": "assets/stages/bamboo/ground_nor.webp",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_nor_gl_1k.jpg",
+      "bytes": 433576,
+      "sha256": "55c301f6007b61807977b3c96418b4185a3f954917c9440ec9986551e445e57b"
+    },
+    {
+      "path": "assets/stages/bamboo/ground_rough.webp",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_rough_1k.jpg",
+      "bytes": 16568,
+      "sha256": "f86e6059e6c899bc2ca3f7ea87fe501c7f4a4253ff38704f20ac9f2607028324"
+    },
+    {
+      "path": "assets/stages/huashan/rock.webp",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/gamrig.jpg",
+      "bytes": 52816,
+      "sha256": "37e752f390dc76aa609ced17658608e2d5d15a2da8b26bb1d867154ac3f21f22",
+      "conversion": "bottom-center rock crop, 512x512 WebP quality 80"
+    }
+  ]
+}

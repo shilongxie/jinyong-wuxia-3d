@@ -97,9 +97,12 @@ body.touch #joy{pointer-events:auto}
 #rp{grid-template-columns:repeat(5,56px)!important;grid-template-rows:repeat(2,56px)!important}
 @media (orientation:landscape){#joy{width:140px;height:140px;background:rgba(30,22,14,.25)}#ud{grid-template-rows:repeat(2,50px)}#rp{grid-template-columns:repeat(5,52px)!important;grid-template-rows:repeat(2,50px)!important}}
 body.cine #touch-ui{opacity:0;pointer-events:none}body.cine #btn-cluster,body.cine #joy-zone{pointer-events:none}
+#stage-loading{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(10,18,17,.9);color:var(--paper);font-size:20px}#stage-loading[hidden]{display:none}#stage-loading b{font-size:38px;color:var(--gold)}
+#stage-caption{position:fixed;left:50%;top:27%;transform:translateX(-50%);text-align:center;pointer-events:none;z-index:12;opacity:0;text-shadow:0 2px 12px #000,0 1px 4px #000}#stage-caption b{display:block;font-size:clamp(24px,5vmin,45px);color:#f4e6be}#stage-caption small{letter-spacing:.25em;font-size:12px;color:#e0d8bb}#stage-caption.show{animation:stageIntro 3s both}@keyframes stageIntro{0%,100%{opacity:0;filter:blur(4px)}15%,78%{opacity:1;filter:blur(0)}}
+body.cine #stage-caption{display:none}
 </style>
 <link rel="stylesheet" href="css/interface.css">
-<link rel="stylesheet" href="css/touch.css?v=20261129-p3">
+<link rel="stylesheet" href="css/touch.css?v=20261129-p4a">
 </head>
 <body>
 <div id="app">
@@ -130,6 +133,7 @@ body.cine #touch-ui{opacity:0;pointer-events:none}body.cine #btn-cluster,body.ci
    </div>
       <div class="row"><button class="b" id="newGold">新侠 · 金甲武士</button><button class="b" id="newHood">新侠 · 兜帽骑士</button></div><div id="grid"></div>
    <div id="detail"></div>
+   <label class="row">对决场景 <select id="stageSelect" class="b" aria-label="对决场景"><option value="auto">随对手换景</option><option value="huashan">华山之巅</option><option value="bamboo">竹林幽径</option><option value="legacy">云海寺院（原场景）</option></select></label>
    <button class="b big cal" id="startBtn" disabled>开 战</button>
    <p class="keys">WASD：相机方向走位，远离对手自动防御；J 攻（按住连击）· K 技 · L 闪 · I 绝 · 空格 跳。<br>
    手机：左半屏拖动走位，右侧四键；右半屏空白上划跳。攻键下划重击；技键左右划换招、上划小绝。<br>
@@ -139,6 +143,7 @@ body.cine #touch-ui{opacity:0;pointer-events:none}body.cine #btn-cluster,body.ci
    <h2 class="cal">暂停</h2>
    <details id="control-help"><summary>四键操作说明</summary><p>左半屏拖动走位，远离对手自动防御。右半屏空白上划跳跃。</p><p>攻：点按／按住连击，向对手推杆＋攻突进，下划重击。<br>技：点按当前武功，左右划换招（不出招），上划小绝技。<br>闪：跟随摇杆方向，无方向时后撤。绝：内力满时亮起。</p><p>键盘 WASD 走位，J 攻，K 技，L 闪，I 绝，空格跳；Q/E 换招，1–5 出招，M 小绝，H 重击，F 防御。独孤九剑等原有破招机制保留。</p></details>
    <label class="row">画质 <select id="qualitySelect" class="b" aria-label="画质"><option value="high">高 · 实时阴影与泛光</option><option value="medium">中 · 实时阴影</option><option value="low">低 · 脚底接触阴影</option></select></label>
+   <label class="row">切换场景 <select id="pauseStageSelect" class="b" aria-label="切换场景"><option value="huashan">华山之巅</option><option value="bamboo">竹林幽径</option><option value="legacy">云海寺院（原场景）</option></select></label>
    <output id="renderStats" style="font-size:13px;color:var(--gold)" aria-live="off"></output>
    <label><input id="showFPS" type="checkbox"> 显示战斗帧率</label>
    <button class="b big cal" id="resumeBtn">继续对决</button>
@@ -166,23 +171,28 @@ body.cine #touch-ui{opacity:0;pointer-events:none}body.cine #btn-cluster,body.ci
  <output id="move-hint" aria-live="polite"></output>
 </div>
 <div id="rotate-tip" hidden><div>⟲</div><p>请把手机横过来</p><small>横屏后继续对决</small></div>
-<script src="lib/three-r161.bundle.js?v=20261129-p3"></script>
+<div id="stage-loading" hidden aria-live="polite"><b class="cal">山河入画</b><span id="stage-load-text">正在准备场景…</span></div>
+<div id="stage-caption"><b class="cal"></b><small></small></div>
+<script src="lib/three-r161.bundle.js?v=20261129-p4a"></script>
 <script src="lib/meshopt_decoder.js"></script>
-<script src="js/rig-constraints.js?v=20261129-p3"></script><script src="js/rig-animation.js?v=20261129-p3"></script>
-<script src="js/core.js?v=20261129-p3"></script>
+<script src="js/rig-constraints.js?v=20261129-p4a"></script><script src="js/rig-animation.js?v=20261129-p4a"></script>
+<script src="js/core.js?v=20261129-p4a"></script>
 <script src="js/chars.js"></script>
-<script src="js/model-trials.js?v=20261129-p3"></script>
+<script src="js/model-trials.js?v=20261129-p4a"></script>
 <script src="js/fx2.js"></script>
 <script src="js/fx.js"></script>
-<script src="js/fx/static-batch.js?v=20261129-p3"></script>
-<script src="js/fx/shadows.js?v=20261129-p3"></script>
-<script src="js/fx/grounding.js?v=20261129-p3"></script>
-<script src="js/camera/framing.js?v=20261129-p3"></script>
-<script src="js/view.js?v=20261129-p3"></script>
-<script src="js/world.js?v=20261129-p3"></script>
+<script src="js/fx/static-batch.js?v=20261129-p4a"></script>
+<script src="js/fx/shadows.js?v=20261129-p4a"></script>
+<script src="js/fx/grounding.js?v=20261129-p4a"></script>
+<script src="js/camera/framing.js?v=20261129-p4a"></script>
+<script src="js/view.js?v=20261129-p4a"></script>
+<script src="js/world.js?v=20261129-p4a"></script>
+<script src="js/stage/stages.js?v=20261129-p4a"></script>
+<script src="js/stage/particles.js?v=20261129-p4a"></script>
+<script src="js/stage/StageManager.js?v=20261129-p4a"></script>
 <script src="js/audio-files.js?v=2"></script>
 <script src="js/audio.js?v=2"></script>
-<script src="js/input/touch.js?v=20261129-p3"></script>
-<script src="js/ui.js?v=20261129-p3"></script>
+<script src="js/input/touch.js?v=20261129-p4a"></script>
+<script src="js/ui.js?v=20261129-p4a"></script>
 </body>
 </html>

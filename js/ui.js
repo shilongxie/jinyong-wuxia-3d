@@ -90,17 +90,37 @@ grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (!
 document.querySelectorAll('.slot').forEach(s => s.addEventListener('click', () => { picking = +s.dataset.s; refresh(); }));
 $('rndBtn').onclick = () => { sel[1] = Math.floor(Math.random() * CHARS.length); showDetail(sel[1]); refresh(); };
 document.querySelectorAll('#diffRow .b').forEach(b => b.onclick = () => { G.diff = +b.dataset.d; document.querySelectorAll('#diffRow .b').forEach(x => x.classList.toggle('on', x === b)); });
-function go() {
+let matchRequest=0,lastOpponent=null,lastArena=null;
+const stageSelect=$('stageSelect'),pauseStageSelect=$('pauseStageSelect');
+try{const saved=localStorage.getItem('wuxia.stage');if(['auto','huashan','bamboo','legacy'].includes(saved))stageSelect.value=saved;}catch(_){}
+stageSelect.onchange=()=>{try{localStorage.setItem('wuxia.stage',stageSelect.value);}catch(_){}};
+async function loadArena(id){
+  G.stageLoading=true;controls.reset();$('stage-loading').hidden=false;$('stage-load-text').textContent='正在前往'+WX.V.stages.def(id).name+'…';
+  try{return await WX.V.stages.load(id);}finally{G.stageLoading=false;$('stage-loading').hidden=true;}
+}
+function caption(){
+ const d=WX.V.stages.current||WX.STAGES[2],el=$('stage-caption');
+ el.querySelector('b').textContent=d.name;el.querySelector('small').textContent=d.subtitle;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');pauseStageSelect.value=d.id;
+}
+pauseStageSelect.onchange=async()=>{await loadArena(pauseStageSelect.value);caption();};
+EV.on('roundStart',()=>{if(G.round===1)caption();});
+async function go() {
   const d=CHARS[sel[0]];
   G.sel = [...sel]; G.paused=false;
   for (const id of ['menu','endOv','pauseOv']) $(id).classList.add('hide');
   $('menuBtn').style.display = 'block';
   controls.skillIndex=0;controls.configure(d);WX.tryLockLandscape();
+  const request=++matchRequest,opp=CHARS[sel[1]].id;
+  let id=stageSelect.value;
+  if(id==='auto'){id=WX.V.stages.homeStageOf(opp);if(lastOpponent!==null&&lastOpponent!==opp&&id===lastArena)id=id==='huashan'?'bamboo':'huashan';}
+  await loadArena(id);if(request!==matchRequest)return;
+  lastOpponent=opp;lastArena=WX.V.stages.current?.id||'legacy';
   EV.emit('sfx','skill');WX.startMatch();
 }
 $('nextBtn').onclick=()=>{sel[1]=(sel[1]+1)%CHARS.length;if(sel[1]===sel[0])sel[1]=(sel[1]+1)%CHARS.length;refresh();go();};
 $('startBtn').onclick = go; $('againBtn').onclick = go;
 function toMenu() {
+  ++matchRequest;G.stageLoading=false;$('stage-loading').hidden=true;
   G.paused=false;controls.reset(); WX.toMenu();
   for (const id of ['endOv','pauseOv']) $(id).classList.add('hide');
   $('menu').classList.remove('hide'); $('menuBtn').style.display = 'none';
@@ -121,7 +141,7 @@ WX.V.onMetrics = m => {
 $('reselBtn').onclick=toMenu; $('pauseResel').onclick=toMenu;
 $('menuBtn').onclick=()=>pause(true); $('resumeBtn').onclick=()=>pause(false);
 addEventListener('keydown',e=>{
-  if(e.code==='Escape' && !e.repeat && ['intro','fight','ko'].includes(G.phase)) pause(!G.paused);
+  if(e.code==='Escape' && !G.stageLoading && !e.repeat && ['intro','fight','ko'].includes(G.phase)) pause(!G.paused);
 });
 EV.on('matchEnd',({w})=>{
   $('nextBtn').hidden=w!==0;

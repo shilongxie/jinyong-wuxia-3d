@@ -448,7 +448,7 @@ function step() {
   if (G.flash > 0) G.flash = Math.max(0, G.flash - 0.06);
   if (G.banner && --G.banner.t <= 0) G.banner = null;
   if (G.bigText && --G.bigText.t <= 0) G.bigText = null;
-  if (G.phase === 'select' || G.phase === 'end' || G.paused) return;
+  if (G.phase === 'select' || G.phase === 'end' || G.paused || G.stageLoading) return;
   if (G.cine) {if(!G.cine.impact && G.frame%4===0)G.cine.f.opp.update();return;}
   if (G.hitstop > 0) { G.hitstop--; return; }
   if (G.slow > 0) { G.slow--; if (G.finisher ? G.frame % 4 !== 0 : G.frame % 5 >= 2) return; }

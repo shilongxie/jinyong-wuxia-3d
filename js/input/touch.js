@@ -31,7 +31,7 @@ class Controls {
     document.addEventListener('dblclick',e=>{if(play(e))e.preventDefault();});
   }
   get active() {return ['intro','fight','ko'].includes(WX.G.phase);}
-  get usable() {return WX.G.phase==='fight'&&!WX.G.paused&&!WX.G.orientationHold&&!WX.G.cine;}
+  get usable() {return WX.G.phase==='fight'&&!WX.G.paused&&!WX.G.orientationHold&&!WX.G.cine&&!WX.G.stageLoading;}
   configure(def) {if(this.def?.id!==def.id)this.skillIndex=0;this.def=def;this.showSkill();this.render();}
   showSkill() {
     const skill=this.def?.skills[this.skillIndex],b=this.buttons.skill;if(!skill)return;

@@ -501,8 +501,13 @@ V.init = () => {
   R = new THREE.WebGLRenderer({ canvas: document.getElementById('c3'), antialias: !LOW, powerPreference: 'high-performance' }); WX.Shadows.setupRenderer(R); R.info.autoReset = false;
   scene = V.scene = new THREE.Scene(); camera = V.camera = new THREE.PerspectiveCamera(48, 16 / 9, 0.1, 1200);
   framer=new WX.Framing.Framer(camera);
-  ({ sun } = V.buildWorld(scene));
+  const lights=V.buildWorld(scene);sun=lights.sun;
   sunRig = WX.Shadows.configureSun(sun);
+  const legacy=new THREE.Group();legacy.name='original-cloud-temple';
+  const keep=new Set([lights.sun,lights.hemi,lights.fill,lights.sun.target,lights.fill.target]);
+  [...scene.children].filter(o=>!keep.has(o)).forEach(o=>legacy.add(o));scene.add(legacy);
+  V.stages=new WX.StageManager(R,scene,sunRig,lights,legacy);
+  V.stages.load('huashan');
   try { if (THREE.EffectComposer && THREE.UnrealBloomPass) post = V.makePost(R, scene, camera, LOW); } catch (e) { console.warn('后期效果不可用，改用普通渲染', e); post = null; }
   if (!post) { R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; }
   WX.Quality.onChange(() => { WX.Shadows.setupRenderer(R); if(post)R.toneMapping=THREE.NoToneMapping; resize(); });
@@ -512,7 +517,7 @@ V.init = () => {
   let last = performance.now(), acc = 0, fpsN = 0, fpsT = last;
   let whiteFrame=-1;
   const loop = now => { const dt = Math.min(100, now - last); WX.controls?.update(dt/1000); WX.advanceCinematic(dt/1000); document.body.classList.toggle("cine",!!G.cine); acc += dt * WX.GAME_SPEED; last = now;
-    while (acc >= 1000 / 60) { if (!G.paused && !G.orientationHold) { WX.step(); WX.FX.tick(); V.tickWorld(G.frame); } acc -= 1000 / 60; }
+    while (acc >= 1000 / 60) { if (!G.paused && !G.orientationHold) { WX.step(); WX.FX.tick(); if(V.stages.current?.id==='legacy'||!V.stages.current)V.tickWorld(G.frame);else V.stages.update(1/60); } acc -= 1000 / 60; }
     if (G.phase === 'select' && views.length) { clearViews(); WX.FX.clear(); }
     syncViews(G.paused || G.orientationHold ? 0 : dt/1000*WX.GAME_SPEED);
     R.info.reset(); WX.FX.sync(); updateCamera(); if(WX.Quality.config.post)WX.FX2.depth(R,camera);
@@ -521,12 +526,13 @@ V.init = () => {
     if (post && WX.Quality.config.post) {
       R.toneMapping=THREE.NoToneMapping; WX.FX2.post(camera);post.refraction.uniforms.warp.value.copy(WX.FX2.distort);
       post.refraction.enabled=WX.FX2.distort.z>0;
+      post.grade.uniforms.exposure.value=V.stages.current?.exposure||.95;
       post.grade.uniforms.flash.value=white ? .74 : G.flash*.6;
       post.composer.render();
-    } else { R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=1.05; R.render(scene,camera); }
+    } else { R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=V.stages.current?.exposure||1.05; R.render(scene,camera); }
     if(post && WX.Quality.config.post)R.toneMapping=THREE.NoToneMapping;
     drawHUD();
-    V.metrics = {fps: window.__fps || 0, calls: R.info.render.calls, triangles: R.info.render.triangles, quality: WX.Quality.value};
+    V.metrics = {fps: window.__fps || 0, calls: R.info.render.calls, triangles: R.info.render.triangles, quality: WX.Quality.value, geometries:R.info.memory.geometries,textures:R.info.memory.textures,programs:R.info.programs.length};
     if (V.onMetrics) V.onMetrics(V.metrics);
     fpsN++; if (now - fpsT > 1000) { window.__fps = fpsN; fpsN = 0; fpsT = now; } requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
