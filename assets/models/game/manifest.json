@@ -1,0 +1,22 @@
+[
+  {
+    "id": "hooded_knight",
+    "sourceBytes": 6653508,
+    "gameBytes": 1752668,
+    "joints": 55,
+    "rigPreset": "Mixamo",
+    "sourceHasAnimations": false,
+    "sharedAnimations": "models/duanyu_anim.glb",
+    "ownWeapon": false
+  },
+  {
+    "id": "golden_warrior",
+    "sourceBytes": 12027932,
+    "gameBytes": 3576688,
+    "joints": 65,
+    "rigPreset": "Mixamo",
+    "sourceHasAnimations": false,
+    "sharedAnimations": "models/duanyu_anim.glb",
+    "ownWeapon": true
+  }
+]
