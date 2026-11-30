@@ -204,8 +204,8 @@ function attachModel(v, d) {
   if (!d.model || !loader) return;
   const urls = [d.model.url, d.model.alt].filter(Boolean); let ui = 0;
   const tryLoad = () => loader.load(urls[ui], gl => {
-    if (v.disposed) return;
-    const m = gl.scene, holder = new THREE.Group(); holder.add(m); WX.Shadows.enableShadows(m); m.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+    if (v.disposed) { disposeModelTextures(gl.scene);disposeObj(gl.scene);return; }
+    const m = gl.scene, holder = new THREE.Group();v.imported=m; holder.add(m); WX.Shadows.enableShadows(m); m.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
     const B = findBones(m);
     // 朝向：让模型面朝 +X（游戏约定）
     let fw = d.model.forward;
@@ -286,8 +286,15 @@ function makeView(f) {
   if (rig.tip) v.trail = makeTrail(f.def.id === 'yangguo' ? '#4a5262' : f.def.weapon === 'staff' ? (f.def.id === 'huangrong' ? '#7dff9a' : '#9fe870') : '#bfe0ff');
   attachModel(v, f.def); return v;
 }
+// GLTFLoader creates a fresh asset instance per load. Textures and bone textures
+// belong to that instance; shared procedural GLOW/portrait textures do not.
+function disposeModelTextures(root){
+ const textures=new Set(),images=new Set(),skeletons=new Set();
+ root.traverse(o=>{if(o.skeleton)skeletons.add(o.skeleton);for(const m of [].concat(o.material||[]))for(const t of Object.values(m))if(t?.isTexture&&t!==GLOW)textures.add(t);});
+ for(const t of textures){if(t.image?.close)images.add(t.image);t.dispose();}images.forEach(i=>i.close());skeletons.forEach(s=>s.dispose());
+}
 function disposeObj(o) { scene.remove(o); o.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) [].concat(x.material).forEach(m => m.dispose()); }); }
-function clearViews() { views.forEach(v => { v.disposed = true; v.contact.dispose(); if(v.anim) { v.anim.mixer.stopAllAction(); v.anim.mixer.uncacheRoot(v.anim.rig.root); } disposeObj(v.rig.root); v.ghosts.forEach(g => disposeObj(g.root)); if (v.trail) disposeObj(v.trail.m); }); views = []; }
+function clearViews() { views.forEach(v => { v.disposed = true; v.contact.dispose(); if(v.imported)disposeModelTextures(v.imported);if(v.mixer){v.mixer.stopAllAction();v.mixer.uncacheRoot(v.imported);} if(v.anim) { v.anim.mixer.stopAllAction(); v.anim.mixer.uncacheRoot(v.anim.rig.root); } disposeObj(v.rig.root); v.ghosts.forEach(g => disposeObj(g.root)); if (v.trail) disposeObj(v.trail.m); }); views = []; }
 V.previewCharacter = index => {
   clearViews();const f=new WX.Fighter(WX.CHARS[index],0,WX.blank());f.p=WX.v3(0,0,0);f.opp=f;f.state='idle';f.inv=0;f.yaw=0;
   V.previewActive=true;V.previewF=f;views=[makeView(f)];

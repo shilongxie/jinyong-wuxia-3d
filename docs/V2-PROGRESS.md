@@ -248,14 +248,24 @@ Validation:
   not prove Safari frame rate, thermal behavior or crash resistance; those
   acceptance requirements cannot honestly be marked passed.
 
-Entry: the official full game `?v=20261129-p4b` → 点击开始 → 江湖闯关 →
+Entry: the official full game `?v=20261129-p4b2` → 点击开始 → 江湖闯关 →
 choose hero → 开战. Choose “随对手变化” for six different campaign arenas;
 free duel and explicit stage choices remain in the mode/arena selectors.
 
 A second 24-swap run under iPhone emulation used the final blossom atlas:
 per-stage steady counts repeated exactly across all four cycles, 193–197
-geometries / 61–65 textures (shared character cache already warm). Panoramas
+geometries / 61–65 textures (character textures already loaded in that run). Panoramas
 were 2048 pixels wide throughout. Steady draw calls were 131–145 for that
 Duan Yu/Huang Rong pair at medium quality; this does not establish a worst-case
 limit for every pair/effect. Portrait rotation prompt blocked play and resumed
 on returning to landscape. No WebGL compilation or context-loss error observed.
+
+Final memory follow-up: GLTFLoader's model textures were not owned by a shared
+cache. Repeated character changes exposed an existing omission: geometry and
+materials were freed, but imported image/bone textures were not. `view.js` now
+releases each imported texture, shared ImageBitmap once, and each skeleton;
+it also cleans up assets whose asynchronous load finishes after leaving a
+character. Procedural shared glow stays alive. The regression test
+`tools/check-model-disposal.cjs` passes. Native Chrome iPhone emulation repeated
+Duan Yu selection/load 20 times after the fix: **132 geometries / 18 textures on
+every iteration**, with no render errors. Final version: `20261129-p4b2`.

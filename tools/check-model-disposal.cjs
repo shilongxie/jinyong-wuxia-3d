@@ -1,0 +1,6 @@
+// Regression: imported GLTF texture ownership, duplicate images and bone textures.
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const c={};vm.createContext(c);vm.runInContext(fs.readFileSync('lib/three-r161.bundle.js','utf8'),c);const T=c.THREE;
+const code=fs.readFileSync('js/view.js','utf8');const body=code.slice(code.indexOf('function disposeModelTextures('),code.indexOf('function disposeObj('));
+const glow=new T.Texture();let glowDisposed=0;glow.addEventListener('dispose',()=>glowDisposed++);c.GLOW=glow;vm.runInContext(body,c);
+let closed=0,disposed=0,bones=0;const img={close(){closed++;}},a=new T.Texture(img),b=new T.Texture(img);[a,b].forEach(t=>t.addEventListener('dispose',()=>disposed++));const root=new T.Group();const mesh=new T.Mesh(new T.BoxGeometry(),[new T.MeshBasicMaterial({map:a}),new T.MeshBasicMaterial({map:a,alphaMap:b}),new T.MeshBasicMaterial({map:glow})]);mesh.skeleton={dispose(){bones++;}};root.add(mesh);c.disposeModelTextures(root);assert.equal(disposed,2);assert.equal(closed,1);assert.equal(bones,1);assert.equal(glowDisposed,0);assert(code.includes('if (v.disposed) { disposeModelTextures(gl.scene);disposeObj(gl.scene);return; }'));console.log('PASS: imported textures disposed once, shared image closed once, skeleton released, shared glow preserved, late-load cleanup connected');
