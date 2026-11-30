@@ -14,11 +14,12 @@ controls.drawSkill=icon;
 
 /* 选人 */
 const sel = [null, null]; let picking = 0;
+const modeSelect=$('modeSelect');
 const grid = $('grid');
-const portrait = (d, mode) => '<img src="img/' + d.id + '_' + mode + '.webp" alt="">';
+const portrait=(d,mode)=>'<img src="'+(mode==='bust'?'assets/portraits/'+d.id+'.png':'img/'+d.id+'_full.webp')+'" alt="'+d.name+'"'+(mode==='bust'?' onerror="this.onerror=null;this.src=\'img/'+d.id+'_bust.webp\'"':'')+'>';
 grid.innerHTML = CHARS.map((d, i) => '<button type="button" class="card" data-i="' + i + '"><span class="who"></span>' +
   (d.hidden ? '<span class="tag">隐世高手</span>' : '') + '<div class="face">' +
-  (d.model ? portrait(d, 'bust') : '<canvas width="160" height="160"></canvas>') +
+  (d.model ? portrait(d, 'bust') : '<img src="assets/portraits/'+d.id+'.png" alt="'+d.name+'" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><canvas width="160" height="160"></canvas>') +
   '</div><div class="n">' + d.name + '</div><div class="t">' + d.title + '</div><div class="st">' + '★'.repeat(d.stars) + '</div></button>').join('');
 function skillArt(skill) {
   const name = skill.name;
@@ -58,12 +59,16 @@ function padSkill(button,skill,label) {
     const seconds=document.createElement('output');seconds.className='seconds';button.append(seconds);
   }
 }
+const schools={duanyu:'大理段氏',duanyanqing:'大理段氏',qiaofeng:'丐帮',xuzhu:'逍遥派',murong:'姑苏慕容',jiumozhi:'大轮寺',tonglao:'灵鹫宫',saodiseng:'少林寺',linghuchong:'华山派',fengqingyang:'华山剑宗',renwoxing:'日月神教',dongfang:'日月神教',yangguo:'古墓派',xiaolongnv:'古墓派',guojing:'丐帮',huangrong:'桃花岛',ouyangfeng:'白驼山',meichaofeng:'桃花岛',limochou:'古墓派',liqiushui:'逍遥派',daiqisi:'明教',jinlun:'密宗'};
+function attributes(d){return '<div class="attributes">'+[['攻',d.pow/2.4],['速',d.spd/8],['防',d.hp/1800],['气',(d.stars||3)/5]].map(([n,v])=>'<span>'+n+'</span><i><em style="width:'+Math.round(Math.min(1,v)*100)+'%"></em></i>').join('')+'</div>';}
 function showDetail(i) {
   const d = CHARS[i], detail = $('detail');
+  $('selection-hero').innerHTML='<div class="hero-school">'+(schools[d.id]||d.title)+'</div><h2 class="hero-title cal">'+d.name+'</h2>'+attributes(d)+'<div class="hero-ult cal">'+d.ult.name+'</div>';
+  if($('launch').hidden)WX.V.previewCharacter(i);
   detail.innerHTML = '<div class="figure">' + (d.model ? portrait(d, 'full') : '<canvas width="160" height="160"></canvas>') +
     '</div><div class="profile"><h3>' + d.name + ' <span class="sub">' + d.title + (d.hidden ? ' · 隐世高手' : '') +
     '</span></h3><div>' + d.desc + '</div><div class="stat">体力 ' + d.hp + ' · 力量 ' + Math.round(d.pow * 100) +
-    ' · 速度 ' + d.spd + '</div><div class="sk">' +
+    ' · 速度 ' + d.spd + '</div>'+attributes(d)+'<div class="sk">' +
     d.skills.map(s => skillLabel(s) + '<span>' + s.desc + '（冷却 ' + s.cd + ' 秒）</span>').join('') +
     (d.mini ? skillLabel(d.mini,'小·') + '<span>' + d.mini.desc + '（平A攒满一格）</span>' : '') +
     skillLabel(d.ult,'绝·') + '<span>' + d.ult.desc + '（内力满）</span></div></div>';
@@ -77,25 +82,27 @@ function showDetail(i) {
 $('enterBtn').onclick = () => {
   $('launch').hidden = true;
   $('menu').classList.remove('hide');
+  if(sel[0]===null)sel[0]=0;showDetail(sel[0]);refresh();
   $('menu').querySelector('button.on').focus({ preventScroll: true });
 };
 function refresh() {
   grid.querySelectorAll('.card').forEach(el => { const i = +el.dataset.i; el.classList.toggle('p1', sel[0] === i); el.classList.toggle('p2', sel[1] === i); const w = el.querySelector('.who'); w.textContent = sel[0] === i && sel[1] === i ? '1P·电脑' : sel[0] === i ? '1P' : sel[1] === i ? '电脑' : ''; el.setAttribute('aria-pressed', String(sel.includes(i))); });
   $('s0').textContent = sel[0] == null ? '未选' : CHARS[sel[0]].name; $('s1').textContent = sel[1] == null ? '未选' : CHARS[sel[1]].name;
-  document.querySelectorAll('.slot').forEach(s => s.classList.toggle('cur', +s.dataset.s === picking)); $('startBtn').disabled = sel[0] == null || sel[1] == null;
+  document.querySelectorAll('.slot').forEach(s => s.classList.toggle('cur', +s.dataset.s === picking)); $('startBtn').disabled = sel[0] == null || (modeSelect.value==='duel'&&sel[1]==null);
 }
 $('newGold').onclick=()=>{picking=0;grid.querySelector('[data-i="'+CHARS.findIndex(d=>d.id==='golden_warrior')+'"]').click();$('detail').scrollIntoView({block:'nearest',behavior:'smooth'});};
 $('newHood').onclick=()=>{picking=0;grid.querySelector('[data-i="'+CHARS.findIndex(d=>d.id==='hooded_knight')+'"]').click();$('detail').scrollIntoView({block:'nearest',behavior:'smooth'});};
-grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (!c) return; const i = +c.dataset.i; sel[picking] = i; showDetail(i); if (picking === 0 && sel[1] == null) picking = 1; refresh(); });
+grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (!c) return; const i = +c.dataset.i; sel[modeSelect.value==='arcade'?0:picking] = i; showDetail(i); if (modeSelect.value==='duel' && picking === 0 && sel[1] == null) picking = 1; refresh(); });
 document.querySelectorAll('.slot').forEach(s => s.addEventListener('click', () => { picking = +s.dataset.s; refresh(); }));
-$('rndBtn').onclick = () => { sel[1] = Math.floor(Math.random() * CHARS.length); showDetail(sel[1]); refresh(); };
+$('rndBtn').onclick=()=>{const slot=modeSelect.value==='arcade'?0:1;sel[slot]=Math.floor(Math.random()*CHARS.length);showDetail(sel[slot]);refresh();};
+modeSelect.onchange=()=>{arcade.cancel();picking=0;$('menu').classList.toggle('mode-arcade',modeSelect.value==='arcade');$('menu').classList.toggle('mode-duel',modeSelect.value==='duel');$('rndBtn').textContent=modeSelect.value==='arcade'?'随机侠客':'随机对手';refresh();};
 document.querySelectorAll('#diffRow .b').forEach(b => b.onclick = () => { G.diff = +b.dataset.d; document.querySelectorAll('#diffRow .b').forEach(x => x.classList.toggle('on', x === b)); });
 let matchRequest=0,lastOpponent=null,lastArena=null;
 const stageSelect=$('stageSelect'),pauseStageSelect=$('pauseStageSelect');
 try{const saved=localStorage.getItem('wuxia.stage');if(['auto','huashan','bamboo','legacy'].includes(saved))stageSelect.value=saved;}catch(_){}
 stageSelect.onchange=()=>{try{localStorage.setItem('wuxia.stage',stageSelect.value);}catch(_){}};
-async function loadArena(id){
-  G.stageLoading=true;controls.reset();$('stage-loading').hidden=false;$('stage-load-text').textContent='正在前往'+WX.V.stages.def(id).name+'…';
+async function loadArena(id,silent=false){
+  G.stageLoading=true;controls.reset();$('stage-loading').hidden=silent;$('stage-load-text').textContent='正在前往'+WX.V.stages.def(id).name+'…';
   try{return await WX.V.stages.load(id);}finally{G.stageLoading=false;$('stage-loading').hidden=true;}
 }
 function caption(){
@@ -104,26 +111,46 @@ function caption(){
 }
 pauseStageSelect.onchange=async()=>{await loadArena(pauseStageSelect.value);caption();};
 EV.on('roundStart',()=>{if(G.round===1)caption();});
-async function go() {
-  const d=CHARS[sel[0]];
-  G.sel = [...sel]; G.paused=false;
-  for (const id of ['menu','endOv','pauseOv']) $(id).classList.add('hide');
-  $('menuBtn').style.display = 'block';
-  controls.skillIndex=0;controls.configure(d);WX.tryLockLandscape();
-  const request=++matchRequest,opp=CHARS[sel[1]].id;
-  let id=stageSelect.value;
-  if(id==='auto'){id=WX.V.stages.homeStageOf(opp);if(lastOpponent!==null&&lastOpponent!==opp&&id===lastArena)id=id==='huashan'?'bamboo':'huashan';}
-  await loadArena(id);if(request!==matchRequest)return;
-  lastOpponent=opp;lastArena=WX.V.stages.current?.id||'legacy';
-  EV.emit('sfx','skill');WX.startMatch();
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function fighterArt(i,mode='full'){
+ const d=CHARS[i];if(d.model)return portrait(d,mode);
+ const source=grid.querySelector('[data-i="'+i+'"] canvas');return '<img alt="'+d.name+'" src="'+source.toDataURL('image/png')+'">';
 }
-$('nextBtn').onclick=()=>{sel[1]=(sel[1]+1)%CHARS.length;if(sel[1]===sel[0])sel[1]=(sel[1]+1)%CHARS.length;refresh();go();};
-$('startBtn').onclick = go; $('againBtn').onclick = go;
+async function launchMatch(config){
+ const request=++matchRequest,{p1,p2,difficulty}=config,d=CHARS[p1];sel[0]=p1;sel[1]=p2;G.sel=[p1,p2];G.diff=difficulty;G.paused=false;
+ for(const id of ['menu','endOv','pauseOv','endingOv'])$(id).classList.add('hide');
+ WX.V.stopPreview();WX.toMenu();controls.skillIndex=0;controls.configure(d);$('menuBtn').style.display='none';
+ const opp=CHARS[p2].id;let id=stageSelect.value;
+ if(id==='auto'){id=WX.V.stages.homeStageOf(opp);if(lastOpponent!==null&&lastOpponent!==opp&&id===lastArena)id=id==='huashan'?'bamboo':'huashan';}
+ const stage=WX.V.stages.def(id),vs=$('vs-screen');
+ vs.innerHTML='<article class="vs-fighter">'+fighterArt(p1)+'<h2 class="cal">'+d.name+'</h2></article><article class="vs-fighter">'+fighterArt(p2)+'<h2 class="cal">'+CHARS[p2].name+'</h2></article><b class="vs-mark">VS</b><div class="vs-stage"><b class="cal">'+stage.name+'</b><small>'+(config.total?'第 '+(config.index+1)+' / '+config.total+' 战'+(config.boss?' · 最终决战':''):'三局两胜 · 自由对决')+'</small><small id="vs-status">山河入画…</small></div>';vs.hidden=false;
+ const loading=loadArena(id,true).then(()=>{if(request===matchRequest)$('vs-status').textContent='即将交锋';});
+ await Promise.all([loading,sleep(2000)]);if(request!==matchRequest)return;
+ lastOpponent=opp;lastArena=WX.V.stages.current?.id||'legacy';vs.hidden=true;$('menuBtn').style.display='block';
+ const progress=$('arcade-progress');progress.hidden=!config.total;progress.textContent=config.total?'江湖闯关 '+(config.index+1)+' / '+config.total+(config.boss?' · 最终决战':''):'';
+ EV.emit('sfx','skill');WX.startMatch();
+}
+const arcade=WX.arcade=new WX.ArcadeFlow({
+ startMatch:launchMatch,
+ win:async({index,total})=>{$('endT').textContent='胜！下一战 · '+(index+1)+' / '+total;$('endQ').textContent='「'+CHARS[sel[0]].quote+'」';$('endOv').classList.remove('hide');$('nextBtn').hidden=true;$('againBtn').hidden=true;await sleep(2500);},
+ lose:({draw})=>{$('againBtn').hidden=false;$('againBtn').textContent=draw?'再分高下':'继续挑战';$('nextBtn').hidden=true;},
+ ending:({player,bestCombo,total})=>{$('endOv').classList.add('hide');$('endingArt').innerHTML=fighterArt(player);$('endingArt').querySelector('img').className='ending-portrait';$('endingName').textContent=CHARS[player].name;$('endingText').textContent='连胜 '+total+' 位高手 · 最高 '+bestCombo+' 连击。山河远阔，江湖因你再起传说。';$('endingOv').classList.remove('hide');$('arcade-progress').hidden=true;}
+},CHARS);
+async function go(){
+ if(sel[0]===null)return;const confirm=++matchRequest;$('startBtn').disabled=true;WX.tryLockLandscape();WX.V.previewSalute();await sleep(800);if(confirm!==matchRequest)return;
+ $('againBtn').hidden=false;$('againBtn').textContent='再 战';
+ if(modeSelect.value==='arcade')return arcade.begin(sel[0],G.diff);
+ arcade.cancel();return launchMatch({p1:sel[0],p2:sel[1],difficulty:G.diff});
+}
+$('startBtn').onclick=go;
+$('againBtn').onclick=()=>arcade.active?arcade.play():go();
+$('nextBtn').onclick=()=>{sel[1]=(sel[1]+1)%CHARS.length;if(sel[1]===sel[0])sel[1]=(sel[1]+1)%CHARS.length;go();};
 function toMenu() {
+  if(arcade.active)G.diff=arcade.baseDiff;arcade.cancel();WX.V.stopPreview();$('vs-screen').hidden=true;$('arcade-progress').hidden=true;$('endingOv').classList.add('hide');
   ++matchRequest;G.stageLoading=false;$('stage-loading').hidden=true;
   G.paused=false;controls.reset(); WX.toMenu();
   for (const id of ['endOv','pauseOv']) $(id).classList.add('hide');
-  $('menu').classList.remove('hide'); $('menuBtn').style.display = 'none';
+  $('menu').classList.remove('hide'); $('menuBtn').style.display = 'none';showDetail(sel[0]??0);refresh();
 }
 function pause(value) {
   G.paused=value;controls.reset();
@@ -144,6 +171,7 @@ addEventListener('keydown',e=>{
   if(e.code==='Escape' && !G.stageLoading && !e.repeat && ['intro','fight','ko'].includes(G.phase)) pause(!G.paused);
 });
 EV.on('matchEnd',({w})=>{
+  WX.G.paused=false;
   $('nextBtn').hidden=w!==0;
   $('endT').textContent=w<0?'平　局':(w===0?'胜！ ':'败…… ')+G.F[w].def.name+' 胜出';
   $('endQ').textContent=w<0?'不分高下，改日再战。':'「'+G.F[w].def.quote+'」';
@@ -156,7 +184,11 @@ EV.on('matchEnd',({w})=>{
     if(canvas)canvas.getContext('2d').drawImage(grid.querySelector('[data-i="'+G.sel[i]+'"] canvas'),0,0);
   });
   $('endOv').classList.remove('hide');$('menuBtn').style.display='none';
+  if(arcade.active)arcade.result(w,G.bestCombo[0]);
 });
+function title(){toMenu();$('menu').classList.add('hide');WX.V.stopPreview();$('launch').hidden=false;}
+$('titleBtn').onclick=title;$('endingTitle').onclick=title;$('endingSelect').onclick=toMenu;$('endingAgain').onclick=()=>{G.diff=arcade.baseDiff??1;arcade.begin(sel[0],G.diff);};
+$('rndBtn').textContent='随机侠客';
 refresh();
 if (!window.THREE) { $('detail').innerHTML = '<b style="color:#ff8a6a">3D 引擎没能加载（需要联网加载 three.js），请刷新重试。</b>'; return; }
 WX.V.init();

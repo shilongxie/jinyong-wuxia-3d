@@ -288,6 +288,12 @@ function makeView(f) {
 }
 function disposeObj(o) { scene.remove(o); o.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) [].concat(x.material).forEach(m => m.dispose()); }); }
 function clearViews() { views.forEach(v => { v.disposed = true; v.contact.dispose(); if(v.anim) { v.anim.mixer.stopAllAction(); v.anim.mixer.uncacheRoot(v.anim.rig.root); } disposeObj(v.rig.root); v.ghosts.forEach(g => disposeObj(g.root)); if (v.trail) disposeObj(v.trail.m); }); views = []; }
+V.previewCharacter = index => {
+  clearViews();const f=new WX.Fighter(WX.CHARS[index],0,WX.blank());f.p=WX.v3(0,0,0);f.opp=f;f.state='idle';f.inv=0;f.yaw=0;
+  V.previewActive=true;V.previewF=f;views=[makeView(f)];
+};
+V.stopPreview=()=>{V.previewActive=false;V.previewF=null;clearViews();};
+V.previewSalute=()=>{if(V.previewF){V.previewF.state='act';V.previewF.action={clip:'win',pose:'cast',t:0,dur:48};}};
 const AURA = [['parry', '#e8f4ff'], ['counter', '#c9a0ff'], ['superArmor', '#ffd56b'], ['armor', '#ffd56b'], ['thorns', '#ffe066'], ['power', '#ff5a3a'], ['shengsi', '#bfefff'], ['poison', '#9be15d'], ['noSkill', '#8a8a8a'], ['regen', '#7bed9f']];
 const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
 function syncViews(dt) {
@@ -363,6 +369,7 @@ function updateCamera() {
       const dc = T3(center(dead)); wantP.copy(dc).addScaledVector(right, cam.side * 2.0).addScaledVector(flat, dead === f ? -0.6 : 0.6).add(new THREE.Vector3(0, 0.9, 0)); wantL.copy(dc); k = 0.04; fov = 36;
     }
   }
+  if(V.previewActive){wantP.set(0,.85,2.4);wantL.set(0,.6,0);fov=35;k=.12;}
   const focus=WX.FX2.focus;
   if(focus&&G.F.length&&!G.cine){
     wantL.lerp(focus,.12);wantP.lerp(focus,.045);
@@ -513,12 +520,13 @@ V.init = () => {
   WX.Quality.onChange(() => { WX.Shadows.setupRenderer(R); if(post)R.toneMapping=THREE.NoToneMapping; resize(); });
   resize(); addEventListener('resize', resize); if (window.ResizeObserver) new ResizeObserver(resize).observe(stageEl);
   EV.on('cineStart',()=>WX.controls?.reset());
-  EV.on('roundStart', () => { clearViews(); views = G.F.map(makeView); WX.FX.clear(); });
+  EV.on('roundStart', () => { V.previewActive=false;V.previewF=null;clearViews(); views = G.F.map(makeView); WX.FX.clear(); });
   let last = performance.now(), acc = 0, fpsN = 0, fpsT = last;
   let whiteFrame=-1;
   const loop = now => { const dt = Math.min(100, now - last); WX.controls?.update(dt/1000); WX.advanceCinematic(dt/1000); document.body.classList.toggle("cine",!!G.cine); acc += dt * WX.GAME_SPEED; last = now;
     while (acc >= 1000 / 60) { if (!G.paused && !G.orientationHold) { WX.step(); WX.FX.tick(); if(V.stages.current?.id==='legacy'||!V.stages.current)V.tickWorld(G.frame);else V.stages.update(1/60); } acc -= 1000 / 60; }
-    if (G.phase === 'select' && views.length) { clearViews(); WX.FX.clear(); }
+    if (G.phase === 'select' && views.length && !V.previewActive) { clearViews(); WX.FX.clear(); }
+    if(V.previewF){const f=V.previewF;f.p.x=camera.aspect>=1?-.55:0;f.yaw+=dt*.00025;if(f.action)f.action.t=Math.min(f.action.dur,f.action.t+dt*.06);}
     syncViews(G.paused || G.orientationHold ? 0 : dt/1000*WX.GAME_SPEED);
     R.info.reset(); WX.FX.sync(); updateCamera(); if(WX.Quality.config.post)WX.FX2.depth(R,camera);
     const white=G.whiteFlash!==undefined&&G.whiteFlash!==whiteFrame;
