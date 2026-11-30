@@ -1,0 +1,64 @@
+# Art, animation and sound credits
+
+## v3 runtime art (2026-11-29)
+
+The fictional arenas use licensed photographic references. They are not documentary
+photographs of the named Chinese locations. This milestone replaces **Huashan and
+Bamboo**; the other four location-specific art replacements await the requested style review.
+
+| Runtime files | Source / author | License and processing |
+|---|---|---|
+| `assets/stages/huashan/bg-{8k,4k}.jpg`, `env.hdr` | [Pizzo Pernice](https://polyhaven.com/a/pizzo_pernice), Andreas Mischok | CC0; native 8192×4096 tonemapped panorama, 4096×2048 mobile derivative; unchanged 1K HDR |
+| `assets/stages/bamboo/bg-{8k,4k}.jpg`, `env.hdr` | [Spooky Bamboo Morning](https://polyhaven.com/a/spooky_bamboo_morning), Dimitrios Savva (photo), Jarod Guest (processing) | CC0; native 8K panorama, 4K mobile derivative; unchanged 1K HDR |
+| `assets/stages/scans/rock_moss_set_01.glb` | [Rock Moss Set 01](https://polyhaven.com/a/rock_moss_set_01), Kless Gyzen | CC0; scanned rock set, simplified, 1K WebP textures, Meshopt |
+| `assets/stages/scans/dead_tree_trunk.glb` | [Dead Tree Trunk](https://polyhaven.com/a/dead_tree_trunk), Rob Tuytel | CC0; scanned fallen log, simplified, 1K WebP textures, Meshopt |
+| Bamboo feathered ground disk textures | [Forest Ground 04](https://polyhaven.com/a/forest_ground_04), Rob Tuytel; Rico Cilliers | CC0; see historical stage license record |
+
+[Poly Haven license](https://polyhaven.com/license) permits commercial use and redistribution under CC0.
+The HDR's brightest upper-hemisphere direction determines the direct-light direction,
+with the same yaw as the panorama. Compressed asset hashes and download URLs are in
+[`assets/stages/manifest.json`](assets/stages/manifest.json).
+
+Huashan's current candidate is a real mountain summit, **not yet the requested snowy
+peaks/cloud-sea illustration**. Bamboo is a dry, dense photographic grove, not an AI
+painting of green Chinese bamboo. These differences are recorded for the style review.
+The generated bamboo composition reference under `assets/stages/concepts/` is **unused**
+in the game. It was generated with OpenAI imagegen; its original resolution is 1774×887,
+not native 8K. Prompt: “A true 2:1 full 360-degree equirectangular photographic panorama
+of a morning Chinese bamboo grove, a flat ten-metre clearing, gentle mist, natural stone
+and earth, no people, weapons, buildings, text or UI; seamless left/right edges and a
+midpoint horizon.”
+
+## Real Mixamo animation sources
+
+`assets/anim/shared_unarmed.glb` and `shared_sword.glb` contain skeletal game animation
+clips from Adobe Mixamo. The ten skinned character GLBs in `assets/models/game/v3/`
+include the Blender-retargeted versions. Each character has 29 common clips and its
+own ultimate pose; source filenames, frame ranges, loop flags and SHA-256 hashes are
+in [`assets/anim/sources.json`](assets/anim/sources.json) and
+[`tools/animation-sources.json`](tools/animation-sources.json).
+
+Downloaded sources: MMA Idle, Lead Jab, Hook Punch, MMA Kick, Head Hit, Stomach Hit,
+Standing React Large From Front, Knocked Down, Getting Up, Walking Backwards,
+Dodging Back, Victory, and the Locomotion / Great Sword / Sword and Shield / Pro Magic
+packs. Individual locomotion downloads used In Place where available. Pack motions
+have horizontal Hips displacement removed in Blender, retaining vertical motion.
+
+[Adobe Mixamo FAQ](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html) permits
+royalty-free incorporation into personal and commercial games. **These are not CC0
+assets or a grant to redistribute standalone animation stock.** The original FBXs and
+packs stay in gitignored `assets/models/source/mixamo/`; only game runtime clips ship.
+The tiny reference triangle in the shared libraries is an original helper mesh.
+No Tripo generic `box_02`, `box_03`, `hug` or `cheer` action is used by the runtime library.
+The character meshes are the user's supplied Tripo/Mixamo assets; source meshes and
+skin weights were preserved, not reauthored or relicensed here.
+
+## Effects and older assets
+
+The 4×4 effect flipbook atlas, shader sword dissolves, ribbons, impact rings, cracks,
+particle instances, cinematic graphics and procedural fallback character art are
+original project code, drawn/generated at runtime. No third-party particle texture
+or Kenney pack was downloaded. No paid generation or Tripo credits were spent for v3.
+Historical photographic resources: [`assets/stages/LICENSES.md`](assets/stages/LICENSES.md).
+Existing music/sample credits remain in [`audio/LICENSES.md`](audio/LICENSES.md); v3
+adds no soundtrack or television recording.

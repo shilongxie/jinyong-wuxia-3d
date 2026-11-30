@@ -1,0 +1,246 @@
+{
+  "physicalIPhoneTested": false,
+  "passed": true,
+  "swaps": [
+    {
+      "fps": 60,
+      "calls": 28,
+      "triangles": 140282,
+      "quality": "medium",
+      "geometries": 22,
+      "textures": 11,
+      "programs": 8,
+      "stage": "huashan"
+    },
+    {
+      "fps": 54,
+      "calls": 23,
+      "triangles": 118231,
+      "quality": "medium",
+      "geometries": 23,
+      "textures": 14,
+      "programs": 9,
+      "stage": "bamboo"
+    },
+    {
+      "fps": 54,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "shaolin"
+    },
+    {
+      "fps": 54,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "xiangyang"
+    },
+    {
+      "fps": 44,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "heimuya"
+    },
+    {
+      "fps": 44,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "taohua"
+    },
+    {
+      "fps": 44,
+      "calls": 28,
+      "triangles": 140282,
+      "quality": "medium",
+      "geometries": 22,
+      "textures": 11,
+      "programs": 8,
+      "stage": "huashan"
+    },
+    {
+      "fps": 50,
+      "calls": 23,
+      "triangles": 118231,
+      "quality": "medium",
+      "geometries": 23,
+      "textures": 14,
+      "programs": 9,
+      "stage": "bamboo"
+    },
+    {
+      "fps": 50,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "shaolin"
+    },
+    {
+      "fps": 43,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "xiangyang"
+    },
+    {
+      "fps": 43,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "heimuya"
+    },
+    {
+      "fps": 43,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "taohua"
+    },
+    {
+      "fps": 50,
+      "calls": 28,
+      "triangles": 140282,
+      "quality": "medium",
+      "geometries": 22,
+      "textures": 11,
+      "programs": 8,
+      "stage": "huashan"
+    },
+    {
+      "fps": 50,
+      "calls": 23,
+      "triangles": 118231,
+      "quality": "medium",
+      "geometries": 23,
+      "textures": 14,
+      "programs": 9,
+      "stage": "bamboo"
+    },
+    {
+      "fps": 43,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "shaolin"
+    },
+    {
+      "fps": 43,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "xiangyang"
+    },
+    {
+      "fps": 43,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "heimuya"
+    },
+    {
+      "fps": 44,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "taohua"
+    },
+    {
+      "fps": 44,
+      "calls": 28,
+      "triangles": 140282,
+      "quality": "medium",
+      "geometries": 22,
+      "textures": 11,
+      "programs": 8,
+      "stage": "huashan"
+    },
+    {
+      "fps": 46,
+      "calls": 23,
+      "triangles": 118231,
+      "quality": "medium",
+      "geometries": 23,
+      "textures": 14,
+      "programs": 9,
+      "stage": "bamboo"
+    },
+    {
+      "fps": 46,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "shaolin"
+    },
+    {
+      "fps": 46,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "xiangyang"
+    },
+    {
+      "fps": 46,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "heimuya"
+    },
+    {
+      "fps": 46,
+      "calls": 3,
+      "triangles": 16192,
+      "quality": "medium",
+      "geometries": 15,
+      "textures": 5,
+      "programs": 7,
+      "stage": "taohua"
+    }
+  ]
+}

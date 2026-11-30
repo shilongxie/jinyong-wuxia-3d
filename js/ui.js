@@ -107,7 +107,7 @@ async function loadArena(id,silent=false){
   try{return await WX.V.stages.load(id);}finally{G.stageLoading=false;$('stage-loading').hidden=true;}
 }
 function caption(){
- const d=WX.V.stages.current||WX.V.stages.def('legacy'),el=$('stage-caption');
+ const d=WX.V.stages.current||WX.STAGES[0],el=$('stage-caption');
  el.querySelector('b').textContent=d.name;el.querySelector('small').textContent=d.subtitle;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');pauseStageSelect.value=d.id;
 }
 pauseStageSelect.onchange=async()=>{await loadArena(pauseStageSelect.value);caption();};

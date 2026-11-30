@@ -10,7 +10,7 @@ const { G, EV, getPose, clamp, lerp, center, ARENA } = WX;
 const W = 960, H = 540, FONT = '"Ma Shan Zheng","STKaiti","KaiTi",serif';
 const V = WX.V = {};
 const stageEl = document.getElementById('stage'), hud = document.getElementById('hud'), hctx = hud.getContext('2d');
-let R, scene, camera, sun, sunRig, post, framer;
+let R, scene, camera, sun, sunRig, post;
 const T3 = p => new THREE.Vector3(p.x, p.y, p.z);
 const LOW = WX.LOW = /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent) || matchMedia('(pointer:coarse)').matches ||
   (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4; // 手机降一点画质保帧率
@@ -31,6 +31,23 @@ V.col = col;
 const cap = (r, len, m, seg) => { const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.01, len - r * 2), 6, seg || 12), m); mesh.castShadow = true; return mesh; };
 function limb(len, rad, m) { const g = new THREE.Group(), mesh = cap(rad, len, m); mesh.position.y = -len / 2; g.add(mesh); g.userData.len = len; return g; }
 function chain(parent, n, seg, w, thick, m) { const segs = []; let p = parent; for (let i = 0; i < n; i++) { const g = new THREE.Group(); if (i) g.position.y = -seg; const b = new THREE.Mesh(new THREE.BoxGeometry(thick, seg, w), m); b.position.y = -seg / 2; b.castShadow = true; g.add(b); p.add(g); segs.push(g); p = g; } return segs; }
+function instanceRigChains(r,ghost){
+  const groups=new Map();for(const chain of r.chains)for(const seg of chain.segs){const mesh=seg.children.find(o=>o.isMesh);if(!mesh||mesh.geometry.type!=='BoxGeometry')continue;const key=mesh.material.uuid;if(!groups.has(key))groups.set(key,[]);mesh.updateMatrix();const p=mesh.geometry.parameters,local=mesh.matrix.clone().multiply(new THREE.Matrix4().makeScale(p.width,p.height,p.depth));groups.get(key).push({seg,local,material:mesh.material});mesh.removeFromParent();mesh.geometry.dispose();}
+  r.instances=[];const geometry=new THREE.BoxGeometry(1,1,1);for(const entries of groups.values()){const mesh=new THREE.InstancedMesh(geometry,entries[0].material,entries.length);mesh.name='rig-ribbon-instances';mesh.castShadow=!ghost;mesh.frustumCulled=false;r.root.add(mesh);r.instances.push({mesh,entries});}if(!r.instances.length)geometry.dispose();
+}
+function updateRigInstances(r){
+  if(!r.instances?.length)return;let hasVisible=false;
+  for(const {mesh,entries}of r.instances){let any=false;for(const e of entries){e.visible=true;for(let p=e.seg;p&&p!==r.root;p=p.parent)if(!p.visible){e.visible=false;break;}any ||= e.visible;}mesh.visible=any;hasVisible ||= any;}
+  if(!hasVisible)return;r.root.updateMatrixWorld(true);const inverse=r.root.matrixWorld.clone().invert(),matrix=new THREE.Matrix4();
+  for(const {mesh,entries}of r.instances){if(!mesh.visible)continue;for(let i=0;i<entries.length;i++){const e=entries[i];if(e.visible)matrix.multiplyMatrices(inverse,e.seg.matrixWorld).multiply(e.local);else matrix.makeScale(0,0,0);mesh.setMatrixAt(i,matrix);}mesh.instanceMatrix.needsUpdate=true;}
+}
+function batchRigParts(r,ghost){
+  if(!THREE.mergeGeometries)return;
+  const parents=[];r.root.traverse(o=>{if(o.isMesh)o.castShadow=!ghost;if(o.children.length)parents.push(o);});
+  for(const parent of parents){const groups=new Map();for(const o of parent.children){if(!o.isMesh||o.children.length||Array.isArray(o.material)||o.geometry===r.cloth?.g)continue;const key=o.material.uuid+':'+Object.keys(o.geometry.attributes).sort().join(',');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(o);}
+    for(const meshes of groups.values()){if(meshes.length<2)continue;const copies=meshes.map(o=>{o.updateMatrix();const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrix);return g;}),geometry=THREE.mergeGeometries(copies);copies.forEach(g=>g.dispose());if(!geometry)continue;const mesh=new THREE.Mesh(geometry,meshes[0].material);mesh.castShadow=!ghost;mesh.name='rig-static-parts';parent.add(mesh);meshes.forEach(o=>{o.removeFromParent();o.geometry.dispose();});}
+  }
+}
 function makeRig(d, opt) {
   opt = opt || {}; const gh = opt.ghost, M = (c, o) => gh ? ghostMat(c) : std(c, o), S = c => gh ? ghostMat(c) : silk(c);
   const robe = S(d.robe), robeIn = S(col(d.robe, -0.12).getStyle()), trim = M(d.trim, { roughness: 0.5 }), pants = M(d.pants), pantsD = M(col(d.pants, -0.06).getStyle()), skin = M(d.skin, { roughness: 0.5 }),
@@ -101,7 +118,8 @@ function makeRig(d, opt) {
       r.base.position.y = -0.1; r.tip.position.y = -0.82; }
     w.traverse(o => { if (o.isMesh) o.castShadow = true; });
   }
-  root.scale.setScalar(d.scale || 1);
+  batchRigParts(r,gh);instanceRigChains(r,gh);
+  root.scale.setScalar(Math.max(.8,d.scale || 1)*1.25);
   return r;
 }
 function poseRig(r, f) {
@@ -112,12 +130,12 @@ function poseRig(r, f) {
   r.root.position.set(f.p.x, f.p.y, f.p.z); r.root.rotation.y = f.yaw || 0;
   // 动作带动上身扭转，出招更有力
   const a = f.action, p = a ? clamp(a.t / a.dur, 0, 1) : 0, swing = a ? Math.sin(Math.PI * p) : 0;
-  r.torso.rotation.y = a ? Math.sin(p * Math.PI * 2) * 0.35 : Math.sin(t * 0.05) * 0.03; r.hip.rotation.y = r.torso.rotation.y * 0.3; r.head.rotation.y = -r.torso.rotation.y * 0.6;
+  r.torso.rotation.y = P.twist ?? (a ? Math.sin(p * Math.PI * 2) * 0.35 : Math.sin(t * 0.05) * 0.03); r.hip.rotation.y = r.torso.rotation.y * 0.3; r.head.rotation.y = -r.torso.rotation.y * 0.6;
   r.armF.up.rotation.x = -0.1 - swing * 0.2; r.armB.up.rotation.x = 0.1 + swing * 0.15;
   // 布料：速度越快越往后飘，腿迈开时衣摆被撑开
   const sp = f.v ? Math.min(1.4, Math.hypot(f.v.x, f.v.y, f.v.z) * 6) : 0, moving = ['flyMove', 'dash', 'walk', 'tumble'].includes(f.state) || (a && ['dash', 'flyMove'].includes(a.pose));
   const stream = moving ? sp : sp * 0.3, air = f.flying || (f.p && f.p.y > 0.05) ? 0.25 : 0;
-  if (r.cloth) { const c = r.cloth, P2 = c.g.attributes.position.array, B = c.base, fl = Math.sin(P.fl[0]), bl = Math.sin(P.bl[0]);
+  if (r.cloth && r.hip.visible) { const c = r.cloth, P2 = c.g.attributes.position.array, B = c.base, fl = Math.sin(P.fl[0]), bl = Math.sin(P.bl[0]);
     for (let i = 0; i < P2.length; i += 3) { const x = B[i], y = B[i + 1], z = B[i + 2], h = -y / c.len, th = Math.atan2(x, z), fx = Math.sin(th);
       const legPush = (fx > 0 ? fl : -bl) * Math.max(0, Math.abs(fx)) * 0.32 * h;           // 迈腿撑开前后摆
       const sideZ = Math.cos(th) > 0 ? Math.max(0, fl) * 0.05 : 0;
@@ -127,7 +145,8 @@ function poseRig(r, f) {
       P2[i + 2] = z + wave * 0.6 + sideZ * h; }
     c.g.attributes.position.needsUpdate = true; c.g.computeVertexNormals(); }
   r.chains.forEach(c => c.segs.forEach((s, i) => { s.rotation.z = (i === 0 ? c.rest : 0) - stream * 0.45 * c.k / c.segs.length * 2 + Math.sin(t * 0.13 - i * 0.7 + c.k) * 0.07 * c.k * (1 + stream); s.rotation.x = Math.sin(t * 0.07 - i * 0.5) * 0.05 * c.k; }));
-  if (r.blade && r.blade.emissiveIntensity !== undefined) r.blade.emissiveIntensity = a && ['sword', 'counter'].includes(a.pose) ? 2.2 : 0.05;
+  if(r.blade&&r.blade.emissiveIntensity!==undefined){r.blade.emissiveIntensity=0;r.blade.emissive?.set(0);}
+  updateRigInstances(r);
 }
 V.makeRig = makeRig; V.poseRig = poseRig;
 
@@ -159,45 +178,47 @@ function aimBone(b, worldDir) { // 让骨骼指向世界空间里的某个方向
   b.quaternion.copy(_q2.setFromUnitVectors(b.userData.restDir, d).multiply(b.userData.restQ)); b.updateMatrixWorld(true);
 }
 
-/* ---------------- 动作库（Tripo 预设动作，所有 Mixamo 骨骼角色共用）+ 交叉淡化 ----------------
+/* ---------------- 真实 Mixamo 动作：Blender 离线烘焙 + 交叉淡化 ----------------
  * 片段表：游戏动作 → [源动画名, 起始秒, 结束秒, 是否循环]。只截取每段里真正出招的那一截。 */
-const {setupAnim} = createRigAnimation(loader, WX.ANIM_ALT);
+const {setupAnim,setupBaked} = createRigAnimation(loader);
 const POSE2CLIP = { punch: 'punch', kick: 'kick', sword: 'sword', guardSword: 'block', combo: 'sword', palm: 'palm', finger: 'finger', cast: 'cast', toad: 'palm', dash: 'run', flyMove: 'run' };
 function animKey(v, f) {
   const A = v.anim;
   if (f.dead) return 'ko';
   if ((G.phase === 'ko' || G.phase === 'end') && G.winner === f.side) return 'win';
-  if (G.cine && G.cine.f === f) return f.action?.clip || 'cast';
-  if (f.state === 'tumble') return 'tumble';
-  if (f.state === 'hit' || f.state === 'freeze') return A.hitAlt ? 'hit2' : 'hit';
+  if(G.cine&&G.cine.f===f)return A.acts['ult_pose_'+f.def.id]?'ult_pose_'+f.def.id:'ult_pose';
+  if (f.action?.rush)return ({unarmed:['jab','hook','finisher_kick'],sword:['slash_1','slash_2','slash_spin'],heavy:['great_slash_1','great_slash_2','great_slash_3']})[f.def.weapon==='heavy'?'heavy':['sword','staff'].includes(f.def.weapon)?'sword':'unarmed'][f.action.rush-1];
+  if (f.state === 'tumble') return f.p.y>.05?'knockdown':'get_up';
+  if (f.state === 'hit' || f.state === 'freeze') return f.lastReact||'hit_head';
   if (f.state === 'block') return 'block';
   if (f.state === 'act' && f.action) { let k = f.action.clip || POSE2CLIP[f.action.pose] || 'punch';
     if (f.action.pose === 'dash') { const sp = Math.hypot(f.v.x, f.v.z); k = f.inv > 0 && sp > 0.15 ? 'dodge' : 'run'; }
     if (!f.action.clip && A.alt % 2 && (k === 'punch' || k === 'kick')) k += '2'; return k; }
   if (f.p.y > 0.15) return 'jump';
-  if (f.state === 'walk') return Math.hypot(f.v.x, f.v.z) > 0.13 ? 'run' : 'walk';
-  return v.twoHand?'swordIdle':'idle';
+  if(f.state==='walk'){if(f.input.my<-.3)return 'walk_back';if(Math.abs(f.input.mx)>.5)return 'strafe';return Math.hypot(f.v.x,f.v.z)>.04?'run':'walk_fwd';}
+  return v.twoHand?'swordIdle':'idle_fight';
 }
 function updateAnim(v, f, dt) {
   const A = v.anim; if (!A) return false;
   if (f.action !== A.lastAct) { if (f.action) A.alt++; A.lastAct = f.action; }
   if ((f.state === 'hit') !== A.wasHit) { A.wasHit = f.state === 'hit'; if (A.wasHit) A.hitAlt = Math.random() < 0.5; }
   let key = animKey(v, f); if (!A.acts[key]) key = key.replace(/2$/, ''); if (!A.acts[key]) key = 'idle';
-  const act = A.acts[key], restart = f.state === 'act' && f.action && A.startedFor !== f.action;
+  const act = A.acts[key], restart = f.state === 'act' && f.action && A.startedFor !== f.action || f.state==='hit'&&A.reactSerial!==f.reactSerial;
   if (key !== A.key || restart) {
     act.reset(); act.enabled = true; act.setEffectiveWeight(1);
     const clipLen = act.getClip().duration;
     if (f.state === 'act' && f.action) act.timeScale = clipLen / Math.max(0.15, f.action.dur / 60); else act.timeScale = 1;
     act.play(); if (A.cur && A.cur !== act) A.cur.crossFadeTo(act, key === 'hit' || key === 'hit2' ? 0.06 : 0.14, false);
-    A.cur = act; A.key = key; A.startedFor = f.action;
+    A.cur = act; A.key = key; A.startedFor = f.action;A.reactSerial=f.reactSerial;
   }
-  if (key === 'walk' || key === 'run') act.timeScale = THREE.MathUtils.clamp(Math.hypot(f.v.x, f.v.z) / (key === 'run' ? 0.16 : 0.08), 0.6, 1.6);
-  const slow = G.cine ? (G.cine.f === f ? 0.6 : G.cine.impact ? 0 : .25) : G.hitstop > 0 ? 0 : G.finisher ? .25 : G.slow > 0 ? 0.4 : f.state === 'freeze' ? 0 : 1;
+  if (['walk','walk_fwd','walk_back','strafe','run'].includes(key)) act.timeScale = THREE.MathUtils.clamp(Math.hypot(f.v.x,f.v.z)*60/(key==='run'?3:key==='walk_back'?1.3:1.5),.45,2.2);
+  const slow = G.cine ? (G.cine.f === f ? .2 : G.cine.impact ? 0 : .2) : G.hitstop > 0 ? 0 : G.finisher ? .25 : G.slow > 0 ? 0.4 : f.state === 'freeze' ? 0 : 1;
   // Sample attacks from simulation frames so windup, blade contact and recovery
   // stay aligned through game speed, hitstop and cinematic pauses.
   const timed = f.state === 'act' && f.action && (!G.cine || f.action.clip);
   act.paused = !!timed;
   if (timed) act.time = Math.min(act.getClip().duration, f.action.t / f.action.dur * act.getClip().duration);
+  if(['hit','tumble'].includes(f.state)&&f.reactDuration){act.paused=true;const progress=Math.min(1,(f.reactT||0)/f.reactDuration),lead=key==='knockdown'?.22:0;act.time=Math.min(act.getClip().duration,(lead+(1-lead)*progress)*act.getClip().duration);}
   A.mixer.update(dt * slow); return true;
 }
 function attachModel(v, d) {
@@ -205,7 +226,7 @@ function attachModel(v, d) {
   const urls = [d.model.url, d.model.alt].filter(Boolean); let ui = 0;
   const tryLoad = () => loader.load(urls[ui], gl => {
     if (v.disposed) { disposeModelTextures(gl.scene);disposeObj(gl.scene);return; }
-    const m = gl.scene, holder = new THREE.Group();v.imported=m; holder.add(m); WX.Shadows.enableShadows(m); m.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+    const m = gl.scene, holder = new THREE.Group();v.imported=m;characterMaterials(m); holder.add(m); WX.Shadows.enableShadows(m); m.traverse(o => { if (o.isMesh){o.frustumCulled=false;for(const mat of [].concat(o.material||[])){if(mat.emissive)mat.emissive.set(0);mat.emissiveIntensity=0;if(mat.envMapIntensity!==undefined)mat.envMapIntensity=.55;}} });
     const B = findBones(m);
     // 朝向：让模型面朝 +X（游戏约定）
     let fw = d.model.forward;
@@ -216,20 +237,20 @@ function attachModel(v, d) {
     // 高度用骨骼算（蒙皮模型的包围盒不可靠）：最高骨骼到最低骨骼，缩放到约 1.15 米，脚底贴地
     const bonesY = () => { holder.updateMatrixWorld(true); let lo = Infinity, hi = -Infinity; m.traverse(o => { if (o.isBone) { const y = o.getWorldPosition(_v).y; lo = Math.min(lo, y); hi = Math.max(hi, y); } }); return [lo, hi]; };
     let [lo, hi] = bonesY(); if (!isFinite(lo)) { const bx = new THREE.Box3().setFromObject(holder); lo = bx.min.y; hi = bx.max.y; }
-    const s = (d.model.height || 1.15) / ((hi - lo) * 1.04 || 1); holder.scale.setScalar(s); [lo] = bonesY(); holder.position.y = -lo + 0.02;
+    const s = ((d.model.height || 1.15)*1.3) / ((hi - lo) * 1.04 || 1); holder.scale.setScalar(s); [lo] = bonesY(); holder.position.y = -lo + 0.02;
     v.rig.hip.visible = false; v.rig.body.add(holder);
     v.rig.body.rotation.z = 0;
     WX.Grounding.snapModelToGround(holder, v.rig.root.getWorldPosition(new THREE.Vector3()).y);
-    v.grounder = new WX.Grounding.FootGrounder(holder, {height: d.model.height || 1.15});
+    v.grounder = new WX.Grounding.FootGrounder(holder, {height: (d.model.height || 1.15)*1.3});
     if (v.rig.weapon) { v.rig.root.add(v.rig.weapon); if (d.model.ownWeapon) v.rig.weapon.visible = false; } // 武器改为跟着模型的右手；模型自带武器就藏掉程序武器
     let finger;
     m.traverse(o=>{ if(o.isBone && /right(?:hand)?index[34]$/i.test(o.name))finger=o; });
-    v.framingBounds=new WX.Framing.Bounds(m);
+
     v.model = { holder, B, finger, ok: !!(B.armR && B.foreR && B.thighR && B.shinR) };
     if (!v.model.ok) console.warn('没认出这个模型的手臂/腿骨，改为整体显示：', d.model.url, Object.keys(B).filter(k => B[k]).join(','));
-    if(d.model.twoHand){if(v.rig.weapon)v.rig.weapon.visible=false;const h=RigConstraints.attach(v,m);if(h){v.rig.tip=h.tip;v.rig.base=h.base;}}
-    if (!d.model.noClips) setupAnim(v, m);
-    if (d.model.useClips && gl.animations.length) { v.mixer = new THREE.AnimationMixer(m); v.clips = {}; gl.animations.forEach(c => v.clips[c.name] = v.mixer.clipAction(c)); }
+    if(d.model.twoHand){if(v.rig.weapon)v.rig.weapon.visible=false;const h=RigConstraints.attach(v,m);if(h){v.rig.tip=h.tip;v.rig.base=h.base;}characterMaterials(m);}
+    if(gl.animations.some(c=>c.name==='idle_fight'))setupBaked(v,m,gl.animations);else setupAnim(v,m);
+    if (d.model.useClips && !v.anim && gl.animations.length) { v.mixer = new THREE.AnimationMixer(m); v.clips = {}; gl.animations.forEach(c => v.clips[c.name] = v.mixer.clipAction(c)); }
   }, undefined, e => { if (++ui < urls.length) return tryLoad(); console.warn('模型加载失败，继续用程序人物：', d.model.url, e); });
   tryLoad();
 }
@@ -270,20 +291,22 @@ function makeTrail(c) {
   const pos = new Float32Array(TRAIL_N * 2 * 3), colr = new Float32Array(TRAIL_N * 2 * 3), idx = [];
   for (let i = 0; i < TRAIL_N - 1; i++) { const a = i * 2, b = a + 1, c2 = a + 2, d = a + 3; idx.push(a, b, c2, b, d, c2); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(colr, 3)); g.setIndex(idx);
-  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity:.55, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
   m.frustumCulled = false; scene.add(m); return { m, hist: [], c: new THREE.Color(c).multiplyScalar(2.2) };
 }
+function characterMaterials(root){root.traverse(o=>{if(!o.isMesh)return;for(const mat of [].concat(o.material||[])){if(!mat.isMeshStandardMaterial&&!mat.isMeshPhysicalMaterial)continue;mat.emissive?.set(0);mat.emissiveIntensity=0;mat.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','outgoingLight *= min(1.,.92 / max(.92,max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b))));\n#include <opaque_fragment>');};mat.customProgramCacheKey=()=> 'wx-character-no-bloom-v3';mat.needsUpdate=true;}});}
 function makeView(f) {
-  const rig = makeRig(f.def); scene.add(rig.root);
+  const rig = makeRig(f.def);characterMaterials(rig.root); scene.add(rig.root);
   const v = { f, rig, ghosts: [], mixer: null };
-  v.proceduralBounds=new WX.Framing.RigidBounds(rig.hip);
+
   WX.Shadows.enableShadows(rig.hip);
   v.contact = new WX.Shadows.ContactShadow(scene, .34*f.scale);
   for (let i = 0; i < 5; i++) { const g = makeRig(f.def, { ghost: true }); g.root.visible = false; scene.add(g.root); v.ghosts.push(g); }
   v.aura = V.sprite('#ffffff', 1.6, 0.6); v.aura.position.y = 0.6; rig.root.add(v.aura);
   v.handGlow = V.sprite('#ffffff', 0.35, 1); rig.armF.hand.add(v.handGlow);
   v.ice = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.25, 0.6), new THREE.MeshPhysicalMaterial({ color: '#bfefff', transparent: true, opacity: 0.4, roughness: 0.05, transmission: 0, depthWrite: false })); v.ice.position.y = 0.62; rig.root.add(v.ice);
-  if (rig.tip) v.trail = makeTrail(f.def.id === 'yangguo' ? '#4a5262' : f.def.weapon === 'staff' ? (f.def.id === 'huangrong' ? '#7dff9a' : '#9fe870') : '#bfe0ff');
+  if (!rig.tip){rig.tip=rig.armF.hand;rig.base=rig.armF.up;}
+  if (rig.tip) v.trail = makeTrail(!f.def.weapon?(f.def.id==='duanyu'?'#70d8ff':'#ffd076'):f.def.id === 'yangguo' ? '#4a5262' : f.def.weapon === 'staff' ? (f.def.id === 'huangrong' ? '#7dff9a' : '#9fe870') : '#bfe0ff');
   attachModel(v, f.def); return v;
 }
 // GLTFLoader creates a fresh asset instance per load. Textures and bone textures
@@ -293,7 +316,7 @@ function disposeModelTextures(root){
  root.traverse(o=>{if(o.skeleton)skeletons.add(o.skeleton);for(const m of [].concat(o.material||[]))for(const t of Object.values(m))if(t?.isTexture&&t!==GLOW)textures.add(t);});
  for(const t of textures){if(t.image?.close)images.add(t.image);t.dispose();}images.forEach(i=>i.close());skeletons.forEach(s=>s.dispose());
 }
-function disposeObj(o) { scene.remove(o); o.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) [].concat(x.material).forEach(m => m.dispose()); }); }
+function disposeObj(o) { scene.remove(o); o.traverse(x => { if(x.isInstancedMesh)x.dispose();if (x.geometry) x.geometry.dispose(); if (x.material) [].concat(x.material).forEach(m => m.dispose()); }); }
 function clearViews() { views.forEach(v => { v.disposed = true; v.contact.dispose(); if(v.imported)disposeModelTextures(v.imported);if(v.mixer){v.mixer.stopAllAction();v.mixer.uncacheRoot(v.imported);} if(v.anim) { v.anim.mixer.stopAllAction(); v.anim.mixer.uncacheRoot(v.anim.rig.root); } disposeObj(v.rig.root); v.ghosts.forEach(g => disposeObj(g.root)); if (v.trail) disposeObj(v.trail.m); }); views = []; }
 V.previewCharacter = index => {
   clearViews();const f=new WX.Fighter(WX.CHARS[index],0,WX.blank());f.p=WX.v3(0,0,0);f.opp=f;f.state='idle';f.inv=0;f.yaw=0;
@@ -305,22 +328,22 @@ const AURA = [['parry', '#e8f4ff'], ['counter', '#c9a0ff'], ['superArmor', '#ffd
 const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
 function syncViews(dt) {
   views.forEach(v => {
-    const f = v.f; poseRig(v.rig, f); if(v.model)v.rig.body.rotation.z=0; updateAnim(v, f, dt); RigConstraints.apply(v); retarget(v, f); playClip(v, f); if (v.mixer && !G.hitstop) v.mixer.update(dt*(G.slow ? .4 : 1));
+    const f = v.f; poseRig(v.rig, f); if(v.model)v.rig.body.rotation.z=0; updateAnim(v, f, dt); RigConstraints.apply(v); retarget(v, f);if(v.model)updateRigInstances(v.rig); playClip(v, f); if (v.mixer && !G.hitstop) v.mixer.update(dt*(G.slow ? .4 : 1));
     // After every animation/IK path; physics jumps and knockback retain their real height.
-    if (v.grounder) v.grounder.update(dt, f.p.y > .015 || f.v.y > .02 || f.dead || f.state === 'tumble');
+    if (v.grounder) v.grounder.update(dt, f.p.y > .015 || f.v.y > .02 || f.dead || f.state === 'tumble'||f.state==='hit'&&f.lastReact==='get_up');
     v.contact.update(f.p, 0, f.yaw);
     v.rig.root.visible = G.cine ? (G.cine.t/G.cine.max<=.72 || G.cine.f===f) : !(f.inv > 0 && f.ghostT <= 0 && G.frame % 4 < 2 && !f.dead);
-    const a = AURA.find(x => f.b(x[0])); v.aura.visible = !!a; if (a) { v.aura.material.color.set(a[1]); const s = 1.5 + Math.sin(G.frame * 0.25) * 0.12; v.aura.scale.set(s * 0.8, s * 1.15, 1); }
-    v.handGlow.visible = !!(f.glow && f.glow.t > 0); if (v.handGlow.visible) { v.handGlow.material.color.set(f.glow.c).multiplyScalar(2); v.handGlow.material.opacity = Math.min(1, f.glow.t / 12); }
+    const a = AURA.find(x => f.b(x[0])); v.aura.visible = !!a && !!G.cine; if (a) { v.aura.material.color.set(a[1]); const s = 1.5 + Math.sin(G.frame * 0.25) * 0.12; v.aura.scale.set(s * 0.8, s * 1.15, 1); }
+    v.handGlow.visible = !!(f.glow && f.glow.t > 0); if (v.handGlow.visible) { v.handGlow.material.color.set(f.glow.c).multiplyScalar(2); v.handGlow.material.opacity = Math.min(.35, f.glow.t / 36); }
     v.ice.visible = f.b('freeze') > 0;
     v.ghosts.forEach((g, i) => { const s = f.ghosts[i]; g.root.visible = !!s; if (s) { poseRig(g, s); g.root.traverse(o => { if (o.material) o.material.opacity = s.alpha * 0.6; }); } });
     if (v.trail) {
-      const tr = v.trail, swing = f.state === 'act' && f.action && ['sword', 'counter'].includes(f.action.pose);
+      const tr = v.trail, swing = f.state === 'act' && f.action && ['sword','counter','punch','combo','palm','finger','kick'].includes(f.action.pose);
       v.rig.root.updateMatrixWorld(true);
       if (swing) {
-        v.rig.tip.getWorldPosition(tmpA); v.rig.base.getWorldPosition(tmpB);
+        (f.def.weapon?v.rig.tip:(v.model?.B.handR||v.rig.tip)).getWorldPosition(tmpA);v.rig.base.getWorldPosition(tmpB);if(!f.def.weapon)tmpB.copy(tmpA).add(new THREE.Vector3(0,-.2,0));
         const speed=tr.hist.length ? tmpA.distanceTo(tr.hist[0][1]) : .04;
-        tr.hist.unshift([tmpA.clone().lerp(tmpB,clamp(speed*3,.16,.94)),tmpA.clone()]);
+        tr.hist.unshift([tmpA.clone().lerp(tmpB,clamp(speed*3,.12,.45)),tmpA.clone()]);
       } else if (tr.hist.length) tr.hist.pop();
       if (tr.hist.length > TRAIL_N) tr.hist.length = TRAIL_N;
       const P = tr.m.geometry.attributes.position.array, C = tr.m.geometry.attributes.color.array, cc = tr.c;
@@ -333,19 +356,7 @@ function syncViews(dt) {
 
 /* ---------------- 镜头（地面版）：侧面 3/4 跟拍两人，人物占满画面；放绝技时特写 ---------------- */
 const cam = { p: new THREE.Vector3(0, 3, 14), l: new THREE.Vector3(0, 1, 0), side: 1, post: 0 };
-function fitFighters(dt) {
-  const points=[];
-  for(const v of views) {
-    v.rig.root.updateMatrixWorld(true);
-    if(v.framingBounds)points.push(...v.framingBounds.update());
-    else points.push(...v.proceduralBounds.update());
-    if(v.rig.tip&&(v.twoHand||v.rig.weapon?.visible))points.push(v.rig.tip.getWorldPosition(new THREE.Vector3()));
-  }
-  const touch=document.body.classList.contains('touch'),bounds=stageEl.getBoundingClientRect();
-  const cluster=document.getElementById('btn-cluster').getBoundingClientRect();
-  const rect=WX.Framing.safeRect(bounds.width,bounds.height,touch,cluster.width?cluster.left-bounds.left:undefined);
-  framer.fit(points,cam.l,dt,rect,bounds.width,bounds.height);
-}
+function cineAnchor(f){const b=views.find(v=>v.f===f)?.model?.B,base=T3(center(f));if(b?.chest)b.chest.getWorldPosition(base);else if(b?.spine)b.spine.getWorldPosition(base);if(b?.head){const head=b.head.getWorldPosition(new THREE.Vector3());base.lerp(head,.45);}return base;}
 function updateCamera() {
   if (window.__cam) { camera.position.copy(window.__cam.p); camera.lookAt(window.__cam.l); return; } // 调试用：固定机位
   const wantP = new THREE.Vector3(Math.sin(G.frame * 0.0015) * 9, 2.0 + Math.sin(G.frame * 0.003) * 0.4, Math.cos(G.frame * 0.0015) * 9), wantL = new THREE.Vector3(0, 1, 0);
@@ -355,38 +366,35 @@ function updateCamera() {
     const flat = oc.clone().sub(fc); flat.y = 0; let L = flat.length(); if (L < 1e-3) flat.set(1, 0, 0), L = 0.001; flat.normalize();
     const right = new THREE.Vector3(-flat.z, 0, flat.x), mid = fc.clone().lerp(oc, 0.5);
     // 保持在同一侧，不让镜头突然翻到另一边
-    const hfov=2*Math.atan(Math.tan(THREE.MathUtils.degToRad(40)/2)*camera.aspect);
-    const D=Math.max(camera.aspect<1?5.5:2.8,(L/2+.65)/Math.tan(hfov/2)), H=.32+D*.07;
-    const cand = s => mid.clone().addScaledVector(right, s * D).addScaledVector(flat, -D * 0.1).add(new THREE.Vector3(0, H, 0));
-    const a = cand(cam.side), b = cand(-cam.side); if (b.distanceToSquared(cam.p) < a.distanceToSquared(cam.p) * 0.55) cam.side *= -1;
-    wantP.copy(cand(cam.side)); wantL.copy(mid);
+    // v3: fixed combat lens. Never retreat to fit weapon/bone bounds.
+    const D=clamp(L*.85+2.6,3.8,7);
+    // At longer spacing orbit toward P1 instead of retreating: midpoint distance
+    // still follows the fixed rule, while the nearer fighter stays readable.
+    const orbit=clamp((L-2)*.55,0,1.4),orbitSign=!f.def.model&&(f.def.scale||1)<.9?1:-1;
+    const cand=s=>mid.clone().addScaledVector(right,s*D*Math.cos(orbit)).addScaledVector(flat,orbitSign*D*Math.sin(orbit)).setY(1.35);
+    const a=cand(cam.side),b=cand(-cam.side);if(b.distanceToSquared(cam.p)<a.distanceToSquared(cam.p)*.55)cam.side*=-1;
+    wantP.copy(cand(cam.side));wantL.copy(mid).setY(1);
+    const screenRight=mid.clone().sub(wantP).setY(0).normalize().cross(Y);wantL.addScaledVector(screenRight,.4);fov=35;
     const dead = G.F.find(x => x.dead);
     if (G.cine) { // 绝技特写：先正面怼脸，再绕到肩后看向对手
-      const c = G.cine.f, cc = T3(center(c)), tc = T3(center(c.opp)), cd = tc.clone().sub(cc); cd.y = 0; cd.normalize();
+      const c = G.cine.f, cc = cineAnchor(c), tc = cineAnchor(c.opp), cd = tc.clone().sub(cc); cd.y = 0; cd.normalize();
       const cr = new THREE.Vector3(-cd.z, 0, cd.x).multiplyScalar(cam.side), q = 1 - G.cine.t / G.cine.max, head = cc.clone().add(new THREE.Vector3(0, 0.63 * c.scale, 0));
-      const hb=views.find(v=>v.f===c)?.model?.B.head;if(hb)hb.getWorldPosition(head);
-      if (q < 0.28) { const e = q / 0.28; wantP.copy(head).addScaledVector(cd, 1.05 - e * 0.25).addScaledVector(cr, 0.35 + e * 0.25).add(new THREE.Vector3(0, -0.12 + e * 0.05, 0)); wantL.copy(head).add(new THREE.Vector3(0, -0.05, 0)); fov = 34; }
-      else if(q<.54){const e=(q-.28)/.26;wantP.copy(cc).addScaledVector(cd,2.2*Math.cos(e)).addScaledVector(cr,2.2*Math.sin(e)).add(new THREE.Vector3(0,.5,0));wantL.copy(cc);fov=42;} else if(q<.72){wantP.copy(tc).addScaledVector(cd,-1.5).addScaledVector(cr,-.8).add(new THREE.Vector3(0,.2,0));wantL.copy(tc);fov=34;k=.3;} else {const d=Math.max(3,cc.distanceTo(tc)*.8+1.4);wantP.copy(cc).lerp(tc,.5).addScaledVector(cr,d).add(new THREE.Vector3(0,.7,0));wantL.copy(cc).lerp(tc,.5);fov=50;}
+      const hb=views.find(v=>v.f===c)?.model?.B.head;if(hb){hb.getWorldPosition(head);head.y+=.10;}
+      if (q < 0.28125) { const e = q / 0.28; wantP.copy(head).addScaledVector(cd, 1.05 - e * 0.25).addScaledVector(cr, 0.35 + e * 0.25).add(new THREE.Vector3(0, -0.12 + e * 0.05, 0)); wantL.copy(head).add(new THREE.Vector3(0,-.08,0));fov=28; }
+      else if(q<.54){const e=(q-.28)/.26;wantP.copy(cc).addScaledVector(cd,1.6*Math.cos(e)).addScaledVector(cr,1.6*Math.sin(e)).add(new THREE.Vector3(0,.5,0));wantL.copy(cc);fov=28;} else if(q<.72){wantP.copy(tc).addScaledVector(cd,-1.5).addScaledVector(cr,-.8).add(new THREE.Vector3(0,.2,0));wantL.copy(tc);fov=26;k=.3;} else {const d=1.8;wantP.copy(tc).addScaledVector(cr,d).add(new THREE.Vector3(0,.2,0));wantL.copy(tc);fov=30;}
       k = q < 0.05 ? 1 : 0.18; cam.post = 70;
-    } else if(G.finisher){const tc=T3(center(G.finisher.f.opp));wantP.copy(tc).addScaledVector(right,cam.side*2.8).addScaledVector(flat,-1).add(new THREE.Vector3(0,.1,0));wantL.copy(tc);fov=38;k=.16;} else if (cam.post > 0) { // 绝技打出后：低机位跟着招式，慢动作
-      cam.post--; const c = G.F.find(x => x.glow && x.glow.c === '#ffd86b' && x.glow.t > 0) || f, cc = T3(center(c)), tc = T3(center(c.opp)), cd = tc.clone().sub(cc); cd.y = 0; cd.normalize();
-      const cr = new THREE.Vector3(-cd.z, 0, cd.x).multiplyScalar(cam.side);
-      wantP.copy(cc).lerp(tc, 0.5).addScaledVector(cr, Math.max(2.6, L * 0.7 + 1.4)).add(new THREE.Vector3(0, 0.25, 0)); wantL.copy(cc).lerp(tc, 0.5).add(new THREE.Vector3(0, 0.3, 0)); k = 0.08; fov = 46;
-    } else if (dead && G.phase === 'ko') { // KO：慢慢推近倒地的人
+    } else if(G.finisher){const tc=cineAnchor(G.finisher.f.opp),q=1-G.finisher.t/G.finisher.max;wantP.copy(tc).addScaledVector(right,cam.side*(1.6-.3*q)).addScaledVector(flat,-.45).add(new THREE.Vector3(0,-.2,0));wantL.copy(tc);fov=28;k=G.finisher.t>29?1:.35;} else if (dead && G.phase === 'ko') { // KO：慢慢推近倒地的人
       const dc = T3(center(dead)); wantP.copy(dc).addScaledVector(right, cam.side * 2.0).addScaledVector(flat, dead === f ? -0.6 : 0.6).add(new THREE.Vector3(0, 0.9, 0)); wantL.copy(dc); k = 0.04; fov = 36;
     }
   }
-  if(V.previewActive){wantP.set(0,.85,2.4);wantL.set(0,.6,0);fov=35;k=.12;}
-  const focus=WX.FX2.focus;
-  if(focus&&G.F.length&&!G.cine){
-    wantL.lerp(focus,.12);wantP.lerp(focus,.045);
-  }
+  if(V.previewActive){wantP.set(0,1.25,3.9);wantL.set(-.1,1.08,0);fov=35;k=.12;}
   const now = performance.now(), fdt = Math.min(30, (now - (cam.t || now)) / 16.67) || 1; cam.t = now; k = 1 - Math.pow(1 - k, Math.max(1, fdt));
-  cam.p.lerp(wantP, k); cam.l.lerp(wantL, k);
+  cam.p.lerp(wantP,k);cam.l.lerp(wantL,k);
+  if(G.F.length&&G.phase!=='select'&&!G.cine&&!G.finisher){const m=T3(G.F[0].p).lerp(T3(G.F[1].p),.5);const away=cam.p.clone().sub(m).setY(0);if(away.length()>7){away.setLength(7);cam.p.x=m.x+away.x;cam.p.z=m.z+away.z;}cam.p.y=1.35;}
   if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * 0.15; camera.updateProjectionMatrix(); }
   const sh = G.shake * 0.004; camera.position.set(cam.p.x + (Math.random() - 0.5) * sh, Math.max(0.2, cam.p.y + (Math.random() - 0.5) * sh), cam.p.z + (Math.random() - 0.5) * sh);
   camera.lookAt(cam.l);
-  if (views.length && G.phase!=='select' && !G.cine && !G.finisher) fitFighters(fdt/60); else {camera.clearViewOffset();framer.distance=0;}
+  camera.clearViewOffset();
   const mid = G.F.length ? T3(center(G.F[0])).lerp(T3(center(G.F[1])), 0.5) : new THREE.Vector3();
   sunRig.follow(mid.setY(0), G.F.length ? WX.dist(G.F[0], G.F[1]) : 0);
   const fl = V.world.fill; if (fl) { fl.position.copy(camera.position).add(new THREE.Vector3(0, 3, 0)); fl.target.position.copy(mid); fl.target.updateMatrixWorld(); }
@@ -396,7 +404,7 @@ function toScreen(p) { const v = T3(p).project(camera); return [(v.x + 1) / 2 * 
 /* ---------------- HUD ---------------- */
 function txt(s, x, y, size, c, align, stroke) { hctx.font = size + 'px ' + FONT; hctx.textAlign = align || 'center'; if (stroke) { hctx.lineWidth = stroke; hctx.strokeStyle = 'rgba(0,0,0,.85)'; hctx.strokeText(s, x, y); } hctx.fillStyle = c; hctx.fillText(s, x, y); }
 function drawCinematicHUD(){
-  if (G.cine) { const c = G.cine, p = 1 - c.t / c.max, al = Math.min(1, .25 + p * 5, c.t / 8), bh = 110, by = H - bh - 40;
+  if (G.cine) { const c = G.cine, p = 1 - c.t / c.max, al = Math.min(1, .25 + p * 5, c.t / 8), bh = 55, by = H - bh - 15;
     hctx.save(); hctx.globalAlpha=al;hctx.fillStyle='#070503';
     hctx.fillRect(0,0,W,59);hctx.fillRect(0,H-59,W,59);
     for(let i=0;i<36;i++){
@@ -407,13 +415,13 @@ function drawCinematicHUD(){
     }
     const vg = hctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.7); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.7)'); hctx.fillStyle = vg; hctx.fillRect(0, 0, W, H);
     const g = hctx.createLinearGradient(0, by, 0, by + bh); g.addColorStop(0, 'rgba(120,20,15,0)'); g.addColorStop(0.5, 'rgba(150,25,18,.9)'); g.addColorStop(1, 'rgba(120,20,15,0)'); hctx.fillStyle = g; hctx.fillRect(0, by, W, bh);
-    const sz = c.name.length > 6 ? 50 : 66; txt(c.name, W / 2 + (1 - Math.min(1, p * 4)) * 200 * (c.f.side ? -1 : 1), by + bh / 2 + sz * 0.35, sz, '#ffe9a8', null, 6); txt(c.f.def.name + ' · 绝技', W / 2, by - 4, 22, '#fff', null, 4); hctx.restore(); }
+    const sz=c.name.length>6?35:44; txt(c.name, W / 2 + (1 - Math.min(1, p * 4)) * 200 * (c.f.side ? -1 : 1), by + bh / 2 + sz * 0.35, sz, '#ffe9a8', null, 6); txt(c.f.def.name + ' · 绝技', 24, by - 7, 17, '#fff', null, 4); hctx.restore(); }
 }
 function drawHUD() {
   const dpr = hud.width / W; hctx.setTransform(dpr, 0, 0, dpr, 0, 0); hctx.clearRect(0, 0, W, H);
   if (G.flash > 0 && !post) { hctx.fillStyle = 'rgba(255,255,255,' + G.flash * 0.7 + ')'; hctx.fillRect(0, 0, W, H); }
   if (!G.F.length || G.phase === 'select') return;
-  if(G.cine){drawCinematicHUD();return;}
+  if(G.cine||G.finisher){if(G.cine)drawCinematicHUD();return;}
   const touch = document.body.classList.contains('touch'), [a, b] = G.F;
   [a, b].forEach((f, i) => {
     // 四层血条，打空一层就露出下一层的颜色。
@@ -513,8 +521,7 @@ function resize() {
 }
 V.init = () => {
   R = new THREE.WebGLRenderer({ canvas: document.getElementById('c3'), antialias: !LOW, powerPreference: 'high-performance' }); WX.Shadows.setupRenderer(R); R.info.autoReset = false;
-  scene = V.scene = new THREE.Scene(); camera = V.camera = new THREE.PerspectiveCamera(48, 16 / 9, 0.1, 1200);
-  framer=new WX.Framing.Framer(camera);
+  scene = V.scene = new THREE.Scene(); camera = V.camera = new THREE.PerspectiveCamera(35, 16 / 9, 0.1, 1200);
   const lights=V.buildWorld(scene);sun=lights.sun;
   sunRig = WX.Shadows.configureSun(sun);
   const legacy=new THREE.Group();legacy.name='original-cloud-temple';
@@ -523,30 +530,32 @@ V.init = () => {
   V.stages=new WX.StageManager(R,scene,sunRig,lights,legacy);
   V.stages.load('huashan');
   try { if (THREE.EffectComposer && THREE.UnrealBloomPass) post = V.makePost(R, scene, camera, LOW); } catch (e) { console.warn('后期效果不可用，改用普通渲染', e); post = null; }
-  if (!post) { R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; }
+  if (!post) { R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .9; }
   WX.Quality.onChange(() => { WX.Shadows.setupRenderer(R); if(post)R.toneMapping=THREE.NoToneMapping; resize(); });
   resize(); addEventListener('resize', resize); if (window.ResizeObserver) new ResizeObserver(resize).observe(stageEl);
   EV.on('cineStart',()=>WX.controls?.reset());
   EV.on('roundStart', () => { V.previewActive=false;V.previewF=null;clearViews(); views = G.F.map(makeView); WX.FX.clear(); });
   let last = performance.now(), acc = 0, fpsN = 0, fpsT = last;
-  let whiteFrame=-1;
-  const loop = now => { const dt = Math.min(100, now - last); WX.controls?.update(dt/1000); WX.advanceCinematic(dt/1000); document.body.classList.toggle("cine",!!G.cine); acc += dt * WX.GAME_SPEED; last = now;
+  let whiteFrame=-1,whiteFrames=0;
+  const loop = now => { const dt = Math.min(100, now - last); WX.controls?.update(dt/1000); WX.advanceCinematic(dt/1000); document.body.classList.toggle("cine",!!(G.cine||G.finisher)); acc += dt * WX.GAME_SPEED; last = now;
     while (acc >= 1000 / 60) { if (!G.paused && !G.orientationHold) { WX.step(); WX.FX.tick(); if(V.stages.current?.id==='legacy'||!V.stages.current)V.tickWorld(G.frame);else V.stages.update(1/60); } acc -= 1000 / 60; }
     if (G.phase === 'select' && views.length && !V.previewActive) { clearViews(); WX.FX.clear(); }
     if(V.previewF){const f=V.previewF;f.p.x=camera.aspect>=1?-.55:0;f.yaw+=dt*.00025;if(f.action)f.action.t=Math.min(f.action.dur,f.action.t+dt*.06);}
     syncViews(G.paused || G.orientationHold ? 0 : dt/1000*WX.GAME_SPEED);
-    R.info.reset(); WX.FX.sync(); updateCamera(); if(WX.Quality.config.post)WX.FX2.depth(R,camera);
+    R.info.reset(); WX.FX.sync(); updateCamera();const renderPost=WX.Quality.config.post||!!((G.cine||G.finisher)&&WX.Quality.value!=='low');WX.FX2.depth(R,camera,renderPost);
     const white=G.whiteFlash!==undefined&&G.whiteFlash!==whiteFrame;
-    if(white)whiteFrame=G.whiteFlash;
-    if (post && WX.Quality.config.post) {
+    if(white){whiteFrame=G.whiteFlash;whiteFrames=G.finisher?2:1;}
+    if (post && renderPost) {
       R.toneMapping=THREE.NoToneMapping; WX.FX2.post(camera);post.refraction.uniforms.warp.value.copy(WX.FX2.distort);
-      post.refraction.enabled=WX.FX2.distort.z>0;
-      post.grade.uniforms.exposure.value=V.stages.current?.exposure||.95;
-      post.grade.uniforms.flash.value=white ? .74 : G.flash*.6;
+      post.refraction.enabled=WX.FX2.distort.z>0||WX.FX2.shader.uniforms.radial.value>0;
+      post.bloom.enabled=WX.Quality.value==='high';
+      post.grade.uniforms.exposure.value=Math.min(.9,V.stages.current?.exposure||.9);
+      post.grade.uniforms.flash.value=whiteFrames>0 ? .9 : G.flash*.6;
       post.composer.render();
-    } else { R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=V.stages.current?.exposure||1.05; R.render(scene,camera); }
-    if(post && WX.Quality.config.post)R.toneMapping=THREE.NoToneMapping;
+    } else { R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=Math.min(.9,V.stages.current?.exposure||.9); R.render(scene,camera); }
+    if(post && renderPost)R.toneMapping=THREE.NoToneMapping;
     drawHUD();
+    if(whiteFrames>0){if(!post||!renderPost){hctx.setTransform(hud.width/W,0,0,hud.width/W,0,0);hctx.fillStyle='rgba(255,255,255,.85)';hctx.fillRect(0,0,W,H);}whiteFrames--;}
     V.metrics = {fps: window.__fps || 0, calls: R.info.render.calls, triangles: R.info.render.triangles, quality: WX.Quality.value, geometries:R.info.memory.geometries,textures:R.info.memory.textures,programs:R.info.programs.length};
     if (V.onMetrics) V.onMetrics(V.metrics);
     fpsN++; if (now - fpsT > 1000) { window.__fps = fpsN; fpsN = 0; fpsT = now; } requestAnimationFrame(loop); };

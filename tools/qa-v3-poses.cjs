@@ -1,0 +1,11 @@
+/* Additional animation witnesses using the actual production renderer and clips. */
+const{chromium}=require('playwright'),{fixture,metrics}=require('./qa-v3.cjs'),fs=require('fs');
+let ownedBrowser;
+(async()=>{const browser=await chromium.launch({headless:true,channel:'chrome'}),page=await browser.newPage({viewport:{width:1280,height:720}}),out='qa/v3/poses';ownedBrowser=browser;fs.mkdirSync(out,{recursive:true});await page.goto('http://localhost:8766/?v=v3-local');await page.waitForFunction(()=>WX?.V?.stages?.current);const report=[];
+for(const id of ['duanyu','golden_warrior']){
+ const i=await page.evaluate(id=>WX.CHARS.findIndex(d=>d.id===id),id);
+ for(const stage of [1,2,3]){await fixture(page,'bamboo',[i,6]);await page.evaluate(stage=>{const[a,b]=WX.G.F;a.rush(stage);a.action.t=Math.ceil(a.action.dur*.48);a.state='act';},stage);await page.waitForTimeout(220);report.push({id,stage,...await metrics(page)});await page.screenshot({path:out+'/'+id+'-attack-'+stage+'.png'});}
+}
+for(const back of [false,true]){await fixture(page,'huashan');await page.evaluate(back=>{window.__qaFreeze=false;const[a,b]=WX.G.F;b.hitstun=999;a.input.back=back;a.rush(3);for(let n=0;n<80&&!WX.G.finisher;n++)window.__qaStep();for(let n=0;n<24;n++)window.__qaStep();window.__qaFreeze=true;},back);await page.waitForTimeout(220);const state=await page.evaluate(()=>({react:WX.G.F[1].lastReact,height:WX.G.F[1].p.y,finisher:!!WX.G.finisher}));report.push({kind:back?'pushback':'launch',...state});await page.screenshot({path:out+'/'+(back?'pushback':'launch')+'.png'});}
+await fixture(page,'bamboo');await page.evaluate(()=>{window.__qaFreeze=false;const[a,b]=WX.G.F;WX.act(b,50,'punch',{30:()=>{}},{startup:30});WX.melee(a,{dmg:20,stun:24,kb:.03});window.__qaStep();window.__qaFreeze=true;});await page.waitForTimeout(180);report.push({kind:'interrupted',...await page.evaluate(()=>({react:WX.G.F[1].lastReact,lock:WX.G.F[1].lockT,text:WX.G.texts.some(t=>t.text==='破招')}))});await page.screenshot({path:out+'/interrupted.png'});
+fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));await browser.close();console.log('Animation witnesses written:',report.length);})().catch(async e=>{console.error(e);await ownedBrowser?.close();process.exitCode=1;});

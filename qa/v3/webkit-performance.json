@@ -1,0 +1,43 @@
+{
+  "engine": "desktop WebKit, iPhone touch viewport",
+  "physicalIPhoneTested": false,
+  "runs": [
+    {
+      "pair": [
+        "duanyu",
+        "qiaofeng"
+      ],
+      "fps": 59.13272010512483,
+      "calls": 25,
+      "triangles": 359498
+    },
+    {
+      "pair": [
+        "xiaolongnv",
+        "dongfang"
+      ],
+      "fps": 59.550066166740194,
+      "calls": 137,
+      "triangles": 101048
+    },
+    {
+      "pair": [
+        "golden_warrior",
+        "qiaofeng"
+      ],
+      "fps": 54.65587044534413,
+      "calls": 35,
+      "triangles": 350882
+    },
+    {
+      "pair": [
+        "tonglao",
+        "fengqingyang"
+      ],
+      "fps": 59.99999999999999,
+      "calls": 136,
+      "triangles": 101058
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,727 @@
+{
+  "passed": true,
+  "samplesPerClip": 61,
+  "clipsPerModelSampled": 17,
+  "models": [
+    {
+      "file": "assets/models/game/v3/duanyu.glb",
+      "clips": 45,
+      "idle_fight": {
+        "maxLean": 15.04,
+        "grip": 0
+      },
+      "jab": {
+        "maxLean": 20.85,
+        "grip": 0
+      },
+      "hook": {
+        "maxLean": 21.65,
+        "grip": 0
+      },
+      "finisher_kick": {
+        "maxLean": 82.05,
+        "grip": 0
+      },
+      "great_slash_1": {
+        "maxLean": 11.75,
+        "grip": 0
+      },
+      "great_slash_2": {
+        "maxLean": 11.96,
+        "grip": 0
+      },
+      "great_slash_3": {
+        "maxLean": 12,
+        "grip": 0
+      },
+      "hit_head": {
+        "maxLean": 38.77,
+        "grip": 0
+      },
+      "hit_body": {
+        "maxLean": 28.85,
+        "grip": 0
+      },
+      "stagger_back": {
+        "maxLean": 26.48,
+        "grip": 0
+      },
+      "interrupted": {
+        "maxLean": 26.48,
+        "grip": 0
+      },
+      "knockdown": {
+        "maxLean": 98.51,
+        "grip": 0
+      },
+      "get_up": {
+        "maxLean": 53.18,
+        "grip": 0
+      },
+      "walk_fwd": {
+        "maxLean": 6.19,
+        "grip": 0
+      },
+      "walk_back": {
+        "maxLean": 12.09,
+        "grip": 0
+      },
+      "run": {
+        "maxLean": 19.19,
+        "grip": 0
+      },
+      "victory": {
+        "maxLean": 17.37,
+        "grip": 0
+      }
+    },
+    {
+      "file": "assets/models/game/v3/duanyanqing.glb",
+      "clips": 45,
+      "idle_fight": {
+        "maxLean": 11.79,
+        "grip": 0
+      },
+      "jab": {
+        "maxLean": 14.49,
+        "grip": 0
+      },
+      "hook": {
+        "maxLean": 14.95,
+        "grip": 0
+      },
+      "finisher_kick": {
+        "maxLean": 69.02,
+        "grip": 0
+      },
+      "great_slash_1": {
+        "maxLean": 12.06,
+        "grip": 0
+      },
+      "great_slash_2": {
+        "maxLean": 14.27,
+        "grip": 0
+      },
+      "great_slash_3": {
+        "maxLean": 12.28,
+        "grip": 0
+      },
+      "hit_head": {
+        "maxLean": 28.75,
+        "grip": 0
+      },
+      "hit_body": {
+        "maxLean": 24.94,
+        "grip": 0
+      },
+      "stagger_back": {
+        "maxLean": 23.55,
+        "grip": 0
+      },
+      "interrupted": {
+        "maxLean": 23.55,
+        "grip": 0
+      },
+      "knockdown": {
+        "maxLean": 29.84,
+        "grip": 0
+      },
+      "get_up": {
+        "maxLean": 20.45,
+        "grip": 0
+      },
+      "walk_fwd": {
+        "maxLean": 6.79,
+        "grip": 0
+      },
+      "walk_back": {
+        "maxLean": 12.25,
+        "grip": 0
+      },
+      "run": {
+        "maxLean": 15.06,
+        "grip": 0
+      },
+      "victory": {
+        "maxLean": 15.69,
+        "grip": 0
+      }
+    },
+    {
+      "file": "assets/models/game/v3/limochou.glb",
+      "clips": 45,
+      "idle_fight": {
+        "maxLean": 15.69,
+        "grip": 0
+      },
+      "jab": {
+        "maxLean": 22.66,
+        "grip": 0
+      },
+      "hook": {
+        "maxLean": 21.78,
+        "grip": 0
+      },
+      "finisher_kick": {
+        "maxLean": 83.19,
+        "grip": 0
+      },
+      "great_slash_1": {
+        "maxLean": 11.8,
+        "grip": 0
+      },
+      "great_slash_2": {
+        "maxLean": 11.99,
+        "grip": 0
+      },
+      "great_slash_3": {
+        "maxLean": 11.95,
+        "grip": 0
+      },
+      "hit_head": {
+        "maxLean": 41.51,
+        "grip": 0
+      },
+      "hit_body": {
+        "maxLean": 31.85,
+        "grip": 0
+      },
+      "stagger_back": {
+        "maxLean": 28.61,
+        "grip": 0
+      },
+      "interrupted": {
+        "maxLean": 28.61,
+        "grip": 0
+      },
+      "knockdown": {
+        "maxLean": 97.54,
+        "grip": 0
+      },
+      "get_up": {
+        "maxLean": 53.03,
+        "grip": 0
+      },
+      "walk_fwd": {
+        "maxLean": 6.54,
+        "grip": 0
+      },
+      "walk_back": {
+        "maxLean": 13.36,
+        "grip": 0
+      },
+      "run": {
+        "maxLean": 19.84,
+        "grip": 0
+      },
+      "victory": {
+        "maxLean": 19.5,
+        "grip": 0
+      }
+    },
+    {
+      "file": "assets/models/game/v3/liqiushui.glb",
+      "clips": 45,
+      "idle_fight": {
+        "maxLean": 16.37,
+        "grip": 0
+      },
+      "jab": {
+        "maxLean": 24.31,
+        "grip": 0
+      },
+      "hook": {
+        "maxLean": 21.96,
+        "grip": 0
+      },
+      "finisher_kick": {
+        "maxLean": 84.22,
+        "grip": 0
+      },
+      "great_slash_1": {
+        "maxLean": 11.9,
+        "grip": 0
+      },
+      "great_slash_2": {
+        "maxLean": 11.92,
+        "grip": 0
+      },
+      "great_slash_3": {
+        "maxLean": 11.97,
+        "grip": 0
+      },
+      "hit_head": {
+        "maxLean": 43.81,
+        "grip": 0
+      },
+      "hit_body": {
+        "maxLean": 34.35,
+        "grip": 0
+      },
+      "stagger_back": {
+        "maxLean": 30.41,
+        "grip": 0
+      },
+      "interrupted": {
+        "maxLean": 30.41,
+        "grip": 0
+      },
+      "knockdown": {
+        "maxLean": 96.79,
+        "grip": 0
+      },
+      "get_up": {
+        "maxLean": 53.29,
+        "grip": 0
+      },
+      "walk_fwd": {
+        "maxLean": 6.99,
+        "grip": 0
+      },
+      "walk_back": {
+        "maxLean": 14.57,
+        "grip": 0
+      },
+      "run": {
+        "maxLean": 20.6,
+        "grip": 0
+      },
+      "victory": {
+        "maxLean": 21.17,
+        "grip": 0
+      }
+    },
+    {
+      "file": "assets/models/game/v3/daiqisi.glb",
+      "clips": 45,
+      "idle_fight": {
+        "maxLean": 14.8,
+        "grip": 0
+      },
+      "jab": {
+        "maxLean": 20.29,
+        "grip": 0
+      },
+      "hook": {
+        "maxLean": 21.59,
+        "grip": 0
+      },
+      "finisher_kick": {
+        "maxLean": 81.79,
+        "grip": 0
+      },
+      "great_slash_1": {
+        "maxLean": 11.76,
+        "grip": 0
+      },
+      "great_slash_2": {
+        "maxLean": 11.96,
+        "grip": 0
+      },
+      "great_slash_3": {
+        "maxLean": 11.98,
+        "grip": 0
+      },
+      "hit_head": {
+        "maxLean": 38.22,
+        "grip": 0
+      },
+      "hit_body": {
+        "maxLean": 28.01,
+        "grip": 0
+      },
+      "stagger_back": {
+        "maxLean": 25.88,
+        "grip": 0
+      },
+      "interrupted": {
+        "maxLean": 25.88,
+        "grip": 0
+      },
+      "knockdown": {
+        "maxLean": 98.76,
+        "grip": 0
+      },
+      "get_up": {
+        "maxLean": 53.51,
+        "grip": 0
+      },
+      "walk_fwd": {
+        "maxLean": 6.04,
+        "grip": 0
+      },
+      "walk_back": {
+        "maxLean": 11.68,
+        "grip": 0
+      },
+      "run": {
+        "maxLean": 18.95,
+        "grip": 0
+      },
+      "victory": {
+        "maxLean": 16.82,
+        "grip": 0
+      }
+    },
+    {
+      "file": "assets/models/game/v3/jinlun.glb",
+      "clips": 45,
+      "idle_fight": {
+        "maxLean": 14.68,
+        "grip": 0
+      },
+      "jab": {
+        "maxLean": 20.04,
+        "grip": 0
+      },
+      "hook": {
+        "maxLean": 21.55,
+        "grip": 0
+      },
+      "finisher_kick": {
+        "maxLean": 81.72,
+        "grip": 0
+      },
+      "great_slash_1": {
+        "maxLean": 11.84,
+        "grip": 0
+      },
+      "great_slash_2": {
+        "maxLean": 11.88,
+        "grip": 0
+      },
+      "great_slash_3": {
+        "maxLean": 11.99,
+        "grip": 0
+      },
+      "hit_head": {
+        "maxLean": 38.15,
+        "grip": 0
+      },
+      "hit_body": {
+        "maxLean": 27.69,
+        "grip": 0
+      },
+      "stagger_back": {
+        "maxLean": 25.64,
+        "grip": 0
+      },
+      "interrupted": {
+        "maxLean": 25.64,
+        "grip": 0
+      },
+      "knockdown": {
+        "maxLean": 98.84,
+        "grip": 0
+      },
+      "get_up": {
+        "maxLean": 53.47,
+        "grip": 0
+      },
+      "walk_fwd": {
+        "maxLean": 5.97,
+        "grip": 0
+      },
+      "walk_back": {
+        "maxLean": 11.5,
+        "grip": 0
+      },
+      "run": {
+        "maxLean": 18.74,
+        "grip": 0
+      },
+      "victory": {
+        "maxLean": 16.62,
+        "grip": 0
+      }
+    },
+    {
+      "file": "assets/models/game/v3/qiaofeng.glb",
+      "clips": 45,
+      "idle_fight": {
+        "maxLean": 16.7,
+        "grip": 0
+      },
+      "jab": {
+        "maxLean": 25.25,
+        "grip": 0
+      },
+      "hook": {
+        "maxLean": 22.02,
+        "grip": 0
+      },
+      "finisher_kick": {
+        "maxLean": 84.88,
+        "grip": 0
+      },
+      "great_slash_1": {
+        "maxLean": 11.89,
+        "grip": 0
+      },
+      "great_slash_2": {
+        "maxLean": 11.95,
+        "grip": 0
+      },
+      "great_slash_3": {
+        "maxLean": 11.94,
+        "grip": 0
+      },
+      "hit_head": {
+        "maxLean": 45.26,
+        "grip": 0
+      },
+      "hit_body": {
+        "maxLean": 35.95,
+        "grip": 0
+      },
+      "stagger_back": {
+        "maxLean": 31.52,
+        "grip": 0
+      },
+      "interrupted": {
+        "maxLean": 31.52,
+        "grip": 0
+      },
+      "knockdown": {
+        "maxLean": 96.27,
+        "grip": 0
+      },
+      "get_up": {
+        "maxLean": 53.76,
+        "grip": 0
+      },
+      "walk_fwd": {
+        "maxLean": 7.22,
+        "grip": 0
+      },
+      "walk_back": {
+        "maxLean": 15.22,
+        "grip": 0
+      },
+      "run": {
+        "maxLean": 20.91,
+        "grip": 0
+      },
+      "victory": {
+        "maxLean": 22.3,
+        "grip": 0
+      }
+    },
+    {
+      "file": "assets/models/game/v3/meichaofeng.glb",
+      "clips": 45,
+      "idle_fight": {
+        "maxLean": 14.06,
+        "grip": 0
+      },
+      "jab": {
+        "maxLean": 18.66,
+        "grip": 0
+      },
+      "hook": {
+        "maxLean": 21.38,
+        "grip": 0
+      },
+      "finisher_kick": {
+        "maxLean": 81.12,
+        "grip": 0
+      },
+      "great_slash_1": {
+        "maxLean": 11.99,
+        "grip": 0
+      },
+      "great_slash_2": {
+        "maxLean": 11.93,
+        "grip": 0
+      },
+      "great_slash_3": {
+        "maxLean": 11.96,
+        "grip": 0
+      },
+      "hit_head": {
+        "maxLean": 38,
+        "grip": 0
+      },
+      "hit_body": {
+        "maxLean": 25.65,
+        "grip": 0
+      },
+      "stagger_back": {
+        "maxLean": 24.17,
+        "grip": 0
+      },
+      "interrupted": {
+        "maxLean": 24.17,
+        "grip": 0
+      },
+      "knockdown": {
+        "maxLean": 99.42,
+        "grip": 0
+      },
+      "get_up": {
+        "maxLean": 54.19,
+        "grip": 0
+      },
+      "walk_fwd": {
+        "maxLean": 5.61,
+        "grip": 0
+      },
+      "walk_back": {
+        "maxLean": 10.5,
+        "grip": 0
+      },
+      "run": {
+        "maxLean": 18.05,
+        "grip": 0
+      },
+      "victory": {
+        "maxLean": 15.32,
+        "grip": 0
+      }
+    },
+    {
+      "file": "assets/models/game/v3/hooded_knight.glb",
+      "clips": 45,
+      "idle_fight": {
+        "maxLean": 14.74,
+        "grip": 0
+      },
+      "jab": {
+        "maxLean": 20.31,
+        "grip": 0
+      },
+      "hook": {
+        "maxLean": 21.55,
+        "grip": 0
+      },
+      "finisher_kick": {
+        "maxLean": 81.86,
+        "grip": 0
+      },
+      "great_slash_1": {
+        "maxLean": 11.96,
+        "grip": 0
+      },
+      "great_slash_2": {
+        "maxLean": 11.96,
+        "grip": 0
+      },
+      "great_slash_3": {
+        "maxLean": 11.98,
+        "grip": 0
+      },
+      "hit_head": {
+        "maxLean": 38.18,
+        "grip": 0
+      },
+      "hit_body": {
+        "maxLean": 28.19,
+        "grip": 0
+      },
+      "stagger_back": {
+        "maxLean": 25.99,
+        "grip": 0
+      },
+      "interrupted": {
+        "maxLean": 25.99,
+        "grip": 0
+      },
+      "knockdown": {
+        "maxLean": 98.65,
+        "grip": 0
+      },
+      "get_up": {
+        "maxLean": 53.42,
+        "grip": 0
+      },
+      "walk_fwd": {
+        "maxLean": 5.99,
+        "grip": 0
+      },
+      "walk_back": {
+        "maxLean": 11.67,
+        "grip": 0
+      },
+      "run": {
+        "maxLean": 18.8,
+        "grip": 0
+      },
+      "victory": {
+        "maxLean": 17.02,
+        "grip": 0
+      }
+    },
+    {
+      "file": "assets/models/game/v3/golden_warrior.glb",
+      "clips": 45,
+      "idle_fight": {
+        "maxLean": 15.78,
+        "grip": 0
+      },
+      "jab": {
+        "maxLean": 23.1,
+        "grip": 0.00004
+      },
+      "hook": {
+        "maxLean": 21.78,
+        "grip": 0.00005
+      },
+      "finisher_kick": {
+        "maxLean": 83.57,
+        "grip": 0.00755
+      },
+      "great_slash_1": {
+        "maxLean": 11.85,
+        "grip": 0.00551
+      },
+      "great_slash_2": {
+        "maxLean": 11.95,
+        "grip": 0.00073
+      },
+      "great_slash_3": {
+        "maxLean": 11.98,
+        "grip": 0.00421
+      },
+      "hit_head": {
+        "maxLean": 42.32,
+        "grip": 0.00003
+      },
+      "hit_body": {
+        "maxLean": 32.7,
+        "grip": 0.00003
+      },
+      "stagger_back": {
+        "maxLean": 29.2,
+        "grip": 0.00003
+      },
+      "interrupted": {
+        "maxLean": 29.2,
+        "grip": 0.00003
+      },
+      "knockdown": {
+        "maxLean": 97.23,
+        "grip": 0.00003
+      },
+      "get_up": {
+        "maxLean": 53.28,
+        "grip": 0.00003
+      },
+      "walk_fwd": {
+        "maxLean": 11.95,
+        "grip": 0.00002
+      },
+      "walk_back": {
+        "maxLean": 11.96,
+        "grip": 0.00002
+      },
+      "run": {
+        "maxLean": 11.84,
+        "grip": 0.00002
+      },
+      "victory": {
+        "maxLean": 11.88,
+        "grip": 0.00002
+      }
+    }
+  ]
+}

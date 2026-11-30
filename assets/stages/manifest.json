@@ -9,9 +9,10 @@
     },
     {
       "path": "assets/stages/huashan/env.hdr",
-      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gamrig_1k.hdr",
-      "bytes": 1609207,
-      "sha256": "117a4a1f687afc5ad32d1a04ccea9a0f5ba0ac4aa86f4a4a34e9cca99f4ac9cc"
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/pizzo_pernice_1k.hdr",
+      "license": "CC0-1.0",
+      "bytes": 1498460,
+      "sha256": "69dac904fa16ba509f9f498159a409e54e3eef8906c647bb7253fc500b00ed42"
     },
     {
       "path": "assets/stages/bamboo/bg.jpg",
@@ -21,9 +22,10 @@
     },
     {
       "path": "assets/stages/bamboo/env.hdr",
-      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/forest_slope_1k.hdr",
-      "bytes": 1911073,
-      "sha256": "926a6bb81897919b2924f42407162b8d54be91eab2da3fe7fe19daf308cfa09a"
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/spooky_bamboo_morning_1k.hdr",
+      "license": "CC0-1.0",
+      "bytes": 1969117,
+      "sha256": "fd2630f5bf05c61aedea4a7030f302f62afe16301eceece88a05f36ec8511974"
     },
     {
       "path": "assets/stages/bamboo/ground_diff.webp",
@@ -157,6 +159,49 @@
       "source": "https://polyhaven.com/a/forest_slope",
       "bytes": 1218996,
       "sha256": "3fba8f8eceb9650e220fc7bce562c2b9cf8ab6d786b6eaa2db1adcd9bcd52fe6"
+    },
+    {
+      "path": "assets/stages/huashan/bg-8k.jpg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/pizzo_pernice.jpg",
+      "license": "CC0-1.0",
+      "bytes": 4865956,
+      "sha256": "9b602efd7b98a9071fc7e1da201341d98191518cee15e75608ef0becf74f4345"
+    },
+    {
+      "path": "assets/stages/huashan/bg-4k.jpg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/pizzo_pernice.jpg",
+      "license": "CC0-1.0",
+      "bytes": 1159486,
+      "sha256": "f9140aef767d80c048b5e4f694be5af6ebdc34625d1df0f3c428b4b62c494e85"
+    },
+    {
+      "path": "assets/stages/bamboo/bg-8k.jpg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/spooky_bamboo_morning.jpg",
+      "license": "CC0-1.0",
+      "bytes": 9177450,
+      "sha256": "957f8bef067002d2570a08b28c2f7f5bfd119a52d8bb86f8f33320d7a47a5725"
+    },
+    {
+      "path": "assets/stages/bamboo/bg-4k.jpg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/spooky_bamboo_morning.jpg",
+      "license": "CC0-1.0",
+      "bytes": 2453497,
+      "sha256": "faf0f0dea4d11ae5bf2a2b034d0d4543395fba5ed2172682da7e5b9a0ffe5a67"
+    },
+    {
+      "path": "assets/stages/scans/rock_moss_set_01.glb",
+      "source": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0-1.0",
+      "bytes": 821476,
+      "sha256": "e2e4bb85ec24ae6c859b652f1711ccb0b4ce9d185fd1ced1a09602885d24ca36"
+    },
+    {
+      "path": "assets/stages/scans/dead_tree_trunk.glb",
+      "source": "https://polyhaven.com/a/dead_tree_trunk",
+      "license": "CC0-1.0",
+      "bytes": 1281704,
+      "sha256": "8d5a18e3e17f8a4fe4111b3a098193374392982f5d0e5c3b9780e1dfc4846d89"
     }
-  ]
+  ],
+  "updated": "2026-11-29"
 }

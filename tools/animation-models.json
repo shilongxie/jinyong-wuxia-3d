@@ -1,0 +1,42 @@
+[
+  {
+    "id": "duanyu",
+    "url": "models/duanyu_anim.glb"
+  },
+  {
+    "id": "duanyanqing",
+    "url": "models/duanyanqing.glb"
+  },
+  {
+    "id": "limochou",
+    "url": "models/limochou.glb"
+  },
+  {
+    "id": "liqiushui",
+    "url": "models/liqiushui.glb"
+  },
+  {
+    "id": "daiqisi",
+    "url": "models/daiqisi.glb"
+  },
+  {
+    "id": "jinlun",
+    "url": "models/jinlun.glb"
+  },
+  {
+    "id": "qiaofeng",
+    "url": "models/qiaofeng.glb"
+  },
+  {
+    "id": "meichaofeng",
+    "url": "models/meichaofeng.glb"
+  },
+  {
+    "id": "hooded_knight",
+    "url": "assets/models/game/hooded_knight.glb"
+  },
+  {
+    "id": "golden_warrior",
+    "url": "assets/models/game/golden_warrior_grounded.glb"
+  }
+]

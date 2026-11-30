@@ -11,6 +11,15 @@ const noise = `float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*437
 float noise(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
 return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}`;
 const blend = { transparent:true, depthWrite:false, blending:T.AdditiveBlending, side:T.DoubleSide };
+function particleAtlas(){
+ return WX.V.canvasTex(1280,256,g=>{for(let kind=0;kind<5;kind++)for(let f=0;f<16;f++){
+  g.save();g.translate(kind*256+(f%4)*64,Math.floor(f/4)*64);const t=f/15,r=5+t*24;
+  if(kind===0){const grad=g.createRadialGradient(32,32,0,32,32,r);grad.addColorStop(0,'rgba(255,255,255,1)');grad.addColorStop(.2,'rgba(255,240,190,.9)');grad.addColorStop(1,'rgba(255,180,100,0)');g.fillStyle=grad;g.fillRect(0,0,64,64);g.strokeStyle='rgba(255,255,255,'+(1-t)+')';g.lineWidth=1.5;for(let j=0;j<9;j++){const a=j*2.39996;g.beginPath();g.moveTo(32+Math.cos(a)*r*.4,32+Math.sin(a)*r*.4);g.lineTo(32+Math.cos(a)*r,32+Math.sin(a)*r);g.stroke();}}
+  if(kind===1){g.translate(32,32);g.rotate(t*2);g.fillStyle='rgba(255,255,255,'+(1-t)+')';g.beginPath();g.moveTo(-5,-17);g.lineTo(8,-4);g.lineTo(3,18);g.lineTo(-8,3);g.fill();}
+  if(kind===2||kind===3){for(let j=0;j<10;j++){const a=j*2.39996,rr=5+t*15,x=32+Math.cos(a)*rr*.5,y=32+Math.sin(a)*rr*.5-t*7,grad=g.createRadialGradient(x,y,0,x,y,rr);grad.addColorStop(0,'rgba(255,255,255,'+((1-t)*.35)+')');grad.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=grad;g.fillRect(0,0,64,64);}}
+  if(kind===4){g.translate(32,32);g.rotate(t*5);g.fillStyle='rgba(255,240,248,'+(1-t)+')';g.beginPath();g.ellipse(0,0,8+Math.sin(t*6)*3,15,-.5,0,7);g.fill();}
+  g.restore();}});
+}
 function init(view) {
   V = view;
   const g = new T.InstancedBufferGeometry();
@@ -21,7 +30,7 @@ function init(view) {
   }
   cloud = new T.Mesh(g,new T.ShaderMaterial({
     uniforms:{ clock:{value:0}, sceneDepth:{value:null}, useDepth:{value:false},
-      viewport:{value:new T.Vector2(1,1)}, clipPlanes:{value:new T.Vector2(.1,1200)} },
+      atlas:{value:particleAtlas()},viewport:{value:new T.Vector2(1,1)}, clipPlanes:{value:new T.Vector2(.1,1200)} },
     transparent:true, depthWrite:false,
     vertexShader:`
       attribute vec3 origin,velocity,tint; attribute vec4 params; uniform float clock;
@@ -39,21 +48,18 @@ function init(view) {
       }`,
     fragmentShader:`
       varying vec2 st; varying vec3 rgb; varying float age,kind,viewZ;
-      uniform sampler2D sceneDepth;uniform bool useDepth;uniform vec2 viewport,clipPlanes;
+      uniform sampler2D sceneDepth,atlas;uniform bool useDepth;uniform vec2 viewport,clipPlanes;
       #include <packing>
       ${noise}
       void main(){
-        float fall=1.-smoothstep(.1,1.,length(st));
-        float shape=kind>1.5 ? fall*noise(st*4.+vec2(0.,floor(age*8.))*.41)
-          : kind>.5 ? 1.-smoothstep(.3,.85,abs(st.x)+abs(st.y)*.72)
-          : fall*fall;
-        if(kind>3.5&&kind<4.5)shape=1.-smoothstep(.65,1.,length(vec2(st.x*1.35,st.y+.17*st.x)));
+        float f=floor(clamp(age,0.,.999)*16.);vec2 uv=(vec2(mod(f,4.)+floor(kind)*4.,floor(f/4.))+(st*.5+.5))/vec2(20.,4.);
+        vec4 sprite=texture2D(atlas,uv);float shape=sprite.a;
         if(kind>1.5&&kind<2.5&&useDepth){
           float z=unpackRGBAToDepth(texture2D(sceneDepth,gl_FragCoord.xy/viewport));
           float wall=perspectiveDepthToViewZ(z,clipPlanes.x,clipPlanes.y);
           shape*=smoothstep(0.,.42,viewZ-wall);
         }
-        gl_FragColor=vec4(rgb,shape*max(0.,1.-age)*(kind>1.5?.58:.95));
+        gl_FragColor=vec4(rgb*sprite.rgb,shape*max(0.,1.-age));
       }`
   }));
   cloud.frustumCulled = false;
@@ -67,13 +73,13 @@ function emit(p,c,n,style=0,force=1) {
     const v = new T.Vector3(Math.random()-.5,Math.random()-.12,Math.random()-.5).multiplyScalar(.13*force);
     if (style===2||style===3) v.y = .023+Math.random()*.033;
     particles.push({ p:vec(p),v,tint,start:G.frame,life:18+Math.random()*(style>=2?42:17),
-      size:(.04+Math.random()*.13)*(style===2?3:style===3?2:style===4?1.5:1),style });
+      size:(.15+Math.random()*.2)*(style===2?3:style===3?2:style===4?1.5:1),style });
   }
 }
-function depth(renderer,camera) {
+function depth(renderer,camera,enabled=true) {
   if(!cloud)return;
   const u=cloud.material.uniforms;
-  u.useDepth.value=particles.some(d=>d.style===2);
+  u.useDepth.value=enabled&&particles.some(d=>d.style===2);
   if(!u.useDepth.value)return;
   renderer.getDrawingBufferSize(u.viewport.value);
   if(!depthTarget) {
@@ -84,6 +90,7 @@ function depth(renderer,camera) {
   const w=Math.min(WX.LOW?256:512,u.viewport.value.x);
   depthTarget.setSize(w,Math.max(1,Math.round(w/camera.aspect)));
   u.clipPlanes.value.set(camera.near,camera.far);
+  const prevShadow=renderer.shadowMap.enabled;renderer.shadowMap.enabled=false;
   const prevTarget=renderer.getRenderTarget(), priorOverride=V.scene.overrideMaterial;
   const prevBackground=V.scene.background, prevClear=renderer.getClearColor(new T.Color()), prevAlpha=renderer.getClearAlpha();
   const hidden=[];
@@ -98,7 +105,7 @@ function depth(renderer,camera) {
     renderer.clear();renderer.render(V.scene,camera);
   } finally {
     for(const o of hidden)o.visible=true;
-    V.scene.overrideMaterial=priorOverride;V.scene.background=prevBackground;
+    renderer.shadowMap.enabled=prevShadow;V.scene.overrideMaterial=priorOverride;V.scene.background=prevBackground;
     renderer.setClearColor(prevClear,prevAlpha);renderer.setRenderTarget(prevTarget);
   }
 }
@@ -140,11 +147,9 @@ function sword(h,withTrail=true) {
   }));
   blade.rotation.x=.55; group.add(blade);
   if(!withTrail)return group;
-  const trace=new T.Group();
-  for(let i=0;i<14;i++){
-    const streak=new T.Mesh(new T.PlaneGeometry(.28,.11),new T.MeshBasicMaterial({...blend,color:blade.material.uniforms.tint.value.clone().multiplyScalar(2),opacity:.12*(1-i/14)}));
-    streak.position.x=-.37-i*.19; streak.rotation.x=.5; trace.add(streak);
-  }
+  const pos=[],uv=[],alpha=[],index=[];for(let i=0;i<14;i++){const x=-.37-i*.19,b=pos.length/3;for(const [dx,dy,u,v]of [[-.14,-.055,0,0],[.14,-.055,1,0],[.14,.055,1,1],[-.14,.055,0,1]]){pos.push(x+dx,dy,0);uv.push(u,v);alpha.push(.2*(1-i/14));}index.push(b,b+1,b+2,b,b+2,b+3);}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('fade',new T.Float32BufferAttribute(alpha,1));g.setIndex(index);
+  const trace=new T.Mesh(g,new T.ShaderMaterial({...blend,uniforms:{tint:{value:blade.material.uniforms.tint.value.clone().multiplyScalar(2)}},vertexShader:'attribute float fade;varying float a;varying vec2 st;void main(){a=fade;st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 tint;varying float a;varying vec2 st;void main(){gl_FragColor=vec4(tint,a*(1.-abs(st.y*2.-1.)));}'}));trace.rotation.x=.5;
   group.add(trace); return group;
 }
 function updateSword(o,h) {
@@ -236,7 +241,7 @@ function impact({h,p}) {
   }
   if (h.poison) emit(p,'#83d546',18,2);
   if (dragonHit||ice) decal(p,ice);
-  if (key==='spiritSword'||dragonHit||ice||h.cat==='palm'){
+  if (h.finisher||h.ult||key==='spiritSword'||dragonHit||ice||h.cat==='palm'){
     const m=new T.Mesh(new T.RingGeometry(.84,1,42),new T.MeshBasicMaterial({...blend,color:new T.Color(color).multiplyScalar(2)}));
     m.position.copy(vec(p));m.lookAt(V.camera.position);V.scene.add(m);bursts.push({m,life:25,max:25,ring:true});
     distortionPoint=vec(p);refractionFrames=12;
@@ -262,25 +267,26 @@ function tick() {
     const b=bursts[i],k=--b.life/b.max;
     if(b.life<=0){disposeBurst(b.m);bursts.splice(i,1);continue;}
     if(b.blade)b.blade.material.uniforms.alpha.value=k;
-    else b.m.material.opacity=k*.85;if(b.ring)b.m.scale.setScalar(.18+(1-k)*2.3);
+    else if(b.m.material)b.m.material.opacity=k*.85;else b.m.traverse(o=>{if(o.material)o.material.opacity=k*.85;});if(b.ring)b.m.scale.setScalar(.18+(1-k)*2.3);
   }
   if(refractionFrames>0)refractionFrames--;
   if(!refractionFrames)focus=null;
   fillParticles();
 }
 function post(camera) {
+  shader.uniforms.radial.value=G.finisher?.16:G.cine&&G.cine.t<90&&G.cine.t>50?.12:0;
   distort.z=0;
   if(refractionFrames&&distortionPoint){
     const p=distortionPoint.clone().project(camera);
     distort.set(p.x*.5+.5,p.y*.5+.5,refractionFrames*.0015,camera.aspect);
   }
 }
-const shader={uniforms:{tDiffuse:{value:null},warp:{value:distort}},
+const shader={uniforms:{tDiffuse:{value:null},warp:{value:distort},radial:{value:0}},
   vertexShader:`varying vec2 st;void main(){st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform sampler2D tDiffuse;uniform vec4 warp;varying vec2 st;
+  fragmentShader:`uniform sampler2D tDiffuse;uniform vec4 warp;uniform float radial;varying vec2 st;
     void main(){vec2 d=st-warp.xy;float r=length(d*vec2(warp.w,1.));
       vec2 u=st+d/max(r,.02)*sin(r*65.)*exp(-r*15.)*warp.z;
-      gl_FragColor=texture2D(tDiffuse,u);}`};
+      vec4 c=texture2D(tDiffuse,u);if(radial>0.){vec2 q=(u-.5)*radial;for(int i=1;i<5;i++)c+=texture2D(tDiffuse,u-q*float(i)*.16);c/=5.;}gl_FragColor=c;}`};
 WX.FX2={init,emit,tick,post,depth,shader,keyFor,get focus(){return focus;},get count(){return particles.length;},distort,
   clear(){particles.length=0;focus=null;refractionFrames=0;if(cloud)cloud.geometry.instanceCount=0;bursts.splice(0).forEach(b=>disposeBurst(b.m));},
   install(types){const old=types.dragon;
@@ -296,4 +302,10 @@ WX.FX2={init,emit,tick,post,depth,shader,keyFor,get focus(){return focus;},get c
     types.poison={make:aura,upd:updateAura};
   }};
 EV.on('impact',impact);
+EV.on('land',({p})=>{if(!V)return;emit(p,'#b9ac91',12,2,1.8);decal(p,false);});
+EV.on('cineStart',({f})=>{if(!V)return;const p=vec(WX.center(f));if(f.def.id==='duanyu'){for(let i=0;i<6;i++){const h={owner:f,color:'#78dcff'},o=sword(h,false);o.position.copy(p).add(new T.Vector3(0,(i-2.5)*.12,0));o.quaternion.setFromUnitVectors(X,vec(WX.dirTo(f,f.opp)));o.children[0].material.uniforms.reveal.value=0;V.scene.add(o);bursts.push({m:o,life:90,max:90,blade:o.children[0]});}}
+ else if(['linghuchong','fengqingyang'].includes(f.def.id)){for(let i=0;i<7;i++){const o=sword({color:'#e9f7ff'},false);o.position.copy(p).add(new T.Vector3(Math.sin(i)*.5,i*.15-.3,Math.cos(i)*.4));o.rotation.z=i*.4;o.children[0].material.uniforms.reveal.value=0;V.scene.add(o);bursts.push({m:o,life:90,max:90,blade:o.children[0]});}}
+ else if(f.def.id==='xiaolongnv'){emit(p,'#ffb9d7',70,4,2);}
+ else if(f.def.id==='qiaofeng'){const type=WX.FX.T.dragon,h={owner:f,pos:WX.center(f),vel:WX.dirTo(f,f.opp),size:.6,color:'#ffd46a'},o=type.make(h);o.position.copy(p);V.scene.add(o);bursts.push({m:o,life:90,max:90,theme:true});}
+});
 })();

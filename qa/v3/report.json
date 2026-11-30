@@ -1,0 +1,2146 @@
+{
+  "date": "2026-11-30T02:04:52.579Z",
+  "url": "http://localhost:8766/?v=v3-local",
+  "scope": "v3 mechanics + first two replacement environments; other four art styles awaiting user approval",
+  "runs": [
+    {
+      "viewport": "desktop",
+      "stage": "huashan",
+      "shots": [
+        "huashan-open.png",
+        "huashan-combo.png",
+        "huashan-ult.png"
+      ],
+      "open": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6737555940873372,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.704780096042189,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            4.0447374331893124,
+            1.35,
+            0.0006074550835220665
+          ],
+          "fov": 35.04448385580331
+        },
+        "stage": "huashan",
+        "forbidden": [],
+        "fps": 36,
+        "calls": 31,
+        "triangles": 372864,
+        "quality": "high",
+        "geometries": 81,
+        "textures": 33,
+        "programs": 26
+      },
+      "fps": {
+        "average": 60.00109092892595,
+        "p95FrameMs": 16.799999999999272
+      },
+      "combo": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6923574630816806,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "hook",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7417791712494576,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_body",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            3.8497748707410286,
+            1.3486498302072618,
+            -0.4527434593147006
+          ],
+          "fov": 34.95489334244888
+        },
+        "stage": "huashan",
+        "forbidden": [],
+        "fps": 61,
+        "calls": 34,
+        "triangles": 373024,
+        "quality": "high",
+        "geometries": 82,
+        "textures": 33,
+        "programs": 29
+      },
+      "cinematic": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 3.7939165873588685,
+            "onScreen": false,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "ult_pose_duanyu",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 24536.754811848514,
+            "onScreen": false,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_head",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            0.5041908460465313,
+            1.4215161902725362,
+            -0.22260537020724439
+          ],
+          "fov": 28.140716392053907
+        },
+        "stage": "huashan",
+        "forbidden": [],
+        "fps": 49,
+        "calls": 38,
+        "triangles": 191337,
+        "quality": "high",
+        "geometries": 90,
+        "textures": 33,
+        "programs": 31
+      },
+      "cineState": {
+        "active": true,
+        "hudHidden": true,
+        "name": "六脉神剑"
+      },
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "stage": "bamboo",
+      "shots": [
+        "bamboo-open.png",
+        "bamboo-combo.png",
+        "bamboo-ult.png"
+      ],
+      "open": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6608614121373887,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.6987562052778602,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            4.044888020242901,
+            1.35072583644109,
+            0.0010397252049649136
+          ],
+          "fov": 35.04304109375778
+        },
+        "stage": "bamboo",
+        "forbidden": [],
+        "fps": 50,
+        "calls": 35,
+        "triangles": 349918,
+        "quality": "high",
+        "geometries": 81,
+        "textures": 33,
+        "programs": 28
+      },
+      "fps": {
+        "average": 59.99781826115415,
+        "p95FrameMs": 16.799999999999272
+      },
+      "combo": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.691788556030884,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "hook",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7402381521253298,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_body",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            3.8544220840706735,
+            1.3515309342062989,
+            -0.43183225190244373
+          ],
+          "fov": 34.95489328175175
+        },
+        "stage": "bamboo",
+        "forbidden": [],
+        "fps": 48,
+        "calls": 35,
+        "triangles": 339242,
+        "quality": "high",
+        "geometries": 82,
+        "textures": 33,
+        "programs": 30
+      },
+      "cinematic": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 3.773365233834432,
+            "onScreen": false,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "ult_pose_duanyu",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 35854.02151017095,
+            "onScreen": false,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_head",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            0.5062723902288827,
+            1.4093590795737034,
+            -0.22576385776369176
+          ],
+          "fov": 28.14071639082584
+        },
+        "stage": "bamboo",
+        "forbidden": [],
+        "fps": 50,
+        "calls": 33,
+        "triangles": 169286,
+        "quality": "high",
+        "geometries": 90,
+        "textures": 33,
+        "programs": 32
+      },
+      "cineState": {
+        "active": true,
+        "hudHidden": true,
+        "name": "六脉神剑"
+      },
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "stage": "shaolin",
+      "shots": [
+        "shaolin-open.png",
+        "shaolin-combo.png",
+        "shaolin-ult.png"
+      ],
+      "open": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6734442316449315,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7054638276591969,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            4.045140938410253,
+            1.3508251706142946,
+            -0.00007293065511972628
+          ],
+          "fov": 34.954803690288905
+        },
+        "stage": "shaolin",
+        "forbidden": [],
+        "fps": 51,
+        "calls": 24,
+        "triangles": 315119,
+        "quality": "high",
+        "geometries": 74,
+        "textures": 27,
+        "programs": 26
+      },
+      "fps": {
+        "average": 60.00436395374207,
+        "p95FrameMs": 16.799999999999272
+      },
+      "combo": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6915444370730973,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "hook",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7406931931678943,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_body",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            3.8552216999386584,
+            1.3385527798624597,
+            -0.44920866628471373
+          ],
+          "fov": 34.95488956959665
+        },
+        "stage": "shaolin",
+        "forbidden": [],
+        "fps": 49,
+        "calls": 27,
+        "triangles": 315279,
+        "quality": "high",
+        "geometries": 75,
+        "textures": 27,
+        "programs": 28
+      },
+      "cinematic": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 3.7692171945742103,
+            "onScreen": false,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "ult_pose_duanyu",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 349174.446332717,
+            "onScreen": false,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_head",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            0.5058290473921818,
+            1.413893175854514,
+            -0.22533281819404943
+          ],
+          "fov": 28.14071631571886
+        },
+        "stage": "shaolin",
+        "forbidden": [],
+        "fps": 61,
+        "calls": 32,
+        "triangles": 169222,
+        "quality": "high",
+        "geometries": 83,
+        "textures": 27,
+        "programs": 30
+      },
+      "cineState": {
+        "active": true,
+        "hudHidden": true,
+        "name": "六脉神剑"
+      },
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "stage": "xiangyang",
+      "shots": [
+        "xiangyang-open.png",
+        "xiangyang-combo.png",
+        "xiangyang-ult.png"
+      ],
+      "open": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6627488112342624,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7008209124785632,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            4.043971678687036,
+            1.3509884081373011,
+            0.00008649496494444924
+          ],
+          "fov": 34.95480369007275
+        },
+        "stage": "xiangyang",
+        "forbidden": [],
+        "fps": 42,
+        "calls": 24,
+        "triangles": 315119,
+        "quality": "high",
+        "geometries": 74,
+        "textures": 27,
+        "programs": 26
+      },
+      "fps": {
+        "average": 60.00436395374207,
+        "p95FrameMs": 16.700000000000728
+      },
+      "combo": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6902192024544959,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "hook",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7388613158091435,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_body",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            3.863051443244719,
+            1.3433518706496148,
+            -0.4410957999079125
+          ],
+          "fov": 34.95488956959664
+        },
+        "stage": "xiangyang",
+        "forbidden": [],
+        "fps": 49,
+        "calls": 27,
+        "triangles": 315279,
+        "quality": "high",
+        "geometries": 75,
+        "textures": 27,
+        "programs": 28
+      },
+      "cinematic": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 3.7705930978995825,
+            "onScreen": false,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "ult_pose_duanyu",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 10131.195081768177,
+            "onScreen": false,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_head",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            0.5040855388185854,
+            1.409584286161,
+            -0.22564755749662618
+          ],
+          "fov": 28.140716315718855
+        },
+        "stage": "xiangyang",
+        "forbidden": [],
+        "fps": 61,
+        "calls": 32,
+        "triangles": 169222,
+        "quality": "high",
+        "geometries": 83,
+        "textures": 27,
+        "programs": 30
+      },
+      "cineState": {
+        "active": true,
+        "hudHidden": true,
+        "name": "六脉神剑"
+      },
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "stage": "heimuya",
+      "shots": [
+        "heimuya-open.png",
+        "heimuya-combo.png",
+        "heimuya-ult.png"
+      ],
+      "open": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6628349170222774,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7008475383468362,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            4.044010841552343,
+            1.3495989481137476,
+            0.0006924056370209343
+          ],
+          "fov": 34.9526190918388
+        },
+        "stage": "heimuya",
+        "forbidden": [],
+        "fps": 42,
+        "calls": 24,
+        "triangles": 315119,
+        "quality": "high",
+        "geometries": 74,
+        "textures": 27,
+        "programs": 26
+      },
+      "fps": {
+        "average": 60.004363953742185,
+        "p95FrameMs": 16.700000000004366
+      },
+      "combo": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6915042878858307,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "hook",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7411515804039536,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_body",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            3.85219489996531,
+            1.348837337393179,
+            -0.44355049388587064
+          ],
+          "fov": 34.954941094857354
+        },
+        "stage": "heimuya",
+        "forbidden": [],
+        "fps": 48,
+        "calls": 27,
+        "triangles": 315279,
+        "quality": "high",
+        "geometries": 75,
+        "textures": 27,
+        "programs": 28
+      },
+      "cinematic": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 3.770450223363365,
+            "onScreen": false,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "ult_pose_duanyu",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 9719.828521092404,
+            "onScreen": false,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_head",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            0.5053668647756457,
+            1.4115189591833355,
+            -0.22501646585458604
+          ],
+          "fov": 28.1407173582149
+        },
+        "stage": "heimuya",
+        "forbidden": [],
+        "fps": 61,
+        "calls": 32,
+        "triangles": 169222,
+        "quality": "high",
+        "geometries": 83,
+        "textures": 27,
+        "programs": 30
+      },
+      "cineState": {
+        "active": true,
+        "hudHidden": true,
+        "name": "六脉神剑"
+      },
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "stage": "taohua",
+      "shots": [
+        "taohua-open.png",
+        "taohua-combo.png",
+        "taohua-ult.png"
+      ],
+      "open": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6648698493141,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7019603669175407,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            4.04419980535939,
+            1.349680897546276,
+            0.000731688366905088
+          ],
+          "fov": 34.95261909599137
+        },
+        "stage": "taohua",
+        "forbidden": [],
+        "fps": 42,
+        "calls": 24,
+        "triangles": 315119,
+        "quality": "high",
+        "geometries": 74,
+        "textures": 27,
+        "programs": 26
+      },
+      "fps": {
+        "average": 60.00109092892613,
+        "p95FrameMs": 16.700000000004366
+      },
+      "combo": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6916063982438683,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "hook",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7402579143644823,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_body",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            3.8540814838901998,
+            1.3430267242385054,
+            -0.42380925640579153
+          ],
+          "fov": 34.95488947769057
+        },
+        "stage": "taohua",
+        "forbidden": [],
+        "fps": 49,
+        "calls": 27,
+        "triangles": 315279,
+        "quality": "high",
+        "geometries": 75,
+        "textures": 27,
+        "programs": 28
+      },
+      "cinematic": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 3.7722296592877957,
+            "onScreen": false,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "ult_pose_duanyu",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 68938.38495097504,
+            "onScreen": false,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_head",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            0.5034583477308239,
+            1.409854354173588,
+            -0.2252528166333623
+          ],
+          "fov": 28.140716313859343
+        },
+        "stage": "taohua",
+        "forbidden": [],
+        "fps": 61,
+        "calls": 32,
+        "triangles": 169222,
+        "quality": "high",
+        "geometries": 83,
+        "textures": 27,
+        "programs": 30
+      },
+      "cineState": {
+        "active": true,
+        "hudHidden": true,
+        "name": "六脉神剑"
+      },
+      "passed": true
+    },
+    {
+      "viewport": "iphone-landscape",
+      "stage": "huashan",
+      "shots": [
+        "huashan-open.png",
+        "huashan-combo.png",
+        "huashan-ult.png"
+      ],
+      "open": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6770402741917019,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.704697839504073,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            4.0444798641960436,
+            1.35,
+            0.0010926404950769013
+          ],
+          "fov": 35.049895854629746
+        },
+        "stage": "huashan",
+        "forbidden": [],
+        "fps": 22,
+        "calls": 16,
+        "triangles": 372849,
+        "quality": "medium",
+        "geometries": 80,
+        "textures": 20,
+        "programs": 16
+      },
+      "fps": {
+        "average": 58.93067609557485,
+        "p95FrameMs": 16.700000000000728
+      },
+      "combo": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6893348227852059,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "hook",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7386460479205733,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_body",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            3.864032733817165,
+            1.3415344414877122,
+            -0.4335470804588365
+          ],
+          "fov": 34.955007485215326
+        },
+        "stage": "huashan",
+        "forbidden": [],
+        "fps": 61,
+        "calls": 19,
+        "triangles": 372963,
+        "quality": "medium",
+        "geometries": 82,
+        "textures": 22,
+        "programs": 26
+      },
+      "cinematic": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 3.7842261223006113,
+            "onScreen": false,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "ult_pose_duanyu",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 22432.1409466806,
+            "onScreen": false,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_head",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            0.5044287737351724,
+            1.412804911973029,
+            -0.224039332209661
+          ],
+          "fov": 28.140718701472252
+        },
+        "stage": "huashan",
+        "forbidden": [],
+        "fps": 38,
+        "calls": 24,
+        "triangles": 191317,
+        "quality": "medium",
+        "geometries": 90,
+        "textures": 22,
+        "programs": 30
+      },
+      "cineState": {
+        "active": true,
+        "hudHidden": true,
+        "name": "六脉神剑"
+      },
+      "passed": true
+    },
+    {
+      "viewport": "iphone-landscape",
+      "stage": "bamboo",
+      "shots": [
+        "bamboo-open.png",
+        "bamboo-combo.png",
+        "bamboo-ult.png"
+      ],
+      "open": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6608452203434193,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.6987271923795944,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            4.044946423440941,
+            1.3502403599513009,
+            0.0011480261268347505
+          ],
+          "fov": 35.04384608466782
+        },
+        "stage": "bamboo",
+        "forbidden": [],
+        "fps": 31,
+        "calls": 22,
+        "triangles": 359398,
+        "quality": "medium",
+        "geometries": 81,
+        "textures": 20,
+        "programs": 21
+      },
+      "fps": {
+        "average": 58.93067609557483,
+        "p95FrameMs": 16.799999999999272
+      },
+      "combo": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6905633733869239,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "hook",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7398222162898549,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_body",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            3.8570204834056208,
+            1.3528072300784462,
+            -0.4303816217354893
+          ],
+          "fov": 34.95507951280553
+        },
+        "stage": "bamboo",
+        "forbidden": [],
+        "fps": 43,
+        "calls": 25,
+        "triangles": 359512,
+        "quality": "medium",
+        "geometries": 82,
+        "textures": 22,
+        "programs": 28
+      },
+      "cinematic": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 3.8077780508831216,
+            "onScreen": false,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "ult_pose_duanyu",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 16745.56098546346,
+            "onScreen": false,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_head",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            0.5020768378058535,
+            1.4210292279755379,
+            -0.221483972484989
+          ],
+          "fov": 28.140720158786134
+        },
+        "stage": "bamboo",
+        "forbidden": [],
+        "fps": 61,
+        "calls": 22,
+        "triangles": 181907,
+        "quality": "medium",
+        "geometries": 90,
+        "textures": 22,
+        "programs": 32
+      },
+      "cineState": {
+        "active": true,
+        "hudHidden": true,
+        "name": "六脉神剑"
+      },
+      "passed": true
+    },
+    {
+      "viewport": "iphone-landscape",
+      "stage": "shaolin",
+      "shots": [
+        "shaolin-open.png",
+        "shaolin-combo.png",
+        "shaolin-ult.png"
+      ],
+      "open": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6646061873549338,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7018069966779581,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            4.045286098473543,
+            1.3505804741648817,
+            -0.0006911873126850002
+          ],
+          "fov": 34.95271802441742
+        },
+        "stage": "shaolin",
+        "forbidden": [],
+        "fps": 33,
+        "calls": 9,
+        "triangles": 315104,
+        "quality": "medium",
+        "geometries": 74,
+        "textures": 14,
+        "programs": 19
+      },
+      "fps": {
+        "average": 60.00109092892588,
+        "p95FrameMs": 16.799999999999272
+      },
+      "combo": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.68935536394013,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "hook",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7380359323435608,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_body",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            3.864682202240293,
+            1.3500943499665432,
+            -0.41982407253449466
+          ],
+          "fov": 34.954941099753945
+        },
+        "stage": "shaolin",
+        "forbidden": [],
+        "fps": 61,
+        "calls": 12,
+        "triangles": 315218,
+        "quality": "medium",
+        "geometries": 75,
+        "textures": 16,
+        "programs": 24
+      },
+      "cinematic": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 3.7989151684738665,
+            "onScreen": false,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "ult_pose_duanyu",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 90153.41685983789,
+            "onScreen": false,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_head",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            0.5030409569101807,
+            1.4203926383854344,
+            -0.22057638645655264
+          ],
+          "fov": 28.14071735831397
+        },
+        "stage": "shaolin",
+        "forbidden": [],
+        "fps": 42,
+        "calls": 18,
+        "triangles": 169202,
+        "quality": "medium",
+        "geometries": 83,
+        "textures": 16,
+        "programs": 28
+      },
+      "cineState": {
+        "active": true,
+        "hudHidden": true,
+        "name": "六脉神剑"
+      },
+      "passed": true
+    },
+    {
+      "viewport": "iphone-landscape",
+      "stage": "xiangyang",
+      "shots": [
+        "xiangyang-open.png",
+        "xiangyang-combo.png",
+        "xiangyang-ult.png"
+      ],
+      "open": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6648531160081705,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7019118196492538,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            4.044476392719869,
+            1.3492460569415214,
+            0.0010064073085990326
+          ],
+          "fov": 34.95261909599177
+        },
+        "stage": "xiangyang",
+        "forbidden": [],
+        "fps": 34,
+        "calls": 9,
+        "triangles": 315104,
+        "quality": "medium",
+        "geometries": 74,
+        "textures": 14,
+        "programs": 19
+      },
+      "fps": {
+        "average": 59.46267365803552,
+        "p95FrameMs": 16.700000000000728
+      },
+      "combo": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6910802638896979,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "hook",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7406570240515427,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_body",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            3.8533117828088477,
+            1.3582973947141672,
+            -0.4358496163276037
+          ],
+          "fov": 34.95500182093637
+        },
+        "stage": "xiangyang",
+        "forbidden": [],
+        "fps": 43,
+        "calls": 12,
+        "triangles": 315218,
+        "quality": "medium",
+        "geometries": 75,
+        "textures": 16,
+        "programs": 24
+      },
+      "cinematic": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 3.7824227863230844,
+            "onScreen": false,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "ult_pose_duanyu",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 24684.677460973187,
+            "onScreen": false,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_head",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            0.505265339501621,
+            1.4094233980262145,
+            -0.2240519481959293
+          ],
+          "fov": 28.1407185868685
+        },
+        "stage": "xiangyang",
+        "forbidden": [],
+        "fps": 41,
+        "calls": 18,
+        "triangles": 169202,
+        "quality": "medium",
+        "geometries": 83,
+        "textures": 16,
+        "programs": 28
+      },
+      "cineState": {
+        "active": true,
+        "hudHidden": true,
+        "name": "六脉神剑"
+      },
+      "passed": true
+    },
+    {
+      "viewport": "iphone-landscape",
+      "stage": "heimuya",
+      "shots": [
+        "heimuya-open.png",
+        "heimuya-combo.png",
+        "heimuya-ult.png"
+      ],
+      "open": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6645975740908909,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7017638179598412,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            4.045592743986491,
+            1.3509155924768659,
+            -0.0001720792364994722
+          ],
+          "fov": 34.95191776699521
+        },
+        "stage": "heimuya",
+        "forbidden": [],
+        "fps": 44,
+        "calls": 9,
+        "triangles": 315104,
+        "quality": "medium",
+        "geometries": 74,
+        "textures": 14,
+        "programs": 19
+      },
+      "fps": {
+        "average": 59.46267365803576,
+        "p95FrameMs": 16.80000000000291
+      },
+      "combo": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6926018099541521,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "hook",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7413921519551704,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_body",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            3.8487491435358487,
+            1.343674765379323,
+            -0.4272742914077149
+          ],
+          "fov": 34.95500178009904
+        },
+        "stage": "heimuya",
+        "forbidden": [],
+        "fps": 42,
+        "calls": 12,
+        "triangles": 315218,
+        "quality": "medium",
+        "geometries": 75,
+        "textures": 16,
+        "programs": 24
+      },
+      "cinematic": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 3.7772350542495605,
+            "onScreen": false,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "ult_pose_duanyu",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 251067.24132857638,
+            "onScreen": false,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_head",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            0.5049141773539004,
+            1.410558754383437,
+            -0.22425977483945717
+          ],
+          "fov": 28.14071858604225
+        },
+        "stage": "heimuya",
+        "forbidden": [],
+        "fps": 43,
+        "calls": 18,
+        "triangles": 169202,
+        "quality": "medium",
+        "geometries": 83,
+        "textures": 16,
+        "programs": 28
+      },
+      "cineState": {
+        "active": true,
+        "hudHidden": true,
+        "name": "六脉神剑"
+      },
+      "passed": true
+    },
+    {
+      "viewport": "iphone-landscape",
+      "stage": "taohua",
+      "shots": [
+        "taohua-open.png",
+        "taohua-combo.png",
+        "taohua-ult.png"
+      ],
+      "open": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.662448738039307,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7005118149962457,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "idle_fight",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            4.04598928092755,
+            1.349945026078987,
+            0.00015123079043498336
+          ],
+          "fov": 34.95261910088219
+        },
+        "stage": "taohua",
+        "forbidden": [],
+        "fps": 44,
+        "calls": 9,
+        "triangles": 315104,
+        "quality": "medium",
+        "geometries": 74,
+        "textures": 14,
+        "programs": 19
+      },
+      "fps": {
+        "average": 59.46267365803552,
+        "p95FrameMs": 16.700000000004366
+      },
+      "combo": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 0.6915661137519521,
+            "onScreen": true,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "hook",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 0.7408205473588356,
+            "onScreen": true,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_body",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            3.852443681348759,
+            1.3532870534434036,
+            -0.43554976039172794
+          ],
+          "fov": 34.9549410948578
+        },
+        "stage": "taohua",
+        "forbidden": [],
+        "fps": 42,
+        "calls": 12,
+        "triangles": 315218,
+        "quality": "medium",
+        "geometries": 75,
+        "textures": 16,
+        "programs": 24
+      },
+      "cinematic": {
+        "bodies": [
+          {
+            "id": "duanyu",
+            "height": 3.7738520707700727,
+            "onScreen": false,
+            "vertices": 48551,
+            "baked": true,
+            "clip": "ult_pose_duanyu",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          },
+          {
+            "id": "qiaofeng",
+            "height": 64251.6939187376,
+            "onScreen": false,
+            "vertices": 54311,
+            "baked": true,
+            "clip": "hit_head",
+            "materials": [
+              {
+                "map": true,
+                "width": 2048,
+                "emissive": 0,
+                "intensity": 0
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            0.49906982622017687,
+            1.40841629842796,
+            -0.22539950821839239
+          ],
+          "fov": 28.11960975448267
+        },
+        "stage": "taohua",
+        "forbidden": [],
+        "fps": 44,
+        "calls": 18,
+        "triangles": 169202,
+        "quality": "medium",
+        "geometries": 83,
+        "textures": 16,
+        "programs": 28
+      },
+      "cineState": {
+        "active": true,
+        "hudHidden": true,
+        "name": "六脉神剑"
+      },
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "physicalIPhoneTested": false,
+  "passed": true
+}

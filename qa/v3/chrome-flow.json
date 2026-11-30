@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "engine": "chrome",
+  "physicalIPhoneTested": false,
+  "initial": {
+    "opponent": "murong",
+    "index": 0
+  },
+  "next": {
+    "opponent": "duanyanqing",
+    "index": 1,
+    "menuHidden": true
+  },
+  "controls": {
+    "visible": true,
+    "buttons": 4
+  },
+  "fps": 57.39330063654387,
+  "errors": []
+}

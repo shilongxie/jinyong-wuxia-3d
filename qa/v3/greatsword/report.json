@@ -1,0 +1,14 @@
+{
+  "inspectionViews": true,
+  "gameplayCameraUnchanged": true,
+  "timings": {
+    "high": {
+      "y": 1.5771886477904387,
+      "t": 0.4166666666666667
+    },
+    "low": {
+      "y": 0.7938156433822727,
+      "t": 0.18333333333333332
+    }
+  }
+}

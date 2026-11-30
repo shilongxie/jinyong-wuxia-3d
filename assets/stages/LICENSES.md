@@ -1,3 +1,11 @@
+# Current v3 resources
+
+See [CREDITS.md](../../CREDITS.md) for the active Huashan/Bamboo photos, scanned
+models, authors, resolutions and licenses. The records below describe historical
+v2 assets still retained for compatibility. Their old procedural scenery is disabled.
+
+---
+
 # Stage art licenses
 
 Verified 2026-11-29. These photographs are visual references for fictional game

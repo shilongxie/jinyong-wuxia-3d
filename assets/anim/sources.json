@@ -1,0 +1,392 @@
+{
+  "idle_fight": {
+    "source": "Mma Idle.fbx",
+    "sha256": "ba92951459941592f2a0fc8c10b7643c025aa9f0bdea7d37ebc90a9cdf6f5d98",
+    "frames": [
+      1,
+      151
+    ],
+    "fps": 30,
+    "loop": true
+  },
+  "walk_fwd": {
+    "source": "locomotion/walking.fbx",
+    "sha256": "ea3842288fea1f8420a63da9a173f022aa4968ca13788c04f2074a0f1b8256d8",
+    "frames": [
+      1,
+      32
+    ],
+    "fps": 30,
+    "loop": true
+  },
+  "walk_back": {
+    "source": "Walking Backwards.fbx",
+    "sha256": "8035a3713cf19e9f81986ce71ee66a12a25d9fe5a5ceeeab973fcf37b2be7dd8",
+    "frames": [
+      1,
+      37
+    ],
+    "fps": 30,
+    "loop": true
+  },
+  "strafe": {
+    "source": "locomotion/left strafe walking.fbx",
+    "sha256": "594e00bf0ef99e3b6bccf289358bf8577148acdd14cf4140ff9bc4ff83622f17",
+    "frames": [
+      1,
+      32
+    ],
+    "fps": 30,
+    "loop": true
+  },
+  "run": {
+    "source": "locomotion/running.fbx",
+    "sha256": "077d3c22885f21db10af80936f5dacc56d6e17e0082c976f123ca43730ffa4a6",
+    "frames": [
+      1,
+      22
+    ],
+    "fps": 30,
+    "loop": true
+  },
+  "jump": {
+    "source": "locomotion/jump.fbx",
+    "sha256": "65fd10ffe82f26f74267b94e14fccf42d13c8fc84fe8a4baf721122d8173a7d1",
+    "frames": [
+      1,
+      57
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "jab": {
+    "source": "Lead Jab.fbx",
+    "sha256": "7bdae6f72d88e8eed5ccd28ff6ad2c77481e3013efc4c68f0bef66ee6eac7a02",
+    "frames": [
+      1,
+      55
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "hook": {
+    "source": "Hook Punch.fbx",
+    "sha256": "2b189f5fa937a38551bbf205fee5fb126e065003d1ce0db56420a2cbc505ecf2",
+    "frames": [
+      1,
+      66
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "finisher_kick": {
+    "source": "Mma Kick.fbx",
+    "sha256": "33d6927b25fde11053abeca4be5affdb39f138e61ca63d0ec4ee1a52eab7dcc6",
+    "frames": [
+      1,
+      51
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "palm": {
+    "source": "magic/Standing 2H Magic Attack 01.fbx",
+    "sha256": "1d8d3f6c9225bf49153c6093725deaff32e9d91909678619ae5c1b0cc1cbb8db",
+    "frames": [
+      1,
+      82
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "cast": {
+    "source": "magic/standing 1H cast spell 01.fbx",
+    "sha256": "d1a23ea879b5ac8e86df3562885fb9f07245d6d54f3fbbc54f4fb42f26818125",
+    "frames": [
+      1,
+      66
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "ult_pose": {
+    "source": "magic/Standing 2H Cast Spell 01.fbx",
+    "sha256": "b54371d006244adc8a361c67eeb50889738eae851efc7f041aae320c767989ea",
+    "frames": [
+      1,
+      66
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "hit_head": {
+    "source": "Head Hit.fbx",
+    "sha256": "4b0cdd212add6738659389079c6f31936ebb11d550c88af4059659e9e0d720c1",
+    "frames": [
+      1,
+      44
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "hit_body": {
+    "source": "Stomach Hit.fbx",
+    "sha256": "b53cba66c98ee04237ac7e94b5bd9cc8661096f8f081e3e1e9c89e4099a68ec1",
+    "frames": [
+      1,
+      37
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "stagger_back": {
+    "source": "Standing React Large From Front.fbx",
+    "sha256": "1389935bf15249280ea46ed2f5a11d57409a849064c066e9725bbd60ceefc87f",
+    "frames": [
+      1,
+      42
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "interrupted": {
+    "source": "Standing React Large From Front.fbx",
+    "sha256": "1389935bf15249280ea46ed2f5a11d57409a849064c066e9725bbd60ceefc87f",
+    "frames": [
+      1,
+      42
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "knockdown": {
+    "source": "Knocked Down.fbx",
+    "sha256": "fefe5e94ff613495ded24fc1e1de5ab0ac4edbadd65b437650ef79461c0b39d6",
+    "frames": [
+      1,
+      85
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "get_up": {
+    "source": "Getting Up.fbx",
+    "sha256": "87af2f8593874f40f0d7250f991a3fb7d1311b6fee37c5620ab857493e9f2ede",
+    "frames": [
+      1,
+      82
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "dodge": {
+    "source": "Dodging Back.fbx",
+    "sha256": "c85ba4d71e8f0e0181d8c640c5e0231074e95339bd0199390fa168965f374178",
+    "frames": [
+      1,
+      81
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "block": {
+    "source": "magic/Standing Block Idle.fbx",
+    "sha256": "611f6e5007f279e3bf6864d7dc517b2b78befa103e4ee6990db901e579617445",
+    "frames": [
+      1,
+      83
+    ],
+    "fps": 30,
+    "loop": true
+  },
+  "victory": {
+    "source": "Victory.fbx",
+    "sha256": "a7fe07c25e61758b1c6c7273a58b374afc59abdc847fa34899730605b7ce37f1",
+    "frames": [
+      1,
+      136
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "defeat": {
+    "source": "magic/Standing React Death Backward.fbx",
+    "sha256": "ac339e86e7d928654c9a9571add595c5db2fff6ba9c83369ab77ef657a2e896c",
+    "frames": [
+      1,
+      110
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "slash_1": {
+    "source": "sword/sword and shield slash.fbx",
+    "sha256": "def5dbfd95782d53a96e699865dad7dd298d22beccb4753ec5bcc90b10251273",
+    "frames": [
+      1,
+      46
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "slash_2": {
+    "source": "sword/sword and shield slash (2).fbx",
+    "sha256": "7e2e151ef32472153bc6030551b707560d433855b11340d9b38e3b8ea8a21b94",
+    "frames": [
+      1,
+      107
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "slash_spin": {
+    "source": "sword/sword and shield slash (3).fbx",
+    "sha256": "7d64e9c31fa9e9d918d327c192897a464c200877a27501ef34e97142da4ecf48",
+    "frames": [
+      1,
+      48
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "great_slash_1": {
+    "source": "great/great sword slash.fbx",
+    "sha256": "9a79be75ec4327580e9abaaa68e5655a96c82ef43632a6326df4eb0409083a6a",
+    "frames": [
+      1,
+      39
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "great_slash_2": {
+    "source": "great/great sword slash (2).fbx",
+    "sha256": "8de6b15a0a410d47d10d3d09db12956175fdd01f7d11067f44400b2e30e052ac",
+    "frames": [
+      1,
+      107
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "great_slash_3": {
+    "source": "great/great sword high spin attack.fbx",
+    "sha256": "42ec7e90ebb9fab9974d28833e4ed976d1a8f2b519bdd987816ee199da68a43e",
+    "frames": [
+      1,
+      57
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "swordIdle": {
+    "source": "great/great sword idle.fbx",
+    "sha256": "bf53206995e78f2d555d3cd47353583b5d1bc80c97664e97611ed35adbb978bf",
+    "frames": [
+      1,
+      60
+    ],
+    "fps": 30,
+    "loop": true
+  },
+  "ult_pose_duanyu": {
+    "source": "magic/standing 1H cast spell 01.fbx",
+    "sha256": "d1a23ea879b5ac8e86df3562885fb9f07245d6d54f3fbbc54f4fb42f26818125",
+    "frames": [
+      1,
+      66
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "ult_pose_qiaofeng": {
+    "source": "magic/Standing 2H Magic Area Attack 02.fbx",
+    "sha256": "22211e1907cc75c545e26736d2a8bfba8c68be4b3f8d07e1055134b637d3813b",
+    "frames": [
+      1,
+      91
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "ult_pose_duanyanqing": {
+    "source": "magic/Standing 1H Magic Attack 03.fbx",
+    "sha256": "44f636648e8c84212236b638485c27fd0a4ea5d14a321ef4a7cc43066c8f7895",
+    "frames": [
+      1,
+      70
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "ult_pose_limochou": {
+    "source": "magic/Standing 1H Magic Attack 02.fbx",
+    "sha256": "b0fae65efd09729cf0f2c8b65faf4d5c415cab8ec70b8ecb2c677d7c1bb167a0",
+    "frames": [
+      1,
+      64
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "ult_pose_liqiushui": {
+    "source": "magic/Standing 2H Cast Spell 01.fbx",
+    "sha256": "b54371d006244adc8a361c67eeb50889738eae851efc7f041aae320c767989ea",
+    "frames": [
+      1,
+      66
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "ult_pose_daiqisi": {
+    "source": "magic/Standing 2H Magic Attack 01.fbx",
+    "sha256": "1d8d3f6c9225bf49153c6093725deaff32e9d91909678619ae5c1b0cc1cbb8db",
+    "frames": [
+      1,
+      82
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "ult_pose_jinlun": {
+    "source": "magic/Standing 2H Magic Area Attack 01.fbx",
+    "sha256": "7eb3064c42d43c89877720e1120de5306c7f74527b9d11957560ad78a96d783c",
+    "frames": [
+      1,
+      88
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "ult_pose_meichaofeng": {
+    "source": "magic/Standing 2H Magic Attack 04.fbx",
+    "sha256": "4274681d15a0055c43db3e5ef61c99064c1297e98b7842a78257f39901939d20",
+    "frames": [
+      1,
+      101
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "ult_pose_hooded_knight": {
+    "source": "magic/Standing 2H Magic Attack 05.fbx",
+    "sha256": "d69ce156bf259e6a13d8de3ee55215bd0b81e0e6a0b740f1e9cce6024dd3d50f",
+    "frames": [
+      1,
+      107
+    ],
+    "fps": 30,
+    "loop": false
+  },
+  "ult_pose_golden_warrior": {
+    "source": "great/great sword power up.fbx",
+    "sha256": "c6d38dd1e18e15ec77669802d526c130a175ea75a7f705e9bf7d66abc560684b",
+    "frames": [
+      1,
+      93
+    ],
+    "fps": 30,
+    "loop": false
+  }
+}

@@ -138,6 +138,6 @@ WX.FX = {
   clear() { map.forEach(remove); map.clear(); once.splice(0).forEach(o=>remove(o.g)); WX.FX2.clear(); }
 };
 function remove(o) { V.scene.remove(o); o.traverse(x => { if (x.material) [].concat(x.material).forEach(m => m.dispose()); if (x.geometry && !Object.values(geoCache).includes(x.geometry)) x.geometry.dispose(); }); }
-EV.on('burst', d => { if (V) { spark(d.p, d.c, d.n); if (d.n >= 12) flashFx(d.p, d.c, d.n >= 20 ? 1.4 : 0.8); } });
+EV.on('burst', d => { if (V) { spark(d.p, d.c, d.n);  } });
 EV.on('break', d => { if (V) { breakFx(d.p); spark(d.p, '#ffffff', 30, 1.6); } });
 })();

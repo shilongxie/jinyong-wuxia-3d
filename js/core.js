@@ -39,12 +39,16 @@ function callout(f, text, c) { floatText(add(headP(f), v3(0, 0.35, 0)), '「' + 
 /* ---------------- 招式工具 ---------------- */
 function act(f, dur, pose, ev = {}, opt = {}) {
   const frame = t => Math.ceil(t * ACTION_SCALE);
-  f.action = { dur: frame(dur), t: 0, pose, clip: opt.clip, ult: f.castingUlt,
+  f.action = { hasActive:false,dur: frame(dur), t: 0, pose, clip: opt.clip, ult: f.castingUlt,
     ev: Object.fromEntries(Object.entries(ev).map(([t, fire]) => [frame(t), fire])),
-    cancel: frame(opt.cancel ?? dur * .65),
+    startup: frame(opt.startup ?? Math.min(...Object.keys(ev).map(Number),dur*.3)),cancel: frame(opt.cancel ?? dur * .65),
     move: opt.move && (t => opt.move(t / ACTION_SCALE)), end: opt.end };
 }
-function addHit(h) { h.action = h.owner.action; if(h.basic && h.action?.rush<4){h.stun=Math.max(h.stun||0,Math.ceil(h.action.dur*.72)+12);h.kb=Math.min(h.kb||0,.025);}
+function addHit(h) { h.action=h.owner.action;if(h.action)h.action.hasActive=true;
+ if(h.basic&&h.action?.rush){const st=h.action.rush;
+  if(st<=2){h.stun=Math.max(h.stun||0,Math.ceil(h.action.dur*.75)+12);h.kb=.06;h.react=st===1?'hit_head':'hit_body';}
+  else{const back=h.owner.input.back||h.owner.input.my<-.5;h.react=back?'stagger_back':'knockdown';h.kb=back?.22:.42;h.stun=back?40:70;h.finisher=true;}
+ }
   h.ult = h.owner.castingUlt || h.owner.action?.ult; h.ultToken = h.owner.ultToken; h.hitList = new Set(); h.t = 0; h.max = h.life; h.trail = []; h.seed = Math.random() * 99; h.id = ++addHit.n; G.hits.push(h); return h; }
 addHit.n = 0;
 // melee：出招者面前的球形判定（自动对准对手）。reach 前伸距离、r 半径、dy 高度（按身高比例）
@@ -106,7 +110,7 @@ function doBreak(t, h) {
 /* ---------------- 角色实体 ---------------- */
 class Fighter {
   constructor(def, side, input) {
-    Object.assign(this, { def, side, input, p: v3(0, 0, side ? -5 : 5), v: v3(0, 0, 0), yaw: 0, flying: false, maxHp: def.hp * HPX, hp: def.hp * HPX, hpLag: def.hp * HPX, qi: G.round > 1 ? 15 : 0, sp: 0,
+    Object.assign(this, { def, side, input, p: v3(0, 0, side ? -.9 : .9), v: v3(0, 0, 0), yaw: 0, flying: false, maxHp: def.hp * HPX, hp: def.hp * HPX, hpLag: def.hp * HPX, qi: G.round > 1 ? 15 : 0, sp: 0,
       state: 'idle', action: null, cd: def.skills.map(() => 0), guardT: 0, dodgeShown: 0, dashCd: 0, passiveCd: 0, buffs: {}, hitstun: 0, tumble: 0, blockstun: 0, inv: 0, combo: 0, comboT: 0,
       dead: false, ghostT: 0, ghosts: [], glow: null, scale: def.scale || 1, chain: 0, chainT: 0, moving: 0 });
   }
@@ -125,7 +129,7 @@ class Fighter {
       if (this.hp <= 0) ko(this, dirTo(o, this));
       this.gainQi(0.004);
     }
-    ['inv', 'dashCd', 'passiveCd', 'chainT'].forEach(k => { if (this[k] > 0) this[k]--; });
+    ['inv', 'dashCd', 'passiveCd', 'chainT', 'lockT'].forEach(k => { if (this[k] > 0) this[k]--; });
     for (let i = 0; i < this.cd.length; i++) if (this.cd[i] > 0) this.cd[i]--;
     if (this.dodgeShown > 0) this.dodgeShown--;
     if (this.comboT > 0 && --this.comboT === 0) this.combo = 0;
@@ -134,7 +138,7 @@ class Fighter {
     let free = false;
     if (this.dead) this.state = 'ko';
     else if (this.b('freeze')) { this.state = 'freeze'; this.action = null; this.v = mul(this.v, 0.8); }
-    else if (this.hitstun > 0) { this.hitstun--; this.state = this.tumble > 0 ? 'tumble' : 'hit'; if (this.tumble > 0 && --this.tumble === 0 && this.p.y > 0.3) { this.flying = true; floatText(headP(this), '空中回身', '#cfe7ff', 16); } }
+    else if (this.hitstun > 0) { this.reactT=(this.reactT||0)+1;this.hitstun--; this.state = this.tumble > 0 ? 'tumble' : 'hit'; if (this.tumble > 0 && --this.tumble === 0 && this.p.y > 0.3) { this.flying = true; floatText(headP(this), '空中回身', '#cfe7ff', 16); } }
     else if (this.blockstun > 0) { this.blockstun--; this.state = 'block'; this.v = mul(this.v, 0.8); }
     else if (this.action) {
       const a = this.action; a.t++; this.state = 'act';
@@ -156,7 +160,7 @@ class Fighter {
         if(!this.action)this.tryInputs(false);
       }
       else {
-        const spd = (this.flying ? 0.13 : 0.1) * this.def.spd / 5 * (this.b('haste') ? 1.35 : 1) * (this.b('slow') ? 0.5 : 1);
+        const spd = (this.flying ? 0.13 : 0.055) * this.def.spd / 5 * (this.b('haste') ? 1.35 : 1) * (this.b('slow') ? 0.5 : 1);
         let tv = add(mul(fd, my * spd), mul(rt, mx * spd));
         if (Math.abs(mx) > 0.2) tv = add(tv, mul(fd, Math.abs(mx) * spd * 0.12)); // 绕圈时略微向内，避免越转越远
         this.v.x = lerp(this.v.x, tv.x, 0.25); this.v.z = lerp(this.v.z, tv.z, 0.25);
@@ -169,13 +173,17 @@ class Fighter {
         if (!this.action) this.tryInputs(false);
       }
     }
+    if(this.recoil&&this.hitstun>0){const r=this.recoil;if(r.left<=.0001){this.recoil=null;this.v.x=this.v.z=0;}else{const d=Math.min(r.left,.12);this.v.x=r.dir.x*d;this.v.z=r.dir.z*d;this.v.y=0;r.left-=d;}}
+    // Keep the fixed close camera useful: beyond six metres both free fighters
+    // close the gap. Backward movement/dodges still work inside this boundary.
+    if(!this.dead&&!this.action&&this.hitstun<=0&&dist(this,o)>6){const d=flatDir(this,o);this.v.x=lerp(this.v.x,d.x*.16,.3);this.v.z=lerp(this.v.z,d.z*.16,.3);}
     // 物理
     if (GROUND) this.flying = false;
     const fly = this.flying && !this.dead && this.tumble <= 0;
     if (!fly) this.v.y -= this.tumble > 0 ? 0.008 : 0.016; else if (this.state === 'hit' || this.state === 'freeze') this.v.y *= 0.9;
     if (this.state === 'tumble') this.v = v3(this.v.x * 0.95, this.v.y, this.v.z * 0.95);
     this.p = add(this.p, this.v);
-    if (this.p.y < 0) { this.p.y = 0; if ((this.tumble > 0 || this.dead) && this.v.y < -0.12) { this.v.y *= -0.35; burst(this.p, '#c8b89a', 8); G.shake = Math.max(G.shake, 4); } else this.v.y = 0; if (this.flying && this.tumble <= 0 && this.v.y <= 0 && !free) this.flying = this.flying; if (!free) { this.v.x *= 0.85; this.v.z *= 0.85; } }
+    if (this.p.y < 0) { this.p.y = 0; if(this.airKnock&&this.v.y<-.1){this.airKnock=false;EV.emit('land',{f:this,p:cp(this.p)});this.getUpT=48;this.hitstun=Math.max(this.hitstun,48);this.tumble=0;this.lastReact='get_up';this.reactT=0;this.reactDuration=48;} if ((this.tumble > 0 || this.dead) && this.v.y < -0.12) { this.v.y *= -0.35; burst(this.p, '#c8b89a', 8); G.shake = Math.max(G.shake, 4); } else this.v.y = 0; if (this.flying && this.tumble <= 0 && this.v.y <= 0 && !free) this.flying = this.flying; if (!free) { this.v.x *= 0.85; this.v.z *= 0.85; } }
     if (this.p.y > CEIL) { this.p.y = CEIL; this.v.y = Math.min(0, this.v.y); }
     const hr = Math.hypot(this.p.x, this.p.z); if (hr > ARENA) { const k = ARENA / hr; this.p.x *= k; this.p.z *= k; if (this.tumble > 0) { this.v.x *= -0.5; this.v.z *= -0.5; G.shake = Math.max(G.shake, 6); } }
     if (!this.dead) { const d = sub(o.p, this.p); this.yaw = Math.atan2(-d.z, d.x); }
@@ -191,6 +199,7 @@ class Fighter {
     else act(f, 40, 'flyMove', {}, { cancel: 2, move: t => { if (dist(f, o) < 1.6) { f.action.t = f.action.dur; f.v = v3(0, 0, 0); return; } f.v = mul(dirTo(f, o), 0.42); if (dirTo(f, o).y > 0.3) f.flying = true; } });
   }
   tryInputs(cancel) {
+    if(this.lockT>0)return;
     const p = this.input.press, ns = this.b('noSkill');
     const current=this.action;
     if(cancel && !current?.confirmed) {
@@ -201,7 +210,7 @@ class Fighter {
     if (p.U) { delete p.U; if (this.qi >= 100 && !ns) { this.useUlt(); return; } }
     if (p.M) { delete p.M; if (this.sp >= SPCOST && !ns && this.def.mini) { this.useMini(); return; } }
     for (let i = 0; i < this.def.skills.length; i++) if (p['S' + i]) { delete p['S' + i]; if (this.cd[i] <= 0 && !ns) { this.useSkill(i); return; } }
-    if(cancel){if(p.L && current?.rush && current.rush<4){delete p.L;this.rush(current.rush+1);}return;}
+    if(cancel){if(p.L && current?.rush && current.rush<3){delete p.L;this.rush(current.rush+1);}return;}
     if (p.H) { delete p.H; this.basic(true); return; }
     if (p.L) { delete p.L; this.rush(1);
       if(this.input.forwardAttack && this.action){const move=this.action.move,advance=lunge(this,10,.19);this.action.move=t=>{if(move)move(t);advance(t/1.3);};}
@@ -210,14 +219,15 @@ class Fighter {
   }
   // Both players and AI enter exactly the same action/cancel path.
   rush(stage) {
-    if(this.def.basic){this.def.basic(this,stage===4);this.action.rush=stage;this.action.cancel=Math.min(this.action.cancel,Math.ceil(this.action.dur*.72));return;}
-    const f=this, armed=['sword','heavy','staff'].includes(f.def.weapon), last=stage===4;
-    act(f,last?36:22,armed?'sword':stage===3?'kick':'punch',{
-      [last?11:5]:()=>melee(f,{basic:last?2:1,dmg:[0,24,27,32,52][stage],stun:last?40:26,
-        kb:last?.5:.025,r:.7,reach:1,life:4,cat:armed?'sword':'fist',fx:armed?'slash':null,finisher:last})
-    },{clip:armed?(last?'swordHeavy':'swordLight'):['','punch','punch2','kick','kick2'][stage],cancel:last?30:10,move:lunge(f,8,.16)});
+    const f=this,weapon=f.def.weapon,armed=['sword','heavy','staff'].includes(weapon),last=stage===3;
+    const family=weapon==='heavy'?'heavy':armed?'sword':'unarmed';
+    const clips={unarmed:['jab','hook','finisher_kick'],sword:['slash_1','slash_2','slash_spin'],heavy:['great_slash_1','great_slash_2','great_slash_3']};
+    act(f,last?40:26,armed?'sword':last?'kick':stage===2?'combo':'punch',{
+      [last?12:7]:()=>melee(f,{basic:last?2:1,dmg:[0,24,32,58][stage],stun:last?70:32,kb:last?.42:.06,r:.65,reach:.7,life:4,cat:armed?'sword':'fist',fx:armed?'slash':null,finisher:last})
+    },{clip:clips[family][stage-1],cancel:last?34:13,move:lunge(f,10,.14)});
     f.action.rush=stage;
   }
+
   basic(heavy) {
     if (this.def.basic) return this.def.basic(this, heavy);
     const f = this, wp = f.def.weapon, armed = wp === 'sword' || wp === 'heavy', cat = armed ? 'sword' : 'fist';
@@ -274,7 +284,7 @@ function applyHit(h, t) {
   }
   if(h.action)h.action.confirmed=true;
   if(h.ult && h.ultToken && !h.ultToken.shown){
-    h.ultToken.shown=true;G.cine={t:189,max:189,f:a,name:a.def.ult.name,impact:()=>hurt(t,(h.pctCur?Math.min(t.hp*h.pctCur,h.pctMax?t.maxHp*h.pctMax:Infinity):h.dmg*a.mul()),a,h,hp)};
+    h.ultToken.shown=true;G.cine={t:192,max:192,f:a,name:a.def.ult.name,impact:()=>hurt(t,(h.pctCur?Math.min(t.hp*h.pctCur,h.pctMax?t.maxHp*h.pctMax:Infinity):h.dmg*a.mul()),a,h,hp)};
     EV.emit('cineStart',{f:a});return 'hit';
   }
   hurt(t, (h.pctCur ? Math.min(t.hp * h.pctCur, h.pctMax ? t.maxHp * h.pctMax : Infinity) : h.dmg * a.mul()), a, h, hp); return 'hit';
@@ -290,9 +300,9 @@ function hurt(t, dmg, a, h, hp) {
   burst(hp, h.color || '#ffe3a0', dmg > 80 ? 26 : 12);
   const heavy = h.basic === 2 || (h.dmg ?? dmg / DAMAGE_SCALE) > 75;
   G.hitstop = Math.max(G.hitstop, h.ult ? 12 : heavy ? 8 : 4);
-  if(h.finisher || (h.action?.rush===4)){G.finisher={f:a,t:27,max:27};G.slow=Math.max(G.slow,27);}
+  if(h.finisher){G.finisher={f:a,t:30,max:30};G.slow=Math.max(G.slow,30);G.hitstop=Math.max(G.hitstop,8);G.whiteFlash=(G.whiteFlash||0)+1;EV.emit('finisher',{a,t});}
   if (heavy && !h.ult) G.slow = Math.max(G.slow, Math.round(.15 * 60 * GAME_SPEED));
-  if (h.cat === 'sword' || h.cat === 'staff') G.whiteFlash = G.frame;
+  if (h.cat === 'sword' || h.cat === 'staff') G.whiteFlash = (G.whiteFlash||0)+1;
   EV.emit('impact', { h, p: hp, target: t, heavy });
   G.shake = Math.max(G.shake, Math.min(14, dmg / 9)); sfx(dmg > 90 ? 'big' : 'hit');
   if (h.drain) { const v = dmg * h.drain; a.hp = Math.min(a.maxHp, a.hp + v); floatText(headP(a), '+' + Math.round(v), '#7bed9f', 20); }
@@ -303,11 +313,19 @@ function hurt(t, dmg, a, h, hp) {
   if (h.shengsi) t.setBuff('shengsi', h.shengsi.t, h.shengsi.v);
   if (h.slow) t.setBuff('slow', h.slow, 1);
   if (h.pull) { t.p = sub(add(center(a), mul(dirTo(a, t), 1.2)), v3(0, 0.62 * t.scale, 0)); t.p.y = Math.max(0, t.p.y); if (t.p.y > 0.05) t.flying = true; burst(center(t), '#ffd27a', 10); }
+  const interrupted=!!(t.action&&!t.action.hasActive);
+  t.lastReact=h.react||(t.lastReact==='hit_head'?'hit_body':'hit_head');t.reactSerial=(t.reactSerial||0)+1;t.reactT=0;t.reactDuration=h.stun||24;
   if (!t.b('superArmor') && h.stun) {
     t.hitstun = h.stun; t.action = null;
     G.hits.forEach(x => { if (x.owner === t && x.kind !== 'proj') x.life = 0; });
     const kb = h.kb || 0; t.v = add(mul(away, kb), v3(0, kb * 0.25, 0));
-    if (kb >= 0.35) { t.tumble = h.stun; if (t.p.y < 0.1) t.v.y = Math.max(t.v.y, 0.18); }
+    if (kb >= 0.35) { t.recoil=null;t.tumble=h.stun;t.airKnock=true;if(t.p.y<.1)t.v.y=Math.max(t.v.y,.23); }
+    if(interrupted){if(!h.finisher){t.lastReact='interrupted';t.v=add(mul(away,.18),v3(0,0,0));}t.lockT=24;t.hitstun=Math.max(24,t.hitstun);t.reactDuration=t.hitstun;floatText(headP(t),'破招','#ffd27a',18);}
+    if(h.react==='stagger_back'){t.v=mul(away,.22);t.tumble=0;}
+    if(h.action?.rush<=2)t.recoil={dir:cp(away),left:.15};
+    if(h.react==='stagger_back')t.recoil={dir:cp(away),left:1.5};
+    if(interrupted&&!h.finisher)t.recoil={dir:cp(away),left:.8};
+
   }
   if (t.hp <= 0) ko(t, away);
 }
@@ -375,6 +393,17 @@ function getPose(f) {
         else { P.fa = [1.5, 1.5]; P.ba = [1.4, 1.4]; P.lean = 0.2; stance(); } break;
     }
   }
+  if(st==='hit'){
+    if(f.lastReact==='hit_body'){P.lean=.32;P.fa=[1.1,2.2];P.ba=[1.0,2.0];P.bob=5;}
+    if(['stagger_back','interrupted'].includes(f.lastReact)){P.lean=-.22;P.fa=[.3,1.3];P.ba=[.2,1.2];P.fl=[-.4,-.2];P.bl=[.5,.2];}
+    if(f.lastReact==='get_up'){const q=Math.min(1,(f.reactT||0)/Math.max(1,f.reactDuration||48));P.rot=-1.5*(1-q);P.lean=.12*(1-q);}
+  }
+  if(f.action?.rush&&['sword','heavy','staff'].includes(f.def.weapon)){
+    const a=f.action,p=a.t/a.dur,e=Math.sin(Math.PI*p);
+    if(a.rush===1){P.twist=.25*e;}
+    if(a.rush===2){P.fa=[2.1-1.0*e,2.6-1.6*e];P.ba=[.8,1.8];P.twist=-.75*e;P.lean=.06;}
+    if(a.rush===3){P.fa=[2.9-2.1*p,2.9-1.9*p];P.ba=[2.4-1.3*p,2.8-1.7*p];P.twist=1.0*Math.sin(p*Math.PI*2);P.lean=.08;}
+  }
   return P;
 }
 
@@ -393,7 +422,7 @@ class AI {
     if(f.action?.confirmed && f.action.t>=f.action.cancel){
       if(f.qi>=100 && Math.random()<[.08,.3,.65][D])press('U');
       else if(Math.random()<[.12,.4,.7][D]){const i=f.cd.findIndex((cd,i)=>cd<=0&&f.def.skills[i].ai!=='def');if(i>=0)press('S'+i);}
-      else if(f.action.rush<4 && Math.random()<[.4,.7,.95][D])press('L');
+      else if(f.action.rush<3 && Math.random()<[.4,.7,.95][D])press('L');
       return;
     }
     const threat = G.hits.some(h => h.owner === o && h.kind === 'proj' && len(sub(h.pos, center(f))) < 9 && dot(norm(h.vel), norm(sub(center(f), h.pos))) > 0.7) || (o.action && d < 2.6 && o.action.t < 12);
@@ -438,7 +467,7 @@ function endRound() {
 }
 function separate() {
   const [a, b] = G.F; if (a.dead || b.dead || a.inv > 0 || b.inv > 0) return;
-  const d = sub(center(b), center(a)), L = len(d), minD = (a.scale + b.scale) * 0.36;
+  const d = sub(center(b), center(a)), L = len(d), minD = (a.scale + b.scale) * 0.52;
   if (L < minD && L > 0.001) { const pu = mul(norm(d), (minD - L) / 2); a.p = sub(a.p, pu); b.p = add(b.p, pu); a.p.y = Math.max(0, a.p.y); b.p.y = Math.max(0, b.p.y); }
 }
 function step() {
@@ -467,7 +496,7 @@ function advanceCinematic(dt){
   if(G.finisher && (G.finisher.t-=Math.min(dt,.05)*60)<=0)G.finisher=null;
   if(!G.cine)return;
   const c=G.cine;c.t-=Math.min(dt,.05)*60;
-  if(c.t<=87 && c.impact){const impact=c.impact;c.impact=null;impact();if(!c.f.opp.dead){c.f.opp.state=c.f.opp.tumble?'tumble':'hit';c.f.opp.hitstun=Math.max(c.f.opp.hitstun,90);}}
+  if(c.t<=90 && c.impact){const impact=c.impact;c.impact=null;impact();if(!c.f.opp.dead){c.f.opp.state=c.f.opp.tumble?'tumble':'hit';c.f.opp.hitstun=Math.max(c.f.opp.hitstun,90);}}
   if(c.t<=0){G.cine=null;EV.emit('cineEnd',{});}
 }
 function toMenu() { G.finisher=null; G.phase = 'select'; G.F = []; G.hits = []; G.cine = null; G.banner = null; G.bigText = null; }

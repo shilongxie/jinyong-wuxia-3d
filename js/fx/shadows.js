@@ -17,7 +17,7 @@ function setupRenderer(renderer) {
   renderer.shadowMap.enabled = Quality.config.shadow > 0;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1;
+  renderer.toneMappingExposure = .9;
 }
 function enableShadows(root, { cast = true, receive = false } = {}) {
   root.traverse(o => { if (!o.isMesh) return; o.castShadow = cast; o.receiveShadow = receive;

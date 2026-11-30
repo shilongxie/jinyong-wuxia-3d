@@ -125,6 +125,7 @@ class Controls {
     const y=this.joy?this.move.y:(k.has('KeyW')||k.has('ArrowUp')?1:0)-(k.has('KeyS')||k.has('ArrowDown')?1:0);
     Object.assign(i,relativeMove(camera,f,x,y));
     i.up=k.has('Space')||this.jumpFor>0;i.guard=k.has('KeyF');i.down=false;
+    i.back=i.my<-.5;
     i.autoGuard=Math.hypot(i.mx,i.my)>.3&&i.my<-.5&&!i.up&&f.p.y<.015;
   }
   update(dt) {

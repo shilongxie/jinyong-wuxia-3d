@@ -1,0 +1,438 @@
+[
+  {
+    "bodies": [
+      {
+        "id": "duanyu",
+        "height": 0.6671358648931609,
+        "onScreen": true,
+        "vertices": 48551,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      },
+      {
+        "id": "qiaofeng",
+        "height": 0.7021372216539181,
+        "onScreen": true,
+        "vertices": 54311,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        4.0449999697046355,
+        1.35,
+        1.1784820047746334e-7
+      ],
+      "fov": 35.04448385580331
+    },
+    "stage": "huashan",
+    "forbidden": [],
+    "fps": 61,
+    "calls": 16,
+    "triangles": 372849,
+    "quality": "medium",
+    "geometries": 80,
+    "textures": 20,
+    "programs": 16,
+    "distance": 1.7
+  },
+  {
+    "bodies": [
+      {
+        "id": "duanyu",
+        "height": 0.6641757280098589,
+        "onScreen": true,
+        "vertices": 48551,
+        "baked": true,
+        "clip": "finisher_kick",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      },
+      {
+        "id": "qiaofeng",
+        "height": 0.7140502317561851,
+        "onScreen": true,
+        "vertices": 54311,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        4.04499999573322,
+        1.35,
+        1.659766433210141e-8
+      ],
+      "fov": 35.04448385580331
+    },
+    "stage": "huashan",
+    "forbidden": [],
+    "fps": 61,
+    "calls": 18,
+    "triangles": 372917,
+    "quality": "medium",
+    "geometries": 81,
+    "textures": 20,
+    "programs": 18,
+    "distance": 1.7,
+    "pose": "finisher_kick"
+  },
+  {
+    "bodies": [
+      {
+        "id": "duanyu",
+        "height": 0.6377304391758942,
+        "onScreen": true,
+        "vertices": 48551,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      },
+      {
+        "id": "qiaofeng",
+        "height": 0.48413092211147507,
+        "onScreen": true,
+        "vertices": 54311,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        4.39041613106154,
+        1.35,
+        2.6911757570334767
+      ],
+      "fov": 35.04448385580331
+    },
+    "stage": "huashan",
+    "forbidden": [],
+    "fps": 61,
+    "calls": 16,
+    "triangles": 372849,
+    "quality": "medium",
+    "geometries": 81,
+    "textures": 20,
+    "programs": 18,
+    "distance": 3
+  },
+  {
+    "bodies": [
+      {
+        "id": "duanyu",
+        "height": 0.6055649862155311,
+        "onScreen": true,
+        "vertices": 48551,
+        "baked": true,
+        "clip": "finisher_kick",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      },
+      {
+        "id": "qiaofeng",
+        "height": 0.48928185893003406,
+        "onScreen": true,
+        "vertices": 54311,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        4.390487242056571,
+        1.35,
+        2.6917297907512854
+      ],
+      "fov": 35.04448385580331
+    },
+    "stage": "huashan",
+    "forbidden": [],
+    "fps": 61,
+    "calls": 18,
+    "triangles": 372917,
+    "quality": "medium",
+    "geometries": 81,
+    "textures": 20,
+    "programs": 18,
+    "distance": 3,
+    "pose": "finisher_kick"
+  },
+  {
+    "bodies": [
+      {
+        "id": "duanyu",
+        "height": 0.6393161704180905,
+        "onScreen": true,
+        "vertices": 48551,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      },
+      {
+        "id": "qiaofeng",
+        "height": 0.32947056493233673,
+        "onScreen": true,
+        "vertices": 54311,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        1.2507492247863612,
+        1.35,
+        6.301340939852042
+      ],
+      "fov": 35.04448385580331
+    },
+    "stage": "huashan",
+    "forbidden": [],
+    "fps": 61,
+    "calls": 18,
+    "triangles": 345991,
+    "quality": "medium",
+    "geometries": 81,
+    "textures": 20,
+    "programs": 18,
+    "distance": 4.5
+  },
+  {
+    "bodies": [
+      {
+        "id": "duanyu",
+        "height": 0.6063452935609936,
+        "onScreen": true,
+        "vertices": 48551,
+        "baked": true,
+        "clip": "finisher_kick",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      },
+      {
+        "id": "qiaofeng",
+        "height": 0.3340530376132097,
+        "onScreen": true,
+        "vertices": 54311,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        1.2500798133979762,
+        1.35,
+        6.302110523070311
+      ],
+      "fov": 35.04448385580331
+    },
+    "stage": "huashan",
+    "forbidden": [],
+    "fps": 61,
+    "calls": 20,
+    "triangles": 346059,
+    "quality": "medium",
+    "geometries": 81,
+    "textures": 20,
+    "programs": 18,
+    "distance": 4.5,
+    "pose": "finisher_kick"
+  },
+  {
+    "bodies": [
+      {
+        "id": "duanyu",
+        "height": 0.6688335493608011,
+        "onScreen": true,
+        "vertices": 48551,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      },
+      {
+        "id": "qiaofeng",
+        "height": 0.28176056612091754,
+        "onScreen": true,
+        "vertices": 54311,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        1.1897838547546906,
+        1.35,
+        6.898011150814935
+      ],
+      "fov": 35.04448385580331
+    },
+    "stage": "huashan",
+    "forbidden": [],
+    "fps": 61,
+    "calls": 20,
+    "triangles": 355629,
+    "quality": "medium",
+    "geometries": 81,
+    "textures": 20,
+    "programs": 18,
+    "distance": 6
+  },
+  {
+    "bodies": [
+      {
+        "id": "duanyu",
+        "height": 0.6318771776295381,
+        "onScreen": true,
+        "vertices": 48551,
+        "baked": true,
+        "clip": "finisher_kick",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      },
+      {
+        "id": "qiaofeng",
+        "height": 0.2873235359221388,
+        "onScreen": true,
+        "vertices": 54311,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        1.1897723284247093,
+        1.35,
+        6.898125095106315
+      ],
+      "fov": 35.04448385580331
+    },
+    "stage": "huashan",
+    "forbidden": [],
+    "fps": 61,
+    "calls": 22,
+    "triangles": 355697,
+    "quality": "medium",
+    "geometries": 81,
+    "textures": 20,
+    "programs": 18,
+    "distance": 6,
+    "pose": "finisher_kick"
+  }
+]

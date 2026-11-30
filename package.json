@@ -4,9 +4,27 @@
     "build:three": "esbuild tools/three-entry.js --bundle --format=iife --minify --legal-comments=eof --outfile=lib/three-r161.bundle.js",
     "test:grounding": "node tools/check-grounding.cjs",
     "test:controls": "node tools/check-controls.cjs",
-    "test:framing": "node tools/check-framing.cjs && node tools/check-procedural-framing.cjs",
-    "test:rigs": "node tools/check-rigs.cjs"
+    "test:framing": "node tools/qa-v3.cjs",
+    "test:rigs": "node tools/check-rigs-v3.cjs",
+    "test:combat": "node tools/check-combat-v3.cjs && node tools/check-combat.cjs",
+    "test:rigs-v3": "node tools/check-rigs-v3.cjs",
+    "qa:v3": "node tools/qa-v3.cjs",
+    "optimize:animations": "node tools/optimize-baked.mjs",
+    "test:stages": "node tools/qa-v3-stage-memory.cjs",
+    "test": "npm run test:combat && npm run test:controls && node tools/check-arcade.cjs && node tools/check-model-disposal.cjs",
+    "qa:flow": "node tools/qa-v3-flow.cjs",
+    "qa:poses": "node tools/qa-v3-poses.cjs"
   },
-  "dependencies": { "three": "0.161.0" },
-  "devDependencies": { "esbuild": "0.25.12" }
+  "dependencies": {
+    "three": "0.161.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.3.0",
+    "@gltf-transform/extensions": "^4.3.0",
+    "@gltf-transform/functions": "^4.3.0",
+    "esbuild": "0.25.12",
+    "meshoptimizer": "^0.24.0",
+    "playwright": "^1.65.1",
+    "sharp": "^0.35.6"
+  }
 }

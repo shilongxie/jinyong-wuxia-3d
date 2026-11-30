@@ -4,3 +4,5 @@
 /docs/pose-check/*-side.png
 
 /node_modules/
+
+__pycache__/

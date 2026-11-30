@@ -1,0 +1,33 @@
+/* Reproducible production-renderer screenshots. Run local server first.
+   No fake screenshot composites: every pose is rendered by the shipped game. */
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
+const OUT=path.resolve('qa/v3'),BASE=process.env.QA_URL||'http://localhost:8766/?v=v3-local';fs.mkdirSync(OUT,{recursive:true});
+const variants=[{name:'desktop',width:1280,height:720},{name:'iphone-landscape',width:844,height:390,mobile:true}];
+async function metrics(page){return page.evaluate(()=>{
+ const cam=WX.V.camera,bodies=__getViews().map(v=>{let lo=Infinity,hi=-Infinity,x0=Infinity,x1=-Infinity,n=0;const p=new THREE.Vector3(),root=v.imported||v.rig.hip;root.updateMatrixWorld(true);root.traverse(o=>{if(v.imported?!o.isSkinnedMesh:!o.isMesh)return;for(let i=0;i<o.geometry.attributes.position.count;i++){if(o.isSkinnedMesh)o.getVertexPosition(i,p);else p.fromBufferAttribute(o.geometry.attributes.position,i);p.applyMatrix4(o.matrixWorld).project(cam);lo=Math.min(lo,p.y);hi=Math.max(hi,p.y);x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);n++;}});let materials=[];root.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material||[]))materials.push({map:!!m.map,width:m.map?.image?.width||0,emissive:m.emissive?.getHex()||0,intensity:m.emissiveIntensity||0});});return{id:v.f.def.id,height:(hi-lo)/2,onScreen:x0>=-1.02&&x1<=1.02&&lo>=-1.04&&hi<=1.04,vertices:n,baked:!!v.anim?.baked,clip:v.anim?.key,materials};});
+ let forbidden=[];WX.V.stages.active.group.traverse(o=>{if(o.isMesh&&/BoxGeometry|CylinderGeometry|ConeGeometry|IcosahedronGeometry/.test(o.geometry?.type))forbidden.push(o.name||o.geometry.type);});
+ return{bodies,camera:{position:cam.position.toArray(),fov:cam.fov},stage:WX.V.stages.current.id,forbidden,...WX.V.metrics};
+});}
+async function fixture(page,id,sel=[0,6]){await page.evaluate(async ({id,sel})=>{
+ if(!window.__qaStep){window.__qaStep=WX.step;window.__qaCine=WX.advanceCinematic;WX.step=(...a)=>{if(!window.__qaFreeze)return window.__qaStep(...a);};WX.advanceCinematic=(...a)=>{if(!window.__qaFreeze)return window.__qaCine(...a);};}window.__qaFreeze=false;
+ WX.controls?.reset();WX.V.stopPreview();WX.toMenu();WX.G.paused=true;document.getElementById('launch').hidden=true;for(const x of ['menu','pauseOv','endOv','endingOv'])document.getElementById(x).classList.add('hide');document.getElementById('vs-screen').hidden=true;
+ await WX.V.stages.load(id);WX.G.sel=sel;WX.startMatch();WX.G.phase='fight';WX.G.introT=0;WX.G.banner=null;WX.G.paused=false;const[a,b]=WX.G.F;a.p={x:0,y:0,z:.85};b.p={x:0,y:0,z:-.85};a.inv=b.inv=0;WX.step();WX.G.paused=false;window.__qaFreeze=true;
+ },{id,sel});await page.waitForFunction(()=>__getViews().length===2&&__getViews().every(v=>!v.f.def.model||v.anim?.baked));await page.waitForTimeout(850);}
+if(require.main===module)(async()=>{const browser=await chromium.launch({headless:true,channel:'chrome'}),report={date:new Date().toISOString(),url:BASE,scope:'v3 mechanics + first two replacement environments; other four art styles awaiting user approval',runs:[],errors:[],physicalIPhoneTested:false};
+ try{for(const v of variants){const context=await browser.newContext({viewport:{width:v.width,height:v.height},deviceScaleFactor:1,...(v.mobile?{isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'}:{})});const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/THREE|WebGL|shader|动作库|模型加载/.test(m.text()))report.errors.push(m.text());});await page.goto(BASE,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.WX?.V?.stages?.current,{timeout:60000});
+ const ids=await page.evaluate(()=>WX.STAGES.map(s=>s.id));fs.mkdirSync(path.join(OUT,v.name),{recursive:true});
+ for(const id of ids){const run={viewport:v.name,stage:id,shots:[]};
+ await fixture(page,id);run.open=await metrics(page);await page.screenshot({path:path.join(OUT,v.name,id+'-open.png')});run.shots.push(id+'-open.png');
+ // Measure real active combat, including the terminal hit's expensive pass.
+ run.fps=await page.evaluate(async()=>{const[a,b]=WX.G.F;window.__qaFreeze=false;WX.G.paused=false;b.hp=b.maxHp=1e7;b.hitstun=9999;let times=[],last=performance.now();await new Promise(resolve=>{let n=0;function frame(now){if(n%8===0)a.input.press.L=20;times.push(now-last);last=now;if(++n<120)requestAnimationFrame(frame);else resolve();}requestAnimationFrame(frame);});window.__qaFreeze=true;times=times.slice(10);return{average:1000/(times.reduce((a,b)=>a+b,0)/times.length),p95FrameMs:times.sort((a,b)=>a-b)[Math.floor(times.length*.95)]};});
+ await fixture(page,id);await page.evaluate(()=>{const[a,b]=WX.G.F;window.__qaFreeze=false;b.hitstun=999;a.rush(2);const hit=Math.min(...Object.keys(a.action.ev).map(Number));WX.G.paused=false;for(let n=0;n<hit+4;n++)WX.step();WX.G.paused=false;window.__qaFreeze=true;});await page.waitForTimeout(220);run.combo=await metrics(page);await page.screenshot({path:path.join(OUT,v.name,id+'-combo.png')});run.shots.push(id+'-combo.png');
+ await fixture(page,id);await page.evaluate(()=>{const[a,b]=WX.G.F;window.__qaFreeze=false;b.hitstun=999;a.qi=100;a.useUlt();WX.G.paused=false;for(let n=0;n<250&&!WX.G.cine;n++)WX.step();if(!WX.G.cine)throw Error('Real ultimate did not confirm');WX.G.cine.t=WX.G.cine.max*.85;window.__qaFreeze=true;});await page.waitForTimeout(400);run.cinematic=await metrics(page);run.cineState=await page.evaluate(()=>({active:!!WX.G.cine,hudHidden:document.body.classList.contains('cine'),name:WX.G.cine?.name}));await page.screenshot({path:path.join(OUT,v.name,id+'-ult.png')});run.shots.push(id+'-ult.png');
+ run.passed=run.open.bodies.every(b=>b.height>=.5&&b.onScreen&&b.baked&&b.materials.every(m=>m.emissive===0&&m.intensity===0))&&!run.open.forbidden.length&&run.fps.average>=45&&run.cineState.active&&run.cineState.hudHidden&&run.cinematic.camera.fov>=24&&run.cinematic.camera.fov<=30.1;
+ report.runs.push(run);fs.writeFileSync(path.join(OUT,'report.json'),JSON.stringify(report,null,2));console.log(v.name,id,run.passed?'PASS':'FAIL','height',run.open.bodies.map(b=>b.height.toFixed(3)).join('/'),'fps',run.fps.average.toFixed(1));
+ }
+ await context.close();}
+ report.passed=!report.errors.length&&report.runs.every(r=>r.passed);fs.writeFileSync(path.join(OUT,'report.json'),JSON.stringify(report,null,2));if(!report.passed)process.exitCode=1;
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
+
+module.exports={fixture,metrics};

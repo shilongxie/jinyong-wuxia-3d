@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "engine": "webkit",
+  "physicalIPhoneTested": false,
+  "initial": {
+    "opponent": "jinlun",
+    "index": 0
+  },
+  "next": {
+    "opponent": "guojing",
+    "index": 1,
+    "menuHidden": true
+  },
+  "controls": {
+    "visible": true,
+    "buttons": 4
+  },
+  "fps": 53.24298160696999,
+  "errors": []
+}

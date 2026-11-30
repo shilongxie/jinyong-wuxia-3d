@@ -1,0 +1,416 @@
+[
+  {
+    "id": "duanyu",
+    "stage": "bamboo",
+    "bodies": [
+      {
+        "id": "duanyu",
+        "height": 0.6494655717530329,
+        "onScreen": true,
+        "vertices": 48551,
+        "baked": true,
+        "clip": "jab",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      },
+      {
+        "id": "qiaofeng",
+        "height": 0.7076509156407726,
+        "onScreen": true,
+        "vertices": 54311,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        4.044984829238859,
+        1.35,
+        0.000055636225722797686
+      ],
+      "fov": 35.04448385580331
+    },
+    "forbidden": [],
+    "fps": 47,
+    "calls": 37,
+    "triangles": 349986,
+    "quality": "high",
+    "geometries": 141,
+    "textures": 33,
+    "programs": 27
+  },
+  {
+    "id": "duanyu",
+    "stage": "bamboo",
+    "bodies": [
+      {
+        "id": "duanyu",
+        "height": 0.6625821548913556,
+        "onScreen": true,
+        "vertices": 48551,
+        "baked": true,
+        "clip": "hook",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      },
+      {
+        "id": "qiaofeng",
+        "height": 0.7097576776977502,
+        "onScreen": true,
+        "vertices": 54311,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        4.04499999966826,
+        1.35,
+        1.2166005736173315e-9
+      ],
+      "fov": 35.04448385580331
+    },
+    "forbidden": [],
+    "fps": 61,
+    "calls": 37,
+    "triangles": 349986,
+    "quality": "high",
+    "geometries": 141,
+    "textures": 33,
+    "programs": 27
+  },
+  {
+    "id": "duanyu",
+    "stage": "bamboo",
+    "bodies": [
+      {
+        "id": "duanyu",
+        "height": 0.6612266208213479,
+        "onScreen": true,
+        "vertices": 48551,
+        "baked": true,
+        "clip": "finisher_kick",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      },
+      {
+        "id": "qiaofeng",
+        "height": 0.7081729998470849,
+        "onScreen": true,
+        "vertices": 54311,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        4.04499999999999,
+        1.35,
+        3.3883301046587344e-14
+      ],
+      "fov": 35.04448385580331
+    },
+    "forbidden": [],
+    "fps": 50,
+    "calls": 37,
+    "triangles": 349986,
+    "quality": "high",
+    "geometries": 141,
+    "textures": 33,
+    "programs": 27
+  },
+  {
+    "id": "golden_warrior",
+    "stage": "bamboo",
+    "bodies": [
+      {
+        "id": "golden_warrior",
+        "height": 0.6042772500244024,
+        "onScreen": true,
+        "vertices": 60319,
+        "baked": true,
+        "clip": "slash_1",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          },
+          {
+            "map": false,
+            "width": 0,
+            "emissive": 0,
+            "intensity": 0
+          },
+          {
+            "map": false,
+            "width": 0,
+            "emissive": 0,
+            "intensity": 0
+          },
+          {
+            "map": false,
+            "width": 0,
+            "emissive": 0,
+            "intensity": 0
+          },
+          {
+            "map": false,
+            "width": 0,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      },
+      {
+        "id": "qiaofeng",
+        "height": 0.7076464409337997,
+        "onScreen": true,
+        "vertices": 54311,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        4.045,
+        1.35,
+        2.805931173237468e-19
+      ],
+      "fov": 35.04448385580331
+    },
+    "forbidden": [],
+    "fps": 43,
+    "calls": 45,
+    "triangles": 341352,
+    "quality": "high",
+    "geometries": 142,
+    "textures": 33,
+    "programs": 28
+  },
+  {
+    "id": "golden_warrior",
+    "stage": "bamboo",
+    "bodies": [
+      {
+        "id": "golden_warrior",
+        "height": 0.6545187282177939,
+        "onScreen": true,
+        "vertices": 60319,
+        "baked": true,
+        "clip": "slash_2",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          },
+          {
+            "map": false,
+            "width": 0,
+            "emissive": 0,
+            "intensity": 0
+          },
+          {
+            "map": false,
+            "width": 0,
+            "emissive": 0,
+            "intensity": 0
+          },
+          {
+            "map": false,
+            "width": 0,
+            "emissive": 0,
+            "intensity": 0
+          },
+          {
+            "map": false,
+            "width": 0,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      },
+      {
+        "id": "qiaofeng",
+        "height": 0.7076496023063616,
+        "onScreen": true,
+        "vertices": 54311,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        4.045,
+        1.35,
+        2.504035532456419e-24
+      ],
+      "fov": 35.04448385580331
+    },
+    "forbidden": [],
+    "fps": 61,
+    "calls": 45,
+    "triangles": 341352,
+    "quality": "high",
+    "geometries": 142,
+    "textures": 33,
+    "programs": 28
+  },
+  {
+    "id": "golden_warrior",
+    "stage": "bamboo",
+    "bodies": [
+      {
+        "id": "golden_warrior",
+        "height": 0.7155196783538936,
+        "onScreen": true,
+        "vertices": 60319,
+        "baked": true,
+        "clip": "slash_spin",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          },
+          {
+            "map": false,
+            "width": 0,
+            "emissive": 0,
+            "intensity": 0
+          },
+          {
+            "map": false,
+            "width": 0,
+            "emissive": 0,
+            "intensity": 0
+          },
+          {
+            "map": false,
+            "width": 0,
+            "emissive": 0,
+            "intensity": 0
+          },
+          {
+            "map": false,
+            "width": 0,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      },
+      {
+        "id": "qiaofeng",
+        "height": 0.7076464407796048,
+        "onScreen": true,
+        "vertices": 54311,
+        "baked": true,
+        "clip": "idle_fight",
+        "materials": [
+          {
+            "map": true,
+            "width": 2048,
+            "emissive": 0,
+            "intensity": 0
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        4.045,
+        1.35,
+        2.3030169598037547e-29
+      ],
+      "fov": 35.04448385580331
+    },
+    "forbidden": [],
+    "fps": 43,
+    "calls": 45,
+    "triangles": 341352,
+    "quality": "high",
+    "geometries": 142,
+    "textures": 33,
+    "programs": 28
+  },
+  {
+    "kind": "launch",
+    "react": "knockdown",
+    "height": 0.84,
+    "finisher": true
+  },
+  {
+    "kind": "pushback",
+    "react": "stagger_back",
+    "height": 0,
+    "finisher": true
+  },
+  {
+    "kind": "interrupted",
+    "react": "interrupted",
+    "lock": 24,
+    "text": true
+  }
+]

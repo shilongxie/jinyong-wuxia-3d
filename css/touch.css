@@ -42,3 +42,6 @@ body.touch #muteBtn { width:28px;height:28px;top:20%;left:calc(env(safe-area-ins
 #control-help summary { cursor:pointer;text-align:center;color:#f2d18c; }
 #control-help p { margin:6px 0; }
 @media (prefers-reduced-motion:reduce) { .tbtn,#joy-base { transition:none; }.tbtn.ready,#rotate-tip div { animation:none; } }
+/* v3 cinematics own the screen; the canvas HUD renders only the skill title. */
+body.cine #touch-ui,body.cine #menuBtn,body.cine #arcade-progress,body.cine #stage-caption{visibility:hidden!important}
+.letterbox{position:fixed;left:0;right:0;height:0;background:#030303;z-index:30;pointer-events:none;transition:height .12s}.letterbox.top{top:0}.letterbox.bottom{bottom:0}body.cine .letterbox{height:9vh}

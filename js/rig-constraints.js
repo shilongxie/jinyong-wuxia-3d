@@ -10,7 +10,8 @@ function skinPalm(root,hand,points){
  root.traverse(mesh=>{if(!mesh.isSkinnedMesh)return;mesh.skeleton.update();for(let i=0;i<mesh.geometry.attributes.position.count;i++){const p=V().fromBufferAttribute(mesh.geometry.attributes.position,i);mesh.applyBoneTransform(i,p).applyMatrix4(mesh.matrixWorld);const local=root.worldToLocal(p.clone());if(local.x*side<.175||local.x*side>.235||local.y<.425||local.y>.493||local.z<.015||local.z>.095)continue;sum.add(hand.worldToLocal(p));count++;if(points)points.push({mesh,index:i});}});
  return count?sum.multiplyScalar(1/count):palm(hand);
 }
-function surface(points){const sum=V();for(const mesh of new Set(points.map(p=>p.mesh)))mesh.skeleton.update();for(const {mesh,index} of points){const p=V().fromBufferAttribute(mesh.geometry.attributes.position,index);mesh.applyBoneTransform(index,p).applyMatrix4(mesh.matrixWorld);sum.add(p);}return sum.multiplyScalar(1/points.length);}
+function surface(points){const sum=V(); // applyBoneTransform reads current bone matrixWorld directly.
+for(const {mesh,index} of points){const p=V().fromBufferAttribute(mesh.geometry.attributes.position,index);mesh.applyBoneTransform(index,p).applyMatrix4(mesh.matrixWorld);sum.add(p);}return sum.multiplyScalar(1/points.length);}
 
 function attach(v,root){
  const b={};root.traverse(o=>{if(o.isBone)b[o.name.toLowerCase().replace(/mixamorig\d*[:_]?/,'')]=o;});
@@ -52,8 +53,10 @@ function gripOne(H){const {socket,left,upper,fore}=H;socket.updateWorldMatrix(tr
 }
 function grip(H){if(!H.samples.length||!H.rightSamples.length)return;H.socket.position.copy(H.right.worldToLocal(surface(H.rightSamples)));H.socket.updateMatrixWorld(true);for(let pass=0;pass<8;pass++){gripOne(H);if(H.error<.0008)break;const q=H.socket.getWorldQuaternion(Q()),delta=H.center.clone().sub(H.goal).multiplyScalar(.8);for(const joint of [H.rightFore,H.rightUpper]){const p=joint.getWorldPosition(V()),a=H.socket.getWorldPosition(V()).sub(p),b=a.clone().add(delta);worldRotate(joint,Q().setFromUnitVectors(a.normalize(),b.normalize()));}H.socket.quaternion.copy(H.right.getWorldQuaternion(Q()).invert().multiply(q));H.socket.updateMatrixWorld(true);}}
 
-function apply(v){if(!v.anim)return;const key=v.anim.key;if(/^sword/.test(key)||v.twoHand&&['walk','run','jump','block'].includes(key))upright(v.anim.rig);
- if(v.twoHand&&!['ko','tumble','hit','hit2'].includes(key))grip(v.twoHand);
+function apply(v){if(!v.anim)return;const key=v.anim.key;
+ if(v.twoHand&&v.anim.baked&&!['ko','tumble','hit','hit2','knockdown','get_up','hit_head','hit_body','stagger_back','interrupted','defeat'].includes(key)){const H=v.twoHand;H.root.updateMatrixWorld(true);const axis=H.right.getWorldPosition(V()).sub(H.left.getWorldPosition(V()));if(axis.lengthSq()>1e-8)H.socket.quaternion.copy(H.right.getWorldQuaternion(Q()).invert().multiply(Q().setFromUnitVectors(UP,axis.normalize())));H.socket.updateMatrixWorld(true);}
+if(/sword|slash/.test(key)||v.twoHand&&['walk','walk_fwd','walk_back','strafe','run','jump','block','victory'].includes(key))upright(v.anim.rig);
+ if(v.twoHand&&!['ko','tumble','hit','hit2','knockdown','get_up','hit_head','hit_body','stagger_back','interrupted','defeat'].includes(key))grip(v.twoHand);
 }
 return {attach,apply,upright,grip};
 })();
