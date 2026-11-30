@@ -210,3 +210,52 @@ Verification:
 
 Release entry: official full game `?v=20261129-p4a`, no new test-only page.
 Physical iPhone Safari acceptance remains pending with the user before P5.
+
+## P5 and P4b — 2026-11-29
+
+User authorized finishing the remaining phases without intermediate approval.
+P5 commit `f7acf53` is published. It adds the existing renderer's animated
+selection turntable, 24 cached portrait PNGs (existing model busts plus preserved
+procedural Three.js portraits), sect/move/stat display, two-second VS entry,
+six unique opponents with an alternate final boss, best-of-three matches,
+automatic advancement, retry/reselection/title actions and a campaign ending.
+The original free-duel mode and every existing skill/input remain available.
+
+P4b completes Shaolin, Xiangyang, Heimuya and Taohua, plus Huashan and bamboo;
+the original cloud courtyard remains selectable. Campaign auto scenery assigns
+six different stages, preferring each opponent's home. New art combines CC0
+photographic panoramas/HDR with original instanced temple/fort/tree/rock props,
+stone paving and GPU dust/embers/petals. Source records and hashes are in
+`assets/stages/LICENSES.md` and `manifest.json`. No credits or music were used.
+New arena first-load totals are 2.18 / 1.98 / 2.37 / 3.45 MB respectively.
+
+Validation:
+- Node arcade checks cover unique ladder, both boss cases, difficulty scaling,
+  retries, automatic next, ending stats and cancellation.
+- All existing controls and 24-character Rush/ultimate/best-of-three checks pass.
+- Scene checks now cover 24 swaps among all six arenas, ownership, cached bytes,
+  concurrent load cancellation, legacy restoration, failure/retry and low tier.
+- Native desktop Chrome selection/start/fight and victory-to-next observed.
+- Chrome iPhone 16 landscape emulation: compact selection, normal VS/fight,
+  held attack, full six-stage route, loss/retry and final ending checked.
+  Campaign result branches were accelerated using diagnostic matchEnd events;
+  this was not six manually won matches. Actual combat is covered by the
+  separate best-of-three simulation and interactive controls checks.
+- A native Chrome 24-swap diagnostic recorded stable per-stage geometry/texture
+  counts across four cycles (194–196 geometries, 21–24 textures in that run).
+  Scene performance numbers are hardware/quality/character dependent.
+- Physical iPhone Safari remains unavailable in this session. Emulation does
+  not prove Safari frame rate, thermal behavior or crash resistance; those
+  acceptance requirements cannot honestly be marked passed.
+
+Entry: the official full game `?v=20261129-p4b` → 点击开始 → 江湖闯关 →
+choose hero → 开战. Choose “随对手变化” for six different campaign arenas;
+free duel and explicit stage choices remain in the mode/arena selectors.
+
+A second 24-swap run under iPhone emulation used the final blossom atlas:
+per-stage steady counts repeated exactly across all four cycles, 193–197
+geometries / 61–65 textures (shared character cache already warm). Panoramas
+were 2048 pixels wide throughout. Steady draw calls were 131–145 for that
+Duan Yu/Huang Rong pair at medium quality; this does not establish a worst-case
+limit for every pair/effect. Portrait rotation prompt blocked play and resumed
+on returning to landscape. No WebGL compilation or context-loss error observed.

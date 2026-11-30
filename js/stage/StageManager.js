@@ -40,16 +40,17 @@ class StageManager {
    const bg=textures['bg.jpg'];bg.colorSpace=THREE.SRGBColorSpace;bg.mapping=THREE.EquirectangularReflectionMapping;
    let floor;
    if(d.mode==='grounded'){
-    const sky=new THREE.GroundedSkybox(bg,d.height,d.radius,48);sky.position.y=d.height-.01;sky.material.fog=false;sky.material.toneMapped=false;group.add(sky);
+    const sky=new THREE.GroundedSkybox(bg,d.height,d.radius,48);sky.position.y=d.height-.01;sky.material.fog=false;sky.material.toneMapped=false;if(d.id==='heimuya')sky.material.color.setScalar(.35);group.add(sky);
     floor=new THREE.Mesh(new THREE.CircleGeometry(WX.ARENA+4,64),new THREE.ShadowMaterial({opacity:.4}));
-    textures['rock.webp'].colorSpace=THREE.SRGBColorSpace;this.addRocks(group,false,textures['rock.webp']);
+    textures['rock.webp'].colorSpace=THREE.SRGBColorSpace;this.addRocks(group,d.id!=='huashan',textures['rock.webp']);
    }else{
     for(const name of ['ground_diff.webp','ground_nor.webp','ground_rough.webp']){const t=textures[name];t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(22,22);t.anisotropy=Math.min(4,this.renderer.capabilities.getMaxAnisotropy());}
     textures['ground_diff.webp'].colorSpace=THREE.SRGBColorSpace;
-    floor=new THREE.Mesh(new THREE.CircleGeometry(65,64),new THREE.MeshStandardMaterial({map:textures['ground_diff.webp'],normalMap:textures['ground_nor.webp'],roughnessMap:textures['ground_rough.webp'],normalScale:new THREE.Vector2(.55,.55),roughness:1,color:0x929d80,envMapIntensity:.55}));
-    this.addBamboo(group);this.addRocks(group,true,textures['ground_diff.webp']);
+    floor=new THREE.Mesh(new THREE.CircleGeometry(65,64),new THREE.MeshStandardMaterial({map:textures['ground_diff.webp'],normalMap:textures['ground_nor.webp'],roughnessMap:textures['ground_rough.webp'],normalScale:new THREE.Vector2(.55,.55),roughness:1,color:d.theme==='shaolin'||d.theme==='xiangyang'?0xd9d0b9:0x929d80,envMapIntensity:.55}));
+    if(d.id==='bamboo')this.addBamboo(group);this.addRocks(group,true,textures['ground_diff.webp']);
    }
    floor.rotation.x=-Math.PI/2;floor.position.y=.002;floor.receiveShadow=true;group.add(floor);
+   if(d.theme){const props=WX.StageProps(d.theme);props.traverse(o=>{if(o.material)foregroundFade(o.material);});group.add(props);}
    const weather=new WX.StageWeather(d.particles);group.add(weather.points);
    return {group,env,bg,weather,owned};
   }catch(e){disposeGroup(group,owned);env?.dispose();throw e;}

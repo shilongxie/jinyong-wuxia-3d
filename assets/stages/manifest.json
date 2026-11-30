@@ -49,6 +49,114 @@
       "bytes": 52816,
       "sha256": "37e752f390dc76aa609ced17658608e2d5d15a2da8b26bb1d867154ac3f21f22",
       "conversion": "bottom-center rock crop, 512x512 WebP quality 80"
+    },
+    {
+      "path": "assets/stages/shaolin/ground_diff.webp",
+      "source": "Original procedural stone texture (project)",
+      "bytes": 3536,
+      "sha256": "449ee86edcd0e820e97c049b16cd22a57b1fb05ae65d01fc8abdb0414a163e46"
+    },
+    {
+      "path": "assets/stages/shaolin/env.hdr",
+      "source": "https://polyhaven.com/a/gamrig",
+      "bytes": 1609207,
+      "sha256": "117a4a1f687afc5ad32d1a04ccea9a0f5ba0ac4aa86f4a4a34e9cca99f4ac9cc"
+    },
+    {
+      "path": "assets/stages/shaolin/ground_nor.webp",
+      "source": "Original procedural stone texture (project)",
+      "bytes": 44,
+      "sha256": "d1832935f9ceae2359bb789eeb00957f75535339ad16bdb886f80d3f7bb87445"
+    },
+    {
+      "path": "assets/stages/shaolin/ground_rough.webp",
+      "source": "Original procedural stone texture (project)",
+      "bytes": 44,
+      "sha256": "1fb708a2f28315506fa5db0dcf3e4eda4cd77a008b49c547c37a98766c064549"
+    },
+    {
+      "path": "assets/stages/shaolin/bg.jpg",
+      "source": "https://polyhaven.com/a/gamrig",
+      "bytes": 571589,
+      "sha256": "41adb799044a2028e4a8afd6d30b8f987caf42647f075d610a9338008be1b9d2"
+    },
+    {
+      "path": "assets/stages/xiangyang/ground_diff.webp",
+      "source": "Original procedural stone texture (project)",
+      "bytes": 3536,
+      "sha256": "449ee86edcd0e820e97c049b16cd22a57b1fb05ae65d01fc8abdb0414a163e46"
+    },
+    {
+      "path": "assets/stages/xiangyang/env.hdr",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kiara_1_dawn_1k.hdr",
+      "bytes": 1475077,
+      "sha256": "ee70fb8c8fb3e34566802191d83b299e179ecc392b97639e6c750f66e161c8e2"
+    },
+    {
+      "path": "assets/stages/xiangyang/ground_nor.webp",
+      "source": "Original procedural stone texture (project)",
+      "bytes": 44,
+      "sha256": "d1832935f9ceae2359bb789eeb00957f75535339ad16bdb886f80d3f7bb87445"
+    },
+    {
+      "path": "assets/stages/xiangyang/ground_rough.webp",
+      "source": "Original procedural stone texture (project)",
+      "bytes": 44,
+      "sha256": "1fb708a2f28315506fa5db0dcf3e4eda4cd77a008b49c547c37a98766c064549"
+    },
+    {
+      "path": "assets/stages/xiangyang/bg.jpg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kiara_1_dawn.jpg",
+      "bytes": 496773,
+      "sha256": "0827ea335fc32fb1d95b048dd142738c0dbe1827987e93acd6b6c0c5634c6464"
+    },
+    {
+      "path": "assets/stages/heimuya/env.hdr",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/rogland_clear_night_1k.hdr",
+      "bytes": 1694136,
+      "sha256": "3cc2486bdf545b1b3358ba8f2fa1ebb13211d2c6b45a376f39b8d3217ec7c028"
+    },
+    {
+      "path": "assets/stages/heimuya/rock.webp",
+      "source": "https://polyhaven.com/a/gamrig",
+      "bytes": 52816,
+      "sha256": "37e752f390dc76aa609ced17658608e2d5d15a2da8b26bb1d867154ac3f21f22"
+    },
+    {
+      "path": "assets/stages/heimuya/bg.jpg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/rogland_clear_night.jpg",
+      "bytes": 619041,
+      "sha256": "0866d6d67d23b866d4ca4a226b1b74cf04b5862ac6d6696b9a4cc898a37ee817"
+    },
+    {
+      "path": "assets/stages/taohua/ground_diff.webp",
+      "source": "https://polyhaven.com/a/forest_ground_04",
+      "bytes": 277418,
+      "sha256": "b01709f0f1186fd68b5bae29b3e95acae81470c7bf325718dfcad9d38365efd7"
+    },
+    {
+      "path": "assets/stages/taohua/env.hdr",
+      "source": "https://polyhaven.com/a/spruit_sunrise",
+      "bytes": 1500948,
+      "sha256": "38199a31e945906f6778431e989256a92d9d78b0cfc0f902accad9f5244bf50f"
+    },
+    {
+      "path": "assets/stages/taohua/ground_nor.webp",
+      "source": "https://polyhaven.com/a/forest_ground_04",
+      "bytes": 433576,
+      "sha256": "55c301f6007b61807977b3c96418b4185a3f954917c9440ec9986551e445e57b"
+    },
+    {
+      "path": "assets/stages/taohua/ground_rough.webp",
+      "source": "https://polyhaven.com/a/forest_ground_04",
+      "bytes": 16568,
+      "sha256": "f86e6059e6c899bc2ca3f7ea87fe501c7f4a4253ff38704f20ac9f2607028324"
+    },
+    {
+      "path": "assets/stages/taohua/bg.jpg",
+      "source": "https://polyhaven.com/a/forest_slope",
+      "bytes": 1218996,
+      "sha256": "3fba8f8eceb9650e220fc7bce562c2b9cf8ab6d786b6eaa2db1adcd9bcd52fe6"
     }
   ]
 }

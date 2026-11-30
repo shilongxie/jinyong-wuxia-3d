@@ -22,3 +22,21 @@ The full original panoramas downloaded for conversion remain outside the repo.
 
 `manifest.json` records download URLs, deployed file sizes and SHA-256 hashes.
 No music was added or changed in P4a.
+
+P4b additions (2026-11-29), also CC0 from Poly Haven:
+
+| Game files | Source / artist | Conversion |
+|---|---|---|
+| `shaolin/bg.jpg`, `env.hdr` | Gamrig / Andreas Mischok (above) | 4096×2048 JPEG quality 55; unchanged 1K HDR |
+| `xiangyang/bg.jpg`, `env.hdr` | [Kiara 1 Dawn](https://polyhaven.com/a/kiara_1_dawn) / Greg Zaal | 4096×2048 JPEG quality 55; unchanged 1K HDR |
+| `heimuya/bg.jpg`, `env.hdr` | [Rogland Clear Night](https://polyhaven.com/a/rogland_clear_night) / Greg Zaal | 4096×2048 JPEG quality 55; unchanged 1K HDR; background darkened in rendering |
+| `heimuya/rock.webp` | Gamrig / Andreas Mischok | Same rock crop as Huashan |
+| `taohua/bg.jpg` | Forest Slope / Andreas Mischok | 4096×2048 JPEG quality 55 |
+| `taohua/env.hdr` | [Spruit Sunrise](https://polyhaven.com/a/spruit_sunrise) / Greg Zaal | Unchanged 1K HDR, lighting only |
+| `taohua/ground_*.webp` | Forest Ground 04 / Rob Tuytel; Rico Cilliers | Same conversions as bamboo |
+
+Temple, battlements, flags, lanterns, flowering trees, blossom atlas and stone
+paving in `shaolin/ground_*.webp` and `xiangyang/ground_*.webp` are original
+procedural project assets. No Tripo credits or third-party models were used.
+The fictional locations use photographic natural backgrounds, not documentary
+images of the named Chinese locations. No music was changed in P4b.

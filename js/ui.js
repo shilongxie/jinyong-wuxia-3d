@@ -95,18 +95,19 @@ $('newHood').onclick=()=>{picking=0;grid.querySelector('[data-i="'+CHARS.findInd
 grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (!c) return; const i = +c.dataset.i; sel[modeSelect.value==='arcade'?0:picking] = i; showDetail(i); if (modeSelect.value==='duel' && picking === 0 && sel[1] == null) picking = 1; refresh(); });
 document.querySelectorAll('.slot').forEach(s => s.addEventListener('click', () => { picking = +s.dataset.s; refresh(); }));
 $('rndBtn').onclick=()=>{const slot=modeSelect.value==='arcade'?0:1;sel[slot]=Math.floor(Math.random()*CHARS.length);showDetail(sel[slot]);refresh();};
-modeSelect.onchange=()=>{arcade.cancel();picking=0;$('menu').classList.toggle('mode-arcade',modeSelect.value==='arcade');$('menu').classList.toggle('mode-duel',modeSelect.value==='duel');$('rndBtn').textContent=modeSelect.value==='arcade'?'随机侠客':'随机对手';refresh();};
+modeSelect.onchange=()=>{if(arcade.state!=='select'&&Number.isFinite(arcade.baseDiff))G.diff=arcade.baseDiff;arcade.cancel();picking=0;$('menu').classList.toggle('mode-arcade',modeSelect.value==='arcade');$('menu').classList.toggle('mode-duel',modeSelect.value==='duel');$('rndBtn').textContent=modeSelect.value==='arcade'?'随机侠客':'随机对手';refresh();};
 document.querySelectorAll('#diffRow .b').forEach(b => b.onclick = () => { G.diff = +b.dataset.d; document.querySelectorAll('#diffRow .b').forEach(x => x.classList.toggle('on', x === b)); });
 let matchRequest=0,lastOpponent=null,lastArena=null;
 const stageSelect=$('stageSelect'),pauseStageSelect=$('pauseStageSelect');
-try{const saved=localStorage.getItem('wuxia.stage');if(['auto','huashan','bamboo','legacy'].includes(saved))stageSelect.value=saved;}catch(_){}
+const stageOptions=WX.STAGES.map(d=>'<option value="'+d.id+'">'+d.name+'</option>').join('');stageSelect.innerHTML='<option value="auto">随对手变化</option>'+stageOptions;pauseStageSelect.innerHTML=stageOptions;
+try{const saved=localStorage.getItem('wuxia.stage');if(['auto',...WX.STAGES.map(d=>d.id)].includes(saved))stageSelect.value=saved;}catch(_){}
 stageSelect.onchange=()=>{try{localStorage.setItem('wuxia.stage',stageSelect.value);}catch(_){}};
 async function loadArena(id,silent=false){
   G.stageLoading=true;controls.reset();$('stage-loading').hidden=silent;$('stage-load-text').textContent='正在前往'+WX.V.stages.def(id).name+'…';
   try{return await WX.V.stages.load(id);}finally{G.stageLoading=false;$('stage-loading').hidden=true;}
 }
 function caption(){
- const d=WX.V.stages.current||WX.STAGES[2],el=$('stage-caption');
+ const d=WX.V.stages.current||WX.V.stages.def('legacy'),el=$('stage-caption');
  el.querySelector('b').textContent=d.name;el.querySelector('small').textContent=d.subtitle;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');pauseStageSelect.value=d.id;
 }
 pauseStageSelect.onchange=async()=>{await loadArena(pauseStageSelect.value);caption();};
@@ -121,7 +122,10 @@ async function launchMatch(config){
  for(const id of ['menu','endOv','pauseOv','endingOv'])$(id).classList.add('hide');
  WX.V.stopPreview();WX.toMenu();controls.skillIndex=0;controls.configure(d);$('menuBtn').style.display='none';
  const opp=CHARS[p2].id;let id=stageSelect.value;
- if(id==='auto'){id=WX.V.stages.homeStageOf(opp);if(lastOpponent!==null&&lastOpponent!==opp&&id===lastArena)id=id==='huashan'?'bamboo':'huashan';}
+ if(id==='auto'){
+  if(config.total){if(config.index===0||!arcade.arenas){const used=new Set();arcade.arenas=arcade.ladder.map(i=>{const home=WX.V.stages.homeStageOf(CHARS[i].id);const chosen=!used.has(home)?home:WX.STAGES.find(s=>s.id!=='legacy'&&!used.has(s.id)).id;used.add(chosen);return chosen;});}id=arcade.arenas[config.index];}
+  else{id=WX.V.stages.homeStageOf(opp);if(lastOpponent!==null&&lastOpponent!==opp&&id===lastArena)id=WX.STAGES.find(s=>s.id!=='legacy'&&s.id!==lastArena).id;}
+ }
  const stage=WX.V.stages.def(id),vs=$('vs-screen');
  vs.innerHTML='<article class="vs-fighter">'+fighterArt(p1)+'<h2 class="cal">'+d.name+'</h2></article><article class="vs-fighter">'+fighterArt(p2)+'<h2 class="cal">'+CHARS[p2].name+'</h2></article><b class="vs-mark">VS</b><div class="vs-stage"><b class="cal">'+stage.name+'</b><small>'+(config.total?'第 '+(config.index+1)+' / '+config.total+' 战'+(config.boss?' · 最终决战':''):'三局两胜 · 自由对决')+'</small><small id="vs-status">山河入画…</small></div>';vs.hidden=false;
  const loading=loadArena(id,true).then(()=>{if(request===matchRequest)$('vs-status').textContent='即将交锋';});
@@ -146,7 +150,7 @@ $('startBtn').onclick=go;
 $('againBtn').onclick=()=>arcade.active?arcade.play():go();
 $('nextBtn').onclick=()=>{sel[1]=(sel[1]+1)%CHARS.length;if(sel[1]===sel[0])sel[1]=(sel[1]+1)%CHARS.length;go();};
 function toMenu() {
-  if(arcade.active)G.diff=arcade.baseDiff;arcade.cancel();WX.V.stopPreview();$('vs-screen').hidden=true;$('arcade-progress').hidden=true;$('endingOv').classList.add('hide');
+  if(arcade.state!=='select'&&Number.isFinite(arcade.baseDiff))G.diff=arcade.baseDiff;arcade.cancel();WX.V.stopPreview();$('vs-screen').hidden=true;$('arcade-progress').hidden=true;$('endingOv').classList.add('hide');
   ++matchRequest;G.stageLoading=false;$('stage-loading').hidden=true;
   G.paused=false;controls.reset(); WX.toMenu();
   for (const id of ['endOv','pauseOv']) $(id).classList.add('hide');
