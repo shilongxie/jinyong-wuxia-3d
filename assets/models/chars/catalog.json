@@ -1,0 +1,29 @@
+[
+  {
+    "id": "qiaofeng",
+    "name": "乔峰 · 人物样板",
+    "url": "assets/models/chars/qiaofeng.glb?v=20261202-rig4",
+    "metadata": "assets/models/chars/qiaofeng.json?v=20261202-rig4"
+  },
+  {
+    "id": "limochou",
+    "name": "李莫愁 · 人物样板",
+    "url": "assets/models/chars/limochou.glb?v=20261202-rig4",
+    "metadata": "assets/models/chars/limochou.json?v=20261202-rig4",
+    "weapon": {
+      "url": "assets/models/weapons/limochou_weapon.glb?v=20261202-rig4",
+      "bone": "mixamorigRightHand",
+      "pos": [
+        0,
+        7,
+        0
+      ],
+      "rot": [
+        0,
+        30,
+        -90
+      ],
+      "scale": 100
+    }
+  }
+]

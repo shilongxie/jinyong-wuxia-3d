@@ -1,0 +1,11 @@
+{
+  "file": "idle_fight_with_skin.fbx",
+  "passed": true,
+  "errors": [],
+  "boneCount": 65,
+  "missingBones": [],
+  "triangles": 57972,
+  "actions": [
+    "Armature|mixamo.com|Layer0"
+  ]
+}

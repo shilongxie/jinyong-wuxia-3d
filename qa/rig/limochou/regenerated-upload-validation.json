@@ -1,0 +1,19 @@
+{
+  "file": "limochou_regenerated.fbx",
+  "passed": true,
+  "errors": [],
+  "triangles": 57972,
+  "height": 1.7500000306778105,
+  "images": [
+    {
+      "name": "limochou_apose_20261202_basecolor.jpg",
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "name": "limochou_apose_20261202_normal.png",
+      "width": 2048,
+      "height": 2048
+    }
+  ]
+}

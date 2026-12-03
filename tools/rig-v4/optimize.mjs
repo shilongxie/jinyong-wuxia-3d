@@ -1,0 +1,16 @@
+import {NodeIO} from '@gltf-transform/core';
+import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
+import {textureCompress,meshopt,prune,dedup} from '@gltf-transform/functions';
+import {MeshoptEncoder} from 'meshoptimizer';
+import sharp from 'sharp';
+import fs from 'node:fs/promises';
+const [input,output]=process.argv.slice(2);
+if(!input||!output)throw Error('Usage: node optimize.mjs input.glb output.glb');
+await MeshoptEncoder.ready;
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder});
+const doc=await io.read(input);
+await doc.transform(dedup(),prune(),textureCompress({encoder:sharp,targetFormat:'webp',resize:[2048,2048]}),meshopt({encoder:MeshoptEncoder,level:'medium'}));
+await io.write(output,doc);
+const size=(await fs.stat(output)).size;
+console.log(JSON.stringify({input,output,bytes:size,clips:doc.getRoot().listAnimations().map(a=>a.getName())}));
+if(size>8*1024*1024)throw Error('Character exceeds 8 MiB');

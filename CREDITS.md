@@ -62,3 +62,25 @@ or Kenney pack was downloaded. No paid generation or Tripo credits were spent fo
 Historical photographic resources: [`assets/stages/LICENSES.md`](assets/stages/LICENSES.md).
 Existing music/sample credits remain in [`audio/LICENSES.md`](audio/LICENSES.md); v3
 adds no soundtrack or television recording.
+
+## v4 native character samples (2026-12-02)
+
+The QiaoFeng sample uses the user's original supplied character and animations
+individually downloaded on that character from Adobe Mixamo. The LiMochou
+replacement body and its separate jian were generated from new built-in imagegen
+reference renders, using the user's Tripo account (H3.5, 60 credits per model).
+Tripo asset IDs: `f2d5d343-6b81-4966-a5a7-74f9ba7e7bd2` (body),
+`11924a15-bc47-4ec7-87cf-16072674e796` (jian).
+See [Tripo content terms](https://www.tripo3d.ai/terms) and
+[commercial use rights](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially)
+for paid-content usage rights. These generated assets are not represented as CC0.
+
+LiMochou's own Mixamo clips were merged offline with an exact bind-matrix check.
+Closed right-hand finger grip and selected weapon-ready arm layers were authored
+on her own skeleton in Blender. No wrist, spine or shoulder retargeting runs in
+the native sample viewer. Weapon thickness and its fixed right-hand socket were
+authored offline. The viewer only plays the character GLB clips and adjusts foot
+grounding. The original source GLBs/FBXs and reference renders stay in the ignored
+source directory; the bundled character GLBs are game runtime assets, not an
+animation stock library. Existing v3 game assets remain unchanged pending sample
+acceptance and the subsequent eight-character batch.

@@ -1,0 +1,11 @@
+{
+  "file": "tpose_idle_with_skin.fbx",
+  "passed": true,
+  "errors": [],
+  "boneCount": 65,
+  "missingBones": [],
+  "triangles": 73324,
+  "actions": [
+    "Armature|mixamo.com|Layer0"
+  ]
+}

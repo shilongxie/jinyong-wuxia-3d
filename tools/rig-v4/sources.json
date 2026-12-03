@@ -1,0 +1,14 @@
+{
+  "qiaofeng": {
+    "file": "assets/models/source/v4/raw/qiaofeng.glb",
+    "original": "tripo_convert_61151184-941b-4b42-8fbe-7389d8f8360b.glb",
+    "sha256": "c039df2912dc1d167d415eb4f390c0872713160562dc893739ba2c6ed046a6c9",
+    "bytes": 5574080
+  },
+  "limochou": {
+    "file": "assets/models/source/v4/raw/limochou.glb",
+    "original": "tripo_convert_61f50e3b-6158-472f-a350-f568d90a4fbb.glb",
+    "sha256": "952249b5daf45d187d6c95da323a5174a9a1bd387cd649a8c3a0a48a6a89a3a9",
+    "bytes": 4537556
+  }
+}

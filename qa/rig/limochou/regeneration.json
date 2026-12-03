@@ -1,0 +1,62 @@
+{
+  "status": "26 native clips and fixed weapon socket verified; ready for sample acceptance",
+  "reference": "assets/models/source/v4/references/limochou_apose_v1.png",
+  "method": "built-in imagegen",
+  "bodyWeaponFree": true,
+  "originalPreserved": true,
+  "modelGenerated": true,
+  "acceptedRig": true,
+  "tripoAssetId": "f2d5d343-6b81-4966-a5a7-74f9ba7e7bd2",
+  "creditsSpent": 60,
+  "settings": {
+    "model": "H3.5 preview",
+    "targetFaces": 60000,
+    "texture": "2K",
+    "PBR": true,
+    "aiEnhancement": false,
+    "partGeneration": false,
+    "texture8K": false
+  },
+  "bodySource": "assets/models/source/v4/regenerated/limochou_apose_20261202.glb",
+  "bodyBytes": 5343248,
+  "bodySha256": "47746867ddcced332b9ff2d85e3b0e6f70bc8ba825e8c094b1ee2f96cf47007e",
+  "triangles": 57972,
+  "bodyStaticReview": {
+    "front": true,
+    "side": true,
+    "back": true,
+    "extraLimbsObserved": false
+  },
+  "weapon": {
+    "reference": "assets/models/source/v4/references/limochou_jian_v1.png",
+    "tripoAssetId": "11924a15-bc47-4ec7-87cf-16072674e796",
+    "status": "Compressed and fixed socket calibrated; 442 sampled poses clear",
+    "creditsSpent": 60,
+    "targetFaces": 20000,
+    "source": "assets/models/source/v4/regenerated/limochou_jian_20261202.glb",
+    "triangles": 15692,
+    "gameBytes": 951496,
+    "offlineDepthCorrection": true,
+    "socket": {
+      "bone": "mixamorigRightHand",
+      "pos": [
+        0,
+        7,
+        0
+      ],
+      "rot": [
+        0,
+        30,
+        -90
+      ],
+      "scale": 100
+    }
+  },
+  "totalTripoCreditsSpent": 120,
+  "nativeClipCount": 26,
+  "localChromeSampleReview": [
+    "idle_fight",
+    "walk_fwd",
+    "slash_1"
+  ]
+}

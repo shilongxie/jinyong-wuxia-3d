@@ -1,0 +1,138 @@
+{
+  "test": "authored blade centerline vs deformed body and garment, 17 samples per clip",
+  "passed": true,
+  "clips": [
+    {
+      "name": "idle_fight",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "walk_fwd",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "slash_1",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "slash_2",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "slash_spin",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "walk_back",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "run",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "jump",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "hit_head",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "hit_body",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "knockdown",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "get_up",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "block",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "dodge",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "interrupted",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "stagger_back",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "strafe",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "strafe_r",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "palm",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "cast",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "ult_pose",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "victory",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "defeat",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "jab",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "hook",
+      "samples": 17,
+      "penetratingSamples": 0
+    },
+    {
+      "name": "finisher_kick",
+      "samples": 17,
+      "penetratingSamples": 0
+    }
+  ],
+  "hits": [],
+  "limitations": "Does not test blade edge volume or every time between samples; manual front/side review remains required."
+}

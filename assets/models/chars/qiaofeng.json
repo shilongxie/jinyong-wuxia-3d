@@ -1,0 +1,41 @@
+{
+  "id": "qiaofeng",
+  "name": "乔峰",
+  "version": "20261202-rig4",
+  "height": 1.75,
+  "triangles": 73324,
+  "bytes": 2994908,
+  "sha256": "b22e48f2b29161c38c5fcce4d6bc482dc713774f84eb5a9dbaaae585578c28c8",
+  "nativeAnimations": [
+    "idle_fight",
+    "jab",
+    "hook",
+    "finisher_kick",
+    "walk_back",
+    "walk_fwd",
+    "run",
+    "jump",
+    "hit_head",
+    "hit_body",
+    "knockdown",
+    "get_up",
+    "block",
+    "dodge",
+    "interrupted",
+    "stagger_back",
+    "strafe",
+    "strafe_r",
+    "palm",
+    "cast",
+    "ult_pose",
+    "victory",
+    "defeat"
+  ],
+  "runtimeRetargeting": false,
+  "sampleStatus": "awaiting user visual acceptance",
+  "offlineClipTrim": {
+    "interrupted": {
+      "endSeconds": 0.65
+    }
+  }
+}

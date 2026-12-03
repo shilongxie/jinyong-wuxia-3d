@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "data": {
+    "boneCount": 65,
+    "height": 1.7373587161040527,
+    "changed": true
+  },
+  "stepSeconds": 0.033333333333333326,
+  "layout": {
+    "viewer": {
+      "x": 0,
+      "y": 61,
+      "width": 844,
+      "height": 299,
+      "top": 61,
+      "right": 844,
+      "bottom": 360,
+      "left": 0
+    },
+    "timeline": {
+      "x": 10,
+      "y": 367,
+      "width": 743.625,
+      "height": 16,
+      "top": 367,
+      "right": 753.625,
+      "bottom": 383,
+      "left": 10
+    },
+    "height": 390
+  },
+  "missingModelHidden": true,
+  "proceduralFallback": false,
+  "errors": [],
+  "realIPhoneTested": false
+}

@@ -1,0 +1,17 @@
+{
+  "status": "two samples ready for user visual acceptance",
+  "version": "20261202-rig4",
+  "nativeActions": 49,
+  "frontSideScreenshots": 98,
+  "visualReview": "All four current contact sheets and selected individual poses reviewed; no severe limb twisting observed",
+  "weaponClearance": {
+    "sampledPoses": 442,
+    "centerlineHits": 0,
+    "limitation": "Discrete blade centerline samples, not continuous swept-volume proof"
+  },
+  "chromeDesktop": true,
+  "chrome844x390Layout": true,
+  "realIPhoneSafariTested": false,
+  "remainingCharacters": 8,
+  "mainGameChanged": false
+}

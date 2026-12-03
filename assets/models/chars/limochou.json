@@ -1,0 +1,176 @@
+{
+  "id": "limochou",
+  "name": "李莫愁",
+  "version": "20261202-rig4",
+  "height": 1.75,
+  "triangles": 57972,
+  "bytes": 2690316,
+  "sha256": "d03165390ca5ac163191257fa810f012700edcf201837d941a808542af2d9b19",
+  "nativeAnimations": [
+    "idle_fight",
+    "walk_fwd",
+    "slash_1",
+    "slash_2",
+    "slash_spin",
+    "walk_back",
+    "run",
+    "jump",
+    "hit_head",
+    "hit_body",
+    "knockdown",
+    "get_up",
+    "block",
+    "dodge",
+    "interrupted",
+    "stagger_back",
+    "strafe",
+    "strafe_r",
+    "palm",
+    "cast",
+    "ult_pose",
+    "victory",
+    "defeat",
+    "jab",
+    "hook",
+    "finisher_kick"
+  ],
+  "runtimeRetargeting": false,
+  "sampleStatus": "awaiting user visual acceptance",
+  "weapon": {
+    "url": "assets/models/weapons/limochou_weapon.glb?v=20261202-rig4",
+    "bone": "mixamorigRightHand",
+    "pos": [
+      0,
+      7,
+      0
+    ],
+    "rot": [
+      0,
+      30,
+      -90
+    ],
+    "scale": 100
+  },
+  "offlinePoseEditing": {
+    "source": "this character own native idle_fight at 0.4s",
+    "fingerGrip": "right-hand fingers only",
+    "armGuardLayers": {
+      "walk_fwd": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "walk_back": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "run": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "jump": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "strafe": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "strafe_r": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "dodge": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "interrupted": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "stagger_back": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "hit_head": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "hit_body": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "palm": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "cast": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "ult_pose": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "jab": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "hook": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "finisher_kick": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "get_up": [
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand"
+      ],
+      "victory": [
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand"
+      ]
+    },
+    "torsoCorrection": false
+  },
+  "weaponTriangles": 15692
+}
