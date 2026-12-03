@@ -1,0 +1,95 @@
+{
+  "localDiagnosticOnly": true,
+  "modelDeformationPassed": false,
+  "physicalIPhoneTested": false,
+  "results": [
+    {
+      "tag": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "phase": "fight",
+      "ids": [
+        "qiaofeng",
+        "limochou"
+      ],
+      "status": {
+        "cachedCharacters": 2,
+        "views": [
+          {
+            "id": "qiaofeng",
+            "ready": true,
+            "native": true,
+            "animation": "jab",
+            "secondaryBones": 19,
+            "secondaryStats": {
+              "steps": 1,
+              "collisionProjections": 4,
+              "droppedSeconds": 0.03780444444444431
+            },
+            "secondarySkipped": [],
+            "error": null
+          },
+          {
+            "id": "limochou",
+            "ready": true,
+            "native": true,
+            "animation": "hit_head",
+            "secondaryBones": 0,
+            "secondaryStats": null,
+            "secondarySkipped": [],
+            "error": null
+          }
+        ]
+      },
+      "touchButtons": 4,
+      "legacyRetargetLoaded": false
+    },
+    {
+      "tag": "phone-landscape",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "errors": [],
+      "phase": "fight",
+      "ids": [
+        "qiaofeng",
+        "limochou"
+      ],
+      "status": {
+        "cachedCharacters": 2,
+        "views": [
+          {
+            "id": "qiaofeng",
+            "ready": true,
+            "native": true,
+            "animation": "jab",
+            "secondaryBones": 19,
+            "secondaryStats": {
+              "steps": 1,
+              "collisionProjections": 2,
+              "droppedSeconds": 0.06002666666666655
+            },
+            "secondarySkipped": [],
+            "error": null
+          },
+          {
+            "id": "limochou",
+            "ready": true,
+            "native": true,
+            "animation": "hit_head",
+            "secondaryBones": 0,
+            "secondaryStats": null,
+            "secondarySkipped": [],
+            "error": null
+          }
+        ]
+      },
+      "touchButtons": 4,
+      "legacyRetargetLoaded": false
+    }
+  ]
+}

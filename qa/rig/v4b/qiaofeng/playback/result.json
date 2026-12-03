@@ -1,0 +1,199 @@
+{
+  "passed": true,
+  "clips": [
+    {
+      "clip": "idle_fight",
+      "height": 1.6232652831810621,
+      "width": 0.6601649286075193,
+      "depth": 1.0027947328669027,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "jab",
+      "height": 1.4631942198867747,
+      "width": 0.6454371919770843,
+      "depth": 1.144695233728367,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "hook",
+      "height": 1.492944197292324,
+      "width": 0.6783792742573094,
+      "depth": 1.1141546587682143,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "finisher_kick",
+      "height": 1.5785617848736013,
+      "width": 1.0009954528074547,
+      "depth": 1.3969728809430317,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "walk_back",
+      "height": 1.7548456172355538,
+      "width": 0.6096328315412938,
+      "depth": 0.6091912641391168,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "walk_fwd",
+      "height": 1.6753389797307299,
+      "width": 0.6343178566677706,
+      "depth": 0.6323576628471895,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "run",
+      "height": 1.6145775553663553,
+      "width": 0.7170985239903893,
+      "depth": 0.884976185415157,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "jump",
+      "height": 1.458274492990172,
+      "width": 0.8915011621682889,
+      "depth": 0.8906735107821028,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "hit_head",
+      "height": 1.470850435025718,
+      "width": 0.8612689150251919,
+      "depth": 0.9196929492316,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "hit_body",
+      "height": 1.5394407446505514,
+      "width": 0.662598669489531,
+      "depth": 0.7979749066475633,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "knockdown",
+      "height": 0.8736716350712789,
+      "width": 0.8387777733514751,
+      "depth": 1.6182499388778009,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "get_up",
+      "height": 1.1879850521710724,
+      "width": 0.9082986128647155,
+      "depth": 0.8123786238011432,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "block",
+      "height": 1.532037914771251,
+      "width": 0.5606312520802847,
+      "depth": 1.0424773904629625,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "dodge",
+      "height": 1.6762943831874035,
+      "width": 0.7166963847052032,
+      "depth": 1.4369512747670252,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "interrupted",
+      "height": 1.652609489237866,
+      "width": 0.8869564906443941,
+      "depth": 0.5145579230074541,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "stagger_back",
+      "height": 1.5621218669641617,
+      "width": 1.0081125845975394,
+      "depth": 1.0584765844454327,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "strafe",
+      "height": 1.680148052039983,
+      "width": 0.8260978079251959,
+      "depth": 0.6255646807496371,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "strafe_r",
+      "height": 1.7011724143324751,
+      "width": 0.725444648166943,
+      "depth": 0.5382276531730896,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "palm",
+      "height": 1.515090785129448,
+      "width": 0.8630025238212509,
+      "depth": 1.568514551426633,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "cast",
+      "height": 1.4752072409965233,
+      "width": 0.7365653292125005,
+      "depth": 0.8737995049672511,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "ult_pose",
+      "height": 1.307966573701727,
+      "width": 0.8415203222179378,
+      "depth": 1.0081196746838037,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "victory",
+      "height": 1.9134448710979508,
+      "width": 0.6845192677798457,
+      "depth": 0.6352550887793608,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "defeat",
+      "height": 1.5894904119435973,
+      "width": 0.6346676372946606,
+      "depth": 0.5766625949564259,
+      "bones": 88,
+      "finite": true
+    },
+    {
+      "clip": "guard_walk_back",
+      "height": 1.748268290349897,
+      "width": 0.7742668427550876,
+      "depth": 0.8314711009321922,
+      "bones": 88,
+      "finite": true
+    }
+  ],
+  "errors": [],
+  "physicalIPhoneTested": false
+}

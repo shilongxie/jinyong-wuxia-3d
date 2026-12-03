@@ -10,31 +10,57 @@ scene.add(new THREE.HemisphereLight(0xe9efff,0x625444,2));
 const sun=new THREE.DirectionalLight(0xffeedb,2.1);sun.position.set(3,5,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.MeshStandardMaterial({color:0x30333c,roughness:1}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
 const camera=new THREE.PerspectiveCamera(32,1,.01,30),loader=new THREE.GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-let catalog=[],current=null,animator=null,helper=null,grounder=null,hips=null,lookHeight=.9,serial=0,yaw=0,pitch=.10,distance=4.5,last=performance.now(),drag=null;
+let catalog=[],current=null,animator=null,helper=null,grounder=null,secondary=null,currentMetadata=null,pendingLoad=null,hips=null,lookHeight=.9,serial=0,yaw=0,pitch=.10,distance=4.5,last=performance.now(),drag=null;
 const cameraAnchor=new THREE.Vector3(),previewBounds=new THREE.Box3(),weaponBounds=new THREE.Box3(),previewSize=new THREE.Vector3();
 let previewBones=[],heldWeapon=null,framedDistance=4.5,manualZoom=false;
 function fail(e){$('status').textContent='加载失败：'+e.message;console.error(e);}
-function dispose(root){root.traverse(o=>{o.geometry?.dispose();for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose();}});}
-function clear(){animator?.dispose();animator=null;if(helper){scene.remove(helper);helper.dispose();helper=null;}if(current){scene.remove(current);dispose(current);current=null;}grounder=null;hips=null;previewBones=[];heldWeapon=null;for(const id of ['animation','play','previous','next','timeline'])$(id).disabled=true;}
+function dispose(root){
+ const geometries=new Set(),materials=new Set(),textures=new Set(),images=new Set(),skeletons=new Set();
+ root.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.skeleton)skeletons.add(o.skeleton);for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[])materials.add(m);});
+ const boneTextures=new Set([...skeletons].map(s=>s.boneTexture).filter(Boolean));
+ for(const m of materials)for(const value of Object.values(m))if(value?.isTexture&&!boneTextures.has(value))textures.add(value);
+ for(const t of textures){if(t.image?.close)images.add(t.image);t.dispose();}
+ // Several skinned submeshes may share a Skeleton and its GPU bone texture.
+ // Dispose the Skeleton once, then each model-owned texture/image/material once.
+ skeletons.forEach(s=>s.dispose());images.forEach(i=>i.close());
+ materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());
+}
+function clear(){pendingLoad?.cancel();pendingLoad=null;secondary?.dispose();secondary=null;animator?.dispose();animator=null;if(helper){scene.remove(helper);helper.dispose();helper=null;}if(current){scene.remove(current);dispose(current);current=null;}grounder=null;currentMetadata=null;hips=null;previewBones=[];heldWeapon=null;for(const id of ['animation','play','previous','next','timeline'])$(id).disabled=true;}
 function play(name){manualZoom=false;animator.playAnim(name);$('play').textContent='暂停';$('timeline').max=animator.current.getClip().duration;}
+function resettableDynamics(player,root,feet,spring){
+ const originalPlay=player.playAnim.bind(player),originalSeek=player.seek.bind(player);
+ const reset=()=>{feet.fix=0;root.position.y=feet.base;feet.update(1/30,['jump','dodge','knockdown','get_up','defeat'].includes(player.name),0);spring.reset();};
+ // Keep the existing public animator API useful to screenshot/pose QA, too.
+ player.playAnim=(name,options)=>{spring.prepare();const action=originalPlay(name,options);reset();return action;};
+ player.seek=seconds=>{spring.prepare();originalSeek(seconds);reset();};
+ player.resetDynamics=reset;
+}
 async function load(id){const token=++serial;clear();$('animation').replaceChildren();const def=catalog.find(c=>c.id===id);if(!def?.url){$('status').textContent='该角色尚未完成原生动作验收';return;}
  $('status').textContent=def.name+' · 加载原生模型…';
- try{const gl=await loader.loadAsync(def.url);if(token!==serial){dispose(gl.scene);return;}
- const root=gl.scene;scene.add(root);current=root;
+ const context={cancelled:false,controller:new AbortController(),owned:new Set(),cancel(){if(this.cancelled)return;this.cancelled=true;this.controller.abort();for(const root of this.owned)dispose(root);this.owned.clear();}};pendingLoad=context;
+ const ownScene=promise=>promise.then(gl=>{if(context.cancelled||token!==serial){dispose(gl.scene);return null;}context.owned.add(gl.scene);return gl;});
+ try{
+ const modelLoad=ownScene(loader.loadAsync(def.url));
+ const metadataLoad=def.metadata?fetch(def.metadata,{signal:context.controller.signal,priority:'high'}).then(async response=>{if(!response.ok)throw Error('人物信息 HTTP '+response.status);const data=await response.json();if(data.id!==def.id||data.runtimeRetargeting!==false)throw Error('人物信息与原生模型不匹配');return data;}):Promise.resolve(null);
+ const [gl,metadata]=await Promise.all([modelLoad,metadataLoad]);if(context.cancelled||token!==serial||!gl)return;
+ const root=gl.scene;context.owned.delete(root);scene.add(root);current=root;currentMetadata=metadata;
  root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false;o.frustumCulled=false;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(m?.emissive)m.emissive.set(0);if(m&&'emissiveIntensity'in m)m.emissiveIntensity=0;}}});
  animator=new NativeCharacterAnimation(root,gl.animations);
  hips=root.getObjectByName('mixamorigHips')||root.getObjectByName('mixamorig:Hips');lookHeight=.9;previewBones=[];root.traverse(o=>{if(o.isBone)previewBones.push(o);});
- WX.Grounding.snapModelToGround(root);grounder=new WX.Grounding.FootGrounder(root,{height:1.75});
- if(def.weapon){const weapon=await loader.loadAsync(def.weapon.url);if(token!==serial){dispose(weapon.scene);return;}attachNativeWeapon(root,weapon.scene,def.weapon);heldWeapon=weapon.scene;}
+ WX.Grounding.snapModelToGround(root);grounder=new WX.Grounding.FootGrounder(root,{height:metadata?.height||1.75});
+ if(metadata?.secondaryMotion?.enabled===true){if(typeof WX.SecondaryMotion!=='function')throw Error('衣物辅助骨模块未能加载，请刷新重试');secondary=new WX.SecondaryMotion(root,metadata.secondaryMotion,{low:/iPhone|iPad|Android|Mobile/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches});resettableDynamics(animator,root,grounder,secondary);}
+ const weaponDefinition=metadata?.weapon||def.weapon;
+ if(weaponDefinition){const weapon=await ownScene(loader.loadAsync(weaponDefinition.url));if(context.cancelled||token!==serial||!weapon)return;attachNativeWeapon(root,weapon.scene,weaponDefinition);context.owned.delete(weapon.scene);heldWeapon=weapon.scene;}
  helper=new THREE.SkeletonHelper(root);helper.visible=$('bones').checked;scene.add(helper);
  $('animation').replaceChildren(...gl.animations.map(c=>new Option(c.name,c.name)));$('animation').value='idle_fight';
  for(const key of ['animation','play','previous','next','timeline'])$(key).disabled=false;
  play('idle_fight');yaw=0;pitch=.1;distance=4.5;
- $('status').textContent=def.name+' · '+gl.animations.length+' 个原生动作'+(diagnostic?' · 未验收诊断资源':'');
- }catch(e){if(token===serial){clear();const option=[...$('character').options].find(o=>o.value===id);if(option){option.disabled=true;option.hidden=true;}fail(e);}}
+ $('status').textContent=def.name+' · '+gl.animations.length+' 个原生动作'+(secondary?' · '+secondary.nodes.length+' 根衣物辅助骨':'')+(diagnostic?' · 未验收诊断资源':'');
+ if(pendingLoad===context)pendingLoad=null;
+ }catch(e){context.cancel();if(token===serial){clear();const option=[...$('character').options].find(o=>o.value===id);if(option){option.disabled=true;option.hidden=true;}fail(e);}}
 }
 $('character').onchange=e=>load(e.target.value);$('animation').onchange=e=>play(e.target.value);
-$('play').onclick=()=>{animator.paused=!animator.paused;$('play').textContent=animator.paused?'继续':'暂停';};
+$('play').onclick=()=>{if(animator.paused)animator.resetDynamics?.();animator.paused=!animator.paused;$('play').textContent=animator.paused?'继续':'暂停';};
 for(const[id,frames]of[['previous',-1],['next',1]])$(id).onclick=()=>{animator.step(frames);$('play').textContent='继续';};
 $('timeline').oninput=e=>{animator.seek(+e.target.value);$('play').textContent='继续';};
 $('front').onclick=()=>{yaw=0;pitch=.1;manualZoom=false;};$('side').onclick=()=>{yaw=Math.PI/2;pitch=.1;manualZoom=false;};$('bones').onchange=e=>{if(helper)helper.visible=e.target.checked;};
@@ -46,7 +72,7 @@ renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();manualZoom=t
 let frames=0,elapsed=0;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;const w=viewer.clientWidth,h=viewer.clientHeight;
  if(renderer.domElement.width!==Math.round(w*renderer.getPixelRatio())||renderer.domElement.height!==Math.round(h*renderer.getPixelRatio())){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
- animator?.update(dt);grounder?.update(dt,['jump','dodge','knockdown','get_up','defeat'].includes(animator?.name),0);
+ secondary?.prepare();animator?.update(dt);grounder?.update(dt,['jump','dodge','knockdown','get_up','defeat'].includes(animator?.name),0);secondary?.update(animator?.paused?0:dt);
  let targetHeight=hips?THREE.MathUtils.clamp(hips.getWorldPosition(cameraAnchor).y,.45,2.5):.9,fitDistance=distance;
  if(!manualZoom&&previewBones.length){
   previewBounds.makeEmpty();for(const bone of previewBones)previewBounds.expandByPoint(bone.getWorldPosition(cameraAnchor));
@@ -63,9 +89,9 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/10
  frames++;elapsed+=dt;if(elapsed>1){$('stats').textContent=Math.round(frames/elapsed)+' FPS · '+renderer.info.render.triangles.toLocaleString()+' 三角面';frames=0;elapsed=0;}
 }
 requestAnimationFrame(frame);
-try{const r=await fetch(diagnostic?'qa/rig/preview-catalog.json':'assets/models/chars/catalog.json?v=20261202-rig4');if(!r.ok)throw Error('人物原生动作尚未准备完成');catalog=await r.json();
+try{const r=await fetch(diagnostic?'qa/rig/preview-catalog.json':'assets/models/chars/catalog.json?v=20261203-v4b');if(!r.ok)throw Error('人物原生动作尚未准备完成');catalog=await r.json();
  $('character').replaceChildren(...catalog.map(c=>{const o=new Option(c.name+(c.url?'':'（待验收）'),c.id);o.disabled=!c.url;return o;}));
  const available=catalog.find(c=>c.url&&c.id===params.get('character'))||catalog.find(c=>c.url);if(available){$('character').value=available.id;await load(available.id);}else $('status').textContent='两位样板尚未通过验收，未加载替代人物';
 }catch(e){fail(e);}
-window.nativePreview={get animator(){return animator;},get root(){return current;},renderer,camera,scene};
+window.nativePreview={get animator(){return animator;},get root(){return current;},get secondary(){return secondary;},get metadata(){return currentMetadata;},renderer,camera,scene};
 })();

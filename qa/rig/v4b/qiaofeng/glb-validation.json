@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "file": "assets/models/source/v4b/qiaofeng/qiaofeng_optimized.glb",
+  "bytes": 5769900,
+  "triangles": 33522,
+  "vertices": 27722,
+  "joints": 88,
+  "secondaryBones": 19,
+  "maxInfluences": 4,
+  "maxNormalizationError": 1.360895112156868e-7,
+  "quantization": false,
+  "floatPositions": true,
+  "animations": [
+    "idle_fight",
+    "jab",
+    "hook",
+    "finisher_kick",
+    "walk_back",
+    "walk_fwd",
+    "run",
+    "jump",
+    "hit_head",
+    "hit_body",
+    "knockdown",
+    "get_up",
+    "block",
+    "dodge",
+    "interrupted",
+    "stagger_back",
+    "strafe",
+    "strafe_r",
+    "palm",
+    "cast",
+    "ult_pose",
+    "victory",
+    "defeat",
+    "guard_walk_back"
+  ],
+  "textures": [
+    {
+      "name": "body_normal",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 388556
+    },
+    {
+      "name": "body_albedo_AO_0.55",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 489280
+    },
+    {
+      "name": "body_mr",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 485506
+    },
+    {
+      "name": "detail_normal",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 267844
+    },
+    {
+      "name": "detail_albedo_AO_0.55",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 427794
+    },
+    {
+      "name": "detail_mr",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 510350
+    }
+  ]
+}

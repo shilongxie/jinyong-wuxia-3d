@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>乔峰 · 模型修复检查</title>
+<style>
+:root{color-scheme:dark;--bg:#101210;--panel:#191d19;--border:#3b4338;--text:#ecebdc;--muted:#b1b8a9;--gold:#ddc178;--red:#f1a79c;--yellow:#edce8c;--green:#aad4a5}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}main{width:min(1120px,100%);margin:auto;padding:28px max(18px,env(safe-area-inset-left)) 56px}h1,h2,h3,p{margin:0}h1{font:700 clamp(27px,5vw,43px)/1.25 "Songti SC",serif;letter-spacing:.06em}h2{font:650 23px/1.4 "Songti SC",serif;margin-bottom:10px}h3{font-size:16px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.12em;margin-bottom:8px}.subtle{color:var(--muted)}.small{font-size:13px}.topline{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}.reload{flex-shrink:0}button,select,.link{font:inherit;color:var(--text);border:1px solid var(--border);border-radius:8px;background:#252b23;padding:9px 12px;min-height:44px}button{cursor:pointer}button:disabled{opacity:.5;cursor:wait}button:hover,.link:hover{border-color:var(--gold)}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}a{color:var(--gold)}.status{margin:22px 0 14px;border:1px solid var(--border);border-left:4px solid var(--yellow);border-radius:10px;padding:16px 18px;background:var(--panel)}.status[data-kind=failed]{border-left-color:var(--red)}.status[data-kind=passed]{border-left-color:var(--green)}.status-label{font-weight:750;font-size:20px}.status-detail{margin:5px 0 9px}.release{border-top:1px solid var(--border);padding-top:9px;font-weight:600}.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}.link{text-decoration:none;display:inline-flex;align-items:center}.link.test{border-style:dashed}.version{margin-top:10px}nav{display:flex;gap:15px;flex-wrap:wrap;margin:20px 0 26px;font-size:14px}section{margin:28px 0 0;padding-top:18px;border-top:1px solid var(--border)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:13px}.metric dt{font-size:13px;color:var(--muted)}.metric dd{font:650 clamp(20px,4vw,28px)/1.4 system-ui,sans-serif;margin:7px 0 0;overflow-wrap:anywhere}.metric dd small{display:block;font-size:12px;font-weight:400;color:var(--muted)}.pair,.wire{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}.wire{grid-template-columns:repeat(3,minmax(0,1fr))}figure{margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#171a17;min-width:0}figcaption{padding:10px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;border-bottom:1px solid var(--border);font-weight:600}figure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#2b2d2a}.wire img{aspect-ratio:4/5}.placeholder{min-height:190px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted);background:#1c211c}.figure-note{padding:8px 12px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.controls label{color:var(--muted)}.pose-stat{font-size:13px;color:var(--muted);font-weight:400}.notice{padding:12px 14px;border-left:3px solid var(--gold);background:#20251d;margin-top:12px;border-radius:3px;font-size:14px}.empty{padding:16px 0;color:var(--muted)}table{border-collapse:collapse;width:100%;margin-top:15px;font-size:14px}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}th{font-weight:600;background:var(--panel);color:var(--muted)}td:first-child{font-weight:600;min-width:100px}td:last-child{min-width:95px}ul{padding-left:21px;margin:12px 0}li+li{margin-top:7px}.raw-link{font-size:13px;display:inline-block;margin-top:20px}.foot{margin-top:30px;color:var(--muted);font-size:12px}[hidden]{display:none!important}@media(max-width:650px){main{padding-top:22px}.topline{gap:9px}.reload{font-size:13px;padding:8px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{grid-template-columns:1fr;gap:12px}.wire{grid-template-columns:1fr}.wire img{max-height:570px}.status{padding:14px}.status-label{font-size:18px}table,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--border);border-radius:9px;margin-top:12px;overflow:hidden}td{border-bottom:1px solid #30372e;padding:10px 12px}td:last-child{border-bottom:0}td:before{content:attr(data-label);display:block;font-size:12px;font-weight:400;color:var(--muted);margin-bottom:3px}.controls select{max-width:100%}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="topline"><div><div class="eyebrow">人物修复 · 样板验收</div><h1>乔峰模型检查</h1></div><button id="reload" class="reload">重新载入</button></div>
+ <p class="subtle" style="margin-top:10px">查看原始模型与新候选的真实检查记录，决定哪些问题还需要人工处理。</p>
+ <div id="status" class="status" data-kind="pending" role="status" aria-live="polite"><div id="status-label" class="status-label">正在读取检查数据</div><p id="status-detail" class="status-detail subtle">数据尚未载入，暂不判断是否通过。</p><p id="release" class="release">正式版替换状态：尚无记录</p></div>
+ <div id="links" class="links"></div><p id="version" class="version small subtle"></p>
+</header>
+<nav aria-label="检查内容"><a href="#summary">构建指标</a><a href="#static">静态对照</a><a href="#surface">贴图与线框</a><a href="#poses">12姿势检查</a><a href="#manual">人工处理清单</a><a href="#qa">测试范围</a></nav>
+<section id="summary"><h2>构建指标</h2><div class="metrics">
+ <dl class="metric"><dt>原模型三角面</dt><dd id="source-triangles">—</dd></dl><dl class="metric"><dt>候选模型三角面</dt><dd id="candidate-triangles">—</dd></dl><dl class="metric"><dt>四边面比例</dt><dd id="candidate-quads">—</dd></dl><dl class="metric"><dt>骨骼 / 动作</dt><dd id="candidate-rig">—</dd></dl>
+ <dl class="metric"><dt>候选 GLB 大小</dt><dd id="candidate-bytes">—</dd></dl><dl class="metric"><dt>原模型问题面比例</dt><dd id="source-problems">—</dd></dl><dl class="metric"><dt>候选问题面比例</dt><dd id="candidate-problems">—</dd></dl><dl class="metric"><dt>自动修复轮数</dt><dd id="repair-rounds">—</dd></dl>
+ </div><p class="notice">两版网格面数不同。变形对照使用问题三角面比例；坏面绝对数量用于各自定位问题，不能直接作为新旧优劣结论。</p><p id="metric-note" class="small subtle" style="margin-top:9px">指标等待真实报告。</p></section>
+<section id="static"><h2>静态站姿</h2><div id="static-pair" class="pair"></div></section>
+<section id="construction"><h2>拆分与新骨架</h2><details><summary>查看部件分色、辅助骨和附件拆分检查图</summary><div id="construction-images" class="pair"></div></details></section>
+<section id="surface"><h2>贴图与重拓扑</h2><p class="subtle">AO补偿对照仅在同光照检查图已提供时显示。</p><div id="ao-controls" class="controls" hidden><label for="ao-strength">AO反向提亮强度</label><select id="ao-strength"></select></div><div id="ao-image" style="margin-top:14px"></div><p id="ao-empty" class="empty">AO对照图尚未提供。</p><h3 style="margin-top:23px">重拓扑线框</h3><div id="wire-images" class="wire"></div></section>
+<section id="poses"><h2>12个极限姿势</h2><p class="subtle">红色表示边长比超过1.6或低于0.5的区域。此检查不代替衣服穿模、脚底接地或武器握持检查。</p><div class="controls"><label for="pose-select">选择姿势</label><select id="pose-select"></select></div><div id="pose-pair" class="pair"></div></section>
+<section id="manual"><h2>还需要人工处理</h2><p id="manual-empty" class="empty">人工处理清单尚未提供。</p><table id="manual-table" hidden><thead><tr><th scope="col">部位</th><th scope="col">实际问题</th><th scope="col">建议处理</th><th scope="col">检查图</th></tr></thead><tbody id="manual-rows"></tbody></table></section>
+<section id="battle"><h2>本地候选对打 · 未发布</h2><p class="subtle">以下是完整游戏里的本地诊断截图；能加载和对打不代表人物变形验收通过。</p><div id="battle-images" class="pair"></div></section>
+<section id="qa"><h2>测试范围与限制</h2><p id="iphone-test" class="notice">iPhone Safari真机：尚无测试记录</p><ul id="qa-notes"><li>检查数据尚未提供，不能据此认定模型合格或正式版已替换。</li></ul><a id="raw-link" class="raw-link" hidden>查看原始检查数据</a></section>
+<p class="foot">检查图与数字应对应同一个候选版本。测试用入口会单独标注；正式版是否替换以上方记录为准。</p>
+</main>
+<script>
+'use strict';
+const POSES=[['deep_squat','深蹲'],['high_kick','高踢腿'],['split','劈叉'],['arms_overhead','双手举过头'],['waist_left_60','左扭腰60°'],['waist_right_60','右扭腰60°'],['straight_punch','出拳伸直'],['lunge','弓步'],['back_bend','后仰'],['side_kick','侧踢'],['jump_tuck','跳跃收腿'],['fall_down','倒地']];
+const $=id=>document.getElementById(id),version=new URL(location.href).searchParams.get('v');
+const REPORT=new URL('qa/rig/v4b/qiaofeng/delivery.json',location.href);if(version)REPORT.searchParams.set('v',version);
+let delivery=null,request=0,controller=null,aoRows=[];
+const finite=x=>typeof x==='number'&&Number.isFinite(x),integer=x=>finite(x)&&x>=0?Math.round(x).toLocaleString('zh-CN'):'—';
+function text(id,value){$(id).textContent=value;}
+function safeURL(value,kind='image'){
+ if(typeof value!=='string'||!value.trim())return null;
+ let url;try{url=new URL(value,/^(?:qa|assets|img|models|js)\//.test(value)||value.startsWith('?')?location.href:kind==='image'?REPORT:location.href);}catch{return null;}
+ if(!['http:','https:'].includes(url.protocol))return null;
+ if(kind==='image'&&url.origin===location.origin&&!url.search&&version)url.searchParams.set('v',version);
+ return url.href;
+}
+function fraction(row){if(!row||typeof row!=='object')return null;const bad=row.problemTriangles??row.badTriangles,total=row.totalTriangles??row.triangles;if(finite(bad)&&finite(total)&&total>0&&bad>=0&&bad<=total)return bad/total;const f=row.problemTriangleFraction??row.aggregateProblemTriangleFraction??row.problemFraction;return finite(f)&&f>=0&&f<=1?f:null;}
+function pct(value){return finite(value)?(value*100).toFixed(3)+'%':'待补检查数据';}
+function figure(label,src,note='',stat=''){
+ const node=document.createElement('figure'),caption=document.createElement('figcaption'),name=document.createElement('span');name.textContent=label;caption.append(name);
+ if(stat){const line=document.createElement('span');line.className='pose-stat';line.textContent=stat;caption.append(line);}node.append(caption);
+ const url=safeURL(src);
+ if(url){const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt=label;img.src=url;img.addEventListener('error',()=>{const p=document.createElement('div');p.className='placeholder';p.textContent='检查图尚未生成或暂时无法读取';img.replaceWith(p);},{once:true});node.append(img);}else{const p=document.createElement('div');p.className='placeholder';p.textContent='检查图尚未提供';node.append(p);}
+ if(note){const p=document.createElement('p');p.className='figure-note';p.textContent=note;node.append(p);}return node;
+}
+function imageValue(value){return typeof value==='string'?value:value?.image??value?.src;}
+function dataImage(data,path,fallback){let value=data;for(const key of path)value=value?.[key];return imageValue(value)??(data?fallback:null);}
+function status(data){
+ const raw=typeof data?.status==='string'?data.status:data?.status?.verdict??data?.status?.state??data?.verdict;
+ const map={failed:['failed','未通过检查'],candidate:['candidate','候选模型 · 等待确认'],passed:['passed','检查通过'],pending:['pending','检查尚未完成']};const [kind,label]=map[raw]??['pending','检查状态尚未提供'];$('status').dataset.kind=kind;text('status-label',label);
+ text('status-detail',data?.status?.message??data?.statusMessage??(raw==='failed'?'请先查看下面的问题图和人工处理清单。':'请结合静态、动作和实测记录判断。'));
+ const replaced=data?.formalReplaced??data?.status?.formalReplaced??data?.gameReplaced;
+ text('release',replaced===true?'正式版：已替换为本候选':replaced===false?'正式版：尚未替换为本候选':'正式版替换状态：尚无记录');
+ $('links').replaceChildren();for(const[key,label,test]of[['gameUrl','打开当前正式游戏',false],['candidateUrl','候选对战（测试用）',true],['previewUrl','模型动作预览（测试用）',true]]){const url=safeURL(data?.[key],'link');if(!url)continue;const a=document.createElement('a');a.href=url;a.textContent=label;a.className='link'+(test?' test':'');a.target='_blank';a.rel='noopener';$('links').append(a);}
+ text('version',[data?.version,data?.generatedAt?'生成于 '+data.generatedAt:null].filter(Boolean).join(' · '));
+}
+function metric(data){
+ const source=data?.source??{},candidate=data?.candidate??{},metrics=data?.metrics??{};
+ text('source-triangles',integer(source.triangles??data?.sourceTriangles));text('candidate-triangles',integer(candidate.triangles??data?.candidateTriangles));
+ const quads=candidate.quadPercent??candidate.quadFacePercent;const qf=candidate.quadFraction;text('candidate-quads',finite(quads)&&quads>=0&&quads<=100?quads.toFixed(quads%1?2:0)+'%':finite(qf)&&qf>=0&&qf<=1?(qf*100).toFixed(2)+'%':'—');
+ const bones=candidate.bones??candidate.boneCount,clips=Array.isArray(candidate.animations)?candidate.animations.length:candidate.animations??candidate.actionCount??candidate.clipCount;
+ text('candidate-rig',integer(bones)+' / '+integer(clips));
+ const bytes=candidate.bytes??candidate.finalBytes;text('candidate-bytes',finite(bytes)&&bytes>=0?(bytes/1048576).toFixed(2)+' MiB':'—');
+ if(finite(bytes)){const small=document.createElement('small');small.textContent=integer(bytes)+' 字节';$('candidate-bytes').append(small);}
+ text('source-problems',pct(fraction(metrics.source??metrics.original??source)));text('candidate-problems',pct(fraction(metrics.candidate??metrics.final??candidate)));
+ text('repair-rounds',integer(data?.repairRounds??candidate.repairRounds??metrics.repairRounds));text('metric-note',data?.metricsNote??'比例以各自网格的1.6 / 0.5边长阈值统计；交叉穿透与美术质量需另看图。');
+}
+function staticAndWire(data){
+ const before=dataImage(data,['images','static','before'],'00-original-front.png'),after=dataImage(data,['images','static','after'],'05-final-bind-front.png');$('static-pair').replaceChildren(figure('原模型 · 静态站姿',before),figure('新候选 · 静态站姿',after));
+ $('wire-images').replaceChildren(...[['front','正面'],['side','侧面'],['threequarter','3/4角度']].map(([key,label])=>figure(label+' · 重拓扑线框',dataImage(data,['images','wire',key],null))));
+ $('construction-images').replaceChildren(...(data?.images?.construction||[]).map(row=>figure(row.label,row.image,row.note||'')));
+ $('battle-images').replaceChildren(...(data?.images?.battle||[]).map(row=>figure(row.label,row.image,row.note||'')));
+ aoRows=Array.isArray(data?.images?.ao)?data.images.ao.filter(row=>row&&finite(row.strength)&&imageValue(row)):[];
+ $('ao-controls').hidden=!aoRows.length;$('ao-empty').hidden=!!aoRows.length;$('ao-strength').replaceChildren();$('ao-image').replaceChildren();
+ for(let i=0;i<aoRows.length;i++){const option=document.createElement('option');option.value=String(i);option.textContent=String(aoRows[i].strength);$('ao-strength').append(option);}renderAO();
+}
+function renderAO(){if(!aoRows.length)return;const row=aoRows[Number($('ao-strength').value)||0];$('ao-image').replaceChildren(figure('AO补偿强度 '+row.strength,imageValue(row),row.note??'同光照对照；请同时观察肤色、衣料和暗部细节。'));}
+function poseRow(data,id){const rows=data?.poses??data?.poseMetrics;return Array.isArray(rows)?rows.find(row=>(row.id??row.pose)===id):rows?.[id];}
+function renderPose(){const id=$('pose-select').value,label=POSES.find(row=>row[0]===id)?.[1]??id,row=poseRow(delivery,id);const before=row?.before??row?.source,after=row?.after??row?.candidate;
+ const beforeImage=imageValue(before)??(delivery?'original/original-'+id+'.png':null),afterImage=imageValue(after)??(delivery?'06-final-'+id+'.png':null);
+ $('pose-pair').replaceChildren(figure('原权重 · '+label,beforeImage,'原始权重保留；仅统一身高与坐标。','问题面 '+pct(fraction(before))),figure('新候选 · '+label,afterImage,'红色为边长拉伸或压缩超出阈值的检查区域。','问题面 '+pct(fraction(after))));
+}
+function manual(data){$('manual-rows').replaceChildren();const rows=data?.manualNeeds;
+ if(!Array.isArray(rows)){text('manual-empty','人工处理清单尚未提供。');$('manual-empty').hidden=false;$('manual-table').hidden=true;return;}
+ if(!rows.length){text('manual-empty',data?.manualNeedsComplete===true?'报告未列出需人工处理的项目；仍须结合测试范围判断。':'当前清单为空，尚不能据此认定没有问题。');$('manual-empty').hidden=false;$('manual-table').hidden=true;return;}
+ $('manual-empty').hidden=true;$('manual-table').hidden=false;for(const row of rows){if(!row||typeof row!=='object')continue;const tr=document.createElement('tr');for(const[key,label]of[['area','部位'],['problem','实际问题'],['action','建议处理'],['image','检查图']]){const td=document.createElement('td');td.dataset.label=label;if(key==='image'){const url=safeURL(row.image);if(url){const a=document.createElement('a');a.href=url;a.textContent='查看检查图';a.target='_blank';a.rel='noopener';td.append(a);}else td.textContent='待补';}else td.textContent=typeof row[key]==='string'?row[key]:'待补';tr.append(td);}$('manual-rows').append(tr);}
+}
+function qa(data){const tests=data?.tests??data?.qa??{},phone=tests.physicalIPhoneTested??tests.realIPhoneSafariTested??data?.physicalIPhoneTested;
+ text('iphone-test',phone===true?'iPhone Safari真机：报告记录已测试':phone===false?'iPhone Safari真机：未测试':'iPhone Safari真机：尚无测试记录');
+ const notes=['Blender边长热力图不验证衣服穿模、脚底滑步、握持和动作过渡。','桌面或模拟尺寸测试不能替代iPhone Safari真机测试。'];
+ if(Array.isArray(tests.notes))notes.push(...tests.notes.filter(x=>typeof x==='string'));if(Array.isArray(data?.limitations))notes.push(...data.limitations.filter(x=>typeof x==='string'));
+ $('qa-notes').replaceChildren(...notes.map(note=>{const li=document.createElement('li');li.textContent=note;return li;}));$('raw-link').hidden=!data;if(data){$('raw-link').href=REPORT.href;$('raw-link').target='_blank';$('raw-link').rel='noopener';}
+}
+function empty(message){delivery=null;$('status').dataset.kind='pending';text('status-label','检查数据尚未提供');text('status-detail',message);text('release','正式版替换状态：尚无记录');$('links').replaceChildren();text('version','');metric(null);staticAndWire(null);renderPose();manual(null);qa(null);text('metric-note','尚未读到真实报告，当前不显示推测的面数、大小或通过结论。');}
+async function load(){const serial=++request;if(controller)controller.abort();const active=new AbortController();controller=active;$('reload').disabled=true;const timer=setTimeout(()=>active.abort(),15000);
+ try{const response=await fetch(REPORT,{cache:'no-store',signal:active.signal});if(!response.ok)throw Error(response.status===404?'报告文件尚未发布，请等待真实构建数据。':'检查数据暂时无法读取（HTTP '+response.status+'）。');const data=await response.json();if(!data||Array.isArray(data)||typeof data!=='object')throw Error('检查数据格式不正确，暂不作通过判断。');if(serial!==request)return;delivery=data;status(data);metric(data);staticAndWire(data);renderPose();manual(data);qa(data);}
+ catch(error){if(serial!==request)return;empty(error.name==='AbortError'?'读取检查数据超时，可稍后重新载入。':error.message);}
+ finally{clearTimeout(timer);if(serial===request)$('reload').disabled=false;}}
+for(const[id,label]of POSES){const option=document.createElement('option');option.value=id;option.textContent=label;$('pose-select').append(option);}
+$('pose-select').addEventListener('change',renderPose);$('ao-strength').addEventListener('change',renderAO);$('reload').addEventListener('click',load);empty('正在等待真实构建与检查记录。');load();
+</script>
+</body>
+</html>

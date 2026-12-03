@@ -1,0 +1,48 @@
+{
+  "blender": "4.5.9 LTS",
+  "bakeFrom": "original models/qiaofeng.glb texture nodes and high surface",
+  "resolution": 2048,
+  "selectedToActive": true,
+  "cageExtrusionM": {
+    "body": 0.025,
+    "detail": 0.006
+  },
+  "maxRayM": {
+    "body": 0.065,
+    "detail": 0.025
+  },
+  "AOColorCompensationStrength": 0.55,
+  "roughness": {
+    "cloth": 0.8,
+    "skin": 0.5,
+    "metal": 0.32
+  },
+  "warning": "AO compensation is an approximation; painted directional shadows cannot be completely recovered from a single albedo texture.",
+  "atlases": [
+    {
+      "id": "body",
+      "objects": [
+        "body",
+        "hair",
+        "robe_hem",
+        "sleeve_Left",
+        "sleeve_Right"
+      ],
+      "roughnessSkinPixels": 371705,
+      "metalPixels": 13000,
+      "AOmin": 0.0,
+      "AOmean": 0.7838554382324219
+    },
+    {
+      "id": "detail",
+      "objects": [
+        "face",
+        "hands"
+      ],
+      "roughnessSkinPixels": 2160597,
+      "metalPixels": 0,
+      "AOmin": 0.0,
+      "AOmean": 0.7569790482521057
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "blender": "4.5.9 LTS",
+  "source": "models/qiaofeng.glb",
+  "targetTriangles": [
+    25000,
+    40000
+  ],
+  "segmentation": "offline skeleton landmarks and source-UV color candidates, with majority smoothing; not ground-truth garment semantics",
+  "parts": [
+    {
+      "name": "body",
+      "sourceTriangles": 31966,
+      "quads": 8486,
+      "polygons": 8486,
+      "triangles": 16972,
+      "surfaceErrorMaxMeters": 0.0002001938846660778,
+      "surfaceErrorMeanMeters": 0.00016511859249010213,
+      "seconds": 6.0724921226501465
+    },
+    {
+      "name": "face",
+      "sourceTriangles": 6066,
+      "quads": 1512,
+      "polygons": 1512,
+      "triangles": 3024,
+      "surfaceErrorMaxMeters": 0.00020016267080791295,
+      "surfaceErrorMeanMeters": 0.00017784410709657374,
+      "seconds": 0.8430271148681641
+    },
+    {
+      "name": "hands",
+      "sourceTriangles": 1940,
+      "quads": 1811,
+      "polygons": 1811,
+      "triangles": 3622,
+      "surfaceErrorMaxMeters": 0.00020008310093544424,
+      "surfaceErrorMeanMeters": 0.00012294054970113423,
+      "seconds": 0.5842170715332031
+    },
+    {
+      "name": "hair",
+      "sourceTriangles": 9229,
+      "quads": 1102,
+      "polygons": 1102,
+      "triangles": 2204,
+      "surfaceErrorMaxMeters": 0.00020010763546451926,
+      "surfaceErrorMeanMeters": 0.0001897080083585632,
+      "seconds": 0.6829760074615479
+    },
+    {
+      "name": "robe_hem",
+      "sourceTriangles": 20406,
+      "quads": 2068,
+      "polygons": 2068,
+      "triangles": 4136,
+      "surfaceErrorMaxMeters": 0.0002000381937250495,
+      "surfaceErrorMeanMeters": 0.0001837004534338198,
+      "seconds": 0.8129138946533203
+    },
+    {
+      "name": "sleeve_Left",
+      "sourceTriangles": 1688,
+      "quads": 883,
+      "polygons": 883,
+      "triangles": 1766,
+      "surfaceErrorMaxMeters": 0.00020014579058624804,
+      "surfaceErrorMeanMeters": 0.00015202465158494635,
+      "seconds": 0.35529589653015137
+    },
+    {
+      "name": "sleeve_Right",
+      "sourceTriangles": 2029,
+      "quads": 899,
+      "polygons": 899,
+      "triangles": 1798,
+      "surfaceErrorMaxMeters": 0.00020013218454550952,
+      "surfaceErrorMeanMeters": 0.00015421315980968957,
+      "seconds": 0.3670823574066162
+    }
+  ],
+  "manualReview": [
+    "Robe/pants and hair/skin belong to one welded outer surface in the source. These candidate boundaries need visual approval; no hidden body was invented.",
+    "QuadriFlow does not guarantee artist-designed circular joint edge loops. Wireframes and deformation metrics must be reviewed."
+  ],
+  "triangles": 33522,
+  "quadRatio": 1.0
+}

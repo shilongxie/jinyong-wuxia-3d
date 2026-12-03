@@ -1,0 +1,1908 @@
+{
+  "blender": "4.5.9 LTS",
+  "rigifyEnabled": true,
+  "officialMetarig": "rigify.metarigs.Basic.basic_human",
+  "actualGenerationOperator": "bpy.ops.pose.rigify_generate",
+  "generatedControlBoneCount": 414,
+  "generatedDEFCount": 67,
+  "nativeMainBones": 65,
+  "exportDeformBones": 88,
+  "limbSegments": 1,
+  "runtimeRetargeting": false,
+  "maxCanonicalRestMatrixError": 2.1338462829589844e-05,
+  "canonicalRestMatrixTolerance": 5e-05,
+  "mapping": [
+    {
+      "exportBone": "mixamorigHips",
+      "metarigBone": "spine",
+      "generatedDEF": "DEF-spine",
+      "generatedHead": [
+        0.003418085165321827,
+        -0.03075915016233921,
+        0.912569522857666
+      ],
+      "generatedTail": [
+        0.003418085165321827,
+        -0.03759484738111496,
+        0.9740909337997437
+      ],
+      "canonicalHead": [
+        0.003418085165321827,
+        -0.03075915016233921,
+        0.912569522857666
+      ],
+      "canonicalTail": [
+        0.003418085165321827,
+        -0.030759142711758614,
+        0.9744696021080017
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.006846184919835014,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigSpine",
+      "metarigBone": "spine.001",
+      "generatedDEF": "DEF-spine.001",
+      "generatedHead": [
+        0.003418085165321827,
+        -0.03759484738111496,
+        0.9740909337997437
+      ],
+      "generatedTail": [
+        0.003418081672862172,
+        -0.04443056136369705,
+        1.0629552602767944
+      ],
+      "canonicalHead": [
+        0.003418085165321827,
+        -0.03759484738111496,
+        0.9740909337997437
+      ],
+      "canonicalTail": [
+        0.0034180814400315285,
+        -0.04443056508898735,
+        1.0629552602767944
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 3.732559164492739e-09,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigSpine1",
+      "metarigBone": "spine.002",
+      "generatedDEF": "DEF-spine.002",
+      "generatedHead": [
+        0.003418081672862172,
+        -0.04443056136369705,
+        1.0629552602767944
+      ],
+      "generatedTail": [
+        0.003418074455112219,
+        -0.03759482130408287,
+        1.1791627407073975
+      ],
+      "canonicalHead": [
+        0.003418081672862172,
+        -0.04443056136369705,
+        1.0629552602767944
+      ],
+      "canonicalTail": [
+        0.0034180735237896442,
+        -0.03759480640292168,
+        1.179162859916687
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 1.2014061212539673e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigSpine2",
+      "metarigBone": "spine.003",
+      "generatedDEF": "DEF-spine.003",
+      "generatedHead": [
+        0.003418074455112219,
+        -0.03759482130408287,
+        1.1791627407073975
+      ],
+      "generatedTail": [
+        0.003418045351281762,
+        -0.010251881554722786,
+        1.4184129238128662
+      ],
+      "canonicalHead": [
+        0.003418074455112219,
+        -0.03759482130408287,
+        1.1791627407073975
+      ],
+      "canonicalTail": [
+        0.003418056759983301,
+        -0.023642336949706078,
+        1.364716649055481
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.05534071042974587,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigNeck",
+      "metarigBone": "spine.004",
+      "generatedDEF": "DEF-spine.004",
+      "generatedHead": [
+        0.003418045351281762,
+        -0.010251881554722786,
+        1.4184129238128662
+      ],
+      "generatedTail": [
+        0.0034180451184511185,
+        -0.023923352360725403,
+        1.507277011871338
+      ],
+      "canonicalHead": [
+        0.003418045351281762,
+        -0.010251881554722786,
+        1.4184129238128662
+      ],
+      "canonicalTail": [
+        0.00341804139316082,
+        -0.023923248052597046,
+        1.507277011871338
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 1.0437463019879088e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigHead",
+      "metarigBone": "spine.005",
+      "generatedDEF": "DEF-spine.005",
+      "generatedHead": [
+        0.0034180451184511185,
+        -0.023923352360725403,
+        1.507277011871338
+      ],
+      "generatedTail": [
+        0.0034180411603301764,
+        -0.056517090648412704,
+        1.7191367149353027
+      ],
+      "canonicalHead": [
+        0.0034180451184511185,
+        -0.023923352360725403,
+        1.507277011871338
+      ],
+      "canonicalTail": [
+        0.003418037435039878,
+        -0.0565171055495739,
+        1.7191367149353027
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 1.5359765386647212e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigHeadTop_End",
+      "metarigBone": "head_tip",
+      "generatedDEF": "DEF-head_tip",
+      "generatedHead": [
+        0.0034180304501205683,
+        -0.056517139077186584,
+        1.7191367149353027
+      ],
+      "generatedTail": [
+        0.0034180304501205683,
+        -0.056517139077186584,
+        1.9334888458251953
+      ],
+      "canonicalHead": [
+        0.0034180304501205683,
+        -0.056517139077186584,
+        1.7191367149353027
+      ],
+      "canonicalTail": [
+        0.003418023930862546,
+        -0.08911088109016418,
+        1.930996298789978
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.032688908945505524,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftShoulder",
+      "metarigBone": "shoulder.L",
+      "generatedDEF": "DEF-shoulder.L",
+      "generatedHead": [
+        0.058103904128074646,
+        -0.04443054273724556,
+        1.3568919897079468
+      ],
+      "generatedTail": [
+        0.16747552156448364,
+        0.030762407928705215,
+        1.3295491933822632
+      ],
+      "canonicalHead": [
+        0.058103904128074646,
+        -0.04443054273724556,
+        1.3568919897079468
+      ],
+      "canonicalTail": [
+        0.16747552156448364,
+        0.030762406066060066,
+        1.3295491933822632
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 1.862645149230957e-09,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftArm",
+      "metarigBone": "upper_arm.L",
+      "generatedDEF": "DEF-upper_arm.L",
+      "generatedHead": [
+        0.16747546195983887,
+        0.030762404203414917,
+        1.3295490741729736
+      ],
+      "generatedTail": [
+        0.2700115442276001,
+        0.03076242469251156,
+        1.103971004486084
+      ],
+      "canonicalHead": [
+        0.16747547686100006,
+        0.030762413516640663,
+        1.3295490741729736
+      ],
+      "canonicalTail": [
+        0.27001121640205383,
+        0.030762404203414917,
+        1.1039708852767944
+      ],
+      "headCanonicalizationMetres": 1.7572159193561605e-08,
+      "tailCanonicalizationMetres": 3.4942845702676183e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftForeArm",
+      "metarigBone": "forearm.L",
+      "generatedDEF": "DEF-forearm.L",
+      "generatedHead": [
+        0.2700115442276001,
+        0.03076242469251156,
+        1.103971004486084
+      ],
+      "generatedTail": [
+        0.3411915600299835,
+        -0.032367754727602005,
+        0.9035154581069946
+      ],
+      "canonicalHead": [
+        0.2700115740299225,
+        0.030762434005737305,
+        1.103971004486084
+      ],
+      "canonicalTail": [
+        0.3411917984485626,
+        -0.03236778452992439,
+        0.9035154581069946
+      ],
+      "headCanonicalizationMetres": 3.122362236350814e-08,
+      "tailCanonicalizationMetres": 2.4027400458748785e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHand",
+      "metarigBone": "hand.L",
+      "generatedDEF": "DEF-hand.L",
+      "generatedHead": [
+        0.3411915600299835,
+        -0.032367754727602005,
+        0.9035154581069946
+      ],
+      "generatedTail": [
+        0.35201284289360046,
+        -0.04322037473320961,
+        0.8648466467857361
+      ],
+      "canonicalHead": [
+        0.3411915898323059,
+        -0.03236775100231171,
+        0.9035154581069946
+      ],
+      "canonicalTail": [
+        0.35201284289360046,
+        -0.04322037473320961,
+        0.8648466467857361
+      ],
+      "headCanonicalizationMetres": 3.003425057343598e-08,
+      "tailCanonicalizationMetres": 0.0,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftUpLeg",
+      "metarigBone": "thigh.L",
+      "generatedDEF": "DEF-thigh.L",
+      "generatedHead": [
+        0.09228242188692093,
+        -0.030759181827306747,
+        0.864719569683075
+      ],
+      "generatedTail": [
+        0.12645982205867767,
+        -0.017087740823626518,
+        0.4887547194957733
+      ],
+      "canonicalHead": [
+        0.09228242188692093,
+        -0.030759179964661598,
+        0.864719569683075
+      ],
+      "canonicalTail": [
+        0.1264597475528717,
+        -0.017087742686271667,
+        0.48875465989112854
+      ],
+      "headCanonicalizationMetres": 1.862645149230957e-09,
+      "tailCanonicalizationMetres": 9.543216569311543e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftLeg",
+      "metarigBone": "shin.L",
+      "generatedDEF": "DEF-shin.L",
+      "generatedHead": [
+        0.12645982205867767,
+        -0.017087740823626518,
+        0.4887547194957733
+      ],
+      "generatedTail": [
+        0.16063842177391052,
+        0.058104678988456726,
+        0.09911850094795227
+      ],
+      "canonicalHead": [
+        0.12645982205867767,
+        -0.01708773896098137,
+        0.4887547194957733
+      ],
+      "canonicalTail": [
+        0.16063842177391052,
+        0.058104708790779114,
+        0.09911829233169556
+      ],
+      "headCanonicalizationMetres": 1.862645149230957e-09,
+      "tailCanonicalizationMetres": 2.1073424255447017e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftFoot",
+      "metarigBone": "foot.L",
+      "generatedDEF": "DEF-foot.L",
+      "generatedHead": [
+        0.16063842177391052,
+        0.058104678988456726,
+        0.09911850094795227
+      ],
+      "generatedTail": [
+        0.1948128044605255,
+        -0.04442986100912094,
+        0.044432591646909714
+      ],
+      "canonicalHead": [
+        0.16063842177391052,
+        0.05810469016432762,
+        0.0991184264421463
+      ],
+      "canonicalTail": [
+        0.1948128640651703,
+        -0.04442986845970154,
+        0.0444326177239418
+      ],
+      "headCanonicalizationMetres": 7.5339333773243e-08,
+      "tailCanonicalizationMetres": 6.54846274526676e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftToeBase",
+      "metarigBone": "toe.L",
+      "generatedDEF": "DEF-toe.L",
+      "generatedHead": [
+        0.1948128044605255,
+        -0.04442986100912094,
+        0.044432591646909714
+      ],
+      "generatedTail": [
+        0.21776026487350464,
+        -0.11328238248825073,
+        0.04443256929516792
+      ],
+      "canonicalHead": [
+        0.1948128044605255,
+        -0.04442986100912094,
+        0.044432591646909714
+      ],
+      "canonicalTail": [
+        0.21776100993156433,
+        -0.11328212916851044,
+        0.044432591646909714
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 7.87262347313139e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftToe_End",
+      "metarigBone": "toe_end.L",
+      "generatedDEF": "DEF-toe_end.L",
+      "generatedHead": [
+        0.21776103973388672,
+        -0.11328209936618805,
+        0.04443260654807091
+      ],
+      "generatedTail": [
+        0.21776103973388672,
+        -0.11328209936618805,
+        0.11700844764709473
+      ],
+      "canonicalHead": [
+        0.21776103973388672,
+        -0.11328209936618805,
+        0.04443260654807091
+      ],
+      "canonicalTail": [
+        0.24070927500724792,
+        -0.18213434517383575,
+        0.04443260654807091
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.10263773876131592,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandThumb1",
+      "metarigBone": "thumb.01.L",
+      "generatedDEF": "DEF-thumb.01.L",
+      "generatedHead": [
+        0.3280535340309143,
+        -0.06268621236085892,
+        0.8782501220703125
+      ],
+      "generatedTail": [
+        0.3159262537956238,
+        -0.08593033999204636,
+        0.8580377101898193
+      ],
+      "canonicalHead": [
+        0.3280535340309143,
+        -0.06268621236085892,
+        0.8782501220703125
+      ],
+      "canonicalTail": [
+        0.315926194190979,
+        -0.08593040704727173,
+        0.8580378293991089
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 1.4919776018337002e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandThumb2",
+      "metarigBone": "thumb.02.L",
+      "generatedDEF": "DEF-thumb.02.L",
+      "generatedHead": [
+        0.3159262537956238,
+        -0.08593033999204636,
+        0.8580377101898193
+      ],
+      "generatedTail": [
+        0.30582016706466675,
+        -0.10108963400125504,
+        0.8267088532447815
+      ],
+      "canonicalHead": [
+        0.3159262537956238,
+        -0.08593033999204636,
+        0.8580377101898193
+      ],
+      "canonicalTail": [
+        0.30582016706466675,
+        -0.10108952224254608,
+        0.8267087340354919
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 1.6340398937062404e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandThumb3",
+      "metarigBone": "thumb.03.L",
+      "generatedDEF": "DEF-thumb.03.L",
+      "generatedHead": [
+        0.30582016706466675,
+        -0.10108963400125504,
+        0.8267088532447815
+      ],
+      "generatedTail": [
+        0.29819077253341675,
+        -0.11253348737955093,
+        0.8030580282211304
+      ],
+      "canonicalHead": [
+        0.30582016706466675,
+        -0.10108963400125504,
+        0.8267088532447815
+      ],
+      "canonicalTail": [
+        0.2981908619403839,
+        -0.1125335693359375,
+        0.8030580282211304
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 1.2128666487410446e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandThumb4",
+      "metarigBone": "thumb.04.L",
+      "generatedDEF": "DEF-thumb.04.L",
+      "generatedHead": [
+        0.29819077253341675,
+        -0.11253348737955093,
+        0.8030580282211304
+      ],
+      "generatedTail": [
+        0.29819077253341675,
+        -0.11253348737955093,
+        0.8304173350334167
+      ],
+      "canonicalHead": [
+        0.29819077253341675,
+        -0.11253348737955093,
+        0.8030580282211304
+      ],
+      "canonicalTail": [
+        0.2905614674091339,
+        -0.12397747486829758,
+        0.7794072031974792
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.05283185305412203,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandIndex1",
+      "metarigBone": "f_index.01.L",
+      "generatedDEF": "DEF-f_index.01.L",
+      "generatedHead": [
+        0.3543296754360199,
+        -0.08896227180957794,
+        0.82569819688797
+      ],
+      "generatedTail": [
+        0.3553403615951538,
+        -0.09401532262563705,
+        0.7852736115455627
+      ],
+      "canonicalHead": [
+        0.3543296754360199,
+        -0.08896227180957794,
+        0.82569819688797
+      ],
+      "canonicalTail": [
+        0.35534030199050903,
+        -0.09401535242795944,
+        0.7852736115455627
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 6.664001874625056e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandIndex2",
+      "metarigBone": "f_index.02.L",
+      "generatedDEF": "DEF-f_index.02.L",
+      "generatedHead": [
+        0.3553403615951538,
+        -0.09401532262563705,
+        0.7852736115455627
+      ],
+      "generatedTail": [
+        0.3502873182296753,
+        -0.09603659063577652,
+        0.7630400657653809
+      ],
+      "canonicalHead": [
+        0.3553403615951538,
+        -0.09401532262563705,
+        0.7852736115455627
+      ],
+      "canonicalTail": [
+        0.3502873182296753,
+        -0.09603656083345413,
+        0.7630400657653809
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 2.9802322387695312e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandIndex3",
+      "metarigBone": "f_index.03.L",
+      "generatedDEF": "DEF-f_index.03.L",
+      "generatedHead": [
+        0.3502873182296753,
+        -0.09603659063577652,
+        0.7630400657653809
+      ],
+      "generatedTail": [
+        0.34536734223365784,
+        -0.098004549741745,
+        0.7413922548294067
+      ],
+      "canonicalHead": [
+        0.3502873182296753,
+        -0.09603659063577652,
+        0.7630400657653809
+      ],
+      "canonicalTail": [
+        0.34536734223365784,
+        -0.09800458699464798,
+        0.7413922548294067
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 3.725290298461914e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandIndex4",
+      "metarigBone": "f_index.04.L",
+      "generatedDEF": "DEF-f_index.04.L",
+      "generatedHead": [
+        0.34536734223365784,
+        -0.098004549741745,
+        0.7413922548294067
+      ],
+      "generatedTail": [
+        0.34536734223365784,
+        -0.098004549741745,
+        0.7636792659759521
+      ],
+      "canonicalHead": [
+        0.34536734223365784,
+        -0.098004549741745,
+        0.7413922548294067
+      ],
+      "canonicalTail": [
+        0.340447336435318,
+        -0.09997254610061646,
+        0.7197443842887878
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.044253285777930924,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandMiddle1",
+      "metarigBone": "f_middle.01.L",
+      "generatedDEF": "DEF-f_middle.01.L",
+      "generatedHead": [
+        0.36746764183044434,
+        -0.06470745801925659,
+        0.8186241388320923
+      ],
+      "generatedTail": [
+        0.36443591117858887,
+        -0.06672867387533188,
+        0.7751675248146057
+      ],
+      "canonicalHead": [
+        0.36746764183044434,
+        -0.06470745801925659,
+        0.8186241388320923
+      ],
+      "canonicalTail": [
+        0.3644358217716217,
+        -0.06672868877649307,
+        0.7751675248146057
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 9.06402249678704e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandMiddle2",
+      "metarigBone": "f_middle.02.L",
+      "generatedDEF": "DEF-f_middle.02.L",
+      "generatedHead": [
+        0.36443591117858887,
+        -0.06672867387533188,
+        0.7751675248146057
+      ],
+      "generatedTail": [
+        0.3543298542499542,
+        -0.06773929297924042,
+        0.7519234418869019
+      ],
+      "canonicalHead": [
+        0.36443591117858887,
+        -0.06672867387533188,
+        0.7751675248146057
+      ],
+      "canonicalTail": [
+        0.35432979464530945,
+        -0.06773928552865982,
+        0.7519235014915466
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 8.462232866585662e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandMiddle3",
+      "metarigBone": "f_middle.03.L",
+      "generatedDEF": "DEF-f_middle.03.L",
+      "generatedHead": [
+        0.3543298542499542,
+        -0.06773929297924042,
+        0.7519234418869019
+      ],
+      "generatedTail": [
+        0.3442137837409973,
+        -0.06875091046094894,
+        0.728656530380249
+      ],
+      "canonicalHead": [
+        0.3543298542499542,
+        -0.06773929297924042,
+        0.7519234418869019
+      ],
+      "canonicalTail": [
+        0.3442138135433197,
+        -0.06875089555978775,
+        0.728656530380249
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 3.332000937312528e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandMiddle4",
+      "metarigBone": "f_middle.04.L",
+      "generatedDEF": "DEF-f_middle.04.L",
+      "generatedHead": [
+        0.3442137837409973,
+        -0.06875091046094894,
+        0.728656530380249
+      ],
+      "generatedTail": [
+        0.3442137837409973,
+        -0.06875091046094894,
+        0.754047691822052
+      ],
+      "canonicalHead": [
+        0.3442137837409973,
+        -0.06875091046094894,
+        0.728656530380249
+      ],
+      "canonicalTail": [
+        0.3340977132320404,
+        -0.06976250559091568,
+        0.7053895592689514
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.04970887288171147,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandRing1",
+      "metarigBone": "f_ring.01.L",
+      "generatedDEF": "DEF-f_ring.01.L",
+      "generatedHead": [
+        0.36948907375335693,
+        -0.04146328940987587,
+        0.8166031837463379
+      ],
+      "generatedTail": [
+        0.3614041805267334,
+        -0.04045267775654793,
+        0.7751679420471191
+      ],
+      "canonicalHead": [
+        0.36948907375335693,
+        -0.04146328940987587,
+        0.8166031837463379
+      ],
+      "canonicalTail": [
+        0.361404150724411,
+        -0.04045267403125763,
+        0.7751679420471191
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 3.003425057343598e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandRing2",
+      "metarigBone": "f_ring.02.L",
+      "generatedDEF": "DEF-f_ring.02.L",
+      "generatedHead": [
+        0.3614041805267334,
+        -0.04045267775654793,
+        0.7751679420471191
+      ],
+      "generatedTail": [
+        0.34725552797317505,
+        -0.04045267775654793,
+        0.7549557089805603
+      ],
+      "canonicalHead": [
+        0.3614041805267334,
+        -0.04045267775654793,
+        0.7751679420471191
+      ],
+      "canonicalTail": [
+        0.3472555875778198,
+        -0.04045267775654793,
+        0.7549556493759155
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 8.429369702178807e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandRing3",
+      "metarigBone": "f_ring.03.L",
+      "generatedDEF": "DEF-f_ring.03.L",
+      "generatedHead": [
+        0.34725552797317505,
+        -0.04045267775654793,
+        0.7549557089805603
+      ],
+      "generatedTail": [
+        0.3345731794834137,
+        -0.040452685207128525,
+        0.7368381023406982
+      ],
+      "canonicalHead": [
+        0.34725552797317505,
+        -0.04045267775654793,
+        0.7549557089805603
+      ],
+      "canonicalTail": [
+        0.3345731794834137,
+        -0.040452681481838226,
+        0.7368381023406982
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 3.725290298461914e-09,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandRing4",
+      "metarigBone": "f_ring.04.L",
+      "generatedDEF": "DEF-f_ring.04.L",
+      "generatedHead": [
+        0.3345731794834137,
+        -0.040452685207128525,
+        0.7368381023406982
+      ],
+      "generatedTail": [
+        0.3345731794834137,
+        -0.040452685207128525,
+        0.7589534521102905
+      ],
+      "canonicalHead": [
+        0.3345731794834137,
+        -0.040452685207128525,
+        0.7368381023406982
+      ],
+      "canonicalTail": [
+        0.32189083099365234,
+        -0.040452685207128525,
+        0.7187204957008362
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.04218450851342295,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandPinky1",
+      "metarigBone": "f_pinky.01.L",
+      "generatedDEF": "DEF-f_pinky.01.L",
+      "generatedHead": [
+        0.3664570748806,
+        -0.01821913942694664,
+        0.8196347951889038
+      ],
+      "generatedTail": [
+        0.35736149549484253,
+        -0.016197921708226204,
+        0.7862842679023743
+      ],
+      "canonicalHead": [
+        0.3664570748806,
+        -0.01821913942694664,
+        0.8196347951889038
+      ],
+      "canonicalTail": [
+        0.35736149549484253,
+        -0.01619790308177471,
+        0.7862842679023743
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 1.862645149230957e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandPinky2",
+      "metarigBone": "f_pinky.02.L",
+      "generatedDEF": "DEF-f_pinky.02.L",
+      "generatedHead": [
+        0.35736149549484253,
+        -0.016197921708226204,
+        0.7862842679023743
+      ],
+      "generatedTail": [
+        0.34624484181404114,
+        -0.013166052289307117,
+        0.7721356749534607
+      ],
+      "canonicalHead": [
+        0.35736149549484253,
+        -0.016197921708226204,
+        0.7862842679023743
+      ],
+      "canonicalTail": [
+        0.346244752407074,
+        -0.013166084885597229,
+        0.7721357345581055
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 1.1228908043588843e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandPinky3",
+      "metarigBone": "f_pinky.03.L",
+      "generatedDEF": "DEF-f_pinky.03.L",
+      "generatedHead": [
+        0.34624484181404114,
+        -0.013166052289307117,
+        0.7721356749534607
+      ],
+      "generatedTail": [
+        0.3349929749965668,
+        -0.010097331367433071,
+        0.7578151226043701
+      ],
+      "canonicalHead": [
+        0.34624484181404114,
+        -0.013166052289307117,
+        0.7721356749534607
+      ],
+      "canonicalTail": [
+        0.33499300479888916,
+        -0.010097356513142586,
+        0.7578151226043701
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 3.8993398501460106e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigLeftHandPinky4",
+      "metarigBone": "f_pinky.04.L",
+      "generatedDEF": "DEF-f_pinky.04.L",
+      "generatedHead": [
+        0.3349929749965668,
+        -0.010097331367433071,
+        0.7578151226043701
+      ],
+      "generatedTail": [
+        0.3349929749965668,
+        -0.010097331367433071,
+        0.7762840390205383
+      ],
+      "canonicalHead": [
+        0.3349929749965668,
+        -0.010097331367433071,
+        0.7578151226043701
+      ],
+      "canonicalTail": [
+        0.3237411081790924,
+        -0.007028639316558838,
+        0.7434945106506348
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.03480193232593821,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightShoulder",
+      "metarigBone": "shoulder.R",
+      "generatedDEF": "DEF-shoulder.R",
+      "generatedHead": [
+        -0.05126769095659256,
+        -0.04443057253956795,
+        1.3568918704986572
+      ],
+      "generatedTail": [
+        -0.1674751192331314,
+        0.03076251968741417,
+        1.3295488357543945
+      ],
+      "canonicalHead": [
+        -0.05126769095659256,
+        -0.04443057253956795,
+        1.3568918704986572
+      ],
+      "canonicalTail": [
+        -0.1674751341342926,
+        0.030762527137994766,
+        1.329548954963684
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 1.2036781326982014e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightArm",
+      "metarigBone": "upper_arm.R",
+      "generatedDEF": "DEF-upper_arm.R",
+      "generatedHead": [
+        -0.16747510433197021,
+        0.03076253831386566,
+        1.3295491933822632
+      ],
+      "generatedTail": [
+        -0.26317521929740906,
+        0.0307625662535429,
+        1.1039700508117676
+      ],
+      "canonicalHead": [
+        -0.1674751341342926,
+        0.03076254576444626,
+        1.3295491933822632
+      ],
+      "canonicalTail": [
+        -0.263175368309021,
+        0.03076261281967163,
+        1.1039700508117676
+      ],
+      "headCanonicalizationMetres": 3.0719530773294423e-08,
+      "tailCanonicalizationMetres": 1.561181118175407e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightForeArm",
+      "metarigBone": "forearm.R",
+      "generatedDEF": "DEF-forearm.R",
+      "generatedHead": [
+        -0.26317521929740906,
+        0.0307625662535429,
+        1.1039700508117676
+      ],
+      "generatedTail": [
+        -0.3373606503009796,
+        -0.030128471553325653,
+        0.9020228385925293
+      ],
+      "canonicalHead": [
+        -0.26317524909973145,
+        0.030762573704123497,
+        1.1039700508117676
+      ],
+      "canonicalTail": [
+        -0.3373606503009796,
+        -0.03012850135564804,
+        0.9020227789878845
+      ],
+      "headCanonicalizationMetres": 3.0719530773294423e-08,
+      "tailCanonicalizationMetres": 6.664001874625056e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHand",
+      "metarigBone": "hand.R",
+      "generatedDEF": "DEF-hand.R",
+      "generatedHead": [
+        -0.3373606503009796,
+        -0.030128471553325653,
+        0.9020228385925293
+      ],
+      "generatedTail": [
+        -0.3492162525653839,
+        -0.0417499765753746,
+        0.8616383075714111
+      ],
+      "canonicalHead": [
+        -0.3373607099056244,
+        -0.030128465965390205,
+        0.9020228385925293
+      ],
+      "canonicalTail": [
+        -0.3492162525653839,
+        -0.041749995201826096,
+        0.8616383075714111
+      ],
+      "headCanonicalizationMetres": 5.986600622530355e-08,
+      "tailCanonicalizationMetres": 1.862645149230957e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightUpLeg",
+      "metarigBone": "thigh.R",
+      "generatedDEF": "DEF-thigh.R",
+      "generatedHead": [
+        -0.0854463055729866,
+        -0.030759140849113464,
+        0.8647196292877197
+      ],
+      "generatedTail": [
+        -0.11962365359067917,
+        -0.017087643966078758,
+        0.4887545704841614
+      ],
+      "canonicalHead": [
+        -0.0854463055729866,
+        -0.030759138986468315,
+        0.864719569683075
+      ],
+      "canonicalTail": [
+        -0.11962366849184036,
+        -0.017087619751691818,
+        0.4887544512748718
+      ],
+      "headCanonicalizationMetres": 5.963374150388733e-08,
+      "tailCanonicalizationMetres": 1.2255299202796802e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightLeg",
+      "metarigBone": "shin.R",
+      "generatedDEF": "DEF-shin.R",
+      "generatedHead": [
+        -0.11962365359067917,
+        -0.017087643966078758,
+        0.4887545704841614
+      ],
+      "generatedTail": [
+        -0.15380258858203888,
+        0.058104678988456726,
+        0.09911841154098511
+      ],
+      "canonicalHead": [
+        -0.11962365359067917,
+        -0.01708764210343361,
+        0.4887545108795166
+      ],
+      "canonicalTail": [
+        -0.1538025587797165,
+        0.058104708790779114,
+        0.09911815822124481
+      ],
+      "headCanonicalizationMetres": 5.963374150388733e-08,
+      "tailCanonicalizationMetres": 2.568019619526578e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightFoot",
+      "metarigBone": "foot.R",
+      "generatedDEF": "DEF-foot.R",
+      "generatedHead": [
+        -0.15380258858203888,
+        0.058104678988456726,
+        0.09911841154098511
+      ],
+      "generatedTail": [
+        -0.18797674775123596,
+        -0.04442921280860901,
+        0.04443252459168434
+      ],
+      "canonicalHead": [
+        -0.15380258858203888,
+        0.05810469016432762,
+        0.09911829978227615
+      ],
+      "canonicalTail": [
+        -0.18797674775123596,
+        -0.044429246336221695,
+        0.04443255439400673
+      ],
+      "headCanonicalizationMetres": 1.1231611245633166e-07,
+      "tailCanonicalizationMetres": 4.485843546238652e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightToeBase",
+      "metarigBone": "toe.R",
+      "generatedDEF": "DEF-toe.R",
+      "generatedHead": [
+        -0.18797674775123596,
+        -0.04442921280860901,
+        0.04443252459168434
+      ],
+      "generatedTail": [
+        -0.21092404425144196,
+        -0.11328141391277313,
+        0.044432513415813446
+      ],
+      "canonicalHead": [
+        -0.18797674775123596,
+        -0.04442921280860901,
+        0.04443252459168434
+      ],
+      "canonicalTail": [
+        -0.21092480421066284,
+        -0.11328115314245224,
+        0.04443253576755524
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 8.037653749878621e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightToe_End",
+      "metarigBone": "toe_end.R",
+      "generatedDEF": "DEF-toe_end.R",
+      "generatedHead": [
+        -0.21092481911182404,
+        -0.11328114569187164,
+        0.04443252459168434
+      ],
+      "generatedTail": [
+        -0.21092481911182404,
+        -0.11328114569187164,
+        0.1170080155134201
+      ],
+      "canonicalHead": [
+        -0.21092481911182404,
+        -0.11328114569187164,
+        0.04443252459168434
+      ],
+      "canonicalTail": [
+        -0.23387287557125092,
+        -0.18213307857513428,
+        0.04443253576755524
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.10263723601039407,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandThumb1",
+      "metarigBone": "thumb.01.R",
+      "generatedDEF": "DEF-thumb.01.R",
+      "generatedHead": [
+        -0.32389897108078003,
+        -0.05949946865439415,
+        0.872651994228363
+      ],
+      "generatedTail": [
+        -0.31288501620292664,
+        -0.0864226296544075,
+        0.8518474102020264
+      ],
+      "canonicalHead": [
+        -0.32389897108078003,
+        -0.05949946865439415,
+        0.872651994228363
+      ],
+      "canonicalTail": [
+        -0.3128848969936371,
+        -0.08642279356718063,
+        0.8518477082252502
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 3.604110068812318e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandThumb2",
+      "metarigBone": "thumb.02.R",
+      "generatedDEF": "DEF-thumb.02.R",
+      "generatedHead": [
+        -0.31288501620292664,
+        -0.0864226296544075,
+        0.8518474102020264
+      ],
+      "generatedTail": [
+        -0.30431869626045227,
+        -0.09988429397344589,
+        0.824924111366272
+      ],
+      "canonicalHead": [
+        -0.31288501620292664,
+        -0.0864226296544075,
+        0.8518474102020264
+      ],
+      "canonicalTail": [
+        -0.3043185770511627,
+        -0.0998842641711235,
+        0.824924111366272
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 1.228781230931777e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandThumb3",
+      "metarigBone": "thumb.03.R",
+      "generatedDEF": "DEF-thumb.03.R",
+      "generatedHead": [
+        -0.30431869626045227,
+        -0.09988429397344589,
+        0.824924111366272
+      ],
+      "generatedTail": [
+        -0.29786187410354614,
+        -0.11003085970878601,
+        0.8046311736106873
+      ],
+      "canonicalHead": [
+        -0.30431869626045227,
+        -0.09988429397344589,
+        0.824924111366272
+      ],
+      "canonicalTail": [
+        -0.29786181449890137,
+        -0.11003077775239944,
+        0.8046311140060425
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 1.1756817875846847e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandThumb4",
+      "metarigBone": "thumb.04.R",
+      "generatedDEF": "DEF-thumb.04.R",
+      "generatedHead": [
+        -0.29786187410354614,
+        -0.11003085970878601,
+        0.8046311736106873
+      ],
+      "generatedTail": [
+        -0.29786187410354614,
+        -0.11003085970878601,
+        0.8282203674316406
+      ],
+      "canonicalHead": [
+        -0.29786187410354614,
+        -0.11003085970878601,
+        0.8046311736106873
+      ],
+      "canonicalTail": [
+        -0.29140505194664,
+        -0.12017733603715897,
+        0.784338116645813
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.04550047745819401,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandIndex1",
+      "metarigBone": "f_index.01.R",
+      "generatedDEF": "DEF-f_index.01.R",
+      "generatedHead": [
+        -0.3532700836658478,
+        -0.08887018263339996,
+        0.8200291395187378
+      ],
+      "generatedTail": [
+        -0.35449376702308655,
+        -0.09498916566371918,
+        0.7808679342269897
+      ],
+      "canonicalHead": [
+        -0.3532700836658478,
+        -0.08887018263339996,
+        0.8200291395187378
+      ],
+      "canonicalTail": [
+        -0.3544938564300537,
+        -0.09498914331197739,
+        0.7808679342269897
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 9.215859231988326e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandIndex2",
+      "metarigBone": "f_index.02.R",
+      "generatedDEF": "DEF-f_index.02.R",
+      "generatedHead": [
+        -0.35449376702308655,
+        -0.09498916566371918,
+        0.7808679342269897
+      ],
+      "generatedTail": [
+        -0.3471510410308838,
+        -0.0962129458785057,
+        0.7576160430908203
+      ],
+      "canonicalHead": [
+        -0.35449376702308655,
+        -0.09498916566371918,
+        0.7808679342269897
+      ],
+      "canonicalTail": [
+        -0.34715113043785095,
+        -0.0962129458785057,
+        0.7576159834861755
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 1.0745380149674383e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandIndex3",
+      "metarigBone": "f_index.03.R",
+      "generatedDEF": "DEF-f_index.03.R",
+      "generatedHead": [
+        -0.3471510410308838,
+        -0.0962129458785057,
+        0.7576160430908203
+      ],
+      "generatedTail": [
+        -0.34000876545906067,
+        -0.09740334004163742,
+        0.7349987626075745
+      ],
+      "canonicalHead": [
+        -0.3471510410308838,
+        -0.0962129458785057,
+        0.7576160430908203
+      ],
+      "canonicalTail": [
+        -0.3400087356567383,
+        -0.09740334004163742,
+        0.7349987626075745
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 2.9802322387695312e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandIndex4",
+      "metarigBone": "f_index.04.R",
+      "generatedDEF": "DEF-f_index.04.R",
+      "generatedHead": [
+        -0.34000876545906067,
+        -0.09740334004163742,
+        0.7349987626075745
+      ],
+      "generatedTail": [
+        -0.34000876545906067,
+        -0.09740334004163742,
+        0.758746862411499
+      ],
+      "canonicalHead": [
+        -0.34000876545906067,
+        -0.09740334004163742,
+        0.7349987626075745
+      ],
+      "canonicalTail": [
+        -0.3328664302825928,
+        -0.09859373420476913,
+        0.7123814821243286
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.046927373371945504,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandMiddle1",
+      "metarigBone": "f_middle.01.R",
+      "generatedDEF": "DEF-f_middle.01.R",
+      "generatedHead": [
+        -0.3667317032814026,
+        -0.0643944963812828,
+        0.8163577318191528
+      ],
+      "generatedTail": [
+        -0.3618365526199341,
+        -0.06684210151433945,
+        0.7735252380371094
+      ],
+      "canonicalHead": [
+        -0.3667317032814026,
+        -0.0643944963812828,
+        0.8163577318191528
+      ],
+      "canonicalTail": [
+        -0.36183658242225647,
+        -0.06684207171201706,
+        0.7735251784324646
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 7.300048299977713e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandMiddle2",
+      "metarigBone": "f_middle.02.R",
+      "generatedDEF": "DEF-f_middle.02.R",
+      "generatedHead": [
+        -0.3618365526199341,
+        -0.06684210151433945,
+        0.7735252380371094
+      ],
+      "generatedTail": [
+        -0.34959864616394043,
+        -0.06684208661317825,
+        0.7478255033493042
+      ],
+      "canonicalHead": [
+        -0.3618365526199341,
+        -0.06684210151433945,
+        0.7735252380371094
+      ],
+      "canonicalTail": [
+        -0.34959858655929565,
+        -0.06684210896492004,
+        0.747825562953949
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 8.72068100476237e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandMiddle3",
+      "metarigBone": "f_middle.03.R",
+      "generatedDEF": "DEF-f_middle.03.R",
+      "generatedHead": [
+        -0.34959864616394043,
+        -0.06684208661317825,
+        0.7478255033493042
+      ],
+      "generatedTail": [
+        -0.337374746799469,
+        -0.06684210896492004,
+        0.7221553921699524
+      ],
+      "canonicalHead": [
+        -0.34959864616394043,
+        -0.06684208661317825,
+        0.7478255033493042
+      ],
+      "canonicalTail": [
+        -0.337374746799469,
+        -0.06684210151433945,
+        0.7221553921699524
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 7.450580596923828e-09,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandMiddle4",
+      "metarigBone": "f_middle.04.R",
+      "generatedDEF": "DEF-f_middle.04.R",
+      "generatedHead": [
+        -0.337374746799469,
+        -0.06684210896492004,
+        0.7221553921699524
+      ],
+      "generatedTail": [
+        -0.337374746799469,
+        -0.06684210896492004,
+        0.7505873441696167
+      ],
+      "canonicalHead": [
+        -0.337374746799469,
+        -0.06684210896492004,
+        0.7221553921699524
+      ],
+      "canonicalTail": [
+        -0.32515084743499756,
+        -0.06684212386608124,
+        0.6964853405952454
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.055465759109402706,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandRing1",
+      "metarigBone": "f_ring.01.R",
+      "generatedDEF": "DEF-f_ring.01.R",
+      "generatedHead": [
+        -0.3655078411102295,
+        -0.039918746799230576,
+        0.8151340484619141
+      ],
+      "generatedTail": [
+        -0.3618364632129669,
+        -0.03991873189806938,
+        0.7735252380371094
+      ],
+      "canonicalHead": [
+        -0.3655078411102295,
+        -0.039918746799230576,
+        0.8151340484619141
+      ],
+      "canonicalTail": [
+        -0.3618365526199341,
+        -0.039918750524520874,
+        0.7735252380371094
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 9.13266142616515e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandRing2",
+      "metarigBone": "f_ring.02.R",
+      "generatedDEF": "DEF-f_ring.02.R",
+      "generatedHead": [
+        -0.3618364632129669,
+        -0.03991873189806938,
+        0.7735252380371094
+      ],
+      "generatedTail": [
+        -0.34347963333129883,
+        -0.03991875797510147,
+        0.7502733469009399
+      ],
+      "canonicalHead": [
+        -0.3618364632129669,
+        -0.03991873189806938,
+        0.7735252380371094
+      ],
+      "canonicalTail": [
+        -0.3434796929359436,
+        -0.039918750524520874,
+        0.7502733469009399
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 6.006850114687196e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandRing3",
+      "metarigBone": "f_ring.03.R",
+      "generatedDEF": "DEF-f_ring.03.R",
+      "generatedHead": [
+        -0.34347963333129883,
+        -0.03991875797510147,
+        0.7502733469009399
+      ],
+      "generatedTail": [
+        -0.3267166316509247,
+        -0.03991878777742386,
+        0.7290401458740234
+      ],
+      "canonicalHead": [
+        -0.34347963333129883,
+        -0.03991875797510147,
+        0.7502733469009399
+      ],
+      "canonicalTail": [
+        -0.3267166018486023,
+        -0.039918769150972366,
+        0.7290401458740234
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 3.514431838712321e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandRing4",
+      "metarigBone": "f_ring.04.R",
+      "generatedDEF": "DEF-f_ring.04.R",
+      "generatedHead": [
+        -0.3267166316509247,
+        -0.03991878777742386,
+        0.7290401458740234
+      ],
+      "generatedTail": [
+        -0.3267166316509247,
+        -0.03991878777742386,
+        0.7560927867889404
+      ],
+      "canonicalHead": [
+        -0.3267166316509247,
+        -0.03991878777742386,
+        0.7290401458740234
+      ],
+      "canonicalTail": [
+        -0.30995360016822815,
+        -0.039918795228004456,
+        0.7078070044517517
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.05111277662916624,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandPinky1",
+      "metarigBone": "f_pinky.01.R",
+      "generatedDEF": "DEF-f_pinky.01.R",
+      "generatedHead": [
+        -0.36183640360832214,
+        -0.019114401191473007,
+        0.8188055157661438
+      ],
+      "generatedTail": [
+        -0.35694122314453125,
+        -0.016666842624545097,
+        0.785763144493103
+      ],
+      "canonicalHead": [
+        -0.36183640360832214,
+        -0.019114401191473007,
+        0.8188055157661438
+      ],
+      "canonicalTail": [
+        -0.35694122314453125,
+        -0.016666822135448456,
+        0.785763144493103
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 2.0489096641540527e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandPinky2",
+      "metarigBone": "f_pinky.02.R",
+      "generatedDEF": "DEF-f_pinky.02.R",
+      "generatedHead": [
+        -0.35694122314453125,
+        -0.016666842624545097,
+        0.785763144493103
+      ],
+      "generatedTail": [
+        -0.34225594997406006,
+        -0.012995530851185322,
+        0.7686302065849304
+      ],
+      "canonicalHead": [
+        -0.35694122314453125,
+        -0.016666842624545097,
+        0.785763144493103
+      ],
+      "canonicalTail": [
+        -0.3422558605670929,
+        -0.012995519675314426,
+        0.7686302661895752
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 1.0803341865539551e-07,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandPinky3",
+      "metarigBone": "f_pinky.03.R",
+      "generatedDEF": "DEF-f_pinky.03.R",
+      "generatedHead": [
+        -0.34225594997406006,
+        -0.012995530851185322,
+        0.7686302065849304
+      ],
+      "generatedTail": [
+        -0.3274599313735962,
+        -0.009296531789004803,
+        0.7513682842254639
+      ],
+      "canonicalHead": [
+        -0.34225594997406006,
+        -0.012995530851185322,
+        0.7686302065849304
+      ],
+      "canonicalTail": [
+        -0.3274599611759186,
+        -0.009296546690165997,
+        0.7513682246208191
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 6.828569911354542e-08,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    },
+    {
+      "exportBone": "mixamorigRightHandPinky4",
+      "metarigBone": "f_pinky.04.R",
+      "generatedDEF": "DEF-f_pinky.04.R",
+      "generatedHead": [
+        -0.3274599313735962,
+        -0.009296531789004803,
+        0.7513682842254639
+      ],
+      "generatedTail": [
+        -0.3274599313735962,
+        -0.009296531789004803,
+        0.7744025588035583
+      ],
+      "canonicalHead": [
+        -0.3274599313735962,
+        -0.009296531789004803,
+        0.7513682842254639
+      ],
+      "canonicalTail": [
+        -0.3126639425754547,
+        -0.005597544834017754,
+        0.7341063618659973
+      ],
+      "headCanonicalizationMetres": 0.0,
+      "tailCanonicalizationMetres": 0.04308581298867915,
+      "restOrientationSource": "explicit authored reference bind; restored after real Rigify DEF generation",
+      "restLengthSource": "explicit authored reference bind; not Rigify segmented length"
+    }
+  ],
+  "referenceArmature": "RestReference",
+  "referenceSource": "models/qiaofeng.glb original A-pose landmarks; old skin removed",
+  "method": "real fitted Rigify controls/DEF -> explicit Mixamo-named export rig preserving supplied authored bind rest",
+  "limits": [
+    "The export rest is deliberately restored from the supplied reference. Bone-name compatibility does not imply A/T bind equality; source T motions on an A bind require explicit offline virtual-T calibration.",
+    "Automatic heat weights and actual deformed mesh quality are separate build/QA stages; this function does not certify them."
+  ]
+}

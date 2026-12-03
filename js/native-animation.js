@@ -1,6 +1,6 @@
 /* Native, own-character clips only. No retargeting or bone pose corrections. */
 (function (scope) {
-  const LOOP = new Set(['idle_fight', 'walk_fwd', 'walk_back', 'strafe', 'strafe_r', 'run', 'block']);
+  const LOOP = new Set(['idle_fight', 'walk_fwd', 'walk_back', 'guard_walk_back', 'strafe', 'strafe_r', 'run', 'block']);
   class NativeCharacterAnimation {
     constructor(root, clips) {
       if (!clips.some(c => c.name === 'idle_fight')) throw new Error('人物缺少原生 idle_fight 动作');

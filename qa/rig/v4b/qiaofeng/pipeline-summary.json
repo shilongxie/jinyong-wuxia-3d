@@ -1,0 +1,35 @@
+{
+  "blender": "4.5.9 LTS",
+  "originalInput": "models/qiaofeng.glb",
+  "originalUnmodified": true,
+  "duanyuStarted": false,
+  "productionPromoted": false,
+  "status": "FAILED_DEFORMATION_QA",
+  "outputsLocalOnly": [
+    "assets/models/game/v4/qiaofeng.glb",
+    "assets/models/game/v4/qiaofeng.json",
+    "assets/models/source/v4b/qiaofeng/qiaofeng_v4_authoring.blend"
+  ],
+  "automaticWeightRepairRounds": 5,
+  "automaticRoundResults": "All five smoothing proposals rejected and rolled back. Later attachment ownership/topology corrections are separately recorded, no further smoothing loop.",
+  "methods": [
+    "original A-pose geometry and all3 original2K material maps",
+    "QuadriFlow + Shrinkwrap, 33522triangles, separate higher density face/hands",
+    "Cycles 2K albedo/normal/AO/ORM bake; AOcompensation0/.55/.7 comparison",
+    "real fitted Rigify metarig + generated authoring controls, Mixamo-compatible new export rig88bones",
+    "new heat-bound CLOSED clean-surface proxy -> barycentric low-mesh weight transfer -> max4 influences",
+    "19 authored cloth/sleeve/hair bones +4 baked twist helpers; no runtime retarget",
+    "23 source own-character motions baked offline with explicit A-to-T rest calibration +guard_walk_back combination",
+    "jump root vertical macro removed offline so gameplay physics owns jump height",
+    "lossless FLOAT32 meshopt +WebP, noKHR_mesh_quantization",
+    "12 identical LBS stress poses on old and new meshes; raw failure evidence retained"
+  ],
+  "manualBlockers": [
+    "vest/underarm/upper-back are one source outer shell; need real garment separation and underlyingbody/contact surfaces",
+    "crotch and inner-thigh topology distorts in split/highkick; joint edge loops and garment allowance need artist reconstruction",
+    "accessory contact interfaces remainopen; rootphysics proxies do not supply missing surfacegeometry"
+  ],
+  "creditsSpent": 0,
+  "pluginsPurchased": false,
+  "physicalIPhoneTested": false
+}

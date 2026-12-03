@@ -1,0 +1,307 @@
+{
+  "status": "failed",
+  "statusMessage": "乔峰自动修复流程和检查已完成，但仍未通过人物验收：腋下/上背、腰胯/裤裆及服装接点需要人工重建。候选只保存在本地，未替换正式乔峰；段誉未开始。",
+  "formalReplaced": false,
+  "version": "20261203-qiao-v4b-audit",
+  "generatedAt": "2026-12-03T14:25:01.112124+00:00",
+  "source": {
+    "triangles": 73324,
+    "problemTriangleFraction": 0.10417462222464677,
+    "sha256": "c039df2912dc1d167d415eb4f390c0872713160562dc893739ba2c6ed046a6c9",
+    "unmodified": true
+  },
+  "candidate": {
+    "triangles": 33522,
+    "quadPercent": 100,
+    "bones": 88,
+    "animations": [
+      "idle_fight",
+      "jab",
+      "hook",
+      "finisher_kick",
+      "walk_back",
+      "walk_fwd",
+      "run",
+      "jump",
+      "hit_head",
+      "hit_body",
+      "knockdown",
+      "get_up",
+      "block",
+      "dodge",
+      "interrupted",
+      "stagger_back",
+      "strafe",
+      "strafe_r",
+      "palm",
+      "cast",
+      "ult_pose",
+      "victory",
+      "defeat",
+      "guard_walk_back"
+    ],
+    "bytes": 5769900,
+    "problemTriangleFraction": 0.016397191893880635,
+    "repairRounds": 5
+  },
+  "metricsNote": "Blender4.5.9 LTS。原始权重保留对照；两版都用LBS和相同12姿势、边长1.6/0.5阈值。5轮自动平滑全部未改善并已回滚；随后明确附件归属与几何分离属于单独的可复现修正，未追加自动平滑循环。四边面比例指重拓扑网格；本轮最终未新增cap。",
+  "images": {
+    "static": {
+      "before": "00-original-front.png",
+      "after": "05-final-bind-front.png"
+    },
+    "ao": [
+      {
+        "strength": 0,
+        "image": "03-albedo-0-front.png",
+        "note": "同光照对照。AO反向提亮只能近似减弱烘死阴影，不能完整还原纯固有色。"
+      },
+      {
+        "strength": 0.55,
+        "image": "03-albedo-0.55-front.png",
+        "note": "同光照对照。AO反向提亮只能近似减弱烘死阴影，不能完整还原纯固有色。"
+      },
+      {
+        "strength": 0.7,
+        "image": "03-albedo-0.7-front.png",
+        "note": "同光照对照。AO反向提亮只能近似减弱烘死阴影，不能完整还原纯固有色。"
+      }
+    ],
+    "wire": {
+      "front": "02-wire-front.png",
+      "side": "02-wire-side.png",
+      "threequarter": "02-wire-threequarter.png"
+    },
+    "construction": [
+      {
+        "label": "离线部件候选分色",
+        "image": "01-parts-front.png",
+        "note": "源模型是单层焊接外壳，分色不能证明衣服下方已有完整身体。"
+      },
+      {
+        "label": "新骨架与辅助链",
+        "image": "04-binding-threequarter.png"
+      },
+      {
+        "label": "腰带、腰绳与葫芦真正分离",
+        "image": "07-accessories-threequarter.png",
+        "note": "保留原表面与UV；大腰圈和开弧接点没有盲目补洞。"
+      }
+    ],
+    "battle": [
+      {
+        "label": "桌面Chrome候选对打1",
+        "image": "battle/desktop-fight1.jpg",
+        "note": "本地完整对战诊断，模型未通过验收，未发布此人物。"
+      },
+      {
+        "label": "桌面Chrome候选对打2",
+        "image": "battle/desktop-fight2.jpg",
+        "note": "本地完整对战诊断，模型未通过验收，未发布此人物。"
+      },
+      {
+        "label": "手机横屏尺寸候选对打（非真机）1",
+        "image": "battle/phone-landscape-fight1.jpg",
+        "note": "本地完整对战诊断，模型未通过验收，未发布此人物。"
+      },
+      {
+        "label": "手机横屏尺寸候选对打（非真机）2",
+        "image": "battle/phone-landscape-fight2.jpg",
+        "note": "本地完整对战诊断，模型未通过验收，未发布此人物。"
+      }
+    ]
+  },
+  "poses": [
+    {
+      "id": "deep_squat",
+      "before": {
+        "image": "original/original-deep_squat.png",
+        "problemTriangles": 14862,
+        "totalTriangles": 73324
+      },
+      "after": {
+        "image": "06-final-deep_squat.png",
+        "problemTriangles": 271,
+        "totalTriangles": 33522
+      }
+    },
+    {
+      "id": "high_kick",
+      "before": {
+        "image": "original/original-high_kick.png",
+        "problemTriangles": 6994,
+        "totalTriangles": 73324
+      },
+      "after": {
+        "image": "06-final-high_kick.png",
+        "problemTriangles": 464,
+        "totalTriangles": 33522
+      }
+    },
+    {
+      "id": "split",
+      "before": {
+        "image": "original/original-split.png",
+        "problemTriangles": 8783,
+        "totalTriangles": 73324
+      },
+      "after": {
+        "image": "06-final-split.png",
+        "problemTriangles": 795,
+        "totalTriangles": 33522
+      }
+    },
+    {
+      "id": "arms_overhead",
+      "before": {
+        "image": "original/original-arms_overhead.png",
+        "problemTriangles": 11680,
+        "totalTriangles": 73324
+      },
+      "after": {
+        "image": "06-final-arms_overhead.png",
+        "problemTriangles": 1770,
+        "totalTriangles": 33522
+      }
+    },
+    {
+      "id": "waist_left_60",
+      "before": {
+        "image": "original/original-waist_left_60.png",
+        "problemTriangles": 2757,
+        "totalTriangles": 73324
+      },
+      "after": {
+        "image": "06-final-waist_left_60.png",
+        "problemTriangles": 149,
+        "totalTriangles": 33522
+      }
+    },
+    {
+      "id": "waist_right_60",
+      "before": {
+        "image": "original/original-waist_right_60.png",
+        "problemTriangles": 3013,
+        "totalTriangles": 73324
+      },
+      "after": {
+        "image": "06-final-waist_right_60.png",
+        "problemTriangles": 137,
+        "totalTriangles": 33522
+      }
+    },
+    {
+      "id": "straight_punch",
+      "before": {
+        "image": "original/original-straight_punch.png",
+        "problemTriangles": 8657,
+        "totalTriangles": 73324
+      },
+      "after": {
+        "image": "06-final-straight_punch.png",
+        "problemTriangles": 590,
+        "totalTriangles": 33522
+      }
+    },
+    {
+      "id": "lunge",
+      "before": {
+        "image": "original/original-lunge.png",
+        "problemTriangles": 10750,
+        "totalTriangles": 73324
+      },
+      "after": {
+        "image": "06-final-lunge.png",
+        "problemTriangles": 549,
+        "totalTriangles": 33522
+      }
+    },
+    {
+      "id": "back_bend",
+      "before": {
+        "image": "original/original-back_bend.png",
+        "problemTriangles": 2398,
+        "totalTriangles": 73324
+      },
+      "after": {
+        "image": "06-final-back_bend.png",
+        "problemTriangles": 13,
+        "totalTriangles": 33522
+      }
+    },
+    {
+      "id": "side_kick",
+      "before": {
+        "image": "original/original-side_kick.png",
+        "problemTriangles": 3798,
+        "totalTriangles": 73324
+      },
+      "after": {
+        "image": "06-final-side_kick.png",
+        "problemTriangles": 382,
+        "totalTriangles": 33522
+      }
+    },
+    {
+      "id": "jump_tuck",
+      "before": {
+        "image": "original/original-jump_tuck.png",
+        "problemTriangles": 17970,
+        "totalTriangles": 73324
+      },
+      "after": {
+        "image": "06-final-jump_tuck.png",
+        "problemTriangles": 1476,
+        "totalTriangles": 33522
+      }
+    },
+    {
+      "id": "fall_down",
+      "before": {
+        "image": "original/original-fall_down.png",
+        "problemTriangles": 0,
+        "totalTriangles": 73324
+      },
+      "after": {
+        "image": "06-final-fall_down.png",
+        "problemTriangles": 0,
+        "totalTriangles": 33522
+      }
+    }
+  ],
+  "manualNeeds": [
+    {
+      "area": "腋下、上背与肩部",
+      "problem": "举臂和收腿时背心/身体连接面仍被手臂带动，出现红区和开口；举臂最大边长变化约8.53cm。",
+      "action": "手工拆出独立背心和袖窿，补内层身体/接触面，重排肩关节环线并重新刷权重。",
+      "image": "06-final-arms_overhead.png"
+    },
+    {
+      "area": "腰胯、裤裆",
+      "problem": "劈叉时最大边长变化约30.48cm，高踢约18.34cm；这是源衣裤外壳连接结构问题。",
+      "action": "人工重建裆部与内腿拓扑、补足布料余量和关节环线；必要时做姿势修正形态。",
+      "image": "06-final-split.png"
+    },
+    {
+      "area": "附件与服装接点",
+      "problem": "附件已独立且自身12姿势无异常，但原外壳缺少完整接触面，仍有6条开弧及大腰圈接口；头顶也有需检查的开口。",
+      "action": "恢复被附件遮住的身体/衣面，人工封接并修UV；不能简单跨腰围整圈封一个平面。",
+      "image": "07-accessories-threequarter.png"
+    }
+  ],
+  "tests": {
+    "physicalIPhoneTested": false,
+    "notes": [
+      "24个离线自带动作已加载检查；通过加载检查不能当作变形质量通过。",
+      "胶囊碰撞作用于衣物骨链代理，不能保证每一个裙摆三角面都不穿腿。",
+      "两份真实候选模型在桌面Chrome中，衣物更新P95约0.20ms；不含动画与渲染，也不是iPhone真机结果。",
+      "jump的骨盆宏观升降已离线去除，避免与游戏物理跳跃叠加；脚步自然速度按实际接地阶段测量。",
+      "原始乔峰、段誉模型与其他角色数据未改；本轮未购买插件、未消耗Tripo积分。"
+    ]
+  },
+  "gameUrl": "https://shilongxie.github.io/jinyong-wuxia-3d/?v=20261203-qiao-audit",
+  "limitations": [
+    "自动重拓扑的全四边面不等于关节环线已经达到人工美术标准。",
+    "正式游戏仍使用上一版已发布人物；未将本次失败候选上传或替换到正式角色路径。"
+  ]
+}

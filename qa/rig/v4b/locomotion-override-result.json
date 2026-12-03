@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "numericMetadataRate": 1.740139211136891,
+  "objectMetadataRate": 0.75,
+  "unchangedDefaultRates": {
+    "walk_fwd": 1,
+    "walk_back": 1,
+    "strafe": 1,
+    "strafe_r": 1,
+    "run": 1
+  },
+  "invalidMetadataFallsBack": true,
+  "hitstopAnimationDelta": 0,
+  "guardWalkRate": 1,
+  "guardWalkSelectionAndFallback": true,
+  "guardWalkRepeatsAcrossLoops": true,
+  "realIPhoneSafariTested": false
+}

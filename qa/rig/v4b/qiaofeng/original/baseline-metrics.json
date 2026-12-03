@@ -1,0 +1,3886 @@
+{
+  "blender": "4.5.9 LTS",
+  "source": "models/qiaofeng.glb",
+  "sourceSha256": "c039df2912dc1d167d415eb4f390c0872713160562dc893739ba2c6ed046a6c9",
+  "baseline": "untouched original Tripo skin; no rebinding or weight edits",
+  "normalization": {
+    "method": "common uniform parent transform; mesh and armature bind data not applied or modified",
+    "uniformScale": 1.7839725346440902,
+    "heightMetres": 1.7499998807907104,
+    "soleHeightMetres": 0.0,
+    "restSkinMaxPositionErrorMetres": 2.4045443113884796e-07
+  },
+  "bones": 65,
+  "bindTriangles": 73324,
+  "excludedNonCharacterMeshes": [
+    {
+      "mesh": "Icosphere",
+      "reason": "not bound to the original character rig; importer/display helper excluded",
+      "triangles": 80
+    }
+  ],
+  "weights": [
+    {
+      "mesh": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+      "vertices": 54311,
+      "maxInfluences": 4,
+      "unweightedVertices": 0,
+      "maxWeightSumError": 9.778887033462524e-08
+    }
+  ],
+  "poseCount": 12,
+  "poses": [
+    {
+      "problemTriangles": 14862,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 16.733845819852974,
+      "minEdgeRatio": 0.010113844489138268,
+      "severity": 48.43718489412937,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 14862,
+          "triangles": 73324,
+          "maxEdgeRatio": 16.733845819852974,
+          "minEdgeRatio": 0.010113844489138268,
+          "maxAbsoluteEdgeLengthChangeM": 0.05350204499624313,
+          "worst": [
+            {
+              "triangle": 11920,
+              "vertices": [
+                26221,
+                24869,
+                25386
+              ],
+              "maxRatio": 0.2263555046466474,
+              "minRatio": 0.010113844489138268,
+              "maxAbsoluteEdgeLengthChangeM": 0.02934127983445025,
+              "longestRatioEdgeBindM": 0.01665253302418614,
+              "longestRatioEdgePosedM": 0.0037693925163346147,
+              "bindCentroid": [
+                -0.027983541289965313,
+                0.009728261269629002,
+                0.47958393891652423
+              ]
+            },
+            {
+              "triangle": 11925,
+              "vertices": [
+                26221,
+                25386,
+                26819
+              ],
+              "maxRatio": 0.13770460622912956,
+              "minRatio": 0.010113844489138268,
+              "maxAbsoluteEdgeLengthChangeM": 0.02934127983445025,
+              "longestRatioEdgeBindM": 0.012906651188215936,
+              "longestRatioEdgePosedM": 0.0017773053196100024,
+              "bindCentroid": [
+                -0.028625560303529102,
+                0.014300557474295298,
+                0.47695255279541016
+              ]
+            },
+            {
+              "triangle": 11388,
+              "vertices": [
+                29865,
+                27872,
+                29798
+              ],
+              "maxRatio": 0.29450461650804405,
+              "minRatio": 0.022204648121534235,
+              "maxAbsoluteEdgeLengthChangeM": 0.01601049190121928,
+              "longestRatioEdgeBindM": 0.011330737699784816,
+              "longestRatioEdgePosedM": 0.0033369545610283644,
+              "bindCentroid": [
+                -0.203543687860171,
+                0.03385366375247637,
+                0.5188005367914835
+              ]
+            },
+            {
+              "triangle": 11387,
+              "vertices": [
+                29865,
+                28060,
+                27872
+              ],
+              "maxRatio": 0.29977703499719627,
+              "minRatio": 0.022204648121534235,
+              "maxAbsoluteEdgeLengthChangeM": 0.01601049190121928,
+              "longestRatioEdgeBindM": 0.01303915990880596,
+              "longestRatioEdgePosedM": 0.003908840696316163,
+              "bindCentroid": [
+                -0.20606603721777597,
+                0.030133490761121113,
+                0.5136103630065918
+              ]
+            },
+            {
+              "triangle": 18044,
+              "vertices": [
+                45273,
+                44919,
+                45621
+              ],
+              "maxRatio": 0.7748451074488438,
+              "minRatio": 0.04273927574336871,
+              "maxAbsoluteEdgeLengthChangeM": 0.012506820014657206,
+              "longestRatioEdgeBindM": 0.007756653800169451,
+              "longestRatioEdgePosedM": 0.0060102052472357816,
+              "bindCentroid": [
+                -0.07465832183758418,
+                0.11786311864852905,
+                0.7507986625035604
+              ]
+            },
+            {
+              "triangle": 18050,
+              "vertices": [
+                45621,
+                46079,
+                45273
+              ],
+              "maxRatio": 0.6362077892328565,
+              "minRatio": 0.04273927574336871,
+              "maxAbsoluteEdgeLengthChangeM": 0.014938501263735901,
+              "longestRatioEdgeBindM": 0.014585692420467467,
+              "longestRatioEdgePosedM": 0.009279531129256039,
+              "bindCentroid": [
+                -0.06902805715799332,
+                0.11946002890666325,
+                0.7432855765024821
+              ]
+            },
+            {
+              "triangle": 17415,
+              "vertices": [
+                51042,
+                50415,
+                50553
+              ],
+              "maxRatio": 0.4241998436178146,
+              "minRatio": 0.04431878942331402,
+              "maxAbsoluteEdgeLengthChangeM": 0.005134429344395478,
+              "longestRatioEdgeBindM": 0.008750796234395406,
+              "longestRatioEdgePosedM": 0.0037120863941618922,
+              "bindCentroid": [
+                -0.18191013733545938,
+                0.13907009363174438,
+                0.4790939191977183
+              ]
+            },
+            {
+              "triangle": 17414,
+              "vertices": [
+                51099,
+                50415,
+                51042
+              ],
+              "maxRatio": 0.5442651433064933,
+              "minRatio": 0.04431878942331402,
+              "maxAbsoluteEdgeLengthChangeM": 0.0037493717202821356,
+              "longestRatioEdgeBindM": 0.002968308640508105,
+              "longestRatioEdgePosedM": 0.0016155469276040463,
+              "bindCentroid": [
+                -0.17985500892003378,
+                0.140222430229187,
+                0.4762992163499196
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.20268943320058916,
+          "problemTrianglePercent": 20.268943320058916
+        }
+      ],
+      "problemTriangleRatio": 0.20268943320058916,
+      "pose": "deep_squat",
+      "label": "深蹲",
+      "problemTriangleFraction": 0.20268943320058916,
+      "problemTrianglePercent": 20.268943320058916
+    },
+    {
+      "problemTriangles": 6994,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 15.284914121723478,
+      "minEdgeRatio": 0.03578663088151614,
+      "severity": 12.971698024757366,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 6994,
+          "triangles": 73324,
+          "maxEdgeRatio": 15.284914121723478,
+          "minEdgeRatio": 0.03578663088151614,
+          "maxAbsoluteEdgeLengthChangeM": 0.0813946618870147,
+          "worst": [
+            {
+              "triangle": 41577,
+              "vertices": [
+                9457,
+                10525,
+                7424
+              ],
+              "maxRatio": 1.4594103698479244,
+              "minRatio": 0.03578663088151614,
+              "maxAbsoluteEdgeLengthChangeM": 0.02194073855810834,
+              "longestRatioEdgeBindM": 0.018491191005601475,
+              "longestRatioEdgePosedM": 0.02698623590441346,
+              "bindCentroid": [
+                0.005717492972811063,
+                -0.05921210845311483,
+                0.681529680887858
+              ]
+            },
+            {
+              "triangle": 41556,
+              "vertices": [
+                10525,
+                7252,
+                7424
+              ],
+              "maxRatio": 2.096168479700501,
+              "minRatio": 0.03578663088151614,
+              "maxAbsoluteEdgeLengthChangeM": 0.02194073855810834,
+              "longestRatioEdgeBindM": 0.011591626112881975,
+              "longestRatioEdgePosedM": 0.024298001286296438,
+              "bindCentroid": [
+                0.0038302557465309897,
+                -0.053978865345319114,
+                0.6888612906138102
+              ]
+            },
+            {
+              "triangle": 44703,
+              "vertices": [
+                22128,
+                21789,
+                22114
+              ],
+              "maxRatio": 1.0259958945487953,
+              "minRatio": 0.04386458224583807,
+              "maxAbsoluteEdgeLengthChangeM": 0.011348823387130998,
+              "longestRatioEdgeBindM": 0.009541614438391665,
+              "longestRatioEdgePosedM": 0.009789657241157356,
+              "bindCentroid": [
+                0.03401974712808927,
+                -0.14664015670617422,
+                0.7950060963630676
+              ]
+            },
+            {
+              "triangle": 44704,
+              "vertices": [
+                22128,
+                22114,
+                22876
+              ],
+              "maxRatio": 1.1145437942279914,
+              "minRatio": 0.04386458224583807,
+              "maxAbsoluteEdgeLengthChangeM": 0.011348823387130998,
+              "longestRatioEdgeBindM": 0.014676819035727947,
+              "longestRatioEdgePosedM": 0.01635795757527784,
+              "bindCentroid": [
+                0.027175407856702805,
+                -0.14882244169712067,
+                0.7948608795801798
+              ]
+            },
+            {
+              "triangle": 37966,
+              "vertices": [
+                51553,
+                51544,
+                51354
+              ],
+              "maxRatio": 15.284914121723478,
+              "minRatio": 2.9655669066935353,
+              "maxAbsoluteEdgeLengthChangeM": 0.0813946618870147,
+              "longestRatioEdgeBindM": 0.005697945482446795,
+              "longestRatioEdgePosedM": 0.0870926073694615,
+              "bindCentroid": [
+                0.13162330289681753,
+                0.14459916949272156,
+                0.6140026052792867
+              ]
+            },
+            {
+              "triangle": 37969,
+              "vertices": [
+                51544,
+                51656,
+                51354
+              ],
+              "maxRatio": 15.284914121723478,
+              "minRatio": 0.5894775149353305,
+              "maxAbsoluteEdgeLengthChangeM": 0.0813946618870147,
+              "longestRatioEdgeBindM": 0.005697945482446795,
+              "longestRatioEdgePosedM": 0.0870926073694615,
+              "bindCentroid": [
+                0.12581141789754233,
+                0.14485305547714233,
+                0.6198098460833231
+              ]
+            },
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 14.323240645592016,
+              "minRatio": 1.2438120202077099,
+              "maxAbsoluteEdgeLengthChangeM": 0.036907974610063954,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.03967816960930199,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 14.323240645592016,
+              "minRatio": 0.7433301757549547,
+              "maxAbsoluteEdgeLengthChangeM": 0.036907974610063954,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.03967816960930199,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.0953848671649119,
+          "problemTrianglePercent": 9.53848671649119
+        }
+      ],
+      "problemTriangleRatio": 0.0953848671649119,
+      "pose": "high_kick",
+      "label": "高踢腿",
+      "problemTriangleFraction": 0.0953848671649119,
+      "problemTrianglePercent": 9.53848671649119
+    },
+    {
+      "problemTriangles": 8783,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 19.97286579012591,
+      "minEdgeRatio": 0.03501473860817386,
+      "severity": 13.279701059464134,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 8783,
+          "triangles": 73324,
+          "maxEdgeRatio": 19.97286579012591,
+          "minEdgeRatio": 0.03501473860817386,
+          "maxAbsoluteEdgeLengthChangeM": 0.09127095681323666,
+          "worst": [
+            {
+              "triangle": 37533,
+              "vertices": [
+                52280,
+                52306,
+                52096
+              ],
+              "maxRatio": 0.6553883249331605,
+              "minRatio": 0.03501473860817386,
+              "maxAbsoluteEdgeLengthChangeM": 0.010453898721600807,
+              "longestRatioEdgeBindM": 0.006273134396146064,
+              "longestRatioEdgePosedM": 0.004111339043970762,
+              "bindCentroid": [
+                0.09641824662685394,
+                0.1501058042049408,
+                0.48834937810897827
+              ]
+            },
+            {
+              "triangle": 37531,
+              "vertices": [
+                52280,
+                52328,
+                52306
+              ],
+              "maxRatio": 0.678126796098901,
+              "minRatio": 0.03501473860817386,
+              "maxAbsoluteEdgeLengthChangeM": 0.010453898721600807,
+              "longestRatioEdgeBindM": 0.00894833275185816,
+              "longestRatioEdgePosedM": 0.006068104219444437,
+              "bindCentroid": [
+                0.09450369328260422,
+                0.15085890889167786,
+                0.48373987277348834
+              ]
+            },
+            {
+              "triangle": 37532,
+              "vertices": [
+                52306,
+                52328,
+                52417
+              ],
+              "maxRatio": 0.4668097550931245,
+              "minRatio": 0.035242833046527665,
+              "maxAbsoluteEdgeLengthChangeM": 0.013730397191286686,
+              "longestRatioEdgeBindM": 0.012819815571254696,
+              "longestRatioEdgePosedM": 0.005984414967156429,
+              "bindCentroid": [
+                0.09695572902758916,
+                0.151294415195783,
+                0.4777148465315501
+              ]
+            },
+            {
+              "triangle": 37530,
+              "vertices": [
+                52328,
+                52390,
+                52417
+              ],
+              "maxRatio": 0.1854118280580128,
+              "minRatio": 0.035242833046527665,
+              "maxAbsoluteEdgeLengthChangeM": 0.013730397191286686,
+              "longestRatioEdgeBindM": 0.008534705323259598,
+              "longestRatioEdgePosedM": 0.001582435315922015,
+              "bindCentroid": [
+                0.09358717997868855,
+                0.1515303005774816,
+                0.4726153413454692
+              ]
+            },
+            {
+              "triangle": 26061,
+              "vertices": [
+                52352,
+                52535,
+                52804
+              ],
+              "maxRatio": 1.323640738953047,
+              "minRatio": 0.03603764798448722,
+              "maxAbsoluteEdgeLengthChangeM": 0.01586913846002271,
+              "longestRatioEdgeBindM": 0.0033948180104032086,
+              "longestRatioEdgePosedM": 0.004493519419901216,
+              "bindCentroid": [
+                -0.09157340476910274,
+                0.1532002737124761,
+                0.47593637307484943
+              ]
+            },
+            {
+              "triangle": 26064,
+              "vertices": [
+                52804,
+                52535,
+                53368
+              ],
+              "maxRatio": 1.1867460742241231,
+              "minRatio": 0.03603764798448722,
+              "maxAbsoluteEdgeLengthChangeM": 0.01586913846002271,
+              "longestRatioEdgeBindM": 0.010298280200960339,
+              "longestRatioEdgePosedM": 0.012221443599749696,
+              "bindCentroid": [
+                -0.0937420849998792,
+                0.15690692265828451,
+                0.47606340050697327
+              ]
+            },
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 19.97286579012591,
+              "minRatio": 0.9521797690163298,
+              "maxAbsoluteEdgeLengthChangeM": 0.05255853793302121,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.05532873293225925,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 19.97286579012591,
+              "minRatio": 0.744898713464683,
+              "maxAbsoluteEdgeLengthChangeM": 0.05255853793302121,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.05532873293225925,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.11978342698161584,
+          "problemTrianglePercent": 11.978342698161585
+        }
+      ],
+      "problemTriangleRatio": 0.11978342698161584,
+      "pose": "split",
+      "label": "劈叉",
+      "problemTriangleFraction": 0.11978342698161584,
+      "problemTrianglePercent": 11.978342698161585
+    },
+    {
+      "problemTriangles": 11680,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 60.848811805831055,
+      "minEdgeRatio": 0.04183624750346634,
+      "severity": 37.03050737864441,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 11680,
+          "triangles": 73324,
+          "maxEdgeRatio": 60.848811805831055,
+          "minEdgeRatio": 0.04183624750346634,
+          "maxAbsoluteEdgeLengthChangeM": 0.31175620275570276,
+          "worst": [
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 60.848811805831055,
+              "minRatio": 3.270241427509143,
+              "maxAbsoluteEdgeLengthChangeM": 0.16579287917485155,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.16856307417408958,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 60.848811805831055,
+              "minRatio": 1.6243489644763744,
+              "maxAbsoluteEdgeLengthChangeM": 0.16579287917485155,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.16856307417408958,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 8703,
+              "vertices": [
+                29013,
+                28264,
+                28497
+              ],
+              "maxRatio": 41.23277188489061,
+              "minRatio": 4.673515138007953,
+              "maxAbsoluteEdgeLengthChangeM": 0.16703280216802216,
+              "longestRatioEdgeBindM": 0.003827588752380338,
+              "longestRatioEdgePosedM": 0.15782209389607152,
+              "bindCentroid": [
+                -0.23393738766511282,
+                0.030214326456189156,
+                0.5034844080607096
+              ]
+            },
+            {
+              "triangle": 8706,
+              "vertices": [
+                28729,
+                28041,
+                27361
+              ],
+              "maxRatio": 33.88721802709252,
+              "minRatio": 2.669288602033715,
+              "maxAbsoluteEdgeLengthChangeM": 0.15853916204242197,
+              "longestRatioEdgeBindM": 0.004820692401279343,
+              "longestRatioEdgePosedM": 0.1633598544437013,
+              "bindCentroid": [
+                -0.23300273219744363,
+                0.026736266290148098,
+                0.5002177854379019
+              ]
+            },
+            {
+              "triangle": 8701,
+              "vertices": [
+                28264,
+                29013,
+                29361
+              ],
+              "maxRatio": 27.727880944209698,
+              "minRatio": 2.5532308444491782,
+              "maxAbsoluteEdgeLengthChangeM": 0.16703280216802216,
+              "longestRatioEdgeBindM": 0.006249384398137555,
+              "longestRatioEdgePosedM": 0.1732821865661597,
+              "bindCentroid": [
+                -0.23635081946849823,
+                0.032248045628269516,
+                0.5042465527852377
+              ]
+            },
+            {
+              "triangle": 15675,
+              "vertices": [
+                18886,
+                18917,
+                18758
+              ],
+              "maxRatio": 24.518883032600904,
+              "minRatio": 1.5668835350838766,
+              "maxAbsoluteEdgeLengthChangeM": 0.07606925664751044,
+              "longestRatioEdgeBindM": 0.003234390703932086,
+              "longestRatioEdgePosedM": 0.07930364735144252,
+              "bindCentroid": [
+                -0.18023701012134552,
+                -0.13119914631048837,
+                0.5254791776339213
+              ]
+            },
+            {
+              "triangle": 15679,
+              "vertices": [
+                18758,
+                18917,
+                18133
+              ],
+              "maxRatio": 24.518883032600904,
+              "minRatio": 1.670316403700823,
+              "maxAbsoluteEdgeLengthChangeM": 0.07606925664751044,
+              "longestRatioEdgeBindM": 0.003234390703932086,
+              "longestRatioEdgePosedM": 0.07930364735144252,
+              "bindCentroid": [
+                -0.18000575403372446,
+                -0.12984719375769296,
+                0.5263139804204305
+              ]
+            },
+            {
+              "triangle": 5673,
+              "vertices": [
+                28119,
+                28502,
+                27360
+              ],
+              "maxRatio": 21.862364347010633,
+              "minRatio": 4.972244464262013,
+              "maxAbsoluteEdgeLengthChangeM": 0.25227172358478783,
+              "longestRatioEdgeBindM": 0.007681032087300161,
+              "longestRatioEdgePosedM": 0.1679255220536357,
+              "bindCentroid": [
+                -0.23635957638422647,
+                0.026346238950888317,
+                0.49243245522181195
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.15929300092739077,
+          "problemTrianglePercent": 15.929300092739076
+        }
+      ],
+      "problemTriangleRatio": 0.15929300092739077,
+      "pose": "arms_overhead",
+      "label": "双手举过头",
+      "problemTriangleFraction": 0.15929300092739077,
+      "problemTrianglePercent": 15.929300092739076
+    },
+    {
+      "problemTriangles": 2757,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 16.495367654895905,
+      "minEdgeRatio": 0.04808898633361419,
+      "severity": 9.397391130918892,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 2757,
+          "triangles": 73324,
+          "maxEdgeRatio": 16.495367654895905,
+          "minEdgeRatio": 0.04808898633361419,
+          "maxAbsoluteEdgeLengthChangeM": 0.06789710120526726,
+          "worst": [
+            {
+              "triangle": 19012,
+              "vertices": [
+                17719,
+                18297,
+                18274
+              ],
+              "maxRatio": 0.6797540826670431,
+              "minRatio": 0.04808898633361419,
+              "maxAbsoluteEdgeLengthChangeM": 0.013215814426787091,
+              "longestRatioEdgeBindM": 0.020569457897118882,
+              "longestRatioEdgePosedM": 0.013982172983814411,
+              "bindCentroid": [
+                -0.15935511887073517,
+                -0.1270937124888102,
+                0.6363060275713602
+              ]
+            },
+            {
+              "triangle": 19011,
+              "vertices": [
+                17719,
+                17430,
+                18297
+              ],
+              "maxRatio": 0.7969738157770296,
+              "minRatio": 0.04808898633361419,
+              "maxAbsoluteEdgeLengthChangeM": 0.00905912694539322,
+              "longestRatioEdgeBindM": 0.011281302565048373,
+              "longestRatioEdgePosedM": 0.008990902752201794,
+              "bindCentroid": [
+                -0.16026691595713297,
+                -0.12563733011484146,
+                0.648319681485494
+              ]
+            },
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 16.495367654895905,
+              "minRatio": 1.2332941367920869,
+              "maxAbsoluteEdgeLengthChangeM": 0.04292518998894746,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.0456953849881855,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 16.495367654895905,
+              "minRatio": 0.6535892358418203,
+              "maxAbsoluteEdgeLengthChangeM": 0.04292518998894746,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.0456953849881855,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 12536,
+              "vertices": [
+                25248,
+                118,
+                25147
+              ],
+              "maxRatio": 0.679265481085056,
+              "minRatio": 0.05673459131236892,
+              "maxAbsoluteEdgeLengthChangeM": 0.01008750285983249,
+              "longestRatioEdgeBindM": 0.006486225999424212,
+              "longestRatioEdgePosedM": 0.004405869423925285,
+              "bindCentroid": [
+                -0.19993839164574942,
+                0.004903847797928999,
+                0.7540470361709595
+              ]
+            },
+            {
+              "triangle": 12538,
+              "vertices": [
+                25147,
+                118,
+                946
+              ],
+              "maxRatio": 0.7254591746923585,
+              "minRatio": 0.05673459131236892,
+              "maxAbsoluteEdgeLengthChangeM": 0.01008750285983249,
+              "longestRatioEdgeBindM": 0.014955364941100592,
+              "longestRatioEdgePosedM": 0.01084950670739387,
+              "bindCentroid": [
+                -0.2008865773677826,
+                0.00025540417603527504,
+                0.7496009667714437
+              ]
+            },
+            {
+              "triangle": 12507,
+              "vertices": [
+                1403,
+                58,
+                1094
+              ],
+              "maxRatio": 0.8635250709971961,
+              "minRatio": 0.069046592055783,
+              "maxAbsoluteEdgeLengthChangeM": 0.008394156872746885,
+              "longestRatioEdgeBindM": 0.0047346322156253335,
+              "longestRatioEdgePosedM": 0.004088473620143478,
+              "bindCentroid": [
+                -0.18525645633538565,
+                -0.005338412069249898,
+                0.7977099617322286
+              ]
+            },
+            {
+              "triangle": 12508,
+              "vertices": [
+                1094,
+                58,
+                690
+              ],
+              "maxRatio": 0.8338151874242891,
+              "minRatio": 0.069046592055783,
+              "maxAbsoluteEdgeLengthChangeM": 0.008394156872746885,
+              "longestRatioEdgeBindM": 0.005114874532853487,
+              "longestRatioEdgePosedM": 0.0042648600672629535,
+              "bindCentroid": [
+                -0.1845487356185913,
+                -0.003802834680148711,
+                0.8005228042602539
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.03760024003054934,
+          "problemTrianglePercent": 3.760024003054934
+        }
+      ],
+      "problemTriangleRatio": 0.03760024003054934,
+      "pose": "waist_left_60",
+      "label": "左扭腰60度",
+      "problemTriangleFraction": 0.03760024003054934,
+      "problemTrianglePercent": 3.760024003054934
+    },
+    {
+      "problemTriangles": 3013,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 16.02874874906778,
+      "minEdgeRatio": 0.1352861908283207,
+      "severity": 9.017967968167362,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 3013,
+          "triangles": 73324,
+          "maxEdgeRatio": 16.02874874906778,
+          "minEdgeRatio": 0.1352861908283207,
+          "maxAbsoluteEdgeLengthChangeM": 0.06836137339106384,
+          "worst": [
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 16.02874874906778,
+              "minRatio": 0.888819376244889,
+              "maxAbsoluteEdgeLengthChangeM": 0.041632564629472464,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.0444027596287105,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 16.02874874906778,
+              "minRatio": 1.4881207650862025,
+              "maxAbsoluteEdgeLengthChangeM": 0.041632564629472464,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.0444027596287105,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8703,
+              "vertices": [
+                29013,
+                28264,
+                28497
+              ],
+              "maxRatio": 10.36875390005433,
+              "minRatio": 1.283036059578031,
+              "maxAbsoluteEdgeLengthChangeM": 0.037148262693309085,
+              "longestRatioEdgeBindM": 0.003827588752380338,
+              "longestRatioEdgePosedM": 0.03968732580404771,
+              "bindCentroid": [
+                -0.23393738766511282,
+                0.030214326456189156,
+                0.5034844080607096
+              ]
+            },
+            {
+              "triangle": 8706,
+              "vertices": [
+                28729,
+                28041,
+                27361
+              ],
+              "maxRatio": 8.76743844475727,
+              "minRatio": 1.3599814324122603,
+              "maxAbsoluteEdgeLengthChangeM": 0.0374444314880464,
+              "longestRatioEdgeBindM": 0.004820692401279343,
+              "longestRatioEdgePosedM": 0.04226512388932575,
+              "bindCentroid": [
+                -0.23300273219744363,
+                0.026736266290148098,
+                0.5002177854379019
+              ]
+            },
+            {
+              "triangle": 8701,
+              "vertices": [
+                28264,
+                29013,
+                29361
+              ],
+              "maxRatio": 6.944307523214611,
+              "minRatio": 0.8298903064073995,
+              "maxAbsoluteEdgeLengthChangeM": 0.037148262693309085,
+              "longestRatioEdgeBindM": 0.006249384398137555,
+              "longestRatioEdgePosedM": 0.04339764709144664,
+              "bindCentroid": [
+                -0.23635081946849823,
+                0.032248045628269516,
+                0.5042465527852377
+              ]
+            },
+            {
+              "triangle": 15679,
+              "vertices": [
+                18758,
+                18917,
+                18133
+              ],
+              "maxRatio": 6.388907867041343,
+              "minRatio": 0.8545249634515072,
+              "maxAbsoluteEdgeLengthChangeM": 0.017429833509505006,
+              "longestRatioEdgeBindM": 0.003234390703932086,
+              "longestRatioEdgePosedM": 0.020664224213437093,
+              "bindCentroid": [
+                -0.18000575403372446,
+                -0.12984719375769296,
+                0.5263139804204305
+              ]
+            },
+            {
+              "triangle": 15675,
+              "vertices": [
+                18886,
+                18917,
+                18758
+              ],
+              "maxRatio": 6.388907867041343,
+              "minRatio": 0.7008248938338301,
+              "maxAbsoluteEdgeLengthChangeM": 0.017429833509505006,
+              "longestRatioEdgeBindM": 0.003234390703932086,
+              "longestRatioEdgePosedM": 0.020664224213437093,
+              "bindCentroid": [
+                -0.18023701012134552,
+                -0.13119914631048837,
+                0.5254791776339213
+              ]
+            },
+            {
+              "triangle": 10406,
+              "vertices": [
+                39810,
+                38584,
+                41471
+              ],
+              "maxRatio": 0.734481554656702,
+              "minRatio": 0.1352861908283207,
+              "maxAbsoluteEdgeLengthChangeM": 0.01329079400266994,
+              "longestRatioEdgeBindM": 0.017103477607157268,
+              "longestRatioEdgePosedM": 0.012562188822940959,
+              "bindCentroid": [
+                -0.1608672837416331,
+                0.09521637856960297,
+                0.6879901687304179
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.04109159347553325,
+          "problemTrianglePercent": 4.109159347553325
+        }
+      ],
+      "problemTriangleRatio": 0.04109159347553325,
+      "pose": "waist_right_60",
+      "label": "右扭腰60度",
+      "problemTriangleFraction": 0.04109159347553325,
+      "problemTrianglePercent": 4.109159347553325
+    },
+    {
+      "problemTriangles": 8657,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 53.142963904498004,
+      "minEdgeRatio": 0.020996114156738098,
+      "severity": 32.21435244031125,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 8657,
+          "triangles": 73324,
+          "maxEdgeRatio": 53.142963904498004,
+          "minEdgeRatio": 0.020996114156738098,
+          "maxAbsoluteEdgeLengthChangeM": 0.25987946338721946,
+          "worst": [
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 53.142963904498004,
+              "minRatio": 2.724343328251652,
+              "maxAbsoluteEdgeLengthChangeM": 0.14444617785368982,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.14721637285292785,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 53.142963904498004,
+              "minRatio": 1.2948762370826727,
+              "maxAbsoluteEdgeLengthChangeM": 0.14444617785368982,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.14721637285292785,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 4307,
+              "vertices": [
+                21129,
+                20561,
+                20717
+              ],
+              "maxRatio": 0.3545403353599536,
+              "minRatio": 0.020996114156738098,
+              "maxAbsoluteEdgeLengthChangeM": 0.020180065881309484,
+              "longestRatioEdgeBindM": 0.017842025404210357,
+              "longestRatioEdgePosedM": 0.006325717670309552,
+              "bindCentroid": [
+                -0.2783129910628001,
+                -0.14008562763532004,
+                0.8364911079406738
+              ]
+            },
+            {
+              "triangle": 4192,
+              "vertices": [
+                20719,
+                21249,
+                21130
+              ],
+              "maxRatio": 0.5992043934359387,
+              "minRatio": 0.020996114156738098,
+              "maxAbsoluteEdgeLengthChangeM": 0.012995958448474853,
+              "longestRatioEdgeBindM": 0.011226403216883282,
+              "longestRatioEdgePosedM": 0.0067269101300398175,
+              "bindCentroid": [
+                -0.27863966425259906,
+                -0.14123346904913583,
+                0.8240600426991781
+              ]
+            },
+            {
+              "triangle": 8703,
+              "vertices": [
+                29013,
+                28264,
+                28497
+              ],
+              "maxRatio": 36.13767567916305,
+              "minRatio": 4.1587003106718665,
+              "maxAbsoluteEdgeLengthChangeM": 0.14579679506768242,
+              "longestRatioEdgeBindM": 0.003827588752380338,
+              "longestRatioEdgePosedM": 0.138320160966733,
+              "bindCentroid": [
+                -0.23393738766511282,
+                0.030214326456189156,
+                0.5034844080607096
+              ]
+            },
+            {
+              "triangle": 8706,
+              "vertices": [
+                28729,
+                28041,
+                27361
+              ],
+              "maxRatio": 29.727117641333344,
+              "minRatio": 2.164553190582787,
+              "maxAbsoluteEdgeLengthChangeM": 0.1384845977242334,
+              "longestRatioEdgeBindM": 0.004820692401279343,
+              "longestRatioEdgePosedM": 0.14330529012551274,
+              "bindCentroid": [
+                -0.23300273219744363,
+                0.026736266290148098,
+                0.5002177854379019
+              ]
+            },
+            {
+              "triangle": 8701,
+              "vertices": [
+                28264,
+                29013,
+                29361
+              ],
+              "maxRatio": 24.329785108295283,
+              "minRatio": 2.2601240640587115,
+              "maxAbsoluteEdgeLengthChangeM": 0.14579679506768242,
+              "longestRatioEdgeBindM": 0.006249384398137555,
+              "longestRatioEdgePosedM": 0.15204617946581997,
+              "bindCentroid": [
+                -0.23635081946849823,
+                0.032248045628269516,
+                0.5042465527852377
+              ]
+            },
+            {
+              "triangle": 15675,
+              "vertices": [
+                18886,
+                18917,
+                18758
+              ],
+              "maxRatio": 20.38560496244909,
+              "minRatio": 1.2182368016566405,
+              "maxAbsoluteEdgeLengthChangeM": 0.06270062048064505,
+              "longestRatioEdgeBindM": 0.003234390703932086,
+              "longestRatioEdgePosedM": 0.06593501118457713,
+              "bindCentroid": [
+                -0.18023701012134552,
+                -0.13119914631048837,
+                0.5254791776339213
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.11806502645791282,
+          "problemTrianglePercent": 11.806502645791282
+        }
+      ],
+      "problemTriangleRatio": 0.11806502645791282,
+      "pose": "straight_punch",
+      "label": "出拳伸直",
+      "problemTriangleFraction": 0.11806502645791282,
+      "problemTrianglePercent": 11.806502645791282
+    },
+    {
+      "problemTriangles": 10750,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 13.057624438784153,
+      "minEdgeRatio": 0.053331435243760376,
+      "severity": 8.375333660432448,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 10750,
+          "triangles": 73324,
+          "maxEdgeRatio": 13.057624438784153,
+          "minEdgeRatio": 0.053331435243760376,
+          "maxAbsoluteEdgeLengthChangeM": 0.05666255691951793,
+          "worst": [
+            {
+              "triangle": 44769,
+              "vertices": [
+                22337,
+                21502,
+                21925
+              ],
+              "maxRatio": 0.47518441862094934,
+              "minRatio": 0.053331435243760376,
+              "maxAbsoluteEdgeLengthChangeM": 0.02005147452601131,
+              "longestRatioEdgeBindM": 0.015020921542087288,
+              "longestRatioEdgePosedM": 0.007137707870127642,
+              "bindCentroid": [
+                0.06105231742064158,
+                -0.1461225946744283,
+                0.8456375201543173
+              ]
+            },
+            {
+              "triangle": 44761,
+              "vertices": [
+                21428,
+                21925,
+                21502
+              ],
+              "maxRatio": 0.6632917175442298,
+              "minRatio": 0.053331435243760376,
+              "maxAbsoluteEdgeLengthChangeM": 0.0129720767212145,
+              "longestRatioEdgeBindM": 0.004431685755252006,
+              "longestRatioEdgePosedM": 0.0029395004562174005,
+              "bindCentroid": [
+                0.06378343080480893,
+                -0.14438497523466745,
+                0.8366363445917765
+              ]
+            },
+            {
+              "triangle": 16007,
+              "vertices": [
+                42772,
+                43084,
+                41399
+              ],
+              "maxRatio": 0.4999348732416339,
+              "minRatio": 0.06030761841173578,
+              "maxAbsoluteEdgeLengthChangeM": 0.011130228836361738,
+              "longestRatioEdgeBindM": 0.005838582135738699,
+              "longestRatioEdgePosedM": 0.0029189108199413945,
+              "bindCentroid": [
+                -0.18724959095319113,
+                0.10687438150246938,
+                0.4745389521121979
+              ]
+            },
+            {
+              "triangle": 10223,
+              "vertices": [
+                42073,
+                41398,
+                43083
+              ],
+              "maxRatio": 0.494082534639103,
+              "minRatio": 0.06030761841173578,
+              "maxAbsoluteEdgeLengthChangeM": 0.022590632028055228,
+              "longestRatioEdgeBindM": 0.025639854348044094,
+              "longestRatioEdgePosedM": 0.012668204224059051,
+              "bindCentroid": [
+                -0.18656002978483835,
+                0.10596247514088948,
+                0.4863711396853129
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 13.057624438784153,
+              "minRatio": 0.5847488153576009,
+              "maxAbsoluteEdgeLengthChangeM": 0.0334019709230102,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.036172165922248235,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 13.057624438784153,
+              "minRatio": 0.18963695988075982,
+              "maxAbsoluteEdgeLengthChangeM": 0.0334019709230102,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.036172165922248235,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 22810,
+              "vertices": [
+                50777,
+                51381,
+                51259
+              ],
+              "maxRatio": 0.9709193390804903,
+              "minRatio": 0.0680749786056988,
+              "maxAbsoluteEdgeLengthChangeM": 0.019560863459094698,
+              "longestRatioEdgeBindM": 0.020244266758416545,
+              "longestRatioEdgePosedM": 0.019655550101250932,
+              "bindCentroid": [
+                -0.02980790225168069,
+                0.14217089613278708,
+                0.7420515418052673
+              ]
+            },
+            {
+              "triangle": 19612,
+              "vertices": [
+                50465,
+                50776,
+                51258
+              ],
+              "maxRatio": 1.10660655298612,
+              "minRatio": 0.0680749786056988,
+              "maxAbsoluteEdgeLengthChangeM": 0.019560863459094698,
+              "longestRatioEdgeBindM": 0.021904080571179655,
+              "longestRatioEdgePosedM": 0.02423919909720336,
+              "bindCentroid": [
+                -0.04208479697505633,
+                0.1401520868142446,
+                0.7453543941179911
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.14660956849053516,
+          "problemTrianglePercent": 14.660956849053516
+        }
+      ],
+      "problemTriangleRatio": 0.14660956849053516,
+      "pose": "lunge",
+      "label": "弓步",
+      "problemTriangleFraction": 0.14660956849053516,
+      "problemTrianglePercent": 14.660956849053516
+    },
+    {
+      "problemTriangles": 2398,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 18.332951546125194,
+      "minEdgeRatio": 0.08679987381573194,
+      "severity": 10.458094716328246,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 2398,
+          "triangles": 73324,
+          "maxEdgeRatio": 18.332951546125194,
+          "minEdgeRatio": 0.08679987381573194,
+          "maxAbsoluteEdgeLengthChangeM": 0.07697939349938092,
+          "worst": [
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 18.332951546125194,
+              "minRatio": 1.1377354609475594,
+              "maxAbsoluteEdgeLengthChangeM": 0.04801565569511121,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.050785850694349245,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 18.332951546125194,
+              "minRatio": 0.5515787073988869,
+              "maxAbsoluteEdgeLengthChangeM": 0.04801565569511121,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.050785850694349245,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 8703,
+              "vertices": [
+                29013,
+                28264,
+                28497
+              ],
+              "maxRatio": 12.552230349230207,
+              "minRatio": 1.7437482339543298,
+              "maxAbsoluteEdgeLengthChangeM": 0.04720808158817096,
+              "longestRatioEdgeBindM": 0.003827588752380338,
+              "longestRatioEdgePosedM": 0.048044775702000664,
+              "bindCentroid": [
+                -0.23393738766511282,
+                0.030214326456189156,
+                0.5034844080607096
+              ]
+            },
+            {
+              "triangle": 8706,
+              "vertices": [
+                28729,
+                28041,
+                27361
+              ],
+              "maxRatio": 10.57891411249707,
+              "minRatio": 0.9748143607431419,
+              "maxAbsoluteEdgeLengthChangeM": 0.04617699847462209,
+              "longestRatioEdgeBindM": 0.004820692401279343,
+              "longestRatioEdgePosedM": 0.05099769087590143,
+              "bindCentroid": [
+                -0.23300273219744363,
+                0.026736266290148098,
+                0.5002177854379019
+              ]
+            },
+            {
+              "triangle": 62802,
+              "vertices": [
+                25186,
+                25279,
+                26932
+              ],
+              "maxRatio": 0.6878300323116725,
+              "minRatio": 0.08679987381573194,
+              "maxAbsoluteEdgeLengthChangeM": 0.011214425746114325,
+              "longestRatioEdgeBindM": 0.013211385355393075,
+              "longestRatioEdgePosedM": 0.009087187615881976,
+              "bindCentroid": [
+                0.15970256427923837,
+                0.011864517504970232,
+                1.092298189798991
+              ]
+            },
+            {
+              "triangle": 62801,
+              "vertices": [
+                783,
+                25279,
+                25186
+              ],
+              "maxRatio": 0.7294838334005451,
+              "minRatio": 0.08679987381573194,
+              "maxAbsoluteEdgeLengthChangeM": 0.011214425746114325,
+              "longestRatioEdgeBindM": 0.013333090113226535,
+              "longestRatioEdgePosedM": 0.0097262736868714,
+              "bindCentroid": [
+                0.16207983096440634,
+                0.0036862570171554885,
+                1.0917538007100422
+              ]
+            },
+            {
+              "triangle": 8701,
+              "vertices": [
+                28264,
+                29013,
+                29361
+              ],
+              "maxRatio": 8.554037098796472,
+              "minRatio": 0.8499670248852285,
+              "maxAbsoluteEdgeLengthChangeM": 0.04720808158817096,
+              "longestRatioEdgeBindM": 0.006249384398137555,
+              "longestRatioEdgePosedM": 0.05345746598630852,
+              "bindCentroid": [
+                -0.23635081946849823,
+                0.032248045628269516,
+                0.5042465527852377
+              ]
+            },
+            {
+              "triangle": 12507,
+              "vertices": [
+                1403,
+                58,
+                1094
+              ],
+              "maxRatio": 0.8508518489726857,
+              "minRatio": 0.09356181664234786,
+              "maxAbsoluteEdgeLengthChangeM": 0.008173109676190967,
+              "longestRatioEdgeBindM": 0.0047346322156253335,
+              "longestRatioEdgePosedM": 0.004028470574870459,
+              "bindCentroid": [
+                -0.18525645633538565,
+                -0.005338412069249898,
+                0.7977099617322286
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.03270416234793519,
+          "problemTrianglePercent": 3.270416234793519
+        }
+      ],
+      "problemTriangleRatio": 0.03270416234793519,
+      "pose": "back_bend",
+      "label": "后仰",
+      "problemTriangleFraction": 0.03270416234793519,
+      "problemTrianglePercent": 3.270416234793519
+    },
+    {
+      "problemTriangles": 3798,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 15.040064386008389,
+      "minEdgeRatio": 0.07623639510232463,
+      "severity": 8.400040241255242,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 3798,
+          "triangles": 73324,
+          "maxEdgeRatio": 15.040064386008389,
+          "minEdgeRatio": 0.07623639510232463,
+          "maxAbsoluteEdgeLengthChangeM": 0.062257330705980274,
+          "worst": [
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 15.040064386008389,
+              "minRatio": 1.3105234608455323,
+              "maxAbsoluteEdgeLengthChangeM": 0.038893716151100495,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.04166391115033853,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 15.040064386008389,
+              "minRatio": 0.7589867805161756,
+              "maxAbsoluteEdgeLengthChangeM": 0.038893716151100495,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.04166391115033853,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 37969,
+              "vertices": [
+                51544,
+                51656,
+                51354
+              ],
+              "maxRatio": 11.42821312262686,
+              "minRatio": 0.37829594573352576,
+              "maxAbsoluteEdgeLengthChangeM": 0.059419389852064096,
+              "longestRatioEdgeBindM": 0.005697945482446795,
+              "longestRatioEdgePosedM": 0.06511733533451089,
+              "bindCentroid": [
+                0.12581141789754233,
+                0.14485305547714233,
+                0.6198098460833231
+              ]
+            },
+            {
+              "triangle": 37966,
+              "vertices": [
+                51553,
+                51544,
+                51354
+              ],
+              "maxRatio": 11.42821312262686,
+              "minRatio": 2.3072323594906474,
+              "maxAbsoluteEdgeLengthChangeM": 0.059419389852064096,
+              "longestRatioEdgeBindM": 0.005697945482446795,
+              "longestRatioEdgePosedM": 0.06511733533451089,
+              "bindCentroid": [
+                0.13162330289681753,
+                0.14459916949272156,
+                0.6140026052792867
+              ]
+            },
+            {
+              "triangle": 20313,
+              "vertices": [
+                31588,
+                33534,
+                30324
+              ],
+              "maxRatio": 0.5635788501807795,
+              "minRatio": 0.07623639510232463,
+              "maxAbsoluteEdgeLengthChangeM": 0.02039761596931996,
+              "longestRatioEdgeBindM": 0.013721625407429012,
+              "longestRatioEdgePosedM": 0.007733217869730212,
+              "bindCentroid": [
+                -0.13841550052165985,
+                0.04966981088121732,
+                1.0842044750849407
+              ]
+            },
+            {
+              "triangle": 20322,
+              "vertices": [
+                29243,
+                31588,
+                30324
+              ],
+              "maxRatio": 0.719253944908114,
+              "minRatio": 0.07623639510232463,
+              "maxAbsoluteEdgeLengthChangeM": 0.01720549731024955,
+              "longestRatioEdgeBindM": 0.007418870487935414,
+              "longestRatioEdgePosedM": 0.005336051865209931,
+              "bindCentroid": [
+                -0.1366914560397466,
+                0.041324240465958915,
+                1.0778528451919556
+              ]
+            },
+            {
+              "triangle": 8703,
+              "vertices": [
+                29013,
+                28264,
+                28497
+              ],
+              "maxRatio": 9.952181254768092,
+              "minRatio": 1.2111591193501814,
+              "maxAbsoluteEdgeLengthChangeM": 0.03518971311568269,
+              "longestRatioEdgeBindM": 0.003827588752380338,
+              "longestRatioEdgePosedM": 0.03809285703240079,
+              "bindCentroid": [
+                -0.23393738766511282,
+                0.030214326456189156,
+                0.5034844080607096
+              ]
+            },
+            {
+              "triangle": 8706,
+              "vertices": [
+                28729,
+                28041,
+                27361
+              ],
+              "maxRatio": 8.53682844422733,
+              "minRatio": 1.2469894696372663,
+              "maxAbsoluteEdgeLengthChangeM": 0.0363327316108327,
+              "longestRatioEdgeBindM": 0.004820692401279343,
+              "longestRatioEdgePosedM": 0.04115342401211204,
+              "bindCentroid": [
+                -0.23300273219744363,
+                0.026736266290148098,
+                0.5002177854379019
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.05179750150019093,
+          "problemTrianglePercent": 5.1797501500190934
+        }
+      ],
+      "problemTriangleRatio": 0.05179750150019093,
+      "pose": "side_kick",
+      "label": "侧踢",
+      "problemTriangleFraction": 0.05179750150019093,
+      "problemTrianglePercent": 5.1797501500190934
+    },
+    {
+      "problemTriangles": 17970,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 35.54728618780093,
+      "minEdgeRatio": 0.031782205393428214,
+      "severity": 21.21705386737558,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 17970,
+          "triangles": 73324,
+          "maxEdgeRatio": 35.54728618780093,
+          "minEdgeRatio": 0.031782205393428214,
+          "maxAbsoluteEdgeLengthChangeM": 0.1497052184554487,
+          "worst": [
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 35.54728618780093,
+              "minRatio": 1.6524983998694054,
+              "maxAbsoluteEdgeLengthChangeM": 0.09570271943469143,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.09847291443392947,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 35.54728618780093,
+              "minRatio": 0.9073824112446636,
+              "maxAbsoluteEdgeLengthChangeM": 0.09570271943469143,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.09847291443392947,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 66455,
+              "vertices": [
+                16946,
+                16623,
+                16350
+              ],
+              "maxRatio": 0.3368880559779421,
+              "minRatio": 0.031782205393428214,
+              "maxAbsoluteEdgeLengthChangeM": 0.00461675413574744,
+              "longestRatioEdgeBindM": 0.003280613160096885,
+              "longestRatioEdgePosedM": 0.0011051993899206928,
+              "bindCentroid": [
+                0.16503415008385977,
+                -0.11870968838532765,
+                0.45867809653282166
+              ]
+            },
+            {
+              "triangle": 66781,
+              "vertices": [
+                16947,
+                16351,
+                15973
+              ],
+              "maxRatio": 0.43598785372351756,
+              "minRatio": 0.031782205393428214,
+              "maxAbsoluteEdgeLengthChangeM": 0.0066826015037150695,
+              "longestRatioEdgeBindM": 0.004481839141429979,
+              "longestRatioEdgePosedM": 0.0019540274280061094,
+              "bindCentroid": [
+                0.16654035449028015,
+                -0.11673159648974736,
+                0.4580429295698802
+              ]
+            },
+            {
+              "triangle": 8703,
+              "vertices": [
+                29013,
+                28264,
+                28497
+              ],
+              "maxRatio": 24.323824889387087,
+              "minRatio": 2.8806956645052293,
+              "maxAbsoluteEdgeLengthChangeM": 0.09636473283622639,
+              "longestRatioEdgeBindM": 0.003827588752380338,
+              "longestRatioEdgePosedM": 0.09310159856148693,
+              "bindCentroid": [
+                -0.23393738766511282,
+                0.030214326456189156,
+                0.5034844080607096
+              ]
+            },
+            {
+              "triangle": 8706,
+              "vertices": [
+                28729,
+                28041,
+                27361
+              ],
+              "maxRatio": 19.800939269109943,
+              "minRatio": 1.3126879058439984,
+              "maxAbsoluteEdgeLengthChangeM": 0.09063354507151271,
+              "longestRatioEdgeBindM": 0.004820692401279343,
+              "longestRatioEdgePosedM": 0.09545423747279205,
+              "bindCentroid": [
+                -0.23300273219744363,
+                0.026736266290148098,
+                0.5002177854379019
+              ]
+            },
+            {
+              "triangle": 71101,
+              "vertices": [
+                3109,
+                1335,
+                2427
+              ],
+              "maxRatio": 0.6284105666899366,
+              "minRatio": 0.0421386063121872,
+              "maxAbsoluteEdgeLengthChangeM": 0.02444289413030993,
+              "longestRatioEdgeBindM": 0.012854774291208827,
+              "longestRatioEdgePosedM": 0.008078075997009767,
+              "bindCentroid": [
+                0.22663517793019614,
+                -0.014763272056976954,
+                1.334458867708842
+              ]
+            },
+            {
+              "triangle": 70362,
+              "vertices": [
+                3724,
+                3110,
+                2428
+              ],
+              "maxRatio": 0.4848567860520687,
+              "minRatio": 0.0421386063121872,
+              "maxAbsoluteEdgeLengthChangeM": 0.02444289413030993,
+              "longestRatioEdgeBindM": 0.01386498972221071,
+              "longestRatioEdgePosedM": 0.006722534355356051,
+              "bindCentroid": [
+                0.22367259860038757,
+                -0.01996735172967116,
+                1.3339507182439168
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.24507664611859692,
+          "problemTrianglePercent": 24.507664611859692
+        }
+      ],
+      "problemTriangleRatio": 0.24507664611859692,
+      "pose": "jump_tuck",
+      "label": "跳跃收腿",
+      "problemTriangleFraction": 0.24507664611859692,
+      "problemTrianglePercent": 24.507664611859692
+    },
+    {
+      "problemTriangles": 0,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 1.0,
+      "minEdgeRatio": 0.5602459190971083,
+      "severity": 0.0,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 0,
+          "triangles": 73324,
+          "maxEdgeRatio": 1.0,
+          "minEdgeRatio": 0.5602459190971083,
+          "maxAbsoluteEdgeLengthChangeM": 0.025638719634768166,
+          "worst": [],
+          "problemTriangleFraction": 0.0,
+          "problemTrianglePercent": 0.0
+        }
+      ],
+      "problemTriangleRatio": 0.0,
+      "pose": "fall_down",
+      "label": "倒地",
+      "problemTriangleFraction": 0.0,
+      "problemTrianglePercent": 0.0
+    }
+  ],
+  "before": [
+    {
+      "problemTriangles": 14862,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 16.733845819852974,
+      "minEdgeRatio": 0.010113844489138268,
+      "severity": 48.43718489412937,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 14862,
+          "triangles": 73324,
+          "maxEdgeRatio": 16.733845819852974,
+          "minEdgeRatio": 0.010113844489138268,
+          "maxAbsoluteEdgeLengthChangeM": 0.05350204499624313,
+          "worst": [
+            {
+              "triangle": 11920,
+              "vertices": [
+                26221,
+                24869,
+                25386
+              ],
+              "maxRatio": 0.2263555046466474,
+              "minRatio": 0.010113844489138268,
+              "maxAbsoluteEdgeLengthChangeM": 0.02934127983445025,
+              "longestRatioEdgeBindM": 0.01665253302418614,
+              "longestRatioEdgePosedM": 0.0037693925163346147,
+              "bindCentroid": [
+                -0.027983541289965313,
+                0.009728261269629002,
+                0.47958393891652423
+              ]
+            },
+            {
+              "triangle": 11925,
+              "vertices": [
+                26221,
+                25386,
+                26819
+              ],
+              "maxRatio": 0.13770460622912956,
+              "minRatio": 0.010113844489138268,
+              "maxAbsoluteEdgeLengthChangeM": 0.02934127983445025,
+              "longestRatioEdgeBindM": 0.012906651188215936,
+              "longestRatioEdgePosedM": 0.0017773053196100024,
+              "bindCentroid": [
+                -0.028625560303529102,
+                0.014300557474295298,
+                0.47695255279541016
+              ]
+            },
+            {
+              "triangle": 11388,
+              "vertices": [
+                29865,
+                27872,
+                29798
+              ],
+              "maxRatio": 0.29450461650804405,
+              "minRatio": 0.022204648121534235,
+              "maxAbsoluteEdgeLengthChangeM": 0.01601049190121928,
+              "longestRatioEdgeBindM": 0.011330737699784816,
+              "longestRatioEdgePosedM": 0.0033369545610283644,
+              "bindCentroid": [
+                -0.203543687860171,
+                0.03385366375247637,
+                0.5188005367914835
+              ]
+            },
+            {
+              "triangle": 11387,
+              "vertices": [
+                29865,
+                28060,
+                27872
+              ],
+              "maxRatio": 0.29977703499719627,
+              "minRatio": 0.022204648121534235,
+              "maxAbsoluteEdgeLengthChangeM": 0.01601049190121928,
+              "longestRatioEdgeBindM": 0.01303915990880596,
+              "longestRatioEdgePosedM": 0.003908840696316163,
+              "bindCentroid": [
+                -0.20606603721777597,
+                0.030133490761121113,
+                0.5136103630065918
+              ]
+            },
+            {
+              "triangle": 18044,
+              "vertices": [
+                45273,
+                44919,
+                45621
+              ],
+              "maxRatio": 0.7748451074488438,
+              "minRatio": 0.04273927574336871,
+              "maxAbsoluteEdgeLengthChangeM": 0.012506820014657206,
+              "longestRatioEdgeBindM": 0.007756653800169451,
+              "longestRatioEdgePosedM": 0.0060102052472357816,
+              "bindCentroid": [
+                -0.07465832183758418,
+                0.11786311864852905,
+                0.7507986625035604
+              ]
+            },
+            {
+              "triangle": 18050,
+              "vertices": [
+                45621,
+                46079,
+                45273
+              ],
+              "maxRatio": 0.6362077892328565,
+              "minRatio": 0.04273927574336871,
+              "maxAbsoluteEdgeLengthChangeM": 0.014938501263735901,
+              "longestRatioEdgeBindM": 0.014585692420467467,
+              "longestRatioEdgePosedM": 0.009279531129256039,
+              "bindCentroid": [
+                -0.06902805715799332,
+                0.11946002890666325,
+                0.7432855765024821
+              ]
+            },
+            {
+              "triangle": 17415,
+              "vertices": [
+                51042,
+                50415,
+                50553
+              ],
+              "maxRatio": 0.4241998436178146,
+              "minRatio": 0.04431878942331402,
+              "maxAbsoluteEdgeLengthChangeM": 0.005134429344395478,
+              "longestRatioEdgeBindM": 0.008750796234395406,
+              "longestRatioEdgePosedM": 0.0037120863941618922,
+              "bindCentroid": [
+                -0.18191013733545938,
+                0.13907009363174438,
+                0.4790939191977183
+              ]
+            },
+            {
+              "triangle": 17414,
+              "vertices": [
+                51099,
+                50415,
+                51042
+              ],
+              "maxRatio": 0.5442651433064933,
+              "minRatio": 0.04431878942331402,
+              "maxAbsoluteEdgeLengthChangeM": 0.0037493717202821356,
+              "longestRatioEdgeBindM": 0.002968308640508105,
+              "longestRatioEdgePosedM": 0.0016155469276040463,
+              "bindCentroid": [
+                -0.17985500892003378,
+                0.140222430229187,
+                0.4762992163499196
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.20268943320058916,
+          "problemTrianglePercent": 20.268943320058916
+        }
+      ],
+      "problemTriangleRatio": 0.20268943320058916,
+      "pose": "deep_squat",
+      "label": "深蹲",
+      "problemTriangleFraction": 0.20268943320058916,
+      "problemTrianglePercent": 20.268943320058916
+    },
+    {
+      "problemTriangles": 6994,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 15.284914121723478,
+      "minEdgeRatio": 0.03578663088151614,
+      "severity": 12.971698024757366,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 6994,
+          "triangles": 73324,
+          "maxEdgeRatio": 15.284914121723478,
+          "minEdgeRatio": 0.03578663088151614,
+          "maxAbsoluteEdgeLengthChangeM": 0.0813946618870147,
+          "worst": [
+            {
+              "triangle": 41577,
+              "vertices": [
+                9457,
+                10525,
+                7424
+              ],
+              "maxRatio": 1.4594103698479244,
+              "minRatio": 0.03578663088151614,
+              "maxAbsoluteEdgeLengthChangeM": 0.02194073855810834,
+              "longestRatioEdgeBindM": 0.018491191005601475,
+              "longestRatioEdgePosedM": 0.02698623590441346,
+              "bindCentroid": [
+                0.005717492972811063,
+                -0.05921210845311483,
+                0.681529680887858
+              ]
+            },
+            {
+              "triangle": 41556,
+              "vertices": [
+                10525,
+                7252,
+                7424
+              ],
+              "maxRatio": 2.096168479700501,
+              "minRatio": 0.03578663088151614,
+              "maxAbsoluteEdgeLengthChangeM": 0.02194073855810834,
+              "longestRatioEdgeBindM": 0.011591626112881975,
+              "longestRatioEdgePosedM": 0.024298001286296438,
+              "bindCentroid": [
+                0.0038302557465309897,
+                -0.053978865345319114,
+                0.6888612906138102
+              ]
+            },
+            {
+              "triangle": 44703,
+              "vertices": [
+                22128,
+                21789,
+                22114
+              ],
+              "maxRatio": 1.0259958945487953,
+              "minRatio": 0.04386458224583807,
+              "maxAbsoluteEdgeLengthChangeM": 0.011348823387130998,
+              "longestRatioEdgeBindM": 0.009541614438391665,
+              "longestRatioEdgePosedM": 0.009789657241157356,
+              "bindCentroid": [
+                0.03401974712808927,
+                -0.14664015670617422,
+                0.7950060963630676
+              ]
+            },
+            {
+              "triangle": 44704,
+              "vertices": [
+                22128,
+                22114,
+                22876
+              ],
+              "maxRatio": 1.1145437942279914,
+              "minRatio": 0.04386458224583807,
+              "maxAbsoluteEdgeLengthChangeM": 0.011348823387130998,
+              "longestRatioEdgeBindM": 0.014676819035727947,
+              "longestRatioEdgePosedM": 0.01635795757527784,
+              "bindCentroid": [
+                0.027175407856702805,
+                -0.14882244169712067,
+                0.7948608795801798
+              ]
+            },
+            {
+              "triangle": 37966,
+              "vertices": [
+                51553,
+                51544,
+                51354
+              ],
+              "maxRatio": 15.284914121723478,
+              "minRatio": 2.9655669066935353,
+              "maxAbsoluteEdgeLengthChangeM": 0.0813946618870147,
+              "longestRatioEdgeBindM": 0.005697945482446795,
+              "longestRatioEdgePosedM": 0.0870926073694615,
+              "bindCentroid": [
+                0.13162330289681753,
+                0.14459916949272156,
+                0.6140026052792867
+              ]
+            },
+            {
+              "triangle": 37969,
+              "vertices": [
+                51544,
+                51656,
+                51354
+              ],
+              "maxRatio": 15.284914121723478,
+              "minRatio": 0.5894775149353305,
+              "maxAbsoluteEdgeLengthChangeM": 0.0813946618870147,
+              "longestRatioEdgeBindM": 0.005697945482446795,
+              "longestRatioEdgePosedM": 0.0870926073694615,
+              "bindCentroid": [
+                0.12581141789754233,
+                0.14485305547714233,
+                0.6198098460833231
+              ]
+            },
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 14.323240645592016,
+              "minRatio": 1.2438120202077099,
+              "maxAbsoluteEdgeLengthChangeM": 0.036907974610063954,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.03967816960930199,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 14.323240645592016,
+              "minRatio": 0.7433301757549547,
+              "maxAbsoluteEdgeLengthChangeM": 0.036907974610063954,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.03967816960930199,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.0953848671649119,
+          "problemTrianglePercent": 9.53848671649119
+        }
+      ],
+      "problemTriangleRatio": 0.0953848671649119,
+      "pose": "high_kick",
+      "label": "高踢腿",
+      "problemTriangleFraction": 0.0953848671649119,
+      "problemTrianglePercent": 9.53848671649119
+    },
+    {
+      "problemTriangles": 8783,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 19.97286579012591,
+      "minEdgeRatio": 0.03501473860817386,
+      "severity": 13.279701059464134,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 8783,
+          "triangles": 73324,
+          "maxEdgeRatio": 19.97286579012591,
+          "minEdgeRatio": 0.03501473860817386,
+          "maxAbsoluteEdgeLengthChangeM": 0.09127095681323666,
+          "worst": [
+            {
+              "triangle": 37533,
+              "vertices": [
+                52280,
+                52306,
+                52096
+              ],
+              "maxRatio": 0.6553883249331605,
+              "minRatio": 0.03501473860817386,
+              "maxAbsoluteEdgeLengthChangeM": 0.010453898721600807,
+              "longestRatioEdgeBindM": 0.006273134396146064,
+              "longestRatioEdgePosedM": 0.004111339043970762,
+              "bindCentroid": [
+                0.09641824662685394,
+                0.1501058042049408,
+                0.48834937810897827
+              ]
+            },
+            {
+              "triangle": 37531,
+              "vertices": [
+                52280,
+                52328,
+                52306
+              ],
+              "maxRatio": 0.678126796098901,
+              "minRatio": 0.03501473860817386,
+              "maxAbsoluteEdgeLengthChangeM": 0.010453898721600807,
+              "longestRatioEdgeBindM": 0.00894833275185816,
+              "longestRatioEdgePosedM": 0.006068104219444437,
+              "bindCentroid": [
+                0.09450369328260422,
+                0.15085890889167786,
+                0.48373987277348834
+              ]
+            },
+            {
+              "triangle": 37532,
+              "vertices": [
+                52306,
+                52328,
+                52417
+              ],
+              "maxRatio": 0.4668097550931245,
+              "minRatio": 0.035242833046527665,
+              "maxAbsoluteEdgeLengthChangeM": 0.013730397191286686,
+              "longestRatioEdgeBindM": 0.012819815571254696,
+              "longestRatioEdgePosedM": 0.005984414967156429,
+              "bindCentroid": [
+                0.09695572902758916,
+                0.151294415195783,
+                0.4777148465315501
+              ]
+            },
+            {
+              "triangle": 37530,
+              "vertices": [
+                52328,
+                52390,
+                52417
+              ],
+              "maxRatio": 0.1854118280580128,
+              "minRatio": 0.035242833046527665,
+              "maxAbsoluteEdgeLengthChangeM": 0.013730397191286686,
+              "longestRatioEdgeBindM": 0.008534705323259598,
+              "longestRatioEdgePosedM": 0.001582435315922015,
+              "bindCentroid": [
+                0.09358717997868855,
+                0.1515303005774816,
+                0.4726153413454692
+              ]
+            },
+            {
+              "triangle": 26061,
+              "vertices": [
+                52352,
+                52535,
+                52804
+              ],
+              "maxRatio": 1.323640738953047,
+              "minRatio": 0.03603764798448722,
+              "maxAbsoluteEdgeLengthChangeM": 0.01586913846002271,
+              "longestRatioEdgeBindM": 0.0033948180104032086,
+              "longestRatioEdgePosedM": 0.004493519419901216,
+              "bindCentroid": [
+                -0.09157340476910274,
+                0.1532002737124761,
+                0.47593637307484943
+              ]
+            },
+            {
+              "triangle": 26064,
+              "vertices": [
+                52804,
+                52535,
+                53368
+              ],
+              "maxRatio": 1.1867460742241231,
+              "minRatio": 0.03603764798448722,
+              "maxAbsoluteEdgeLengthChangeM": 0.01586913846002271,
+              "longestRatioEdgeBindM": 0.010298280200960339,
+              "longestRatioEdgePosedM": 0.012221443599749696,
+              "bindCentroid": [
+                -0.0937420849998792,
+                0.15690692265828451,
+                0.47606340050697327
+              ]
+            },
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 19.97286579012591,
+              "minRatio": 0.9521797690163298,
+              "maxAbsoluteEdgeLengthChangeM": 0.05255853793302121,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.05532873293225925,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 19.97286579012591,
+              "minRatio": 0.744898713464683,
+              "maxAbsoluteEdgeLengthChangeM": 0.05255853793302121,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.05532873293225925,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.11978342698161584,
+          "problemTrianglePercent": 11.978342698161585
+        }
+      ],
+      "problemTriangleRatio": 0.11978342698161584,
+      "pose": "split",
+      "label": "劈叉",
+      "problemTriangleFraction": 0.11978342698161584,
+      "problemTrianglePercent": 11.978342698161585
+    },
+    {
+      "problemTriangles": 11680,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 60.848811805831055,
+      "minEdgeRatio": 0.04183624750346634,
+      "severity": 37.03050737864441,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 11680,
+          "triangles": 73324,
+          "maxEdgeRatio": 60.848811805831055,
+          "minEdgeRatio": 0.04183624750346634,
+          "maxAbsoluteEdgeLengthChangeM": 0.31175620275570276,
+          "worst": [
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 60.848811805831055,
+              "minRatio": 3.270241427509143,
+              "maxAbsoluteEdgeLengthChangeM": 0.16579287917485155,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.16856307417408958,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 60.848811805831055,
+              "minRatio": 1.6243489644763744,
+              "maxAbsoluteEdgeLengthChangeM": 0.16579287917485155,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.16856307417408958,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 8703,
+              "vertices": [
+                29013,
+                28264,
+                28497
+              ],
+              "maxRatio": 41.23277188489061,
+              "minRatio": 4.673515138007953,
+              "maxAbsoluteEdgeLengthChangeM": 0.16703280216802216,
+              "longestRatioEdgeBindM": 0.003827588752380338,
+              "longestRatioEdgePosedM": 0.15782209389607152,
+              "bindCentroid": [
+                -0.23393738766511282,
+                0.030214326456189156,
+                0.5034844080607096
+              ]
+            },
+            {
+              "triangle": 8706,
+              "vertices": [
+                28729,
+                28041,
+                27361
+              ],
+              "maxRatio": 33.88721802709252,
+              "minRatio": 2.669288602033715,
+              "maxAbsoluteEdgeLengthChangeM": 0.15853916204242197,
+              "longestRatioEdgeBindM": 0.004820692401279343,
+              "longestRatioEdgePosedM": 0.1633598544437013,
+              "bindCentroid": [
+                -0.23300273219744363,
+                0.026736266290148098,
+                0.5002177854379019
+              ]
+            },
+            {
+              "triangle": 8701,
+              "vertices": [
+                28264,
+                29013,
+                29361
+              ],
+              "maxRatio": 27.727880944209698,
+              "minRatio": 2.5532308444491782,
+              "maxAbsoluteEdgeLengthChangeM": 0.16703280216802216,
+              "longestRatioEdgeBindM": 0.006249384398137555,
+              "longestRatioEdgePosedM": 0.1732821865661597,
+              "bindCentroid": [
+                -0.23635081946849823,
+                0.032248045628269516,
+                0.5042465527852377
+              ]
+            },
+            {
+              "triangle": 15675,
+              "vertices": [
+                18886,
+                18917,
+                18758
+              ],
+              "maxRatio": 24.518883032600904,
+              "minRatio": 1.5668835350838766,
+              "maxAbsoluteEdgeLengthChangeM": 0.07606925664751044,
+              "longestRatioEdgeBindM": 0.003234390703932086,
+              "longestRatioEdgePosedM": 0.07930364735144252,
+              "bindCentroid": [
+                -0.18023701012134552,
+                -0.13119914631048837,
+                0.5254791776339213
+              ]
+            },
+            {
+              "triangle": 15679,
+              "vertices": [
+                18758,
+                18917,
+                18133
+              ],
+              "maxRatio": 24.518883032600904,
+              "minRatio": 1.670316403700823,
+              "maxAbsoluteEdgeLengthChangeM": 0.07606925664751044,
+              "longestRatioEdgeBindM": 0.003234390703932086,
+              "longestRatioEdgePosedM": 0.07930364735144252,
+              "bindCentroid": [
+                -0.18000575403372446,
+                -0.12984719375769296,
+                0.5263139804204305
+              ]
+            },
+            {
+              "triangle": 5673,
+              "vertices": [
+                28119,
+                28502,
+                27360
+              ],
+              "maxRatio": 21.862364347010633,
+              "minRatio": 4.972244464262013,
+              "maxAbsoluteEdgeLengthChangeM": 0.25227172358478783,
+              "longestRatioEdgeBindM": 0.007681032087300161,
+              "longestRatioEdgePosedM": 0.1679255220536357,
+              "bindCentroid": [
+                -0.23635957638422647,
+                0.026346238950888317,
+                0.49243245522181195
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.15929300092739077,
+          "problemTrianglePercent": 15.929300092739076
+        }
+      ],
+      "problemTriangleRatio": 0.15929300092739077,
+      "pose": "arms_overhead",
+      "label": "双手举过头",
+      "problemTriangleFraction": 0.15929300092739077,
+      "problemTrianglePercent": 15.929300092739076
+    },
+    {
+      "problemTriangles": 2757,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 16.495367654895905,
+      "minEdgeRatio": 0.04808898633361419,
+      "severity": 9.397391130918892,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 2757,
+          "triangles": 73324,
+          "maxEdgeRatio": 16.495367654895905,
+          "minEdgeRatio": 0.04808898633361419,
+          "maxAbsoluteEdgeLengthChangeM": 0.06789710120526726,
+          "worst": [
+            {
+              "triangle": 19012,
+              "vertices": [
+                17719,
+                18297,
+                18274
+              ],
+              "maxRatio": 0.6797540826670431,
+              "minRatio": 0.04808898633361419,
+              "maxAbsoluteEdgeLengthChangeM": 0.013215814426787091,
+              "longestRatioEdgeBindM": 0.020569457897118882,
+              "longestRatioEdgePosedM": 0.013982172983814411,
+              "bindCentroid": [
+                -0.15935511887073517,
+                -0.1270937124888102,
+                0.6363060275713602
+              ]
+            },
+            {
+              "triangle": 19011,
+              "vertices": [
+                17719,
+                17430,
+                18297
+              ],
+              "maxRatio": 0.7969738157770296,
+              "minRatio": 0.04808898633361419,
+              "maxAbsoluteEdgeLengthChangeM": 0.00905912694539322,
+              "longestRatioEdgeBindM": 0.011281302565048373,
+              "longestRatioEdgePosedM": 0.008990902752201794,
+              "bindCentroid": [
+                -0.16026691595713297,
+                -0.12563733011484146,
+                0.648319681485494
+              ]
+            },
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 16.495367654895905,
+              "minRatio": 1.2332941367920869,
+              "maxAbsoluteEdgeLengthChangeM": 0.04292518998894746,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.0456953849881855,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 16.495367654895905,
+              "minRatio": 0.6535892358418203,
+              "maxAbsoluteEdgeLengthChangeM": 0.04292518998894746,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.0456953849881855,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 12536,
+              "vertices": [
+                25248,
+                118,
+                25147
+              ],
+              "maxRatio": 0.679265481085056,
+              "minRatio": 0.05673459131236892,
+              "maxAbsoluteEdgeLengthChangeM": 0.01008750285983249,
+              "longestRatioEdgeBindM": 0.006486225999424212,
+              "longestRatioEdgePosedM": 0.004405869423925285,
+              "bindCentroid": [
+                -0.19993839164574942,
+                0.004903847797928999,
+                0.7540470361709595
+              ]
+            },
+            {
+              "triangle": 12538,
+              "vertices": [
+                25147,
+                118,
+                946
+              ],
+              "maxRatio": 0.7254591746923585,
+              "minRatio": 0.05673459131236892,
+              "maxAbsoluteEdgeLengthChangeM": 0.01008750285983249,
+              "longestRatioEdgeBindM": 0.014955364941100592,
+              "longestRatioEdgePosedM": 0.01084950670739387,
+              "bindCentroid": [
+                -0.2008865773677826,
+                0.00025540417603527504,
+                0.7496009667714437
+              ]
+            },
+            {
+              "triangle": 12507,
+              "vertices": [
+                1403,
+                58,
+                1094
+              ],
+              "maxRatio": 0.8635250709971961,
+              "minRatio": 0.069046592055783,
+              "maxAbsoluteEdgeLengthChangeM": 0.008394156872746885,
+              "longestRatioEdgeBindM": 0.0047346322156253335,
+              "longestRatioEdgePosedM": 0.004088473620143478,
+              "bindCentroid": [
+                -0.18525645633538565,
+                -0.005338412069249898,
+                0.7977099617322286
+              ]
+            },
+            {
+              "triangle": 12508,
+              "vertices": [
+                1094,
+                58,
+                690
+              ],
+              "maxRatio": 0.8338151874242891,
+              "minRatio": 0.069046592055783,
+              "maxAbsoluteEdgeLengthChangeM": 0.008394156872746885,
+              "longestRatioEdgeBindM": 0.005114874532853487,
+              "longestRatioEdgePosedM": 0.0042648600672629535,
+              "bindCentroid": [
+                -0.1845487356185913,
+                -0.003802834680148711,
+                0.8005228042602539
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.03760024003054934,
+          "problemTrianglePercent": 3.760024003054934
+        }
+      ],
+      "problemTriangleRatio": 0.03760024003054934,
+      "pose": "waist_left_60",
+      "label": "左扭腰60度",
+      "problemTriangleFraction": 0.03760024003054934,
+      "problemTrianglePercent": 3.760024003054934
+    },
+    {
+      "problemTriangles": 3013,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 16.02874874906778,
+      "minEdgeRatio": 0.1352861908283207,
+      "severity": 9.017967968167362,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 3013,
+          "triangles": 73324,
+          "maxEdgeRatio": 16.02874874906778,
+          "minEdgeRatio": 0.1352861908283207,
+          "maxAbsoluteEdgeLengthChangeM": 0.06836137339106384,
+          "worst": [
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 16.02874874906778,
+              "minRatio": 0.888819376244889,
+              "maxAbsoluteEdgeLengthChangeM": 0.041632564629472464,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.0444027596287105,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 16.02874874906778,
+              "minRatio": 1.4881207650862025,
+              "maxAbsoluteEdgeLengthChangeM": 0.041632564629472464,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.0444027596287105,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8703,
+              "vertices": [
+                29013,
+                28264,
+                28497
+              ],
+              "maxRatio": 10.36875390005433,
+              "minRatio": 1.283036059578031,
+              "maxAbsoluteEdgeLengthChangeM": 0.037148262693309085,
+              "longestRatioEdgeBindM": 0.003827588752380338,
+              "longestRatioEdgePosedM": 0.03968732580404771,
+              "bindCentroid": [
+                -0.23393738766511282,
+                0.030214326456189156,
+                0.5034844080607096
+              ]
+            },
+            {
+              "triangle": 8706,
+              "vertices": [
+                28729,
+                28041,
+                27361
+              ],
+              "maxRatio": 8.76743844475727,
+              "minRatio": 1.3599814324122603,
+              "maxAbsoluteEdgeLengthChangeM": 0.0374444314880464,
+              "longestRatioEdgeBindM": 0.004820692401279343,
+              "longestRatioEdgePosedM": 0.04226512388932575,
+              "bindCentroid": [
+                -0.23300273219744363,
+                0.026736266290148098,
+                0.5002177854379019
+              ]
+            },
+            {
+              "triangle": 8701,
+              "vertices": [
+                28264,
+                29013,
+                29361
+              ],
+              "maxRatio": 6.944307523214611,
+              "minRatio": 0.8298903064073995,
+              "maxAbsoluteEdgeLengthChangeM": 0.037148262693309085,
+              "longestRatioEdgeBindM": 0.006249384398137555,
+              "longestRatioEdgePosedM": 0.04339764709144664,
+              "bindCentroid": [
+                -0.23635081946849823,
+                0.032248045628269516,
+                0.5042465527852377
+              ]
+            },
+            {
+              "triangle": 15679,
+              "vertices": [
+                18758,
+                18917,
+                18133
+              ],
+              "maxRatio": 6.388907867041343,
+              "minRatio": 0.8545249634515072,
+              "maxAbsoluteEdgeLengthChangeM": 0.017429833509505006,
+              "longestRatioEdgeBindM": 0.003234390703932086,
+              "longestRatioEdgePosedM": 0.020664224213437093,
+              "bindCentroid": [
+                -0.18000575403372446,
+                -0.12984719375769296,
+                0.5263139804204305
+              ]
+            },
+            {
+              "triangle": 15675,
+              "vertices": [
+                18886,
+                18917,
+                18758
+              ],
+              "maxRatio": 6.388907867041343,
+              "minRatio": 0.7008248938338301,
+              "maxAbsoluteEdgeLengthChangeM": 0.017429833509505006,
+              "longestRatioEdgeBindM": 0.003234390703932086,
+              "longestRatioEdgePosedM": 0.020664224213437093,
+              "bindCentroid": [
+                -0.18023701012134552,
+                -0.13119914631048837,
+                0.5254791776339213
+              ]
+            },
+            {
+              "triangle": 10406,
+              "vertices": [
+                39810,
+                38584,
+                41471
+              ],
+              "maxRatio": 0.734481554656702,
+              "minRatio": 0.1352861908283207,
+              "maxAbsoluteEdgeLengthChangeM": 0.01329079400266994,
+              "longestRatioEdgeBindM": 0.017103477607157268,
+              "longestRatioEdgePosedM": 0.012562188822940959,
+              "bindCentroid": [
+                -0.1608672837416331,
+                0.09521637856960297,
+                0.6879901687304179
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.04109159347553325,
+          "problemTrianglePercent": 4.109159347553325
+        }
+      ],
+      "problemTriangleRatio": 0.04109159347553325,
+      "pose": "waist_right_60",
+      "label": "右扭腰60度",
+      "problemTriangleFraction": 0.04109159347553325,
+      "problemTrianglePercent": 4.109159347553325
+    },
+    {
+      "problemTriangles": 8657,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 53.142963904498004,
+      "minEdgeRatio": 0.020996114156738098,
+      "severity": 32.21435244031125,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 8657,
+          "triangles": 73324,
+          "maxEdgeRatio": 53.142963904498004,
+          "minEdgeRatio": 0.020996114156738098,
+          "maxAbsoluteEdgeLengthChangeM": 0.25987946338721946,
+          "worst": [
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 53.142963904498004,
+              "minRatio": 2.724343328251652,
+              "maxAbsoluteEdgeLengthChangeM": 0.14444617785368982,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.14721637285292785,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 53.142963904498004,
+              "minRatio": 1.2948762370826727,
+              "maxAbsoluteEdgeLengthChangeM": 0.14444617785368982,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.14721637285292785,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 4307,
+              "vertices": [
+                21129,
+                20561,
+                20717
+              ],
+              "maxRatio": 0.3545403353599536,
+              "minRatio": 0.020996114156738098,
+              "maxAbsoluteEdgeLengthChangeM": 0.020180065881309484,
+              "longestRatioEdgeBindM": 0.017842025404210357,
+              "longestRatioEdgePosedM": 0.006325717670309552,
+              "bindCentroid": [
+                -0.2783129910628001,
+                -0.14008562763532004,
+                0.8364911079406738
+              ]
+            },
+            {
+              "triangle": 4192,
+              "vertices": [
+                20719,
+                21249,
+                21130
+              ],
+              "maxRatio": 0.5992043934359387,
+              "minRatio": 0.020996114156738098,
+              "maxAbsoluteEdgeLengthChangeM": 0.012995958448474853,
+              "longestRatioEdgeBindM": 0.011226403216883282,
+              "longestRatioEdgePosedM": 0.0067269101300398175,
+              "bindCentroid": [
+                -0.27863966425259906,
+                -0.14123346904913583,
+                0.8240600426991781
+              ]
+            },
+            {
+              "triangle": 8703,
+              "vertices": [
+                29013,
+                28264,
+                28497
+              ],
+              "maxRatio": 36.13767567916305,
+              "minRatio": 4.1587003106718665,
+              "maxAbsoluteEdgeLengthChangeM": 0.14579679506768242,
+              "longestRatioEdgeBindM": 0.003827588752380338,
+              "longestRatioEdgePosedM": 0.138320160966733,
+              "bindCentroid": [
+                -0.23393738766511282,
+                0.030214326456189156,
+                0.5034844080607096
+              ]
+            },
+            {
+              "triangle": 8706,
+              "vertices": [
+                28729,
+                28041,
+                27361
+              ],
+              "maxRatio": 29.727117641333344,
+              "minRatio": 2.164553190582787,
+              "maxAbsoluteEdgeLengthChangeM": 0.1384845977242334,
+              "longestRatioEdgeBindM": 0.004820692401279343,
+              "longestRatioEdgePosedM": 0.14330529012551274,
+              "bindCentroid": [
+                -0.23300273219744363,
+                0.026736266290148098,
+                0.5002177854379019
+              ]
+            },
+            {
+              "triangle": 8701,
+              "vertices": [
+                28264,
+                29013,
+                29361
+              ],
+              "maxRatio": 24.329785108295283,
+              "minRatio": 2.2601240640587115,
+              "maxAbsoluteEdgeLengthChangeM": 0.14579679506768242,
+              "longestRatioEdgeBindM": 0.006249384398137555,
+              "longestRatioEdgePosedM": 0.15204617946581997,
+              "bindCentroid": [
+                -0.23635081946849823,
+                0.032248045628269516,
+                0.5042465527852377
+              ]
+            },
+            {
+              "triangle": 15675,
+              "vertices": [
+                18886,
+                18917,
+                18758
+              ],
+              "maxRatio": 20.38560496244909,
+              "minRatio": 1.2182368016566405,
+              "maxAbsoluteEdgeLengthChangeM": 0.06270062048064505,
+              "longestRatioEdgeBindM": 0.003234390703932086,
+              "longestRatioEdgePosedM": 0.06593501118457713,
+              "bindCentroid": [
+                -0.18023701012134552,
+                -0.13119914631048837,
+                0.5254791776339213
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.11806502645791282,
+          "problemTrianglePercent": 11.806502645791282
+        }
+      ],
+      "problemTriangleRatio": 0.11806502645791282,
+      "pose": "straight_punch",
+      "label": "出拳伸直",
+      "problemTriangleFraction": 0.11806502645791282,
+      "problemTrianglePercent": 11.806502645791282
+    },
+    {
+      "problemTriangles": 10750,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 13.057624438784153,
+      "minEdgeRatio": 0.053331435243760376,
+      "severity": 8.375333660432448,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 10750,
+          "triangles": 73324,
+          "maxEdgeRatio": 13.057624438784153,
+          "minEdgeRatio": 0.053331435243760376,
+          "maxAbsoluteEdgeLengthChangeM": 0.05666255691951793,
+          "worst": [
+            {
+              "triangle": 44769,
+              "vertices": [
+                22337,
+                21502,
+                21925
+              ],
+              "maxRatio": 0.47518441862094934,
+              "minRatio": 0.053331435243760376,
+              "maxAbsoluteEdgeLengthChangeM": 0.02005147452601131,
+              "longestRatioEdgeBindM": 0.015020921542087288,
+              "longestRatioEdgePosedM": 0.007137707870127642,
+              "bindCentroid": [
+                0.06105231742064158,
+                -0.1461225946744283,
+                0.8456375201543173
+              ]
+            },
+            {
+              "triangle": 44761,
+              "vertices": [
+                21428,
+                21925,
+                21502
+              ],
+              "maxRatio": 0.6632917175442298,
+              "minRatio": 0.053331435243760376,
+              "maxAbsoluteEdgeLengthChangeM": 0.0129720767212145,
+              "longestRatioEdgeBindM": 0.004431685755252006,
+              "longestRatioEdgePosedM": 0.0029395004562174005,
+              "bindCentroid": [
+                0.06378343080480893,
+                -0.14438497523466745,
+                0.8366363445917765
+              ]
+            },
+            {
+              "triangle": 16007,
+              "vertices": [
+                42772,
+                43084,
+                41399
+              ],
+              "maxRatio": 0.4999348732416339,
+              "minRatio": 0.06030761841173578,
+              "maxAbsoluteEdgeLengthChangeM": 0.011130228836361738,
+              "longestRatioEdgeBindM": 0.005838582135738699,
+              "longestRatioEdgePosedM": 0.0029189108199413945,
+              "bindCentroid": [
+                -0.18724959095319113,
+                0.10687438150246938,
+                0.4745389521121979
+              ]
+            },
+            {
+              "triangle": 10223,
+              "vertices": [
+                42073,
+                41398,
+                43083
+              ],
+              "maxRatio": 0.494082534639103,
+              "minRatio": 0.06030761841173578,
+              "maxAbsoluteEdgeLengthChangeM": 0.022590632028055228,
+              "longestRatioEdgeBindM": 0.025639854348044094,
+              "longestRatioEdgePosedM": 0.012668204224059051,
+              "bindCentroid": [
+                -0.18656002978483835,
+                0.10596247514088948,
+                0.4863711396853129
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 13.057624438784153,
+              "minRatio": 0.5847488153576009,
+              "maxAbsoluteEdgeLengthChangeM": 0.0334019709230102,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.036172165922248235,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 13.057624438784153,
+              "minRatio": 0.18963695988075982,
+              "maxAbsoluteEdgeLengthChangeM": 0.0334019709230102,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.036172165922248235,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 22810,
+              "vertices": [
+                50777,
+                51381,
+                51259
+              ],
+              "maxRatio": 0.9709193390804903,
+              "minRatio": 0.0680749786056988,
+              "maxAbsoluteEdgeLengthChangeM": 0.019560863459094698,
+              "longestRatioEdgeBindM": 0.020244266758416545,
+              "longestRatioEdgePosedM": 0.019655550101250932,
+              "bindCentroid": [
+                -0.02980790225168069,
+                0.14217089613278708,
+                0.7420515418052673
+              ]
+            },
+            {
+              "triangle": 19612,
+              "vertices": [
+                50465,
+                50776,
+                51258
+              ],
+              "maxRatio": 1.10660655298612,
+              "minRatio": 0.0680749786056988,
+              "maxAbsoluteEdgeLengthChangeM": 0.019560863459094698,
+              "longestRatioEdgeBindM": 0.021904080571179655,
+              "longestRatioEdgePosedM": 0.02423919909720336,
+              "bindCentroid": [
+                -0.04208479697505633,
+                0.1401520868142446,
+                0.7453543941179911
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.14660956849053516,
+          "problemTrianglePercent": 14.660956849053516
+        }
+      ],
+      "problemTriangleRatio": 0.14660956849053516,
+      "pose": "lunge",
+      "label": "弓步",
+      "problemTriangleFraction": 0.14660956849053516,
+      "problemTrianglePercent": 14.660956849053516
+    },
+    {
+      "problemTriangles": 2398,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 18.332951546125194,
+      "minEdgeRatio": 0.08679987381573194,
+      "severity": 10.458094716328246,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 2398,
+          "triangles": 73324,
+          "maxEdgeRatio": 18.332951546125194,
+          "minEdgeRatio": 0.08679987381573194,
+          "maxAbsoluteEdgeLengthChangeM": 0.07697939349938092,
+          "worst": [
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 18.332951546125194,
+              "minRatio": 1.1377354609475594,
+              "maxAbsoluteEdgeLengthChangeM": 0.04801565569511121,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.050785850694349245,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 18.332951546125194,
+              "minRatio": 0.5515787073988869,
+              "maxAbsoluteEdgeLengthChangeM": 0.04801565569511121,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.050785850694349245,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 8703,
+              "vertices": [
+                29013,
+                28264,
+                28497
+              ],
+              "maxRatio": 12.552230349230207,
+              "minRatio": 1.7437482339543298,
+              "maxAbsoluteEdgeLengthChangeM": 0.04720808158817096,
+              "longestRatioEdgeBindM": 0.003827588752380338,
+              "longestRatioEdgePosedM": 0.048044775702000664,
+              "bindCentroid": [
+                -0.23393738766511282,
+                0.030214326456189156,
+                0.5034844080607096
+              ]
+            },
+            {
+              "triangle": 8706,
+              "vertices": [
+                28729,
+                28041,
+                27361
+              ],
+              "maxRatio": 10.57891411249707,
+              "minRatio": 0.9748143607431419,
+              "maxAbsoluteEdgeLengthChangeM": 0.04617699847462209,
+              "longestRatioEdgeBindM": 0.004820692401279343,
+              "longestRatioEdgePosedM": 0.05099769087590143,
+              "bindCentroid": [
+                -0.23300273219744363,
+                0.026736266290148098,
+                0.5002177854379019
+              ]
+            },
+            {
+              "triangle": 62802,
+              "vertices": [
+                25186,
+                25279,
+                26932
+              ],
+              "maxRatio": 0.6878300323116725,
+              "minRatio": 0.08679987381573194,
+              "maxAbsoluteEdgeLengthChangeM": 0.011214425746114325,
+              "longestRatioEdgeBindM": 0.013211385355393075,
+              "longestRatioEdgePosedM": 0.009087187615881976,
+              "bindCentroid": [
+                0.15970256427923837,
+                0.011864517504970232,
+                1.092298189798991
+              ]
+            },
+            {
+              "triangle": 62801,
+              "vertices": [
+                783,
+                25279,
+                25186
+              ],
+              "maxRatio": 0.7294838334005451,
+              "minRatio": 0.08679987381573194,
+              "maxAbsoluteEdgeLengthChangeM": 0.011214425746114325,
+              "longestRatioEdgeBindM": 0.013333090113226535,
+              "longestRatioEdgePosedM": 0.0097262736868714,
+              "bindCentroid": [
+                0.16207983096440634,
+                0.0036862570171554885,
+                1.0917538007100422
+              ]
+            },
+            {
+              "triangle": 8701,
+              "vertices": [
+                28264,
+                29013,
+                29361
+              ],
+              "maxRatio": 8.554037098796472,
+              "minRatio": 0.8499670248852285,
+              "maxAbsoluteEdgeLengthChangeM": 0.04720808158817096,
+              "longestRatioEdgeBindM": 0.006249384398137555,
+              "longestRatioEdgePosedM": 0.05345746598630852,
+              "bindCentroid": [
+                -0.23635081946849823,
+                0.032248045628269516,
+                0.5042465527852377
+              ]
+            },
+            {
+              "triangle": 12507,
+              "vertices": [
+                1403,
+                58,
+                1094
+              ],
+              "maxRatio": 0.8508518489726857,
+              "minRatio": 0.09356181664234786,
+              "maxAbsoluteEdgeLengthChangeM": 0.008173109676190967,
+              "longestRatioEdgeBindM": 0.0047346322156253335,
+              "longestRatioEdgePosedM": 0.004028470574870459,
+              "bindCentroid": [
+                -0.18525645633538565,
+                -0.005338412069249898,
+                0.7977099617322286
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.03270416234793519,
+          "problemTrianglePercent": 3.270416234793519
+        }
+      ],
+      "problemTriangleRatio": 0.03270416234793519,
+      "pose": "back_bend",
+      "label": "后仰",
+      "problemTriangleFraction": 0.03270416234793519,
+      "problemTrianglePercent": 3.270416234793519
+    },
+    {
+      "problemTriangles": 3798,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 15.040064386008389,
+      "minEdgeRatio": 0.07623639510232463,
+      "severity": 8.400040241255242,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 3798,
+          "triangles": 73324,
+          "maxEdgeRatio": 15.040064386008389,
+          "minEdgeRatio": 0.07623639510232463,
+          "maxAbsoluteEdgeLengthChangeM": 0.062257330705980274,
+          "worst": [
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 15.040064386008389,
+              "minRatio": 1.3105234608455323,
+              "maxAbsoluteEdgeLengthChangeM": 0.038893716151100495,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.04166391115033853,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 15.040064386008389,
+              "minRatio": 0.7589867805161756,
+              "maxAbsoluteEdgeLengthChangeM": 0.038893716151100495,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.04166391115033853,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 37969,
+              "vertices": [
+                51544,
+                51656,
+                51354
+              ],
+              "maxRatio": 11.42821312262686,
+              "minRatio": 0.37829594573352576,
+              "maxAbsoluteEdgeLengthChangeM": 0.059419389852064096,
+              "longestRatioEdgeBindM": 0.005697945482446795,
+              "longestRatioEdgePosedM": 0.06511733533451089,
+              "bindCentroid": [
+                0.12581141789754233,
+                0.14485305547714233,
+                0.6198098460833231
+              ]
+            },
+            {
+              "triangle": 37966,
+              "vertices": [
+                51553,
+                51544,
+                51354
+              ],
+              "maxRatio": 11.42821312262686,
+              "minRatio": 2.3072323594906474,
+              "maxAbsoluteEdgeLengthChangeM": 0.059419389852064096,
+              "longestRatioEdgeBindM": 0.005697945482446795,
+              "longestRatioEdgePosedM": 0.06511733533451089,
+              "bindCentroid": [
+                0.13162330289681753,
+                0.14459916949272156,
+                0.6140026052792867
+              ]
+            },
+            {
+              "triangle": 20313,
+              "vertices": [
+                31588,
+                33534,
+                30324
+              ],
+              "maxRatio": 0.5635788501807795,
+              "minRatio": 0.07623639510232463,
+              "maxAbsoluteEdgeLengthChangeM": 0.02039761596931996,
+              "longestRatioEdgeBindM": 0.013721625407429012,
+              "longestRatioEdgePosedM": 0.007733217869730212,
+              "bindCentroid": [
+                -0.13841550052165985,
+                0.04966981088121732,
+                1.0842044750849407
+              ]
+            },
+            {
+              "triangle": 20322,
+              "vertices": [
+                29243,
+                31588,
+                30324
+              ],
+              "maxRatio": 0.719253944908114,
+              "minRatio": 0.07623639510232463,
+              "maxAbsoluteEdgeLengthChangeM": 0.01720549731024955,
+              "longestRatioEdgeBindM": 0.007418870487935414,
+              "longestRatioEdgePosedM": 0.005336051865209931,
+              "bindCentroid": [
+                -0.1366914560397466,
+                0.041324240465958915,
+                1.0778528451919556
+              ]
+            },
+            {
+              "triangle": 8703,
+              "vertices": [
+                29013,
+                28264,
+                28497
+              ],
+              "maxRatio": 9.952181254768092,
+              "minRatio": 1.2111591193501814,
+              "maxAbsoluteEdgeLengthChangeM": 0.03518971311568269,
+              "longestRatioEdgeBindM": 0.003827588752380338,
+              "longestRatioEdgePosedM": 0.03809285703240079,
+              "bindCentroid": [
+                -0.23393738766511282,
+                0.030214326456189156,
+                0.5034844080607096
+              ]
+            },
+            {
+              "triangle": 8706,
+              "vertices": [
+                28729,
+                28041,
+                27361
+              ],
+              "maxRatio": 8.53682844422733,
+              "minRatio": 1.2469894696372663,
+              "maxAbsoluteEdgeLengthChangeM": 0.0363327316108327,
+              "longestRatioEdgeBindM": 0.004820692401279343,
+              "longestRatioEdgePosedM": 0.04115342401211204,
+              "bindCentroid": [
+                -0.23300273219744363,
+                0.026736266290148098,
+                0.5002177854379019
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.05179750150019093,
+          "problemTrianglePercent": 5.1797501500190934
+        }
+      ],
+      "problemTriangleRatio": 0.05179750150019093,
+      "pose": "side_kick",
+      "label": "侧踢",
+      "problemTriangleFraction": 0.05179750150019093,
+      "problemTrianglePercent": 5.1797501500190934
+    },
+    {
+      "problemTriangles": 17970,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 35.54728618780093,
+      "minEdgeRatio": 0.031782205393428214,
+      "severity": 21.21705386737558,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 17970,
+          "triangles": 73324,
+          "maxEdgeRatio": 35.54728618780093,
+          "minEdgeRatio": 0.031782205393428214,
+          "maxAbsoluteEdgeLengthChangeM": 0.1497052184554487,
+          "worst": [
+            {
+              "triangle": 8700,
+              "vertices": [
+                28729,
+                29013,
+                28497
+              ],
+              "maxRatio": 35.54728618780093,
+              "minRatio": 1.6524983998694054,
+              "maxAbsoluteEdgeLengthChangeM": 0.09570271943469143,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.09847291443392947,
+              "bindCentroid": [
+                -0.23299353321393332,
+                0.0312850804378589,
+                0.5021777351697286
+              ]
+            },
+            {
+              "triangle": 8704,
+              "vertices": [
+                28729,
+                28497,
+                28041
+              ],
+              "maxRatio": 35.54728618780093,
+              "minRatio": 0.9073824112446636,
+              "maxAbsoluteEdgeLengthChangeM": 0.09570271943469143,
+              "longestRatioEdgeBindM": 0.0027701949992380366,
+              "longestRatioEdgePosedM": 0.09847291443392947,
+              "bindCentroid": [
+                -0.23270335296789804,
+                0.02905062275628249,
+                0.50168776512146
+              ]
+            },
+            {
+              "triangle": 66455,
+              "vertices": [
+                16946,
+                16623,
+                16350
+              ],
+              "maxRatio": 0.3368880559779421,
+              "minRatio": 0.031782205393428214,
+              "maxAbsoluteEdgeLengthChangeM": 0.00461675413574744,
+              "longestRatioEdgeBindM": 0.003280613160096885,
+              "longestRatioEdgePosedM": 0.0011051993899206928,
+              "bindCentroid": [
+                0.16503415008385977,
+                -0.11870968838532765,
+                0.45867809653282166
+              ]
+            },
+            {
+              "triangle": 66781,
+              "vertices": [
+                16947,
+                16351,
+                15973
+              ],
+              "maxRatio": 0.43598785372351756,
+              "minRatio": 0.031782205393428214,
+              "maxAbsoluteEdgeLengthChangeM": 0.0066826015037150695,
+              "longestRatioEdgeBindM": 0.004481839141429979,
+              "longestRatioEdgePosedM": 0.0019540274280061094,
+              "bindCentroid": [
+                0.16654035449028015,
+                -0.11673159648974736,
+                0.4580429295698802
+              ]
+            },
+            {
+              "triangle": 8703,
+              "vertices": [
+                29013,
+                28264,
+                28497
+              ],
+              "maxRatio": 24.323824889387087,
+              "minRatio": 2.8806956645052293,
+              "maxAbsoluteEdgeLengthChangeM": 0.09636473283622639,
+              "longestRatioEdgeBindM": 0.003827588752380338,
+              "longestRatioEdgePosedM": 0.09310159856148693,
+              "bindCentroid": [
+                -0.23393738766511282,
+                0.030214326456189156,
+                0.5034844080607096
+              ]
+            },
+            {
+              "triangle": 8706,
+              "vertices": [
+                28729,
+                28041,
+                27361
+              ],
+              "maxRatio": 19.800939269109943,
+              "minRatio": 1.3126879058439984,
+              "maxAbsoluteEdgeLengthChangeM": 0.09063354507151271,
+              "longestRatioEdgeBindM": 0.004820692401279343,
+              "longestRatioEdgePosedM": 0.09545423747279205,
+              "bindCentroid": [
+                -0.23300273219744363,
+                0.026736266290148098,
+                0.5002177854379019
+              ]
+            },
+            {
+              "triangle": 71101,
+              "vertices": [
+                3109,
+                1335,
+                2427
+              ],
+              "maxRatio": 0.6284105666899366,
+              "minRatio": 0.0421386063121872,
+              "maxAbsoluteEdgeLengthChangeM": 0.02444289413030993,
+              "longestRatioEdgeBindM": 0.012854774291208827,
+              "longestRatioEdgePosedM": 0.008078075997009767,
+              "bindCentroid": [
+                0.22663517793019614,
+                -0.014763272056976954,
+                1.334458867708842
+              ]
+            },
+            {
+              "triangle": 70362,
+              "vertices": [
+                3724,
+                3110,
+                2428
+              ],
+              "maxRatio": 0.4848567860520687,
+              "minRatio": 0.0421386063121872,
+              "maxAbsoluteEdgeLengthChangeM": 0.02444289413030993,
+              "longestRatioEdgeBindM": 0.01386498972221071,
+              "longestRatioEdgePosedM": 0.006722534355356051,
+              "bindCentroid": [
+                0.22367259860038757,
+                -0.01996735172967116,
+                1.3339507182439168
+              ]
+            }
+          ],
+          "problemTriangleFraction": 0.24507664611859692,
+          "problemTrianglePercent": 24.507664611859692
+        }
+      ],
+      "problemTriangleRatio": 0.24507664611859692,
+      "pose": "jump_tuck",
+      "label": "跳跃收腿",
+      "problemTriangleFraction": 0.24507664611859692,
+      "problemTrianglePercent": 24.507664611859692
+    },
+    {
+      "problemTriangles": 0,
+      "totalTriangles": 73324,
+      "maxEdgeRatio": 1.0,
+      "minEdgeRatio": 0.5602459190971083,
+      "severity": 0.0,
+      "parts": [
+        {
+          "name": "tripo_node_61151184-941b-4b42-8fbe-7389d8f8360b",
+          "region": "original_fused_surface",
+          "problemTriangles": 0,
+          "triangles": 73324,
+          "maxEdgeRatio": 1.0,
+          "minEdgeRatio": 0.5602459190971083,
+          "maxAbsoluteEdgeLengthChangeM": 0.025638719634768166,
+          "worst": [],
+          "problemTriangleFraction": 0.0,
+          "problemTrianglePercent": 0.0
+        }
+      ],
+      "problemTriangleRatio": 0.0,
+      "pose": "fall_down",
+      "label": "倒地",
+      "problemTriangleFraction": 0.0,
+      "problemTrianglePercent": 0.0
+    }
+  ],
+  "problemTrianglesAcrossPoses": 91662,
+  "testedTrianglesAcrossPoses": 879888,
+  "aggregateProblemTriangleFraction": 0.10417462222464677,
+  "aggregateProblemTrianglePercent": 10.417462222464676,
+  "oldWeightHashBefore": "2e4078bd1cb912d1449af239d1999bda7344d08b2cec4de20874c8e2e8c4abaa",
+  "oldWeightHashAfter": "2e4078bd1cb912d1449af239d1999bda7344d08b2cec4de20874c8e2e8c4abaa",
+  "unchanged": {
+    "sourceFile": true,
+    "oldWeightsCanonicalNames": true,
+    "meshCoordinatesAndTopology": true,
+    "armatureRestMatrices": true
+  },
+  "repairRounds": 0,
+  "rebindingPerformed": false,
+  "preserveVolume": false,
+  "images": [
+    "qa/rig/v4b/qiaofeng/original/original-deep_squat.png",
+    "qa/rig/v4b/qiaofeng/original/original-high_kick.png",
+    "qa/rig/v4b/qiaofeng/original/original-split.png",
+    "qa/rig/v4b/qiaofeng/original/original-arms_overhead.png",
+    "qa/rig/v4b/qiaofeng/original/original-waist_left_60.png",
+    "qa/rig/v4b/qiaofeng/original/original-waist_right_60.png",
+    "qa/rig/v4b/qiaofeng/original/original-straight_punch.png",
+    "qa/rig/v4b/qiaofeng/original/original-lunge.png",
+    "qa/rig/v4b/qiaofeng/original/original-back_bend.png",
+    "qa/rig/v4b/qiaofeng/original/original-side_kick.png",
+    "qa/rig/v4b/qiaofeng/original/original-jump_tuck.png",
+    "qa/rig/v4b/qiaofeng/original/original-fall_down.png"
+  ],
+  "limits": [
+    "The source has a different triangle count from the new retopology. Compare per-pose bad-triangle fractions, not raw bad counts.",
+    "Aggregate numerator and denominator repeat this mesh for all12 poses; they do not count unique surface triangles.",
+    "The same anatomical world-axis extreme poses and 1.6 / 0.5 edge thresholds are used for old and new skin.",
+    "LBS edge stretch does not certify garment/body collision, foot sliding, grip, shading, or action transitions.",
+    "Rendering and colour attributes are diagnostic only; the original GLB is never overwritten."
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "passed": true,
+  "scope": "Report page data rendering/HTTP images/layout only; does not certify the model deformation.",
+  "engine": "Google Chrome via Playwright, headless",
+  "deliveryStatus": "failed",
+  "formalReplaced": false,
+  "candidatePublished": false,
+  "physicalIPhoneTested": false,
+  "usedMockData": false,
+  "results": [
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "status": "failed",
+      "formalReplaced": false,
+      "metrics": {
+        "sourceTriangles": "73,324",
+        "candidateTriangles": "33,522",
+        "quads": "100%",
+        "rig": "88 / 24",
+        "bytes": "5.50 MiB\n5,769,900 字节",
+        "sourceProblemFraction": "10.417%",
+        "candidateProblemFraction": "1.640%"
+      },
+      "posesChecked": 12,
+      "allPoseImagesHTTP200": true,
+      "aoStrengthsChecked": [
+        0,
+        0.55,
+        0.7
+      ],
+      "constructionAccordion": true,
+      "verifiedImages": [
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-deep_squat.png",
+          "status": 200,
+          "bytes": 663430
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-deep_squat.png",
+          "status": 200,
+          "bytes": 628467
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-high_kick.png",
+          "status": 200,
+          "bytes": 595076
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-high_kick.png",
+          "status": 200,
+          "bytes": 601148
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-split.png",
+          "status": 200,
+          "bytes": 656177
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-split.png",
+          "status": 200,
+          "bytes": 588165
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-arms_overhead.png",
+          "status": 200,
+          "bytes": 619094
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-arms_overhead.png",
+          "status": 200,
+          "bytes": 601937
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-waist_left_60.png",
+          "status": 200,
+          "bytes": 615277
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-waist_left_60.png",
+          "status": 200,
+          "bytes": 606309
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-waist_right_60.png",
+          "status": 200,
+          "bytes": 603473
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-waist_right_60.png",
+          "status": 200,
+          "bytes": 589431
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-straight_punch.png",
+          "status": 200,
+          "bytes": 618429
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-straight_punch.png",
+          "status": 200,
+          "bytes": 608599
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-lunge.png",
+          "status": 200,
+          "bytes": 644041
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-lunge.png",
+          "status": 200,
+          "bytes": 615017
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-back_bend.png",
+          "status": 200,
+          "bytes": 628396
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-back_bend.png",
+          "status": 200,
+          "bytes": 617620
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-side_kick.png",
+          "status": 200,
+          "bytes": 609663
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-side_kick.png",
+          "status": 200,
+          "bytes": 605050
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-jump_tuck.png",
+          "status": 200,
+          "bytes": 677118
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-jump_tuck.png",
+          "status": 200,
+          "bytes": 630986
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-fall_down.png",
+          "status": 200,
+          "bytes": 556158
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-fall_down.png",
+          "status": 200,
+          "bytes": 552093
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/03-albedo-0-front.png",
+          "status": 200,
+          "bytes": 718615
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/03-albedo-0.55-front.png",
+          "status": 200,
+          "bytes": 733545
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/03-albedo-0.7-front.png",
+          "status": 200,
+          "bytes": 738728
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/00-original-front.png",
+          "status": 200,
+          "bytes": 738647
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/05-final-bind-front.png",
+          "status": 200,
+          "bytes": 733759
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/02-wire-front.png",
+          "status": 200,
+          "bytes": 699111
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/02-wire-side.png",
+          "status": 200,
+          "bytes": 648623
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/02-wire-threequarter.png",
+          "status": 200,
+          "bytes": 699036
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/01-parts-front.png",
+          "status": 200,
+          "bytes": 686778
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/04-binding-threequarter.png",
+          "status": 200,
+          "bytes": 677120
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/07-accessories-threequarter.png",
+          "status": 200,
+          "bytes": 655974
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/battle/desktop-fight1.jpg",
+          "status": 200,
+          "bytes": 257753
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/battle/desktop-fight2.jpg",
+          "status": 200,
+          "bytes": 259873
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/battle/phone-landscape-fight1.jpg",
+          "status": 200,
+          "bytes": 91148
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/battle/phone-landscape-fight2.jpg",
+          "status": 200,
+          "bytes": 107230
+        }
+      ],
+      "layout": {
+        "scrollWidth": 844,
+        "innerWidth": 844
+      },
+      "jsErrors": [],
+      "externalRequests": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "failed",
+      "formalReplaced": false,
+      "metrics": {
+        "sourceTriangles": "73,324",
+        "candidateTriangles": "33,522",
+        "quads": "100%",
+        "rig": "88 / 24",
+        "bytes": "5.50 MiB\n5,769,900 字节",
+        "sourceProblemFraction": "10.417%",
+        "candidateProblemFraction": "1.640%"
+      },
+      "posesChecked": 12,
+      "allPoseImagesHTTP200": true,
+      "aoStrengthsChecked": [
+        0,
+        0.55,
+        0.7
+      ],
+      "constructionAccordion": true,
+      "verifiedImages": [
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-deep_squat.png",
+          "status": 200,
+          "bytes": 663430
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-deep_squat.png",
+          "status": 200,
+          "bytes": 628467
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-high_kick.png",
+          "status": 200,
+          "bytes": 595076
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-high_kick.png",
+          "status": 200,
+          "bytes": 601148
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-split.png",
+          "status": 200,
+          "bytes": 656177
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-split.png",
+          "status": 200,
+          "bytes": 588165
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-arms_overhead.png",
+          "status": 200,
+          "bytes": 619094
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-arms_overhead.png",
+          "status": 200,
+          "bytes": 601937
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-waist_left_60.png",
+          "status": 200,
+          "bytes": 615277
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-waist_left_60.png",
+          "status": 200,
+          "bytes": 606309
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-waist_right_60.png",
+          "status": 200,
+          "bytes": 603473
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-waist_right_60.png",
+          "status": 200,
+          "bytes": 589431
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-straight_punch.png",
+          "status": 200,
+          "bytes": 618429
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-straight_punch.png",
+          "status": 200,
+          "bytes": 608599
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-lunge.png",
+          "status": 200,
+          "bytes": 644041
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-lunge.png",
+          "status": 200,
+          "bytes": 615017
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-back_bend.png",
+          "status": 200,
+          "bytes": 628396
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-back_bend.png",
+          "status": 200,
+          "bytes": 617620
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-side_kick.png",
+          "status": 200,
+          "bytes": 609663
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-side_kick.png",
+          "status": 200,
+          "bytes": 605050
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-jump_tuck.png",
+          "status": 200,
+          "bytes": 677118
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-jump_tuck.png",
+          "status": 200,
+          "bytes": 630986
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/original/original-fall_down.png",
+          "status": 200,
+          "bytes": 556158
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/06-final-fall_down.png",
+          "status": 200,
+          "bytes": 552093
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/03-albedo-0-front.png",
+          "status": 200,
+          "bytes": 718615
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/03-albedo-0.55-front.png",
+          "status": 200,
+          "bytes": 733545
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/03-albedo-0.7-front.png",
+          "status": 200,
+          "bytes": 738728
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/00-original-front.png",
+          "status": 200,
+          "bytes": 738647
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/05-final-bind-front.png",
+          "status": 200,
+          "bytes": 733759
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/02-wire-front.png",
+          "status": 200,
+          "bytes": 699111
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/02-wire-side.png",
+          "status": 200,
+          "bytes": 648623
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/02-wire-threequarter.png",
+          "status": 200,
+          "bytes": 699036
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/01-parts-front.png",
+          "status": 200,
+          "bytes": 686778
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/04-binding-threequarter.png",
+          "status": 200,
+          "bytes": 677120
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/07-accessories-threequarter.png",
+          "status": 200,
+          "bytes": 655974
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/battle/desktop-fight1.jpg",
+          "status": 200,
+          "bytes": 257753
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/battle/desktop-fight2.jpg",
+          "status": 200,
+          "bytes": 259873
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/battle/phone-landscape-fight1.jpg",
+          "status": 200,
+          "bytes": 91148
+        },
+        {
+          "path": "qa/rig/v4b/qiaofeng/battle/phone-landscape-fight2.jpg",
+          "status": 200,
+          "bytes": 107230
+        }
+      ],
+      "layout": {
+        "scrollWidth": 390,
+        "innerWidth": 390
+      },
+      "jsErrors": [],
+      "externalRequests": []
+    }
+  ]
+}

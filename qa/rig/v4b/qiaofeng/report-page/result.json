@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "engine": "desktop Google Chrome via Playwright, headless",
+  "method": "Actual page fetch error path; delivery request intentionally returns HTTP404. No passing delivery metrics or image data are fabricated.",
+  "testedSuccessReportData": false,
+  "physicalIPhoneTested": false,
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "externalRequests": [],
+      "layout": {
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "unknownImagePlaceholders": 7
+      },
+      "poseSelection": true,
+      "reload": true,
+      "missingMetricsUnfilled": true,
+      "formalReplacementUnknown": true
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "errors": [],
+      "externalRequests": [],
+      "layout": {
+        "scrollWidth": 844,
+        "innerWidth": 844,
+        "unknownImagePlaceholders": 7
+      },
+      "poseSelection": true,
+      "reload": true,
+      "missingMetricsUnfilled": true,
+      "formalReplacementUnknown": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "errors": [],
+      "externalRequests": [],
+      "layout": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "unknownImagePlaceholders": 7
+      },
+      "poseSelection": true,
+      "reload": true,
+      "missingMetricsUnfilled": true,
+      "formalReplacementUnknown": true
+    }
+  ]
+}

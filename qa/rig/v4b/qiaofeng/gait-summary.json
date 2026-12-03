@@ -1,0 +1,421 @@
+{
+  "character": "qiaofeng",
+  "blender": "4.5.9 LTS",
+  "authoringFile": "qiaofeng_v4_authoring.blend",
+  "authoringSha256": "a63ba67817bdf495fc3d0a91a0831fefb014d8db09133191be1f063e1bfb6586",
+  "inputUnchangedDuringSampling": true,
+  "sampleFPS": 30,
+  "method": "NLA fully muted; each final own Action sampled at30Hz. Foot/ToeBase low-height stance velocities estimate in-place natural speed.",
+  "clips": [
+    {
+      "clip": "walk_fwd",
+      "durationSeconds": 1.3666666666666667,
+      "speedMps": 0.8531227651379114,
+      "usableForCalibration": true,
+      "confidence": "high",
+      "directionCoherence": 0.9947680749612315,
+      "hipsSpanXYZMetres": [
+        2.3283064365386963e-10,
+        1.862645149230957e-09,
+        0.08960366249084473
+      ],
+      "inPlaceHorizontalRootVerified": true,
+      "contactStatistics": {
+        "kind": "empirical dispersion of observed contacts/proxies, not a statistical confidence interval",
+        "proxySpeedRangeMps": [
+          0.821288817562378,
+          1.0120119038291258
+        ],
+        "proxyMedianAbsoluteDeviationRelative": 0.03556669116786316,
+        "absoluteContactSpeedPercentilesMps": {
+          "10": 0.7958245477366985,
+          "25": 0.8049214879016986,
+          "50": 0.8551374973726072,
+          "75": 0.9564751211262303,
+          "90": 1.0282919943142157
+        },
+        "validProxyCount": 4,
+        "contactEdgeSamples": 31
+      },
+      "footProxies": [
+        {
+          "bone": "LeftFoot",
+          "minimumBoneHeightMetres": 0.1117277517914772,
+          "maximumBoneHeightMetres": 0.3365812301635742,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.1217277517914772,
+          "stanceEdgeSamples": 12,
+          "medianAbsoluteHorizontalSpeedMps": 0.8242712048815777
+        },
+        {
+          "bone": "RightFoot",
+          "minimumBoneHeightMetres": 0.1124587282538414,
+          "maximumBoneHeightMetres": 0.3206203281879425,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.1224587282538414,
+          "stanceEdgeSamples": 3,
+          "medianAbsoluteHorizontalSpeedMps": 0.881974325394245
+        },
+        {
+          "bone": "LeftToeBase",
+          "minimumBoneHeightMetres": 0.05163121968507767,
+          "maximumBoneHeightMetres": 0.2292831987142563,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.06163121968507767,
+          "stanceEdgeSamples": 11,
+          "medianAbsoluteHorizontalSpeedMps": 0.821288817562378
+        },
+        {
+          "bone": "RightToeBase",
+          "minimumBoneHeightMetres": 0.04939749464392662,
+          "maximumBoneHeightMetres": 0.20536398887634277,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.05939749464392662,
+          "stanceEdgeSamples": 5,
+          "medianAbsoluteHorizontalSpeedMps": 1.0120119038291258
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "clip": "walk_back",
+      "durationSeconds": 1.5,
+      "speedMps": 0.5700355929216198,
+      "usableForCalibration": true,
+      "confidence": "high",
+      "directionCoherence": 0.9165705058041317,
+      "hipsSpanXYZMetres": [
+        2.3283064365386963e-10,
+        1.862645149230957e-09,
+        0.020738661289215088
+      ],
+      "inPlaceHorizontalRootVerified": true,
+      "contactStatistics": {
+        "kind": "empirical dispersion of observed contacts/proxies, not a statistical confidence interval",
+        "proxySpeedRangeMps": [
+          0.5377360744158616,
+          0.5721921572579383
+        ],
+        "proxyMedianAbsoluteDeviationRelative": 0.0031236309095670437,
+        "absoluteContactSpeedPercentilesMps": {
+          "10": 0.49607535521920926,
+          "25": 0.5069019640687689,
+          "50": 0.5686309956627316,
+          "75": 0.6796821829436202,
+          "90": 0.8165521274946669
+        },
+        "validProxyCount": 4,
+        "contactEdgeSamples": 87
+      },
+      "footProxies": [
+        {
+          "bone": "LeftFoot",
+          "minimumBoneHeightMetres": 0.09628904610872269,
+          "maximumBoneHeightMetres": 0.14841370284557343,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.10628904610872268,
+          "stanceEdgeSamples": 23,
+          "medianAbsoluteHorizontalSpeedMps": 0.5377360744158616
+        },
+        {
+          "bone": "RightFoot",
+          "minimumBoneHeightMetres": 0.1039528027176857,
+          "maximumBoneHeightMetres": 0.19995231926441193,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.1139528027176857,
+          "stanceEdgeSamples": 20,
+          "medianAbsoluteHorizontalSpeedMps": 0.5721921572579383
+        },
+        {
+          "bone": "LeftToeBase",
+          "minimumBoneHeightMetres": 0.029562929645180702,
+          "maximumBoneHeightMetres": 0.06460414081811905,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.039562929645180704,
+          "stanceEdgeSamples": 25,
+          "medianAbsoluteHorizontalSpeedMps": 0.5686309956627316
+        },
+        {
+          "bone": "RightToeBase",
+          "minimumBoneHeightMetres": 0.03489614278078079,
+          "maximumBoneHeightMetres": 0.09300676733255386,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.044896142780780794,
+          "stanceEdgeSamples": 19,
+          "medianAbsoluteHorizontalSpeedMps": 0.571440190180508
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "clip": "strafe",
+      "durationSeconds": 1.0333333333333334,
+      "speedMps": 1.6977503206369655,
+      "usableForCalibration": true,
+      "confidence": "high",
+      "directionCoherence": 0.9990828845824111,
+      "hipsSpanXYZMetres": [
+        2.3283064365386963e-10,
+        0.0,
+        0.0787617564201355
+      ],
+      "inPlaceHorizontalRootVerified": true,
+      "contactStatistics": {
+        "kind": "empirical dispersion of observed contacts/proxies, not a statistical confidence interval",
+        "proxySpeedRangeMps": [
+          1.6689357985602669,
+          1.7289923738228614
+        ],
+        "proxyMedianAbsoluteDeviationRelative": 0.016971818047256632,
+        "absoluteContactSpeedPercentilesMps": {
+          "10": 1.6159888666749496,
+          "25": 1.640569244177079,
+          "50": 1.6923562986286336,
+          "75": 1.746730399289942,
+          "90": 1.8409753903598023
+        },
+        "validProxyCount": 4,
+        "contactEdgeSamples": 34
+      },
+      "footProxies": [
+        {
+          "bone": "LeftFoot",
+          "minimumBoneHeightMetres": 0.0984911173582077,
+          "maximumBoneHeightMetres": 0.2898090183734894,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.1084911173582077,
+          "stanceEdgeSamples": 8,
+          "medianAbsoluteHorizontalSpeedMps": 1.7289923738228614
+        },
+        {
+          "bone": "RightFoot",
+          "minimumBoneHeightMetres": 0.09613557904958725,
+          "maximumBoneHeightMetres": 0.2972964346408844,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.10613557904958724,
+          "stanceEdgeSamples": 9,
+          "medianAbsoluteHorizontalSpeedMps": 1.6689357985602669
+        },
+        {
+          "bone": "LeftToeBase",
+          "minimumBoneHeightMetres": 0.031217334792017937,
+          "maximumBoneHeightMetres": 0.1738651692867279,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.04121733479201794,
+          "stanceEdgeSamples": 8,
+          "medianAbsoluteHorizontalSpeedMps": 1.7265636176233112
+        },
+        {
+          "bone": "RightToeBase",
+          "minimumBoneHeightMetres": 0.02675921842455864,
+          "maximumBoneHeightMetres": 0.18679843842983246,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.03675921842455864,
+          "stanceEdgeSamples": 9,
+          "medianAbsoluteHorizontalSpeedMps": 1.66893702365062
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "clip": "strafe_r",
+      "durationSeconds": 1.0333333333333334,
+      "speedMps": 1.6736875401560165,
+      "usableForCalibration": true,
+      "confidence": "high",
+      "directionCoherence": 0.9992896290120807,
+      "hipsSpanXYZMetres": [
+        2.3283064365386963e-10,
+        1.862645149230957e-09,
+        0.08809775114059448
+      ],
+      "inPlaceHorizontalRootVerified": true,
+      "contactStatistics": {
+        "kind": "empirical dispersion of observed contacts/proxies, not a statistical confidence interval",
+        "proxySpeedRangeMps": [
+          1.5959413877696098,
+          1.7514463023325353
+        ],
+        "proxyMedianAbsoluteDeviationRelative": 0.04643704773660362,
+        "absoluteContactSpeedPercentilesMps": {
+          "10": 1.5203571309749995,
+          "25": 1.5876767533739553,
+          "50": 1.7099190193149432,
+          "75": 1.8000316746663474,
+          "90": 1.903465167776468
+        },
+        "validProxyCount": 4,
+        "contactEdgeSamples": 32
+      },
+      "footProxies": [
+        {
+          "bone": "LeftFoot",
+          "minimumBoneHeightMetres": 0.09638654440641403,
+          "maximumBoneHeightMetres": 0.2948313355445862,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.10638654440641403,
+          "stanceEdgeSamples": 9,
+          "medianAbsoluteHorizontalSpeedMps": 1.5959413877696098
+        },
+        {
+          "bone": "RightFoot",
+          "minimumBoneHeightMetres": 0.09830984473228455,
+          "maximumBoneHeightMetres": 0.29185739159584045,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.10830984473228454,
+          "stanceEdgeSamples": 7,
+          "medianAbsoluteHorizontalSpeedMps": 1.7514463023325353
+        },
+        {
+          "bone": "LeftToeBase",
+          "minimumBoneHeightMetres": 0.029452886432409286,
+          "maximumBoneHeightMetres": 0.1870945245027542,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.03945288643240929,
+          "stanceEdgeSamples": 9,
+          "medianAbsoluteHorizontalSpeedMps": 1.595991476145656
+        },
+        {
+          "bone": "RightToeBase",
+          "minimumBoneHeightMetres": 0.028496460989117622,
+          "maximumBoneHeightMetres": 0.17282579839229584,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.038496460989117624,
+          "stanceEdgeSamples": 7,
+          "medianAbsoluteHorizontalSpeedMps": 1.7513836041663768
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "clip": "run",
+      "durationSeconds": 0.8,
+      "speedMps": 2.781154603931274,
+      "usableForCalibration": true,
+      "confidence": "medium",
+      "directionCoherence": 0.9984788095231181,
+      "hipsSpanXYZMetres": [
+        2.3283064365386963e-10,
+        1.862645149230957e-09,
+        0.06027114391326904
+      ],
+      "inPlaceHorizontalRootVerified": true,
+      "contactStatistics": {
+        "kind": "empirical dispersion of observed contacts/proxies, not a statistical confidence interval",
+        "proxySpeedRangeMps": [
+          2.5177319414612134,
+          2.956452035316937
+        ],
+        "proxyMedianAbsoluteDeviationRelative": 0.056350481987637854,
+        "absoluteContactSpeedPercentilesMps": {
+          "10": 2.3588692750935527,
+          "25": 2.491716226270906,
+          "50": 2.666153416831604,
+          "75": 2.7663285464446776,
+          "90": 3.0036943495987223
+        },
+        "validProxyCount": 4,
+        "contactEdgeSamples": 14
+      },
+      "footProxies": [
+        {
+          "bone": "LeftFoot",
+          "minimumBoneHeightMetres": 0.10905781388282776,
+          "maximumBoneHeightMetres": 0.36995917558670044,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.11905781388282775,
+          "stanceEdgeSamples": 2,
+          "medianAbsoluteHorizontalSpeedMps": 2.643013230489607
+        },
+        {
+          "bone": "RightFoot",
+          "minimumBoneHeightMetres": 0.10632457584142685,
+          "maximumBoneHeightMetres": 0.4118473529815674,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.11632457584142684,
+          "stanceEdgeSamples": 2,
+          "medianAbsoluteHorizontalSpeedMps": 2.919295977372941
+        },
+        {
+          "bone": "LeftToeBase",
+          "minimumBoneHeightMetres": 0.05060373991727829,
+          "maximumBoneHeightMetres": 0.28762444853782654,
+          "selectedContactMethod": "lowest35percent",
+          "contactHeightThresholdMetres": 0.08084655255079269,
+          "stanceEdgeSamples": 8,
+          "medianAbsoluteHorizontalSpeedMps": 2.5177319414612134
+        },
+        {
+          "bone": "RightToeBase",
+          "minimumBoneHeightMetres": 0.04923455789685249,
+          "maximumBoneHeightMetres": 0.33573323488235474,
+          "selectedContactMethod": "minimumPlus1cm",
+          "contactHeightThresholdMetres": 0.059234557896852495,
+          "stanceEdgeSamples": 2,
+          "medianAbsoluteHorizontalSpeedMps": 2.956452035316937
+        }
+      ],
+      "warnings": [
+        "At least one proxy used lowest35% because the strict1cm contact band had too few edges."
+      ]
+    }
+  ],
+  "locomotion": {
+    "walk_fwd": {
+      "speedMps": 0.8531227651379114,
+      "source": "measured low-foot stance velocity at30Hz",
+      "confidence": "high"
+    },
+    "walk_back": {
+      "speedMps": 0.5700355929216198,
+      "source": "measured low-foot stance velocity at30Hz",
+      "confidence": "high"
+    },
+    "strafe": {
+      "speedMps": 1.6977503206369655,
+      "source": "measured low-foot stance velocity at30Hz",
+      "confidence": "high"
+    },
+    "strafe_r": {
+      "speedMps": 1.6736875401560165,
+      "source": "measured low-foot stance velocity at30Hz",
+      "confidence": "high"
+    },
+    "run": {
+      "speedMps": 2.781154603931274,
+      "source": "measured low-foot stance velocity at30Hz",
+      "confidence": "medium"
+    }
+  },
+  "physicsJump": {
+    "hipsWorldMinimumZMetres": 0.912569522857666,
+    "hipsWorldMaximumZMetres": 0.912569522857666,
+    "hipsVerticalRangeMetres": 0.0,
+    "additivePelvisJumpHeightRiskDetected": false,
+    "policy": "Gameplay owns root jump height; only jump Hips world-Z translation was locked offline, preserving limb/spine rotation."
+  },
+  "guardWalkBackComposition": {
+    "clip": "guard_walk_back",
+    "locomotionAlias": "walk_back",
+    "lowerCurvesIdentical": true,
+    "maxFootTrajectoryDifferenceMetres": 0.0,
+    "maxUpperLocalMatrixDifference": 5.960464477539063e-08,
+    "sampledFrames": 46,
+    "sourceWalkAction": "walk_back",
+    "sourceBlockAction": "block",
+    "sourceBlockFrame": 22.0,
+    "testBlender": "4.5.9 LTS",
+    "testAuthoringSha256": "afda097014a90cc186924af094dbdd520dd1238fb70e1fe6adb07083c6a204f3",
+    "scope": "Previously completed same-rig composition test on an earlier authoring copy; not rerun during final gait sampling."
+  },
+  "physicalIPhoneTested": false,
+  "gameFilesChangedByMeasurement": false,
+  "overallModelStatus": "FAILED: separate deformation/visual acceptance, see delivery.json",
+  "limitations": [
+    "Natural gait speed is an animation calibration measurement, not overall character acceptance.",
+    "Foot/ToeBase heights are bone proxies, not exact skinned shoe-sole contact.",
+    "The original and new topology have different triangle counts; deformation acceptance uses separate per-pose bad-triangle fractions.",
+    "Animation rate clamps, defending movement selection, grounding, transition quality, cloth collision, and actual device performance still need game checks.",
+    "No physical iPhone Safari test was performed."
+  ]
+}

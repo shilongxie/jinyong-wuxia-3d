@@ -245,7 +245,10 @@ function animKey(v,f) {
   if(f.action?.rush){const type=f.def.model.animationSet||(f.def.weapon==='sword'?'sword':'unarmed');return ({unarmed:['jab','hook','finisher_kick'],sword:['slash_1','slash_2','slash_spin'],heavy:['great_slash_1','great_slash_2','great_slash_3']})[type][f.action.rush-1];}
   if(f.state==='tumble')return f.p.y>.05?'knockdown':'get_up';
   if(f.state==='hit'||f.state==='freeze')return f.lastReact||'hit_head';
-  if(f.state==='block')return 'block';
+  if(f.state==='block'){
+    const guard=v.model?.guardWalkAnimation;
+    return guard&&Math.hypot(f.v.x,f.v.z)>.003&&A.acts[guard]?guard:'block';
+  }
   if(f.state==='act'&&f.action){const raw=f.action.clip||f.action.pose;let key=POSE2CLIP[raw]||raw;
     if(raw==='combo')key=f.def.model.animationSet==='sword'?'slash_spin':'hook';
     if(raw==='punch')key=A.alt%2?'hook':'jab';
@@ -268,13 +271,19 @@ function updateAnim(v,f,dt) {
     A.player.playAnim(key,{fade:['hit_head','hit_body','interrupted'].includes(key)?.08:.12,speed});
     A.cur=act;A.key=key;A.startedFor=f.action;A.reactSerial=f.reactSerial;
   }
-  if(['walk_fwd','walk_back','strafe','strafe_r','run'].includes(key))act.setEffectiveTimeScale(THREE.MathUtils.clamp(Math.hypot(f.v.x,f.v.z)*60/(key==='run'?3:key==='walk_back'?1.3:1.5),.45,2.2));
+  if(['walk_fwd','walk_back','strafe','strafe_r','run'].includes(key)||key===v.model?.guardWalkAnimation){
+    const gaitKey=key===v.model?.guardWalkAnimation?'walk_back':key;
+    const gait=v.model?.locomotion?.[key]??v.model?.locomotion?.[gaitKey],authoredSpeed=typeof gait==='number'?gait:gait?.speedMps;
+    const speed=Number.isFinite(authoredSpeed)&&authoredSpeed>0?authoredSpeed:gaitKey==='run'?3:gaitKey==='walk_back'?1.3:1.5;
+    const min=Number.isFinite(gait?.minRate)?Math.max(.05,gait.minRate):.45,max=Number.isFinite(gait?.maxRate)?Math.max(min,gait.maxRate):Math.max(min,2.2);
+    act.setEffectiveTimeScale(THREE.MathUtils.clamp(Math.hypot(f.v.x,f.v.z)*60/speed,min,max));
+  }
   const slow=G.cine?(G.cine.f===f?.2:G.cine.impact?0:.2):G.hitstop>0?0:G.finisher?.25:G.slow>0?.4:f.state==='freeze'?0:1;
   const timed=f.state==='act'&&f.action&&(!G.cine||f.action.clip);
   act.paused=!!timed;
   if(timed)act.time=Math.min(act.getClip().duration,f.action.t/f.action.dur*act.getClip().duration);
   if(['hit','tumble'].includes(f.state)&&f.reactDuration){act.paused=true;const progress=Math.min(1,(f.reactT||0)/f.reactDuration),lead=key==='knockdown'?.22:0;act.time=Math.min(act.getClip().duration,(lead+(1-lead)*progress)*act.getClip().duration);}
-  A.player.update(dt*slow);return true;
+  A.visualDelta=dt*slow;A.player.update(A.visualDelta);return true;
 }
 function attachModel(v,d) {
   v.ready=false;
@@ -283,13 +292,17 @@ function attachModel(v,d) {
     const m=cloneNative(asset.gl.scene),holder=new THREE.Group();holder.name='native_visual';holder.add(m);v.rig.root.add(holder);v.imported=m;
     const transform=d.model.transform||{pos:[0,0,0],rot:[0,90,0],scale:1};
     holder.position.fromArray(transform.pos);holder.rotation.set(...transform.rot.map(THREE.MathUtils.degToRad));holder.scale.setScalar(transform.scale);
-    const B=nativeBones(m);v.model={holder,B,finger:m.getObjectByName('mixamorigRightHandIndex3')||B.handR,ok:true,native:true};
+    const B=nativeBones(m);v.model={holder,B,finger:m.getObjectByName('mixamorigRightHandIndex3')||B.handR,ok:true,native:true,locomotion:asset.metadata.locomotion||null,guardWalkAnimation:asset.metadata.guardWalkAnimation||null};
     WX.Shadows.enableShadows(m,{cast:true,receive:false});
     const player=new NativeCharacterAnimation(m,asset.gl.animations);
     v.anim={native:true,player,mixer:player.mixer,acts:Object.fromEntries(player.actions),rig:{root:m,bones:B},cur:player.current,key:'idle_fight',lastAct:null,alt:0};
     // Ground only the character. Authored weapon dimensions never enter shoe sampling.
     WX.Grounding.snapModelToGround(holder,v.f.p.y);
     v.grounder=new WX.Grounding.FootGrounder(holder,{height:asset.metadata.height||1.75});
+    if(asset.metadata.secondaryMotion?.enabled===true){
+      if(typeof WX.SecondaryMotion!=='function')throw new Error('衣物辅助骨模块未能加载，请刷新重试');
+      v.secondary=new WX.SecondaryMotion(m,asset.metadata.secondaryMotion,{low:LOW});
+    }
     if(asset.weaponGL){const weapon=cloneNative(asset.weaponGL.scene);weapon.userData.groundingIgnore=true;weapon.traverse(o=>o.userData.groundingIgnore=true);const socket=attachNativeWeapon(m,weapon,asset.weapon);v.weaponRoot=weapon;v.weaponSocket=socket;
       v.rig.base=new THREE.Object3D();v.rig.tip=new THREE.Object3D();v.rig.base.position.set(0,.18,0);v.rig.tip.position.set(0,.84,0);weapon.add(v.rig.base,v.rig.tip);
     }else{v.rig.base=B.handR;v.rig.tip=B.handR;}
@@ -304,7 +317,7 @@ function attachModel(v,d) {
 
 /* ---------------- 角色视图：模型、残影、光环、冰冻、剑光拖尾 ---------------- */
 let views = []; window.__getViews = () => views;
-V.nativeStatus=()=>({cachedCharacters:nativeAssets.size,views:views.map(v=>({id:v.f.def.id,ready:!!v.ready,native:!!v.anim?.native,animation:v.anim?.key,error:v.loadError?.message||null}))});
+V.nativeStatus=()=>({cachedCharacters:nativeAssets.size,views:views.map(v=>({id:v.f.def.id,ready:!!v.ready,native:!!v.anim?.native,animation:v.anim?.key,secondaryBones:v.secondary?.nodes.length||0,secondaryStats:v.secondary?{...v.secondary.stats}:null,secondarySkipped:v.secondary?.skipped||[],error:v.loadError?.message||null}))});
 V.fingertip = f => {
   const v=views.find(view=>view.f===f);
   if (!v) return T3(WX.hand(f));
@@ -341,7 +354,7 @@ function disposeModelTextures(root){
  textures.forEach(t=>{if(t.image?.close)images.add(t.image);t.dispose();});images.forEach(i=>i.close());skeletons.forEach(s=>s.dispose());
 }
 function disposeObj(o) { o.removeFromParent(); const geometries=new Set(),materials=new Set();o.traverse(x=>{if(x.isInstancedMesh)x.dispose();if(x.geometry&&!x.userData.nativeSharedGeometry)geometries.add(x.geometry);if(x.material)[].concat(x.material).forEach(m=>materials.add(m));});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose()); }
-function clearViews() { views.forEach(v=>{v.disposed=true;v.contact.dispose();v.anim?.player.dispose();if(v.imported)disposeModelTextures(v.imported);disposeObj(v.rig.root);v.ghosts.forEach(g=>{if(g.native)disposeModelTextures(g.model);disposeObj(g.root);});if(v.trail)disposeObj(v.trail.m);});views=[]; }
+function clearViews() { views.forEach(v=>{v.disposed=true;v.secondary?.dispose();v.contact.dispose();v.anim?.player.dispose();if(v.imported)disposeModelTextures(v.imported);disposeObj(v.rig.root);v.ghosts.forEach(g=>{if(g.native)disposeModelTextures(g.model);disposeObj(g.root);});if(v.trail)disposeObj(v.trail.m);});views=[]; }
 V.previewCharacter = index => {
   clearViews();const f=new WX.Fighter(WX.CHARS[index],0,WX.blank());f.p=WX.v3(0,0,0);f.opp=f;f.state='idle';f.inv=0;f.yaw=-Math.PI/2;
   V.previewActive=true;V.previewF=f;views=[makeView(f)];
@@ -352,9 +365,10 @@ const AURA = [['parry', '#e8f4ff'], ['counter', '#c9a0ff'], ['superArmor', '#ffd
 const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
 function syncViews(dt) {
   views.forEach(v => {
-    const f=v.f;v.rig.root.position.set(f.p.x,f.p.y,f.p.z);v.rig.root.rotation.y=f.yaw||0;updateAnim(v,f,dt);
+    const f=v.f;v.rig.root.position.set(f.p.x,f.p.y,f.p.z);v.rig.root.rotation.y=f.yaw||0;v.secondary?.prepare();updateAnim(v,f,dt);
     // After every animation/IK path; physics jumps and knockback retain their real height.
     if(v.grounder){const air=f.p.y>.015||f.v.y>.02||['jump','dodge','knockdown','get_up','defeat'].includes(v.anim?.key);v.grounder.update(dt,air,f.p.y);}
+    v.secondary?.update(G.paused||G.hitstop>0?0:v.anim?.visualDelta??dt);
     v.contact.update(f.p, 0, f.yaw);
     v.rig.root.visible = G.cine ? (G.cine.t/G.cine.max<=.72 || G.cine.f===f) : !(f.inv > 0 && f.ghostT <= 0 && G.frame % 4 < 2 && !f.dead);
     const a = AURA.find(x => f.b(x[0])); v.aura.visible = !!a && !!G.cine; if (a) { v.aura.material.color.set(a[1]); const s = 1.5 + Math.sin(G.frame * 0.25) * 0.12; v.aura.scale.set(s * 0.8, s * 1.15, 1); }
