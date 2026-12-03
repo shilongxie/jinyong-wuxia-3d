@@ -1,0 +1,100 @@
+{
+  "browser": "Native macOS Safari",
+  "control": "cua_repl accessibility and screenshot",
+  "localURL": "http://localhost:8766/toon-review.html?v=20261203-toon-b1",
+  "samples": [
+    {
+      "character": "duanyu",
+      "action": "idle",
+      "ready": true,
+      "playButtonChangedToPause": true,
+      "observedUIFramesOneBased": [
+        7,
+        78
+      ],
+      "totalFrames": 120
+    },
+    {
+      "character": "duanyu",
+      "action": "walk",
+      "ready": true,
+      "playButtonChangedToPause": true,
+      "observedUIFramesOneBased": [
+        19
+      ],
+      "totalFrames": 30
+    },
+    {
+      "character": "duanyu",
+      "action": "light_combo",
+      "ready": true,
+      "playButtonChangedToPause": true,
+      "observedUIFramesOneBased": [
+        20
+      ],
+      "totalFrames": 26
+    },
+    {
+      "character": "duanyu",
+      "action": "high_kick",
+      "ready": true,
+      "playButtonChangedToPause": true,
+      "observedUIFramesOneBased": [
+        20
+      ],
+      "totalFrames": 51
+    },
+    {
+      "character": "qiaofeng",
+      "action": "idle",
+      "ready": true,
+      "playButtonChangedToPause": true,
+      "observedUIFramesOneBased": [
+        20
+      ],
+      "totalFrames": 80
+    },
+    {
+      "character": "qiaofeng",
+      "action": "walk",
+      "ready": true,
+      "playButtonChangedToPause": true,
+      "observedUIFramesOneBased": [
+        20
+      ],
+      "totalFrames": 30
+    },
+    {
+      "character": "qiaofeng",
+      "action": "light_combo",
+      "ready": true,
+      "playButtonChangedToPause": true,
+      "observedUIFramesOneBased": [
+        20
+      ],
+      "totalFrames": 26
+    },
+    {
+      "character": "qiaofeng",
+      "action": "high_kick",
+      "ready": true,
+      "playButtonChangedToPause": true,
+      "observedUIFramesOneBased": [
+        20
+      ],
+      "totalFrames": 51
+    }
+  ],
+  "MP4Playback": {
+    "file": "duanyu-high_kick.mp4",
+    "nativeVideoControlsVisible": true,
+    "observedPlaybackSeconds": [
+      0,
+      2
+    ],
+    "finished": true,
+    "actualCharacterPictureVisible": true
+  },
+  "physicalIPhoneTested": false,
+  "physicalDeviceFPSMeasured": false
+}

@@ -1,0 +1,455 @@
+{
+  "passed": true,
+  "status": "awaiting-user-review",
+  "completeEightClipSet": true,
+  "scope": {
+    "characters": [
+      "qiaofeng",
+      "duanyu"
+    ],
+    "clips": [
+      "idle",
+      "walk",
+      "light_combo",
+      "high_kick"
+    ]
+  },
+  "route": "B",
+  "samples": [
+    {
+      "character": "qiaofeng",
+      "clip": "idle",
+      "ready": true,
+      "error": null,
+      "fps": 24,
+      "frames": 80,
+      "duration": 3.33333333333333,
+      "source": null,
+      "build": null,
+      "clipSource": null,
+      "atlasPages": 9,
+      "peakCachedPages": 2,
+      "reviewFrame": 36,
+      "h264ContainerVerified": true,
+      "recording": "qiaofeng-idle.mp4",
+      "recordingMime": "video/mp4;codecs=avc1.42E01F",
+      "recordingSeconds": 4.08333333333333,
+      "observedFrames": 80
+    },
+    {
+      "character": "qiaofeng",
+      "clip": "walk",
+      "ready": true,
+      "error": null,
+      "fps": 24,
+      "frames": 30,
+      "duration": 1.25,
+      "source": null,
+      "build": null,
+      "clipSource": null,
+      "atlasPages": 4,
+      "peakCachedPages": 2,
+      "reviewFrame": 13,
+      "h264ContainerVerified": true,
+      "recording": "qiaofeng-walk.mp4",
+      "recordingMime": "video/mp4;codecs=avc1.42E01F",
+      "recordingSeconds": 2.5,
+      "observedFrames": 30
+    },
+    {
+      "character": "qiaofeng",
+      "clip": "light_combo",
+      "ready": true,
+      "error": null,
+      "fps": 24,
+      "frames": 26,
+      "duration": 1.083333333333333,
+      "source": null,
+      "build": null,
+      "clipSource": null,
+      "atlasPages": 3,
+      "peakCachedPages": 2,
+      "reviewFrame": 11,
+      "h264ContainerVerified": true,
+      "recording": "qiaofeng-light_combo.mp4",
+      "recordingMime": "video/mp4;codecs=avc1.42E01F",
+      "recordingSeconds": 2.5,
+      "observedFrames": 26
+    },
+    {
+      "character": "qiaofeng",
+      "clip": "high_kick",
+      "ready": true,
+      "error": null,
+      "fps": 24,
+      "frames": 51,
+      "duration": 2.125000000000001,
+      "source": null,
+      "build": null,
+      "clipSource": null,
+      "atlasPages": 6,
+      "peakCachedPages": 2,
+      "reviewFrame": 25,
+      "h264ContainerVerified": true,
+      "recording": "qiaofeng-high_kick.mp4",
+      "recordingMime": "video/mp4;codecs=avc1.42E01F",
+      "recordingSeconds": 2.875000000000001,
+      "observedFrames": 51
+    },
+    {
+      "character": "duanyu",
+      "clip": "idle",
+      "ready": true,
+      "error": null,
+      "fps": 24,
+      "frames": 120,
+      "duration": 5.000000000000001,
+      "source": null,
+      "build": null,
+      "clipSource": null,
+      "atlasPages": 14,
+      "peakCachedPages": 2,
+      "reviewFrame": 54,
+      "h264ContainerVerified": true,
+      "recording": "duanyu-idle.mp4",
+      "recordingMime": "video/mp4;codecs=avc1.42E01F",
+      "recordingSeconds": 5.750000000000001,
+      "observedFrames": 120
+    },
+    {
+      "character": "duanyu",
+      "clip": "walk",
+      "ready": true,
+      "error": null,
+      "fps": 24,
+      "frames": 30,
+      "duration": 1.25,
+      "source": null,
+      "build": null,
+      "clipSource": null,
+      "atlasPages": 4,
+      "peakCachedPages": 2,
+      "reviewFrame": 13,
+      "h264ContainerVerified": true,
+      "recording": "duanyu-walk.mp4",
+      "recordingMime": "video/mp4;codecs=avc1.42E01F",
+      "recordingSeconds": 2.5,
+      "observedFrames": 30
+    },
+    {
+      "character": "duanyu",
+      "clip": "light_combo",
+      "ready": true,
+      "error": null,
+      "fps": 24,
+      "frames": 26,
+      "duration": 1.083333333333333,
+      "source": null,
+      "build": null,
+      "clipSource": null,
+      "atlasPages": 3,
+      "peakCachedPages": 2,
+      "reviewFrame": 11,
+      "h264ContainerVerified": true,
+      "recording": "duanyu-light_combo.mp4",
+      "recordingMime": "video/mp4;codecs=avc1.42E01F",
+      "recordingSeconds": 2.5,
+      "observedFrames": 26
+    },
+    {
+      "character": "duanyu",
+      "clip": "high_kick",
+      "ready": true,
+      "error": null,
+      "fps": 24,
+      "frames": 51,
+      "duration": 2.125000000000001,
+      "source": null,
+      "build": null,
+      "clipSource": null,
+      "atlasPages": 6,
+      "peakCachedPages": 2,
+      "reviewFrame": 25,
+      "h264ContainerVerified": true,
+      "recording": "duanyu-high_kick.mp4",
+      "recordingMime": "video/mp4;codecs=avc1.42E01F",
+      "recordingSeconds": 2.875000000000001,
+      "observedFrames": 51
+    }
+  ],
+  "mobileViewport": {
+    "browser": "Chrome headless",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "samples": [
+      {
+        "character": "qiaofeng",
+        "clip": "idle",
+        "reviewFrame": 36,
+        "screenshot": "qiaofeng-idle-mobile-844x390.png",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "canvas": {
+          "left": 11,
+          "top": 152.390625,
+          "right": 833,
+          "bottom": 378.578125,
+          "width": 822,
+          "height": 226.1875
+        },
+        "canvasFullyInFirstScreen": true,
+        "nominalCharacterHeightCSS": 174.164375,
+        "nominalCharacterViewportRatio": 0.4465753205128205,
+        "opaqueCharacterHeightCSS": 171.14186946902655,
+        "opaqueCharacterViewportRatio": 0.4388253063308373,
+        "opaqueBoundsPixels": {
+          "minX": 379,
+          "minY": 28,
+          "maxX": 462,
+          "maxY": 198
+        },
+        "physicalIPhoneTested": false
+      },
+      {
+        "character": "qiaofeng",
+        "clip": "walk",
+        "reviewFrame": 13,
+        "screenshot": "qiaofeng-walk-mobile-844x390.png",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "canvas": {
+          "left": 11,
+          "top": 152.390625,
+          "right": 833,
+          "bottom": 378.578125,
+          "width": 822,
+          "height": 226.1875
+        },
+        "canvasFullyInFirstScreen": true,
+        "nominalCharacterHeightCSS": 174.164375,
+        "nominalCharacterViewportRatio": 0.4465753205128205,
+        "opaqueCharacterHeightCSS": 173.14352876106196,
+        "opaqueCharacterViewportRatio": 0.443957766054005,
+        "opaqueBoundsPixels": {
+          "minX": 385,
+          "minY": 26,
+          "maxX": 432,
+          "maxY": 198
+        },
+        "physicalIPhoneTested": false
+      },
+      {
+        "character": "qiaofeng",
+        "clip": "light_combo",
+        "reviewFrame": 11,
+        "screenshot": "qiaofeng-light_combo-mobile-844x390.png",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "canvas": {
+          "left": 11,
+          "top": 152.390625,
+          "right": 833,
+          "bottom": 378.578125,
+          "width": 822,
+          "height": 226.1875
+        },
+        "canvasFullyInFirstScreen": true,
+        "nominalCharacterHeightCSS": 174.164375,
+        "nominalCharacterViewportRatio": 0.4465753205128205,
+        "opaqueCharacterHeightCSS": 163.13523230088495,
+        "opaqueCharacterViewportRatio": 0.41829546743816653,
+        "opaqueBoundsPixels": {
+          "minX": 360,
+          "minY": 36,
+          "maxX": 479,
+          "maxY": 198
+        },
+        "physicalIPhoneTested": false
+      },
+      {
+        "character": "qiaofeng",
+        "clip": "high_kick",
+        "reviewFrame": 25,
+        "screenshot": "qiaofeng-high_kick-mobile-844x390.png",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "canvas": {
+          "left": 11,
+          "top": 152.390625,
+          "right": 833,
+          "bottom": 378.578125,
+          "width": 822,
+          "height": 226.1875
+        },
+        "canvasFullyInFirstScreen": true,
+        "nominalCharacterHeightCSS": 174.164375,
+        "nominalCharacterViewportRatio": 0.4465753205128205,
+        "opaqueCharacterHeightCSS": 163.13523230088495,
+        "opaqueCharacterViewportRatio": 0.41829546743816653,
+        "opaqueBoundsPixels": {
+          "minX": 373,
+          "minY": 36,
+          "maxX": 485,
+          "maxY": 198
+        },
+        "physicalIPhoneTested": false
+      },
+      {
+        "character": "duanyu",
+        "clip": "idle",
+        "reviewFrame": 54,
+        "screenshot": "duanyu-idle-mobile-844x390.png",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "canvas": {
+          "left": 11,
+          "top": 152.390625,
+          "right": 833,
+          "bottom": 378.578125,
+          "width": 822,
+          "height": 226.1875
+        },
+        "canvasFullyInFirstScreen": true,
+        "nominalCharacterHeightCSS": 174.164375,
+        "nominalCharacterViewportRatio": 0.4465753205128205,
+        "opaqueCharacterHeightCSS": 158.13108407079645,
+        "opaqueCharacterViewportRatio": 0.4054643181302473,
+        "opaqueBoundsPixels": {
+          "minX": 364,
+          "minY": 41,
+          "maxX": 460,
+          "maxY": 198
+        },
+        "physicalIPhoneTested": false
+      },
+      {
+        "character": "duanyu",
+        "clip": "walk",
+        "reviewFrame": 13,
+        "screenshot": "duanyu-walk-mobile-844x390.png",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "canvas": {
+          "left": 11,
+          "top": 152.390625,
+          "right": 833,
+          "bottom": 378.578125,
+          "width": 822,
+          "height": 226.1875
+        },
+        "canvasFullyInFirstScreen": true,
+        "nominalCharacterHeightCSS": 174.164375,
+        "nominalCharacterViewportRatio": 0.4465753205128205,
+        "opaqueCharacterHeightCSS": 168.13938053097345,
+        "opaqueCharacterViewportRatio": 0.43112661674608577,
+        "opaqueBoundsPixels": {
+          "minX": 385,
+          "minY": 31,
+          "maxX": 431,
+          "maxY": 198
+        },
+        "physicalIPhoneTested": false
+      },
+      {
+        "character": "duanyu",
+        "clip": "light_combo",
+        "reviewFrame": 11,
+        "screenshot": "duanyu-light_combo-mobile-844x390.png",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "canvas": {
+          "left": 11,
+          "top": 152.390625,
+          "right": 833,
+          "bottom": 378.578125,
+          "width": 822,
+          "height": 226.1875
+        },
+        "canvasFullyInFirstScreen": true,
+        "nominalCharacterHeightCSS": 174.164375,
+        "nominalCharacterViewportRatio": 0.4465753205128205,
+        "opaqueCharacterHeightCSS": 158.13108407079645,
+        "opaqueCharacterViewportRatio": 0.4054643181302473,
+        "opaqueBoundsPixels": {
+          "minX": 358,
+          "minY": 42,
+          "maxX": 474,
+          "maxY": 199
+        },
+        "physicalIPhoneTested": false
+      },
+      {
+        "character": "duanyu",
+        "clip": "high_kick",
+        "reviewFrame": 25,
+        "screenshot": "duanyu-high_kick-mobile-844x390.png",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "canvas": {
+          "left": 11,
+          "top": 152.390625,
+          "right": 833,
+          "bottom": 378.578125,
+          "width": 822,
+          "height": 226.1875
+        },
+        "canvasFullyInFirstScreen": true,
+        "nominalCharacterHeightCSS": 174.164375,
+        "nominalCharacterViewportRatio": 0.4465753205128205,
+        "opaqueCharacterHeightCSS": 158.13108407079645,
+        "opaqueCharacterViewportRatio": 0.4054643181302473,
+        "opaqueBoundsPixels": {
+          "minX": 359,
+          "minY": 41,
+          "maxX": 482,
+          "maxY": 198
+        },
+        "physicalIPhoneTested": false
+      }
+    ],
+    "physicalIPhoneTested": false
+  },
+  "comparison": {
+    "characters": [
+      "qiaofeng",
+      "duanyu"
+    ],
+    "frames": [
+      {
+        "character": "qiaofeng",
+        "frame": 25
+      },
+      {
+        "character": "duanyu",
+        "frame": 25
+      }
+    ],
+    "selection": "clip-peak-or-review-candidate"
+  },
+  "recordingLinks": {
+    "ready": 8,
+    "total": 8
+  },
+  "errors": [],
+  "physicalIPhoneTested": false,
+  "framesIndependentlyGenerated": false,
+  "productionGameReplaced": false
+}

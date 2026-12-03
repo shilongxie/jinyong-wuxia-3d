@@ -1,0 +1,7 @@
+{
+  "source": "qa/anime/rig/spin_kick.png",
+  "sourceCommit": "8557d20",
+  "copy": "qa/toon-b/before/high-kick-both-before.png",
+  "sha256": "9df2bdc8a01a067a508d82da9f63fabdce4f3a2eb519509c66b5cb26d490263f",
+  "description": "Original 2D cutout high-kick frame of both characters, preserved unchanged before route B work."
+}

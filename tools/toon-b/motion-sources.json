@@ -1,0 +1,310 @@
+{
+  "status": "source-motion-audit-only-not-final-character-QA",
+  "readOnly": true,
+  "gameAssetsChanged": false,
+  "finalModelsValidated": false,
+  "summary": "Generic files share one 33-bone rig; old Qiao and LiMochou Roundhouse files have their own distinct 65-bone binds. New models require own native exports.",
+  "missingMotion": "No genuine elbow/third-light-strike source found locally.",
+  "clips": [
+    {
+      "sha256": "ba92951459941592f2a0fc8c10b7643c025aa9f0bdea7d37ebc90a9cdf6f5d98",
+      "bytes": 366000,
+      "skeletonBones": 33,
+      "skeletonBindSHA256": "28ff6fb1e99b62d1b553b040d99acf9433bb73ca8f9a82ed2978f4afdc6cfeca",
+      "fingerBoneCount": 8,
+      "inferredRole": "idle",
+      "action": "Armature|mixamo.com|Layer0",
+      "frames": [
+        1.0,
+        151.0
+      ],
+      "sourceFPS": 30.0,
+      "seconds": 5.0,
+      "hipsWorldSpanMetersXYZ": [
+        0.029839368537068367,
+        0.03481279406696558,
+        0.050653040409088135
+      ],
+      "handHeightRelativeToChestMeters": {
+        "left": [
+          -0.17344880104064941,
+          -0.10508537292480469
+        ],
+        "right": [
+          -0.13042938709259033,
+          -0.05940699577331543
+        ]
+      },
+      "highKickApex": {
+        "sourceFrame": 21.0,
+        "seconds": 0.6666666666666666,
+        "kickingAnkle": "rightfoot",
+        "ankleAboveHipMeters": -0.5883058682084084,
+        "ankleAboveClipMinMeters": 0.029340818524360657,
+        "supportKneeFlexDegrees": 61.41275298862122,
+        "torsoLeanTowardKickDegrees": -4.703493470236881,
+        "bothHandsNearHead": false
+      },
+      "warnings": [],
+      "file": "assets/models/source/mixamo/Mma Idle.fbx"
+    },
+    {
+      "sha256": "ea3842288fea1f8420a63da9a173f022aa4968ca13788c04f2074a0f1b8256d8",
+      "bytes": 207809,
+      "skeletonBones": 33,
+      "skeletonBindSHA256": "28ff6fb1e99b62d1b553b040d99acf9433bb73ca8f9a82ed2978f4afdc6cfeca",
+      "fingerBoneCount": 8,
+      "inferredRole": "walk",
+      "action": "Armature|mixamo.com|Layer0",
+      "frames": [
+        1.0,
+        32.0
+      ],
+      "sourceFPS": 30.0,
+      "seconds": 1.0333333333333334,
+      "hipsWorldSpanMetersXYZ": [
+        0.0504633579403162,
+        1.7721942588686943,
+        0.13636547327041626
+      ],
+      "handHeightRelativeToChestMeters": {
+        "left": [
+          -0.5113013386726379,
+          -0.36938875913619995
+        ],
+        "right": [
+          -0.5434557795524597,
+          -0.41774171590805054
+        ]
+      },
+      "highKickApex": {
+        "sourceFrame": 28.5,
+        "seconds": 0.9166666666666666,
+        "kickingAnkle": "leftfoot",
+        "ankleAboveHipMeters": -0.5037936866283417,
+        "ankleAboveClipMinMeters": 0.20445838570594788,
+        "supportKneeFlexDegrees": 35.574734754731594,
+        "torsoLeanTowardKickDegrees": -2.723874452837729,
+        "bothHandsNearHead": false
+      },
+      "warnings": [],
+      "file": "assets/models/source/mixamo/locomotion/walking.fbx"
+    },
+    {
+      "sha256": "7bdae6f72d88e8eed5ccd28ff6ad2c77481e3013efc4c68f0bef66ee6eac7a02",
+      "bytes": 245280,
+      "skeletonBones": 33,
+      "skeletonBindSHA256": "28ff6fb1e99b62d1b553b040d99acf9433bb73ca8f9a82ed2978f4afdc6cfeca",
+      "fingerBoneCount": 8,
+      "inferredRole": "jab",
+      "action": "Armature|mixamo.com|Layer0",
+      "frames": [
+        1.0,
+        55.0
+      ],
+      "sourceFPS": 30.0,
+      "seconds": 1.8,
+      "hipsWorldSpanMetersXYZ": [
+        0.10303830727934837,
+        0.4471554486081004,
+        0.19602423906326294
+      ],
+      "handHeightRelativeToChestMeters": {
+        "left": [
+          -0.3121984004974365,
+          -0.07844150066375732
+        ],
+        "right": [
+          -0.171239972114563,
+          -0.11765635013580322
+        ]
+      },
+      "highKickApex": {
+        "sourceFrame": 18.5,
+        "seconds": 0.5833333333333334,
+        "kickingAnkle": "rightfoot",
+        "ankleAboveHipMeters": -0.462780624628067,
+        "ankleAboveClipMinMeters": 0.02824370563030243,
+        "supportKneeFlexDegrees": 83.69549383497912,
+        "torsoLeanTowardKickDegrees": -8.761734488733861,
+        "bothHandsNearHead": false
+      },
+      "warnings": [],
+      "file": "assets/models/source/mixamo/Lead Jab.fbx"
+    },
+    {
+      "sha256": "2b189f5fa937a38551bbf205fee5fb126e065003d1ce0db56420a2cbc505ecf2",
+      "bytes": 267424,
+      "skeletonBones": 33,
+      "skeletonBindSHA256": "28ff6fb1e99b62d1b553b040d99acf9433bb73ca8f9a82ed2978f4afdc6cfeca",
+      "fingerBoneCount": 8,
+      "inferredRole": "hook",
+      "action": "Armature|mixamo.com|Layer0",
+      "frames": [
+        1.0,
+        66.0
+      ],
+      "sourceFPS": 30.0,
+      "seconds": 2.1666666666666665,
+      "hipsWorldSpanMetersXYZ": [
+        0.048491284251213074,
+        0.17138508521020412,
+        0.13203179836273193
+      ],
+      "handHeightRelativeToChestMeters": {
+        "left": [
+          -0.30625319480895996,
+          -0.126104474067688
+        ],
+        "right": [
+          -0.3984719514846802,
+          -0.04252016544342041
+        ]
+      },
+      "highKickApex": {
+        "sourceFrame": 22.25,
+        "seconds": 0.7083333333333334,
+        "kickingAnkle": "leftfoot",
+        "ankleAboveHipMeters": -0.538536012172699,
+        "ankleAboveClipMinMeters": 0.014479950070381165,
+        "supportKneeFlexDegrees": 71.83831958678283,
+        "torsoLeanTowardKickDegrees": -0.746166525276032,
+        "bothHandsNearHead": false
+      },
+      "warnings": [],
+      "file": "assets/models/source/mixamo/Hook Punch.fbx"
+    },
+    {
+      "sha256": "33d6927b25fde11053abeca4be5affdb39f138e61ca63d0ec4ee1a52eab7dcc6",
+      "bytes": 248992,
+      "skeletonBones": 33,
+      "skeletonBindSHA256": "28ff6fb1e99b62d1b553b040d99acf9433bb73ca8f9a82ed2978f4afdc6cfeca",
+      "fingerBoneCount": 8,
+      "inferredRole": "high_kick",
+      "action": "Armature|mixamo.com|Layer0",
+      "frames": [
+        1.0,
+        51.0
+      ],
+      "sourceFPS": 30.0,
+      "seconds": 1.6666666666666667,
+      "hipsWorldSpanMetersXYZ": [
+        0.2747783437371254,
+        0.5904325544834137,
+        0.2315250039100647
+      ],
+      "handHeightRelativeToChestMeters": {
+        "left": [
+          -0.4494059681892395,
+          -0.011421799659729004
+        ],
+        "right": [
+          -0.3727281093597412,
+          0.48674458265304565
+        ]
+      },
+      "highKickApex": {
+        "sourceFrame": 23.5,
+        "seconds": 0.75,
+        "kickingAnkle": "rightfoot",
+        "ankleAboveHipMeters": 0.6009501814842224,
+        "ankleAboveClipMinMeters": 1.457673266530037,
+        "supportKneeFlexDegrees": 37.97617462539472,
+        "torsoLeanTowardKickDegrees": -67.07788166904756,
+        "bothHandsNearHead": false
+      },
+      "warnings": [
+        "Torso lean exceeds 40 degrees at peak; inspect support and pose silhouette."
+      ],
+      "file": "assets/models/source/mixamo/Mma Kick.fbx"
+    },
+    {
+      "sha256": "673eb70002240231d4e6f074de60079640fdd52ab480b583d298f52118c9bb59",
+      "bytes": 4881344,
+      "skeletonBones": 65,
+      "skeletonBindSHA256": "04c1a5aa861f2bf87ad3f6462c500a83a914b7001e795d0f362d3419dda866b7",
+      "fingerBoneCount": 40,
+      "inferredRole": "high_kick",
+      "action": "Armature|mixamo.com|Layer0",
+      "frames": [
+        1.0,
+        76.0
+      ],
+      "sourceFPS": 30.0,
+      "seconds": 2.5,
+      "hipsWorldSpanMetersXYZ": [
+        0.19179334118962288,
+        0.635431578848511,
+        0.21652406454086304
+      ],
+      "handHeightRelativeToChestMeters": {
+        "left": [
+          -0.3529014587402344,
+          0.15463578701019287
+        ],
+        "right": [
+          -0.10203671455383301,
+          0.3249105215072632
+        ]
+      },
+      "highKickApex": {
+        "sourceFrame": 29.75,
+        "seconds": 0.9583333333333334,
+        "kickingAnkle": "rightfoot",
+        "ankleAboveHipMeters": 0.46673595905303955,
+        "ankleAboveClipMinMeters": 1.2965848967432976,
+        "supportKneeFlexDegrees": 51.97384136701379,
+        "torsoLeanTowardKickDegrees": -45.06243881143953,
+        "bothHandsNearHead": false
+      },
+      "warnings": [
+        "Torso lean exceeds 40 degrees at peak; inspect support and pose silhouette."
+      ],
+      "file": "~/Downloads/Roundhouse Kick.fbx"
+    },
+    {
+      "sha256": "79a2b126936bb03ab99d0865834904c8dcda96082aae2d65de4b7bf9e7eba261",
+      "bytes": 5647968,
+      "skeletonBones": 65,
+      "skeletonBindSHA256": "d0abae0a9a9cfbb946216cff774071ff5b1c0f25a31090de805afd6cea2da7f1",
+      "fingerBoneCount": 40,
+      "inferredRole": "high_kick",
+      "action": "Armature|mixamo.com|Layer0",
+      "frames": [
+        1.0,
+        66.0
+      ],
+      "sourceFPS": 30.0,
+      "seconds": 2.1666666666666665,
+      "hipsWorldSpanMetersXYZ": [
+        0.2954636439681053,
+        0.43979403376579285,
+        0.2369334101676941
+      ],
+      "handHeightRelativeToChestMeters": {
+        "left": [
+          -0.31333208084106445,
+          0.0733346939086914
+        ],
+        "right": [
+          -0.29209280014038086,
+          0.19951653480529785
+        ]
+      },
+      "highKickApex": {
+        "sourceFrame": 31.0,
+        "seconds": 1.0,
+        "kickingAnkle": "rightfoot",
+        "ankleAboveHipMeters": 0.1543177366256714,
+        "ankleAboveClipMinMeters": 1.0859251841902733,
+        "supportKneeFlexDegrees": 40.558710131711564,
+        "torsoLeanTowardKickDegrees": -18.32333523065631,
+        "bothHandsNearHead": false
+      },
+      "warnings": [
+        "Not demonstrated to be a high kick: neither ankle rises 30 cm above hip."
+      ],
+      "file": "~/Downloads/Roundhouse Kick (1).fbx"
+    }
+  ]
+}

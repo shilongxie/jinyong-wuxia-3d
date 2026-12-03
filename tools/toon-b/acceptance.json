@@ -1,0 +1,55 @@
+{
+  "scope": ["qiaofeng", "duanyu"],
+  "actions": ["idle_breathing", "walk_forward", "light_combo_3", "high_kick"],
+  "route": "B: native 3D motion rendered as transparent sprites",
+  "approvalGate": "Do not replace the formal game or create other actions until the user approves these eight clips.",
+  "provenance": {
+    "required": ["character model SHA256", "each source FBX SHA256", "Mixamo source action name", "native skeleton rest signature", "native object transform", "source FPS", "source frame range", "24 FPS output time map"],
+    "reject": ["animation per frame independently AI generated", "guessed runtime or virtual-T retarget", "copying quaternions across different bind signatures", "using old Qiao or LiMochou skin as the new approved design"]
+  },
+  "skeleton": {
+    "nativeRestSignature": "Exact same-character rest bone names, parents and local matrices for every source animation",
+    "objectTransform": "Exact same imported armature transform for skin and clips",
+    "requiredBones": ["Hips", "Spine", "Spine1", "Spine2", "Head", "LeftArm", "LeftForeArm", "LeftHand", "RightArm", "RightForeArm", "RightHand", "LeftUpLeg", "LeftLeg", "LeftFoot", "RightUpLeg", "RightLeg", "RightFoot"],
+    "weightLimit": 4,
+    "weightSumTolerance": 0.002
+  },
+  "visual": {
+    "sourceDesign": "User-approved anime-v1 sheets, consistent face, clothing, colors and proportions in all frames",
+    "fistToFaceProjectedRatioTarget": 0.6,
+    "fistToFaceProjectedRatioReviewBand": [0.45, 0.75],
+    "jointContinuity": "No exposed internal cut edge, separated limb, white seam or light fringe on both dark and mid-gray backdrops",
+    "celShadingLevels": [2, 3],
+    "outline": "Black outer contour; thinner internal lines; same thickness for both heroes"
+  },
+  "grounding": {
+    "normalizationHeightMeters": 1.75,
+    "supportSoleGroundToleranceMeters": 0.015,
+    "supportFootSlideReviewMeters": 0.03,
+    "warning": "Use evaluated shoe-sole vertices and intended root velocity. Foot bone height and an in-place source clip alone cannot certify no sliding."
+  },
+  "highKick": {
+    "ankleHeightReviewMeters": [1.25, 1.6],
+    "ankleAboveHipReviewMinMeters": 0.3,
+    "supportKneeFlexReviewDegrees": [8, 40],
+    "torsoLeanOppositeKickReviewDegrees": [10, 35],
+    "review": ["support foot pivots naturally", "hands open for balance or one guards chest", "both fists do not cover face", "hips rotate before leg extension", "robe is displaced behind or to sides before the shin reaches it", "no naked leg pops through intact opaque cloth", "rendered silhouette remains connected throughout recovery"],
+    "note": "Bands are review aids rather than automatic proof of natural human balance. Skeleton COM is only a proxy; approval requires seeing source and final clips."
+  },
+  "walk": {
+    "rootMotion": "Bake a consistent in-place version and retain measured natural stride speed metadata",
+    "cloth": "Hem, sleeves, sash and hair respond with delayed softer-tip motion; no copied stand-pose card rotation"
+  },
+  "punch": {
+    "source": "Three distinct real strikes or an actual real combo source, not repeating one hand-tuned pose",
+    "review": ["striking shoulder travels forward", "torso twists with the punch", "rear heel unloads or lifts", "guarding hand stays near chest", "body weight returns during recovery"],
+    "timing": "Document source-to-output time map: approximately 20% stronger anticipation using source samples, 1–2 fast impact frames, longer recovery; never invent unrelated per-frame pictures"
+  },
+  "output": {
+    "renderFPS": 24,
+    "projection": "orthographic, matched side camera and scale for before/after comparisons",
+    "background": "transparent RGBA; check dark and mid-gray composites",
+    "artifacts": ["four motion videos for each character", "same high-kick apex frame before/after", "source and frame provenance", "explicit remaining defects report"],
+    "notCertifiedByThisFile": ["final cloth collision", "final skin deformation", "physical iPhone frame rate", "final generated models have correct design"]
+  }
+}

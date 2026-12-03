@@ -1,0 +1,126 @@
+{
+  "qiaofeng": {
+    "sameCharacterBindVerified": true,
+    "runtimeRetargeting": false,
+    "technicalTestOnly": false,
+    "fps": 24,
+    "warnings": [],
+    "clips": {
+      "idle": {
+        "frames": 80,
+        "plannedFrames": 80,
+        "duration": 3.3333333333333335,
+        "invalidFrames": [],
+        "clippedFrames": 0,
+        "limitedFootCorrections": 0,
+        "floorContactOutOfRange": 0,
+        "minimumMeshZRangeMetres": [
+          -0.005060300696641207,
+          0.0005088071920908988
+        ]
+      },
+      "walk": {
+        "frames": 30,
+        "plannedFrames": 30,
+        "duration": 1.25,
+        "invalidFrames": [],
+        "clippedFrames": 0,
+        "limitedFootCorrections": 0,
+        "floorContactOutOfRange": 0,
+        "minimumMeshZRangeMetres": [
+          -0.00651054922491312,
+          0.0005311979330144823
+        ]
+      },
+      "light_combo": {
+        "frames": 26,
+        "plannedFrames": 26,
+        "duration": 1.0833333333333333,
+        "invalidFrames": [],
+        "clippedFrames": 0,
+        "limitedFootCorrections": 0,
+        "floorContactOutOfRange": 0,
+        "minimumMeshZRangeMetres": [
+          -0.0021410631015896797,
+          0.0008222210453823209
+        ]
+      },
+      "high_kick": {
+        "frames": 51,
+        "plannedFrames": 51,
+        "duration": 2.125,
+        "invalidFrames": [],
+        "clippedFrames": 0,
+        "limitedFootCorrections": 0,
+        "floorContactOutOfRange": 0,
+        "minimumMeshZRangeMetres": [
+          -0.00047948668361641467,
+          0.0015240453649312258
+        ]
+      }
+    },
+    "groundingMetricNote": "minimumMeshZ is an evaluated mesh-bounds proxy, not a measured shoe-sole contact or slip certificate; motion still requires visual review."
+  },
+  "duanyu": {
+    "sameCharacterBindVerified": true,
+    "runtimeRetargeting": false,
+    "technicalTestOnly": false,
+    "fps": 24,
+    "warnings": [],
+    "clips": {
+      "idle": {
+        "frames": 120,
+        "plannedFrames": 120,
+        "duration": 5.0,
+        "invalidFrames": [],
+        "clippedFrames": 0,
+        "limitedFootCorrections": 0,
+        "floorContactOutOfRange": 0,
+        "minimumMeshZRangeMetres": [
+          -0.019600586965680122,
+          0.001229031360708177
+        ]
+      },
+      "walk": {
+        "frames": 30,
+        "plannedFrames": 30,
+        "duration": 1.25,
+        "invalidFrames": [],
+        "clippedFrames": 0,
+        "limitedFootCorrections": 0,
+        "floorContactOutOfRange": 0,
+        "minimumMeshZRangeMetres": [
+          -0.002712417859584093,
+          0.0030987965874373913
+        ]
+      },
+      "light_combo": {
+        "frames": 26,
+        "plannedFrames": 26,
+        "duration": 1.0833333333333333,
+        "invalidFrames": [],
+        "clippedFrames": 0,
+        "limitedFootCorrections": 0,
+        "floorContactOutOfRange": 0,
+        "minimumMeshZRangeMetres": [
+          -0.021513910964131355,
+          0.0006145260995253921
+        ]
+      },
+      "high_kick": {
+        "frames": 51,
+        "plannedFrames": 51,
+        "duration": 2.125,
+        "invalidFrames": [],
+        "clippedFrames": 0,
+        "limitedFootCorrections": 0,
+        "floorContactOutOfRange": 0,
+        "minimumMeshZRangeMetres": [
+          -0.002050361828878522,
+          0.00044539087684825063
+        ]
+      }
+    },
+    "groundingMetricNote": "minimumMeshZ is an evaluated mesh-bounds proxy, not a measured shoe-sole contact or slip certificate; motion still requires visual review."
+  }
+}

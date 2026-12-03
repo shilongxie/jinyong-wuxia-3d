@@ -1,0 +1,35 @@
+{
+  "scope": "Duan OBJ-v2 derived pants topology cleanup; not final clothing or animation acceptance",
+  "sourceNativeAssetsChanged": false,
+  "sourceBlendUnchanged": true,
+  "verticesBefore": 50818,
+  "verticesAfter": 50000,
+  "pantsBoundaryWelds": 818,
+  "maximumWeldDistanceMetres": 0.0012434039704459804,
+  "configuredWeldDistanceMetres": 0.00125,
+  "canonicalPositionsAndWeights": "Existing canonical retained; no averaging or skin repaint",
+  "removedCertainDegenerateFaces": 8,
+  "removedFaceReasons": {
+    "collapsed_after_explicit_boundary_weld": 5,
+    "identical_pants_face_after_weld": 3
+  },
+  "smallHolesFilled": 14,
+  "newFaceNativeId": -1,
+  "UVTransfer": "Original retained loops copied exactly; new small patches extrapolate from one adjacent pants triangle",
+  "originalUVLoopsChecked": 181944,
+  "protectedNativeVerticesChecked": 47558,
+  "protectedBasisUnchanged": true,
+  "protectedShapeKeysUnchanged": [
+    "Basis",
+    "duanyu_fist_L",
+    "duanyu_fist_R"
+  ],
+  "protectedWeightsUnchanged": true,
+  "remainingVisualChecks": [
+    "Latest merged scene walking and high kick pants continuity",
+    "Pants and garment seam contact without holes or intersections",
+    "New patch UV/material appearance",
+    "Full-body hands, face proportions and all four motions"
+  ],
+  "finalCharacterOrGarmentQAApproved": false
+}

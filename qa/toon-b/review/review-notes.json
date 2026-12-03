@@ -1,0 +1,38 @@
+{
+  "version": "20261203-toon-b1",
+  "status": "awaiting_user_review",
+  "route": "B: Blender 3D cel render to 24fps sprites",
+  "scope": [
+    "乔峰",
+    "段誉"
+  ],
+  "actions": [
+    "站立呼吸",
+    "前走",
+    "轻拳三连",
+    "高踢腿"
+  ],
+  "totalRenderedFrames": 414,
+  "repaired": [
+    "用角色本人的Mixamo动作，离线在同一个3D模型上渲染，未用AI逐帧生图",
+    "统一卡通材质与黑描边，原网格手部修形替代方块拳贴图",
+    "段誉独立长袍衣片与辅助骨、裤腿同侧权重及缝边修复",
+    "段誉换低护手原生待机，避免遮脸",
+    "高踢用真实骨骼动作，衣摆后飘，支撑腿和躯干配合发力"
+  ],
+  "reviewedEvidence": [
+    "四动作接触表、起收帧和高踢正侧峰值已目检",
+    "Chrome桌面与844×390横屏、八段H264 MP4和两页缓存",
+    "Mac Safari八动作及MP4原生播放"
+  ],
+  "remaining": [
+    "少量原低模硬折线与个别衣布交叠仍可见",
+    "段誉待机为半握手型",
+    "尚未在实体iPhone测帧率",
+    "样片等待用户验收；没有替换正式游戏或制作其他招式"
+  ],
+  "sourceAssetsModified": false,
+  "productionGameReplaced": false,
+  "runtimeRetargeting": false,
+  "framesIndependentlyAIGenerated": false
+}

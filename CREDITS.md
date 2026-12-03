@@ -139,3 +139,26 @@ music or sound samples were imported. Music and sampled audio retain their
 existing attributions in `audio/LICENSES.md`; this release adds no audio files.
 The main roster is Qiao Feng and Duan Yu. Prior character skill definitions are
 preserved for later releases, and prior scene assets remain unchanged.
+
+## Four-action 3D-rendered character review (2026-12-03)
+
+The new Qiao Feng and Duan Yu bodies were generated from the approved original
+anime designs in the user's paid Tripo account. [Tripo's paid-content commercial
+rights](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially)
+apply; these generated models are not labeled CC0. Their original exports and
+generation records remain in the ignored source directory.
+
+Fighting Idle, Mma Idle (Mma Standing Idle), Walking (Male Standard Walk),
+Punch Combo (Four Punch Combo), and Kicking (Male Thrust Kick With The Lead Foot)
+were downloaded from Adobe Mixamo
+on each new character's own rig, with skin. The light combo uses the first three
+strikes and a transition to that same character's idle. [Adobe's Mixamo FAQ](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html)
+permits use in illustrations, films and games, including commercial projects.
+Source FBXs are not distributed as an animation stock pack.
+
+The review uses Blender cel rendering at 24 fps, with the same mesh, UVs,
+materials and camera for every frame. Cloth and hand corrections are authored
+offline on the character asset; animation frames are not generated separately
+with AI. Only rendered review atlases and recordings ship. Raw models, FBXs,
+Blender files and failed candidates remain in `assets/models/source/toon-b/`.
+This review adds no music, audio samples or assets from another fighting game.

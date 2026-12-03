@@ -1,0 +1,5901 @@
+{
+  "version": "20261203-toon-b1",
+  "fps": 24,
+  "status": "awaiting_review",
+  "characters": {
+    "qiaofeng": {
+      "name": "乔峰",
+      "height": 1.75,
+      "spriteHeightPixels": 448,
+      "camera": {
+        "orthoScale": 2.5,
+        "view": "side",
+        "pixelsPerMeter": 256,
+        "spriteHeightPixels": 448
+      },
+      "alphaMode": "straight",
+      "status": "awaiting_review",
+      "technicalTestOnly": false,
+      "clips": {
+        "idle": {
+          "fps": 24,
+          "frames": [
+            {
+              "atlas": "qiaofeng/idle-0.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-0.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-0.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-0.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-0.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-0.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-0.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-0.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-0.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-1.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-1.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-1.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-1.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-1.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-1.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-1.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-1.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-1.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-2.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-2.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-2.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-2.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-2.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-2.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-2.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-2.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-2.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-3.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-3.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-3.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-3.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-3.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-3.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-3.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-3.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-3.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-4.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-4.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-4.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-4.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-4.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-4.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-4.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-4.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-4.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-5.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-5.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-5.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-5.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-5.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-5.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-5.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-5.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-5.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-6.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-6.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-6.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-6.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-6.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-6.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-6.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-6.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-6.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-7.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-7.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-7.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-7.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-7.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-7.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-7.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-7.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-7.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-8.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-8.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-8.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-8.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-8.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-8.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-8.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/idle-8.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            }
+          ],
+          "loop": true,
+          "duration": 3.3333333333333335,
+          "frameCount": 80
+        },
+        "walk": {
+          "fps": 24,
+          "frames": [
+            {
+              "atlas": "qiaofeng/walk-0.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-0.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-0.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-0.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-0.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-0.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-0.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-0.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-0.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-1.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-1.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-1.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-1.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-1.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-1.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-1.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-1.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-1.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-2.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-2.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-2.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-2.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-2.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-2.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-2.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-2.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-2.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-3.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-3.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/walk-3.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            }
+          ],
+          "loop": true,
+          "duration": 1.25,
+          "frameCount": 30
+        },
+        "light_combo": {
+          "fps": 24,
+          "frames": [
+            {
+              "atlas": "qiaofeng/light_combo-0.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-0.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-0.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-0.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-0.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-0.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-0.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-0.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-0.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-1.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-1.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-1.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-1.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-1.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-1.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-1.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-1.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-1.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-2.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-2.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-2.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-2.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-2.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-2.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-2.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/light_combo-2.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            }
+          ],
+          "loop": false,
+          "duration": 1.0833333333333333,
+          "frameCount": 26
+        },
+        "high_kick": {
+          "fps": 24,
+          "frames": [
+            {
+              "atlas": "qiaofeng/high_kick-0.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-0.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-0.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-0.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-0.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-0.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-0.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-0.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-0.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-1.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-1.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-1.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-1.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-1.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-1.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-1.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-1.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-1.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-2.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-2.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-2.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-2.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-2.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-2.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-2.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-2.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-2.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-3.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-3.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-3.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-3.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-3.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-3.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-3.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-3.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-3.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-4.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-4.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-4.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-4.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-4.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-4.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-4.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-4.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-4.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-5.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-5.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-5.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-5.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-5.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "qiaofeng/high_kick-5.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            }
+          ],
+          "loop": false,
+          "duration": 2.125,
+          "frameCount": 51,
+          "peakFrame": 25
+        }
+      }
+    },
+    "duanyu": {
+      "name": "段誉",
+      "height": 1.75,
+      "spriteHeightPixels": 448,
+      "camera": {
+        "orthoScale": 2.5,
+        "view": "side",
+        "pixelsPerMeter": 256,
+        "spriteHeightPixels": 448
+      },
+      "alphaMode": "straight",
+      "status": "awaiting_review",
+      "technicalTestOnly": false,
+      "clips": {
+        "idle": {
+          "fps": 24,
+          "frames": [
+            {
+              "atlas": "duanyu/idle-0.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-0.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-0.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-0.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-0.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-0.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-0.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-0.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-0.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-1.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-1.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-1.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-1.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-1.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-1.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-1.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-1.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-1.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-2.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-2.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-2.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-2.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-2.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-2.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-2.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-2.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-2.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-3.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-3.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-3.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-3.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-3.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-3.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-3.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-3.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-3.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-4.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-4.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-4.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-4.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-4.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-4.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-4.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-4.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-4.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-5.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-5.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-5.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-5.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-5.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-5.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-5.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-5.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-5.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-6.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-6.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-6.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-6.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-6.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-6.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-6.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-6.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-6.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-7.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-7.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-7.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-7.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-7.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-7.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-7.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-7.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-7.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-8.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-8.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-8.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-8.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-8.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-8.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-8.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-8.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-8.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-9.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-9.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-9.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-9.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-9.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-9.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-9.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-9.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-9.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-10.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-10.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-10.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-10.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-10.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-10.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-10.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-10.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-10.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-11.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-11.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-11.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-11.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-11.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-11.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-11.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-11.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-11.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-12.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-12.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-12.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-12.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-12.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-12.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-12.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-12.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-12.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-13.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-13.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/idle-13.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            }
+          ],
+          "loop": true,
+          "duration": 5,
+          "frameCount": 120
+        },
+        "walk": {
+          "fps": 24,
+          "frames": [
+            {
+              "atlas": "duanyu/walk-0.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-0.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-0.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-0.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-0.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-0.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-0.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-0.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-0.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-1.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-1.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-1.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-1.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-1.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-1.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-1.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-1.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-1.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-2.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-2.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-2.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-2.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-2.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-2.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-2.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-2.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-2.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-3.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-3.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/walk-3.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            }
+          ],
+          "loop": true,
+          "duration": 1.25,
+          "frameCount": 30
+        },
+        "light_combo": {
+          "fps": 24,
+          "frames": [
+            {
+              "atlas": "duanyu/light_combo-0.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-0.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-0.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-0.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-0.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-0.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-0.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-0.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-0.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-1.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-1.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-1.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-1.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-1.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-1.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-1.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-1.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-1.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-2.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-2.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-2.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-2.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-2.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-2.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-2.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/light_combo-2.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            }
+          ],
+          "loop": false,
+          "duration": 1.0833333333333333,
+          "frameCount": 26
+        },
+        "high_kick": {
+          "fps": 24,
+          "frames": [
+            {
+              "atlas": "duanyu/high_kick-0.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-0.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-0.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-0.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-0.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-0.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-0.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-0.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-0.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-1.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-1.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-1.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-1.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-1.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-1.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-1.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-1.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-1.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-2.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-2.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-2.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-2.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-2.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-2.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-2.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-2.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-2.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-3.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-3.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-3.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-3.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-3.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-3.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-3.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-3.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-3.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-4.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-4.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-4.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-4.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-4.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-4.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-4.webp",
+              "x": 2,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-4.webp",
+              "x": 646,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-4.webp",
+              "x": 1290,
+              "y": 1290,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-5.webp",
+              "x": 2,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-5.webp",
+              "x": 646,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-5.webp",
+              "x": 1290,
+              "y": 2,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-5.webp",
+              "x": 2,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-5.webp",
+              "x": 646,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            },
+            {
+              "atlas": "duanyu/high_kick-5.webp",
+              "x": 1290,
+              "y": 646,
+              "w": 640,
+              "h": 640,
+              "sourceW": 640,
+              "sourceH": 640,
+              "pivot": [
+                320,
+                590
+              ],
+              "duration": 0.041666666666666664
+            }
+          ],
+          "loop": false,
+          "duration": 2.125,
+          "frameCount": 51,
+          "peakFrame": 25
+        }
+      }
+    }
+  }
+}

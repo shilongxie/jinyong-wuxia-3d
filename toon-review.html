@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>测试用 · 乔峰与段誉四动作验收</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root{color-scheme:dark;--paper:#f0e5cf;--muted:#baad98;--gold:#d9b46c;--line:#65543b}
+    *{box-sizing:border-box}body{margin:0;background:#151515;color:var(--paper);font:15px/1.55 system-ui,-apple-system,"PingFang SC",sans-serif}
+    main{max-width:1280px;margin:auto;padding:18px 20px 36px}header{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:12px}
+    h1,h2{font-family:"STKaiti","KaiTi",serif;color:#edcf95}h1{font-size:30px;margin:0 0 4px}h2{font-size:24px;margin:20px 0 9px}p{margin:5px 0}small,.muted{color:var(--muted)}a{color:#edce95}
+    #status{white-space:pre-line;padding:10px 13px;border:1px solid #776444;background:#262017;border-radius:5px;margin:12px 0}#status[data-state=ready]{border-color:#67836b;background:#17251c}#status[data-state=missing],#status[data-state=error]{border-color:#b4714f;background:#341e17}
+    #controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0}label{display:flex;align-items:center;gap:6px}button,select{font:inherit;background:#252320;color:var(--paper);border:1px solid #746044;border-radius:5px;padding:7px 12px;min-height:39px;cursor:pointer}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #e7c17d;outline-offset:2px}
+    #timeline{width:min(350px,40vw);accent-color:#d9b46c}#frame-readout{font-variant-numeric:tabular-nums;min-width:130px}#viewer{position:relative;border:1px solid #595959;border-radius:7px;overflow:hidden;min-height:260px;background:#777}
+    #viewer[data-background=transparent],.checker{background-color:#b9b9b9;background-image:linear-gradient(45deg,#dadada 25%,transparent 25%),linear-gradient(-45deg,#dadada 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dadada 75%),linear-gradient(-45deg,transparent 75%,#dadada 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}
+    #stage{display:block;width:100%;height:min(58vh,590px);min-height:260px}#empty-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:30px;text-align:center;color:#fff;text-shadow:0 1px 3px #111;background:#1115}#empty-note[hidden]{display:none}
+    #empty-note strong{font-size:25px}#render-meta{position:absolute;left:10px;bottom:8px;pointer-events:none;font-size:12px;color:#fff;background:#111a;border-radius:3px;padding:3px 7px}#technical{color:#ffd08a;background:#563d1f;padding:7px 10px;margin:10px 0;border-left:3px solid #dda95f}#technical[hidden]{display:none}
+    #comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare-card{margin:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#242321}.compare-card figcaption{padding:8px 11px;color:#e6cd9f}.compare-card img,.compare-card canvas{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}.compare-card canvas{background:#777}
+    header nav{display:flex;gap:18px;flex-wrap:wrap}#recording-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.recording-character{border:1px solid var(--line);border-radius:5px;padding:12px;background:#242321}.recording-character h3{margin:0 0 9px;font:23px "STKaiti","KaiTi",serif;color:#edcf95}.recording-character ul{list-style:none;margin:0;padding:0}.recording-character li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #65543b66}.recording-character li:first-child{border-top:0}.recording-character a{font-weight:600}.recording-pending{font-size:13px;color:#a69f92}
+    footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}#comparison-hint{font-size:13px;color:var(--muted);margin-bottom:10px}.toolbar-spacer{flex:1}#retry{border-color:#b58c4f}
+    @media(max-width:700px){main{padding:12px 10px 25px}header{display:block}h1{font-size:25px}#controls{gap:7px}button,select{padding:6px 9px}#stage{height:52vh}#comparison,#recording-list{grid-template-columns:1fr}#timeline{width:45vw}.toolbar-spacer{display:none}}
+    @media(orientation:landscape) and (max-height:520px){
+      main{padding:6px max(10px,env(safe-area-inset-right)) 25px max(10px,env(safe-area-inset-left))}
+      header{display:flex;align-items:center;gap:10px;padding-bottom:5px}header h1{font-size:18px;line-height:1.3;margin:0}header .muted{display:none}header nav{font-size:11px;gap:12px}
+      #status{font-size:12px;line-height:1.25;margin:6px 0;padding:5px 8px}
+      #controls{font-size:12px;gap:5px;padding:4px 0}#controls label{gap:4px}button,select{font-size:12px;min-height:32px;padding:4px 7px}
+      #timeline{width:min(170px,20vw)}#frame-readout{min-width:88px}.toolbar-spacer{display:none}
+      #viewer,#stage{min-height:180px}#stage{height:58vh}#render-meta{font-size:10px;left:6px;bottom:5px}
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header><div><h1>测试用 · 四动作验收</h1><p class="muted">查看四个动作，支持暂停逐帧和高踢对比。</p></div><nav><a href="#recordings">动作录屏</a><a href="./?v=20261203-anime1">打开现有正式游戏</a></nav></header>
+  <p id="technical" hidden>技术验证素材，尚非本轮最终人物。不能据此判定新造型已完成。</p>
+  <div id="status" role="status" aria-live="polite" data-state="loading">正在检查新图集……</div>
+  <section id="controls" aria-label="动作检查控制">
+    <label>人物<select id="character"><option value="qiaofeng">乔峰</option><option value="duanyu">段誉</option></select></label>
+    <label>动作<select id="action"><option value="idle">站立呼吸</option><option value="walk">前走</option><option value="light_combo">轻拳三连</option><option value="high_kick">高踢腿</option></select></label>
+    <button id="toggle" disabled>播放</button><button id="previous" disabled aria-label="上一帧">◀ 一帧</button><button id="next" disabled aria-label="下一帧">一帧 ▶</button>
+    <input id="timeline" aria-label="动作帧" type="range" min="0" max="0" value="0" step="1" disabled><output id="frame-readout">0 / 0 帧</output>
+    <span class="toolbar-spacer"></span><label>底色<select id="background"><option value="gray">中灰</option><option value="transparent">透明棋盘</option></select></label><button id="retry">重新检查资源</button>
+  </section>
+  <section id="viewer" data-background="gray" aria-label="新图集动作预览">
+    <canvas id="stage" width="1280" height="720"></canvas>
+    <div id="empty-note"><strong>新 3D 动作图集尚未完成</strong><span>资源未就绪时保持空白，不显示旧的纸片人物。</span></div>
+    <output id="render-meta">尚无可验收图集</output>
+  </section>
+  <h2>高踢腿：修正前 / 修正后</h2>
+  <p id="comparison-hint">左边保留上一版高踢腿截图。新高踢图集就绪后，暂停到同一姿势，再点击“用当前高踢帧对比”生成两人的修正后画面。</p>
+  <p><button id="compare-current" disabled>用当前高踢帧对比</button></p>
+  <section id="comparison">
+    <figure class="compare-card"><figcaption id="before-label">修正前 · 上一版 2D 骨骼切片</figcaption><canvas id="before" width="1280" height="720" aria-label="修正前高踢腿原始截图"></canvas></figure>
+    <figure class="compare-card"><figcaption id="after-label">修正后 · 等待新 3D 渲染图集</figcaption><canvas id="after" width="1280" height="720" aria-label="新图集高踢腿对比"></canvas></figure>
+  </section>
+  <section id="recordings" aria-label="两人四动作录屏"><h2>动作录屏</h2><p class="muted">每段单独打开，优先提供手机可播放的 MP4。尚未完成的动作或录屏会标为“待完成”。</p><div id="recording-list"></div></section>
+  <footer>本页仅验收乔峰、段誉各四个动作，不包含其他招式，也没有替换正式游戏。确认这八段样板后再继续。快捷键：空格播放／暂停，左右箭头逐帧。</footer>
+</main>
+<script src="js/toon-atlas-cache.js?v=20261203-toon-b1"></script>
+<script src="js/toon-review.js?v=20261203-toon-b1"></script>
+</body>
+</html>
