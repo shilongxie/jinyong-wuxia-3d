@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "method": {
+    "engine": "desktop Google Chrome via Playwright, headless",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "url": "http://127.0.0.1:8766/?v=scene-failure-gate",
+    "fault": "Intercept every assets/stages request and return HTTP503; no stage was previously loaded",
+    "externalRequests": "Blocked external font requests for this local-only flow test",
+    "flow": [
+      "Open formal main page",
+      "Click title start",
+      "Click match start",
+      "Wait for visible scene download failure message"
+    ],
+    "checks": [
+      "No fight begins when scene load fails and StageManager.current is null",
+      "Return to character selection; VS hidden",
+      "Neither native character card is hidden or disabled",
+      "Start button is enabled for a retry",
+      "No page JavaScript errors"
+    ]
+  },
+  "actualResult": {
+    "phase": "select",
+    "fighters": 0,
+    "current": null,
+    "menu": true,
+    "vsHidden": true,
+    "cards": [
+      {
+        "visible": true,
+        "disabled": false
+      },
+      {
+        "visible": true,
+        "disabled": false
+      }
+    ],
+    "startDisabled": false,
+    "error": "场景下载失败：桃花岛。请检查网络后重试，或选择其他场景。"
+  },
+  "errors": [],
+  "physicalIPhoneTested": false,
+  "realIPhoneSafariTested": false,
+  "browserClosed": true,
+  "script": "Executed as a transient node heredoc; no separate script file was saved",
+  "note": "This records the already-completed fault test. It was not rerun to create this evidence file."
+}

@@ -555,7 +555,12 @@ V.init = () => {
   const keep=new Set([lights.sun,lights.hemi,lights.fill,lights.sun.target,lights.fill.target]);
   [...scene.children].filter(o=>!keep.has(o)).forEach(o=>legacy.add(o));scene.add(legacy);
   V.stages=new WX.StageManager(R,scene,sunRig,lights,legacy);
-  V.stages.load('huashan');
+  // Character requests take priority over the title's 8K panorama/environment.
+  // Starting selection/VS cancels this optional title download.
+  V.prepareFighters(WX.CHARS.map((_,i)=>i)).then(()=>{
+    const title=document.getElementById('launch');
+    if(title&&!title.hidden&&G.phase==='select'&&!V.previewActive&&!G.stageLoading&&V.stages.requested==='huashan')return V.stages.load('huashan');
+  }).catch(()=>{}); // Native asset errors are already reported through assetError.
   try { if (THREE.EffectComposer && THREE.UnrealBloomPass) post = V.makePost(R, scene, camera, LOW); } catch (e) { console.warn('后期效果不可用，改用普通渲染', e); post = null; }
   if (!post) { R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .9; }
   WX.Quality.onChange(() => { WX.Shadows.setupRenderer(R); if(post)R.toneMapping=THREE.NoToneMapping; resize(); });

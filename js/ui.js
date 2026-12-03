@@ -15,7 +15,7 @@ controls.drawSkill=icon;
 /* 选人 */
 const sel = [null, null]; let picking = 0;
 const failedModels=new Set();
-const nativeProgress=new Map();let arenaReady=false;
+const nativeProgress=new Map();let arenaReady=false,arenaStarted=false;
 const modeSelect=$('modeSelect');
 const grid = $('grid');
 const portrait=(d,mode)=>'<img src="'+(d.model?.portraits?.[mode]||(mode==='bust'?'assets/portraits/'+d.id+'.png':'img/'+d.id+'_full.webp'))+'" alt="'+d.name+'"'+(!d.model?.portraits&&mode==='bust'?' onerror="this.onerror=null;this.src=\'img/'+d.id+'_bust.webp\'"':'')+'>';
@@ -99,6 +99,9 @@ function assetError({id,error}={}){
  output.hidden=false;output.textContent='人物加载失败：'+(CHARS.find(d=>d.id===id)?.name||'侠客')+'。'+reason;refresh();
 }
 EV.on('assetError',assetError);
+function sceneError(id){
+ const output=$('assetError');output.hidden=false;output.textContent='场景下载失败：'+WX.V.stages.def(id).name+'。请检查网络后重试，或选择其他场景。';refresh();
+}
 function showNativeProgress(){
  const output=$('vs-status');if(!output||$('vs-screen').hidden)return;
  const labels={metadata:'人物信息',model:'人物',gltf:'人物',weapon:'兵器',validate:'动作校验',validating:'动作校验'};
@@ -109,7 +112,7 @@ function showNativeProgress(){
   if(p?.total>0)return d.name+' '+label+' '+Math.min(100,Math.round(p.loaded/p.total*100))+'%';
   if(p?.loaded>0)return d.name+' '+label+' '+(p.loaded/1048576).toFixed(1)+' MB';
   return d.name+' '+label+'…';
- }).filter(Boolean).join(' · ')+(arenaReady?'':' · 场景加载中');
+ }).filter(Boolean).join(' · ')+(arenaReady?'':arenaStarted?' · 场景加载中':' · 随后加载场景');
 }
 EV.on('assetProgress',progress=>{if(progress?.id){nativeProgress.set(progress.id,progress);showNativeProgress();}});
 for(const [button,id]of [['newGold','golden_warrior'],['newHood','hooded_knight']]){
@@ -126,9 +129,11 @@ const stageSelect=$('stageSelect'),pauseStageSelect=$('pauseStageSelect');
 const stageOptions=WX.STAGES.map(d=>'<option value="'+d.id+'">'+d.name+'</option>').join('');stageSelect.innerHTML='<option value="auto">随对手变化</option>'+stageOptions;pauseStageSelect.innerHTML=stageOptions;
 try{const saved=localStorage.getItem('wuxia.stage');if(['auto',...WX.STAGES.map(d=>d.id)].includes(saved))stageSelect.value=saved;}catch(_){}
 stageSelect.onchange=()=>{try{localStorage.setItem('wuxia.stage',stageSelect.value);}catch(_){}};
+let arenaRequest=0;
 async function loadArena(id,silent=false){
+  const request=++arenaRequest;
   G.stageLoading=true;controls.reset();$('stage-loading').hidden=silent;$('stage-load-text').textContent='正在前往'+WX.V.stages.def(id).name+'…';
-  try{return await WX.V.stages.load(id);}finally{G.stageLoading=false;$('stage-loading').hidden=true;}
+  try{return await WX.V.stages.load(id);}finally{if(request===arenaRequest){G.stageLoading=false;$('stage-loading').hidden=true;}}
 }
 function caption(){
  const d=WX.V.stages.current||WX.STAGES[0],el=$('stage-caption');
@@ -154,13 +159,21 @@ async function launchMatch(config){
  }
  const stage=WX.V.stages.def(id),vs=$('vs-screen');
  vs.innerHTML='<article class="vs-fighter">'+fighterArt(p1)+'<h2 class="cal">'+d.name+'</h2></article><article class="vs-fighter">'+fighterArt(p2)+'<h2 class="cal">'+CHARS[p2].name+'</h2></article><b class="vs-mark">VS</b><div class="vs-stage"><b class="cal">'+stage.name+'</b><small>'+(config.total?'第 '+(config.index+1)+' / '+config.total+' 战'+(config.boss?' · 最终决战':''):'三局两胜 · 自由对决')+'</small><small id="vs-status">正在准备双方侠客与场景…</small></div>';vs.hidden=false;
- arenaReady=false;showNativeProgress();let deadline;
+ arenaReady=false;arenaStarted=false;showNativeProgress();let deadline,loadingPhase='characters';
  try{
-  const sceneReady=loadArena(id,true).then(()=>{if(request===matchRequest){arenaReady=true;showNativeProgress();}});
-  await Promise.race([Promise.all([sceneReady,WX.V.prepareFighters([p1,p2]),sleep(2000)]),new Promise((_,reject)=>{deadline=setTimeout(()=>reject(Error('对战资源加载超时，请检查网络后刷新重试。')),60000);})]);
+  const ready=(async()=>{
+   await WX.V.prepareFighters([p1,p2]);
+   if(request!==matchRequest)return;
+   loadingPhase='scene';arenaStarted=true;showNativeProgress();
+   const loaded=await loadArena(id,true);
+   if(loaded?.id!==stage.id)throw Object.assign(Error('场景下载失败'),{stageId:id});
+   if(request===matchRequest){arenaReady=true;showNativeProgress();}
+  })();
+  await Promise.race([Promise.all([ready,sleep(2000)]),new Promise((_,reject)=>{deadline=setTimeout(()=>reject(Object.assign(Error('对战资源加载超时，请检查网络后刷新重试。'),loadingPhase==='scene'?{stageId:id}:{})),90000);})]);
  }catch(error){
   if(request!==matchRequest)return false;
-  vs.hidden=true;WX.toMenu();controls.reset();$('menu').classList.remove('hide');$('menuBtn').style.display='none';G.stageLoading=false;$('stage-loading').hidden=true;assetError({id:error.characterId,error});return false;
+  ++matchRequest;++arenaRequest;WX.V.stages.cancelPending();
+  vs.hidden=true;WX.toMenu();controls.reset();$('menu').classList.remove('hide');$('menuBtn').style.display='none';G.stageLoading=false;$('stage-loading').hidden=true;if(error.stageId)sceneError(error.stageId);else assetError({id:error.characterId,error});return false;
  }finally{clearTimeout(deadline);}
  if(request!==matchRequest)return false;
  $('vs-status').textContent='即将交锋';

@@ -21,7 +21,7 @@ class StageManager {
   if(id==='legacy')id='huashan';
   if(this.cache.has(id))return this.cache.get(id);
   const d=this.def(id),bg=d.v3?(WX.LOW?'bg-4k.jpg':'bg-8k.jpg'):'bg.jpg',files=[bg,'env.hdr',...(d.decal?['ground_diff.webp','ground_nor.webp','ground_rough.webp']:[])];
-  const pending=Promise.all(files.map(async file=>{const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);try{const r=await fetch('assets/stages/'+d.id+'/'+file+'?v=20261129-v3a',{signal:controller.signal});if(!r.ok)throw Error(file+' HTTP '+r.status);return [file,await r.arrayBuffer()];}finally{clearTimeout(timeout);}})).then(a=>Object.fromEntries(a));
+  const pending=Promise.all(files.map(async file=>{const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000);try{const r=await fetch('assets/stages/'+d.id+'/'+file+'?v=20261129-v3a',{signal:controller.signal});if(!r.ok)throw Error(file+' HTTP '+r.status);return [file,await r.arrayBuffer()];}finally{clearTimeout(timeout);}})).then(a=>Object.fromEntries(a));
   this.cache.set(id,pending);pending.catch(()=>{if(this.cache.get(id)===pending)this.cache.delete(id);});return pending;
  }
  async texture(bytes,type='image/jpeg'){
@@ -73,6 +73,7 @@ class StageManager {
    this.current=d;WX.EV.emit('stageLoaded',d);return d;
   }catch(error){if(ticket===this.generation){this.requested=this.current?.id||'legacy';WX.EV.emit('stageError',{id:d.id,error});}console.warn('场景加载失败，保留当前场景',error);return null;}
  }
+ cancelPending(){++this.generation;}
  update(dt){this.weather?.update(dt);}
  dispose(){++this.generation;this.release();this.group.removeFromParent();this.cache.clear();this.pmrem.dispose();}
 }

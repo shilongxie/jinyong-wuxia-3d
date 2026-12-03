@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "rule": "Title stage requests begin only after both native fighters and known weapon have completed",
+  "nativeEnd": [
+    {
+      "file": "/assets/models/weapons/limochou_weapon.glb",
+      "time": 3559
+    },
+    {
+      "file": "/assets/models/chars/qiaofeng.glb",
+      "time": 3563
+    },
+    {
+      "file": "/assets/models/chars/limochou.glb",
+      "time": 3572
+    },
+    {
+      "file": "/assets/models/chars/limochou.json",
+      "time": 4007
+    },
+    {
+      "file": "/assets/models/chars/qiaofeng.json",
+      "time": 4007
+    }
+  ],
+  "stageStart": 4016,
+  "errors": []
+}

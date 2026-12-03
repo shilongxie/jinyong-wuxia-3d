@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "shortenedDeadlineMs": 25,
+  "oldLateStageActivated": false,
+  "newLoadingFlagPreserved": true,
+  "stalePreparedBundleDisposed": true,
+  "matchingNewStageStarted": true,
+  "mismatchedTargetBlocked": true,
+  "networkRequests": 0
+}
