@@ -1,8 +1,8 @@
 /* =====================================================================
  * view.js —— 飞天版 3D 画面（Three.js r161，本地 lib/）
- * 人物（程序生成写实化小人：分片衣摆、大袖、飘带、发带都会随风和动作摆动）、残影、剑光、镜头、HUD、主循环。
+ * 人物读取各自离线合并的原生 GLB 动作；保留残影、剑光、镜头、HUD 与主循环。
  * 场景与后期在 world.js。只读 core.js 状态。
- * 美术替换：给角色填 def.model（GLB）即可整体替换下面的程序人物，见交接说明。
+ * 未完成骨骼动作的人物不进入正式对战；加载失败明确报错，没有程序人物回退。
  * ===================================================================== */
 (function () {
 THREE.ColorManagement.enabled = true; // 颜色按 sRGB 正确换算（之前偏灰偏粉就是这个原因）
@@ -25,7 +25,7 @@ const GLOW = V.GLOW = V.canvasTex(128, 128, (g, w) => { const r = g.createRadial
 V.sprite = (color, size, opacity, map, normal) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: map || GLOW, color: col(color), blending: normal ? THREE.NormalBlending : THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: opacity ?? 1 })); s.scale.set(size, size, 1); return s; };
 V.col = col;
 
-/* ---------------- 程序人物 ----------------
+/* ---------------- 旧人物的程序头像工具（不用于正式对战模型） ----------------
  * root(脚底，本地 +X 朝前) > body > hip > [腿, 衣摆 skirt(12 片), torso > [头(发、飘带), 手臂(大袖) > 手 > 武器]]
  * chains：飘带 / 发带 / 长发，一节节随动作和风摆动。 */
 const cap = (r, len, m, seg) => { const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.01, len - r * 2), 6, seg || 12), m); mesh.castShadow = true; return mesh; };
@@ -150,140 +150,136 @@ function poseRig(r, f) {
 }
 V.makeRig = makeRig; V.poseRig = poseRig;
 
-/* ---------------- GLB 模型挂接：AI 建模（Tripo / Meshy 等）导出的带骨骼人物 ----------------
- * 用法：chars.js 里给角色加 model: { url: 'models/duanyu.glb' }。可选：forward（'+z' 或 '+x'，默认自动判断）、height（米，默认 1.15）、useClips（true=播放模型自带动画）。
- * 默认做法是「骨骼驱动」：自动识别模型的脊柱、手臂、腿骨（支持 Mixamo、Tripo、通用命名），每帧把游戏里的招式姿势套上去，
- * 所以模型只需要绑好骨骼（Tripo 自动绑骨即可），不需要另外做动画。武器、剑光、衣摆特效照常工作。 */
+/* ---------------- Own-character native GLBs: direct playback, fixed author sockets ---------------- */
 const loader = THREE.GLTFLoader ? new THREE.GLTFLoader() : null;
 if (loader && window.MeshoptDecoder) loader.setMeshoptDecoder(MeshoptDecoder);
-const CLIP_OF = f => f.state === 'act' && f.action ? f.action.pose : f.state === 'freeze' ? 'hit' : f.state;
-function findBones(root) {
-  const all = []; root.traverse(o => { if (o.isBone) all.push(o); });
-  const nm = o => o.name.toLowerCase().replace(/mixamorig\d*[:_]?/, '').replace(/[\s:._\-]/g, '');
-  const side = o => { const n = o.name.toLowerCase().replace(/mixamorig\d*[:_]?/, ''); if (/left|(^|[^a-z])l([^a-z]|$)/.test(n)) return 'L'; if (/right|(^|[^a-z])r([^a-z]|$)/.test(n)) return 'R'; return ''; };
-  const finger = /thumb|index|middle|ring|pinky|finger|toe|twist|share|eye|facial|^mid\d|^[lr]mid\d/;
-  const get = (re, sd) => all.find(o => re.test(nm(o)) && !finger.test(nm(o)) && (sd === undefined || side(o) === sd));
-  const B = { hips: get(/hips|pelvis/), spine: get(/^spine$|spine0?1$|^spine01$/) || get(/spine/), chest: get(/spine0?2|upperchest|chest/), head: get(/head$/) };
-  ['L', 'R'].forEach(sd => {
-    B['arm' + sd] = all.find(o => /(upper)?arm$|uparm/.test(nm(o)) && !/fore|lower/.test(nm(o)) && !finger.test(nm(o)) && side(o) === sd); B['fore' + sd] = get(/forearm|lowerarm|elbow/, sd); B['hand' + sd] = get(/hand$|wrist/, sd);
-    B['thigh' + sd] = get(/upleg|thigh|upperleg|hip$/, sd) ; B['shin' + sd] = get(/(left|right|^l|^r)leg$|lowerleg|calf|shin|knee/, sd); });
-  Object.values(B).forEach(b => { if (!b) return; b.userData.restQ = b.quaternion.clone(); const c = b.children.find(x => x.isBone && x.position.lengthSq() > 1e-8);
-    b.userData.restDir = c ? c.position.clone().normalize().applyQuaternion(b.quaternion) : new THREE.Vector3(0, 1, 0).applyQuaternion(b.quaternion); });
-  return B;
+const Y = new THREE.Vector3(0, 1, 0);
+const nativeAssets = new Map();
+const COMMON_CLIPS = ['idle_fight','walk_fwd','walk_back','strafe','run','jump','palm','cast','hit_head','hit_body','stagger_back','interrupted','knockdown','get_up','block','dodge','ult_pose','victory','defeat'];
+function assetError(d, error) {
+  if (!(error instanceof Error)) error = new Error(String(error));
+  error.characterId = d.id;
+  EV.emit('assetError', { id: d.id, error });
+  return error;
 }
-const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1), Y = new THREE.Vector3(0, 1, 0);
-function aimBone(b, worldDir) { // 让骨骼指向世界空间里的某个方向，保留原有扭转
-  if (!b || !b.userData.restQ || !b.parent) return;
-  b.parent.getWorldQuaternion(_q); const d = worldDir.clone().applyQuaternion(_q.invert()).normalize();
-  b.quaternion.copy(_q2.setFromUnitVectors(b.userData.restDir, d).multiply(b.userData.restQ)); b.updateMatrixWorld(true);
+function nativeBones(root) {
+  const bone = name => root.getObjectByName('mixamorig'+name) || root.getObjectByName('mixamorig:'+name);
+  return {hips:bone('Hips'),spine:bone('Spine'),chest:bone('Spine2'),head:bone('Head'),handR:bone('RightHand'),handL:bone('LeftHand'),armR:bone('RightArm'),foreR:bone('RightForeArm'),thighR:bone('RightUpLeg'),shinR:bone('RightLeg')};
 }
-
-/* ---------------- 真实 Mixamo 动作：Blender 离线烘焙 + 交叉淡化 ----------------
- * 片段表：游戏动作 → [源动画名, 起始秒, 结束秒, 是否循环]。只截取每段里真正出招的那一截。 */
-const {setupAnim,setupBaked} = createRigAnimation(loader);
-const POSE2CLIP = { punch: 'punch', kick: 'kick', sword: 'sword', guardSword: 'block', combo: 'sword', palm: 'palm', finger: 'finger', cast: 'cast', toad: 'palm', dash: 'run', flyMove: 'run' };
-function animKey(v, f) {
-  const A = v.anim;
-  if (f.dead) return 'ko';
-  if ((G.phase === 'ko' || G.phase === 'end') && G.winner === f.side) return 'win';
-  if(G.cine&&G.cine.f===f)return A.acts['ult_pose_'+f.def.id]?'ult_pose_'+f.def.id:'ult_pose';
-  if (f.action?.rush)return ({unarmed:['jab','hook','finisher_kick'],sword:['slash_1','slash_2','slash_spin'],heavy:['great_slash_1','great_slash_2','great_slash_3']})[f.def.weapon==='heavy'?'heavy':['sword','staff'].includes(f.def.weapon)?'sword':'unarmed'][f.action.rush-1];
-  if (f.state === 'tumble') return f.p.y>.05?'knockdown':'get_up';
-  if (f.state === 'hit' || f.state === 'freeze') return f.lastReact||'hit_head';
-  if (f.state === 'block') return 'block';
-  if (f.state === 'act' && f.action) { let k = f.action.clip || POSE2CLIP[f.action.pose] || 'punch';
-    if (f.action.pose === 'dash') { const sp = Math.hypot(f.v.x, f.v.z); k = f.inv > 0 && sp > 0.15 ? 'dodge' : 'run'; }
-    if (!f.action.clip && A.alt % 2 && (k === 'punch' || k === 'kick')) k += '2'; return k; }
-  if (f.p.y > 0.15) return 'jump';
-  if(f.state==='walk'){if(f.input.my<-.3)return 'walk_back';if(Math.abs(f.input.mx)>.5)return 'strafe';return Math.hypot(f.v.x,f.v.z)>.04?'run':'walk_fwd';}
-  return v.twoHand?'swordIdle':'idle_fight';
+function nativeAsset(d) {
+  if (!d.model?.native || !loader) return Promise.reject(assetError(d,new Error('人物尚未完成自身原生动作：'+d.name)));
+  const key=d.model.url+'|'+d.model.metadata;
+  if(nativeAssets.has(key))return nativeAssets.get(key);
+  const promise=(async()=>{
+    const response=await fetch(d.model.metadata);if(!response.ok)throw new Error('人物信息 HTTP '+response.status);
+    const metadata=await response.json();
+    if(metadata.id!==d.id||metadata.runtimeRetargeting!==false)throw new Error('人物原生动作信息不匹配');
+    const gl=await loader.loadAsync(d.model.url);
+    try {
+      const names=new Set(gl.animations.map(c=>c.name)),style=d.model.animationSet||(d.weapon==='sword'?'sword':'unarmed');
+      const attacks=style==='heavy'?['great_slash_1','great_slash_2','great_slash_3']:style==='sword'?['slash_1','slash_2','slash_spin']:['jab','hook','finisher_kick'];
+      const missing=[...COMMON_CLIPS,...attacks].filter(n=>!names.has(n));
+      if(names.size!==gl.animations.length||missing.length)throw new Error('缺少或重名原生动作：'+missing.join('、'));
+      if(!Array.isArray(metadata.nativeAnimations)||metadata.nativeAnimations.length!==names.size||metadata.nativeAnimations.some(n=>!names.has(n)))throw new Error('人物动作版本与信息清单不一致');
+      const B=nativeBones(gl.scene);if(!B.hips||!B.handR||!B.head)throw new Error('原生骨骼不完整');
+      // Validate binding targets without transferring or modifying any bone tracks.
+      for(const clip of gl.animations)for(const track of clip.tracks){const path=THREE.PropertyBinding.parseTrackName(track.name);if(!THREE.PropertyBinding.findNode(gl.scene,path.nodeName))throw new Error('动作骨骼不存在：'+track.name);}
+      const weapon=metadata.weapon||d.model.weapon;let weaponGL=null;
+      if(weapon){if(weapon.bone!=='mixamorigRightHand'||!Array.isArray(weapon.pos)||!Array.isArray(weapon.rot)||weapon.scale==null)throw new Error('武器缺少固定右手挂点');weaponGL=await loader.loadAsync(weapon.url);}
+      characterMaterials(gl.scene);if(weaponGL)characterMaterials(weaponGL.scene);
+      return {gl,metadata,weapon,weaponGL};
+    }catch(error){disposeModelTextures(gl.scene);disposeObj(gl.scene);throw error;}
+  })().catch(error=>{nativeAssets.delete(key);throw assetError(d,error);});
+  nativeAssets.set(key,promise);return promise;
 }
-function updateAnim(v, f, dt) {
-  const A = v.anim; if (!A) return false;
-  if (f.action !== A.lastAct) { if (f.action) A.alt++; A.lastAct = f.action; }
-  if ((f.state === 'hit') !== A.wasHit) { A.wasHit = f.state === 'hit'; if (A.wasHit) A.hitAlt = Math.random() < 0.5; }
-  let key = animKey(v, f); if (!A.acts[key]) key = key.replace(/2$/, ''); if (!A.acts[key]) key = 'idle';
-  const act = A.acts[key], restart = f.state === 'act' && f.action && A.startedFor !== f.action || f.state==='hit'&&A.reactSerial!==f.reactSerial;
-  if (key !== A.key || restart) {
-    act.reset(); act.enabled = true; act.setEffectiveWeight(1);
-    const clipLen = act.getClip().duration;
-    if (f.state === 'act' && f.action) act.timeScale = clipLen / Math.max(0.15, f.action.dur / 60); else act.timeScale = 1;
-    act.play(); if (A.cur && A.cur !== act) A.cur.crossFadeTo(act, key === 'hit' || key === 'hit2' ? 0.06 : 0.14, false);
-    A.cur = act; A.key = key; A.startedFor = f.action;A.reactSerial=f.reactSerial;
+V.prepareFighters=async entries=>{
+  const definitions=entries.map(entry=>typeof entry==='number'?WX.CHARS[entry]:entry);
+  if(definitions.some(d=>!d))throw new Error('人物选择无效');
+  await Promise.all(definitions.map(nativeAsset));
+  return true;
+};
+function cloneNative(root) {
+  if(!THREE.cloneSkeleton)throw new Error('缺少原生骨骼克隆器');
+  const copy=THREE.cloneSkeleton(root),materials=new Map();
+  copy.traverse(o=>{if(!o.isMesh)return;o.userData.nativeSharedGeometry=true;o.frustumCulled=false;o.castShadow=true;o.receiveShadow=false;
+    const material=m=>{if(!materials.has(m))materials.set(m,m.clone());return materials.get(m);};
+    o.material=Array.isArray(o.material)?o.material.map(material):material(o.material);
+  });
+  characterMaterials(copy);return copy;
+}
+const POSE2CLIP={punch:'jab',punch2:'hook',kick:'finisher_kick',kick2:'finisher_kick',sword:'slash_1',swordLight:'slash_1',swordHeavy:'slash_2',guardSword:'block',combo:'slash_spin',counter:'block',palm:'palm',finger:'cast',cast:'cast',toad:'palm',dash:'dodge',flyMove:'run',win:'victory',ko:'defeat',idle:'idle_fight',walk:'walk_fwd',hit:'hit_head',hit2:'hit_body',tumble:'knockdown'};
+function animKey(v,f) {
+  const A=v.anim;
+  if(f.dead)return 'defeat';
+  if((G.phase==='ko'||G.phase==='end')&&G.winner===f.side)return 'victory';
+  if(G.cine?.f===f)return 'ult_pose';
+  if(f.action?.rush){const type=f.def.model.animationSet||(f.def.weapon==='sword'?'sword':'unarmed');return ({unarmed:['jab','hook','finisher_kick'],sword:['slash_1','slash_2','slash_spin'],heavy:['great_slash_1','great_slash_2','great_slash_3']})[type][f.action.rush-1];}
+  if(f.state==='tumble')return f.p.y>.05?'knockdown':'get_up';
+  if(f.state==='hit'||f.state==='freeze')return f.lastReact||'hit_head';
+  if(f.state==='block')return 'block';
+  if(f.state==='act'&&f.action){const raw=f.action.clip||f.action.pose;let key=POSE2CLIP[raw]||raw;
+    if(raw==='combo')key=f.def.model.animationSet==='sword'?'slash_spin':'hook';
+    if(raw==='punch')key=A.alt%2?'hook':'jab';
+    if(raw==='sword')key=A.alt%2?'slash_2':'slash_1';
+    if(raw==='dash')key=f.inv>0?'dodge':'run';
+    return key;
   }
-  if (['walk','walk_fwd','walk_back','strafe','run'].includes(key)) act.timeScale = THREE.MathUtils.clamp(Math.hypot(f.v.x,f.v.z)*60/(key==='run'?3:key==='walk_back'?1.3:1.5),.45,2.2);
-  const slow = G.cine ? (G.cine.f === f ? .2 : G.cine.impact ? 0 : .2) : G.hitstop > 0 ? 0 : G.finisher ? .25 : G.slow > 0 ? 0.4 : f.state === 'freeze' ? 0 : 1;
-  // Sample attacks from simulation frames so windup, blade contact and recovery
-  // stay aligned through game speed, hitstop and cinematic pauses.
-  const timed = f.state === 'act' && f.action && (!G.cine || f.action.clip);
-  act.paused = !!timed;
-  if (timed) act.time = Math.min(act.getClip().duration, f.action.t / f.action.dur * act.getClip().duration);
+  if(f.p.y>.15)return 'jump';
+  if(f.state==='walk'){if(f.input.my<-.3)return 'walk_back';if(Math.abs(f.input.mx)>.5)return f.input.mx<0&&A.acts.strafe_r?'strafe_r':'strafe';return Math.hypot(f.v.x,f.v.z)>.04?'run':'walk_fwd';}
+  return 'idle_fight';
+}
+function updateAnim(v,f,dt) {
+  const A=v.anim;if(!A)return false;
+  if(f.action!==A.lastAct){if(f.action)A.alt++;A.lastAct=f.action;}
+  const key=animKey(v,f),act=A.acts[key];
+  if(!act){if(!v.animationFailed){v.animationFailed=true;v.model.holder.visible=false;assetError(f.def,new Error('人物缺少原生动作：'+key));}return false;}
+  const restart=f.state==='act'&&f.action&&A.startedFor!==f.action||['hit','freeze'].includes(f.state)&&A.reactSerial!==f.reactSerial;
+  if(key!==A.key||restart){
+    const len=act.getClip().duration,speed=f.state==='act'&&f.action?len/Math.max(.15,f.action.dur/60):1;
+    A.player.playAnim(key,{fade:['hit_head','hit_body','interrupted'].includes(key)?.08:.12,speed});
+    A.cur=act;A.key=key;A.startedFor=f.action;A.reactSerial=f.reactSerial;
+  }
+  if(['walk_fwd','walk_back','strafe','strafe_r','run'].includes(key))act.setEffectiveTimeScale(THREE.MathUtils.clamp(Math.hypot(f.v.x,f.v.z)*60/(key==='run'?3:key==='walk_back'?1.3:1.5),.45,2.2));
+  const slow=G.cine?(G.cine.f===f?.2:G.cine.impact?0:.2):G.hitstop>0?0:G.finisher?.25:G.slow>0?.4:f.state==='freeze'?0:1;
+  const timed=f.state==='act'&&f.action&&(!G.cine||f.action.clip);
+  act.paused=!!timed;
+  if(timed)act.time=Math.min(act.getClip().duration,f.action.t/f.action.dur*act.getClip().duration);
   if(['hit','tumble'].includes(f.state)&&f.reactDuration){act.paused=true;const progress=Math.min(1,(f.reactT||0)/f.reactDuration),lead=key==='knockdown'?.22:0;act.time=Math.min(act.getClip().duration,(lead+(1-lead)*progress)*act.getClip().duration);}
-  A.mixer.update(dt * slow); return true;
+  A.player.update(dt*slow);return true;
 }
-function attachModel(v, d) {
-  if (!d.model || !loader) return;
-  const urls = [d.model.url, d.model.alt].filter(Boolean); let ui = 0;
-  const tryLoad = () => loader.load(urls[ui], gl => {
-    if (v.disposed) { disposeModelTextures(gl.scene);disposeObj(gl.scene);return; }
-    const m = gl.scene, holder = new THREE.Group();v.imported=m;characterMaterials(m); holder.add(m); WX.Shadows.enableShadows(m); m.traverse(o => { if (o.isMesh){o.frustumCulled=false;for(const mat of [].concat(o.material||[])){if(mat.emissive)mat.emissive.set(0);mat.emissiveIntensity=0;if(mat.envMapIntensity!==undefined)mat.envMapIntensity=.55;}} });
-    const B = findBones(m);
-    // 朝向：让模型面朝 +X（游戏约定）
-    let fw = d.model.forward;
-    if (!fw && ((B.thighL && B.thighR) || (B.armL && B.armR))) { m.updateMatrixWorld(true); const useLeg = B.thighL && B.thighR, l = (useLeg ? B.thighL : B.armL).getWorldPosition(new THREE.Vector3()), r = (useLeg ? B.thighR : B.armR).getWorldPosition(new THREE.Vector3()); l.y = r.y = 0; const f = new THREE.Vector3().crossVectors(l.sub(r), Y).normalize(); holder.rotation.y = Math.atan2(f.z, f.x); }
-    else holder.rotation.y = fw === '+x' ? 0 : fw === '-z' ? -Math.PI / 2 : Math.PI / 2;
-    if (d.model.yaw) holder.rotation.y += d.model.yaw * Math.PI / 180; // 手动微调朝向（度）
-    // 高度：缩放到约 1.15 米，脚底贴地
-    // 高度用骨骼算（蒙皮模型的包围盒不可靠）：最高骨骼到最低骨骼，缩放到约 1.15 米，脚底贴地
-    const bonesY = () => { holder.updateMatrixWorld(true); let lo = Infinity, hi = -Infinity; m.traverse(o => { if (o.isBone) { const y = o.getWorldPosition(_v).y; lo = Math.min(lo, y); hi = Math.max(hi, y); } }); return [lo, hi]; };
-    let [lo, hi] = bonesY(); if (!isFinite(lo)) { const bx = new THREE.Box3().setFromObject(holder); lo = bx.min.y; hi = bx.max.y; }
-    const s = ((d.model.height || 1.15)*1.3) / ((hi - lo) * 1.04 || 1); holder.scale.setScalar(s); [lo] = bonesY(); holder.position.y = -lo + 0.02;
-    v.rig.hip.visible = false; v.rig.body.add(holder);
-    v.rig.body.rotation.z = 0;
-    WX.Grounding.snapModelToGround(holder, v.rig.root.getWorldPosition(new THREE.Vector3()).y);
-    v.grounder = new WX.Grounding.FootGrounder(holder, {height: (d.model.height || 1.15)*1.3});
-    if (v.rig.weapon) { v.rig.root.add(v.rig.weapon); if (d.model.ownWeapon) v.rig.weapon.visible = false; } // 武器改为跟着模型的右手；模型自带武器就藏掉程序武器
-    let finger;
-    m.traverse(o=>{ if(o.isBone && /right(?:hand)?index[34]$/i.test(o.name))finger=o; });
-
-    v.model = { holder, B, finger, ok: !!(B.armR && B.foreR && B.thighR && B.shinR) };
-    if (!v.model.ok) console.warn('没认出这个模型的手臂/腿骨，改为整体显示：', d.model.url, Object.keys(B).filter(k => B[k]).join(','));
-    if(d.model.twoHand){if(v.rig.weapon)v.rig.weapon.visible=false;const h=RigConstraints.attach(v,m);if(h){v.rig.tip=h.tip;v.rig.base=h.base;}characterMaterials(m);}
-    if(gl.animations.some(c=>c.name==='idle_fight'))setupBaked(v,m,gl.animations);else setupAnim(v,m);
-    if (d.model.useClips && !v.anim && gl.animations.length) { v.mixer = new THREE.AnimationMixer(m); v.clips = {}; gl.animations.forEach(c => v.clips[c.name] = v.mixer.clipAction(c)); }
-  }, undefined, e => { if (++ui < urls.length) return tryLoad(); console.warn('模型加载失败，继续用程序人物：', d.model.url, e); });
-  tryLoad();
-}
-function retarget(v, f) {
-  const M = v.model; if (!M || !M.ok || v.mixer) return;
-  const B = M.B;
-  if (!v.anim) {
-  const P = getPose(f), tw = v.rig.torso.rotation.y, lean = P.lean;
-  v.rig.body.getWorldQuaternion(_q2); const qb = _q2.clone();
-  M.holder.children[0].position.y = -P.bob * 0.01 / M.holder.scale.x;
-  const W = (x, y, z, torso) => { const d = new THREE.Vector3(x, y, z).normalize(); if (torso) { d.applyAxisAngle(Y, tw); d.applyAxisAngle(Z, -lean); } return d.applyQuaternion(qb); };
-  aimBone(B.spine, W(Math.sin(lean) * 0.9, Math.cos(lean), 0, false).applyAxisAngle(Y, 0));
-  if (B.chest && B.chest !== B.spine) aimBone(B.chest, W(Math.sin(lean), Math.cos(lean), 0, false));
-  const arm = (a, sd) => W(Math.sin(a), -Math.cos(a), sd * 0.28, true), leg = (a, sd) => W(Math.sin(a), -Math.cos(a), sd * 0.08, false);
-  aimBone(B.armR, arm(P.fa[0], 1)); aimBone(B.foreR, arm(P.fa[1], 0.08)); aimBone(B.armL, arm(P.ba[0], -1)); aimBone(B.foreL, arm(P.ba[1], -0.08));
-  aimBone(B.thighR, leg(P.fl[0], 1)); aimBone(B.shinR, leg(P.fl[1], 0.5)); aimBone(B.thighL, leg(P.bl[0], -1)); aimBone(B.shinL, leg(P.bl[1], -0.5));
-  }
-  const w = v.rig.weapon; if (w && w.parent === v.rig.root && (B.handR || B.foreR)) { // 武器跟手、沿前臂方向
-    const hp = (B.handR || B.foreR).getWorldPosition(new THREE.Vector3()), fp = B.foreR.getWorldPosition(new THREE.Vector3()), dir = hp.clone().sub(fp).normalize();
-    v.rig.root.updateMatrixWorld(true); w.position.copy(v.rig.root.worldToLocal(hp.clone()));
-    v.rig.root.getWorldQuaternion(_q); w.quaternion.copy(_q.invert().multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir))); }
-}
-function playClip(v, f) {
-  if (!v.mixer) return; const map = f.def.model.clips || {}, key = CLIP_OF(f), a = v.clips[map[key] || key] || v.clips[map.idle || 'idle'];
-  if (!a || a === v.cur) return; a.reset().play(); if (v.cur) v.cur.crossFadeTo(a, 0.12, false); v.cur = a;
+function attachModel(v,d) {
+  v.ready=false;
+  nativeAsset(d).then(asset=>{
+    if(v.disposed)return;
+    const m=cloneNative(asset.gl.scene),holder=new THREE.Group();holder.name='native_visual';holder.add(m);v.rig.root.add(holder);v.imported=m;
+    const transform=d.model.transform||{pos:[0,0,0],rot:[0,90,0],scale:1};
+    holder.position.fromArray(transform.pos);holder.rotation.set(...transform.rot.map(THREE.MathUtils.degToRad));holder.scale.setScalar(transform.scale);
+    const B=nativeBones(m);v.model={holder,B,finger:m.getObjectByName('mixamorigRightHandIndex3')||B.handR,ok:true,native:true};
+    WX.Shadows.enableShadows(m,{cast:true,receive:false});
+    const player=new NativeCharacterAnimation(m,asset.gl.animations);
+    v.anim={native:true,player,mixer:player.mixer,acts:Object.fromEntries(player.actions),rig:{root:m,bones:B},cur:player.current,key:'idle_fight',lastAct:null,alt:0};
+    // Ground only the character. Authored weapon dimensions never enter shoe sampling.
+    WX.Grounding.snapModelToGround(holder,v.f.p.y);
+    v.grounder=new WX.Grounding.FootGrounder(holder,{height:asset.metadata.height||1.75});
+    if(asset.weaponGL){const weapon=cloneNative(asset.weaponGL.scene);weapon.userData.groundingIgnore=true;weapon.traverse(o=>o.userData.groundingIgnore=true);const socket=attachNativeWeapon(m,weapon,asset.weapon);v.weaponRoot=weapon;v.weaponSocket=socket;
+      v.rig.base=new THREE.Object3D();v.rig.tip=new THREE.Object3D();v.rig.base.position.set(0,.18,0);v.rig.tip.position.set(0,.84,0);weapon.add(v.rig.base,v.rig.tip);
+    }else{v.rig.base=B.handR;v.rig.tip=B.handR;}
+    B.handR.add(v.handGlow);v.handGlow.position.set(0,0,0);
+    // One afterimage per fighter, using the same mesh and identical skeleton.
+    const ghostRoot=new THREE.Group(),ghostHolder=new THREE.Group(),ghost=cloneNative(m);ghostRoot.add(ghostHolder);ghostHolder.add(ghost);ghostHolder.rotation.copy(holder.rotation);ghostHolder.scale.copy(holder.scale);scene.add(ghostRoot);ghostRoot.visible=false;
+    const ghostSprites=[];ghost.traverse(o=>{if(o.isSprite)ghostSprites.push(o);});ghostSprites.forEach(o=>o.removeFromParent());
+    const ghostBones=new Map();ghost.traverse(o=>{if(o.isBone)ghostBones.set(o.name,o);if(o.isMesh){for(const mat of [].concat(o.material)){mat.transparent=true;mat.opacity=.18;mat.depthWrite=false;mat.color.set(d.robe);mat.emissive?.set(0);}o.castShadow=false;}});
+    v.ghosts=[{root:ghostRoot,holder:ghostHolder,model:ghost,bones:ghostBones,native:true}];v.ready=true;
+  }).catch(error=>{if(!v.disposed){v.loadError=error;v.ready=false;assetError(d,error);}});
 }
 
 /* ---------------- 角色视图：模型、残影、光环、冰冻、剑光拖尾 ---------------- */
 let views = []; window.__getViews = () => views;
+V.nativeStatus=()=>({cachedCharacters:nativeAssets.size,views:views.map(v=>({id:v.f.def.id,ready:!!v.ready,native:!!v.anim?.native,animation:v.anim?.key,error:v.loadError?.message||null}))});
 V.fingertip = f => {
   const v=views.find(view=>view.f===f);
   if (!v) return T3(WX.hand(f));
-  const tip=v.model?.finger || v.rig.armF.hand;
+  const tip=v.model?.finger || v.model?.B.handR || v.rig.armF.hand;
   return tip.getWorldPosition(new THREE.Vector3());
 };
 const TRAIL_N = 18;
@@ -296,30 +292,29 @@ function makeTrail(c) {
 }
 function characterMaterials(root){root.traverse(o=>{if(!o.isMesh)return;for(const mat of [].concat(o.material||[])){if(!mat.isMeshStandardMaterial&&!mat.isMeshPhysicalMaterial)continue;mat.emissive?.set(0);mat.emissiveIntensity=0;mat.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','outgoingLight *= min(1.,.92 / max(.92,max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b))));\n#include <opaque_fragment>');};mat.customProgramCacheKey=()=> 'wx-character-no-bloom-v3';mat.needsUpdate=true;}});}
 function makeView(f) {
-  const rig = makeRig(f.def);characterMaterials(rig.root); scene.add(rig.root);
-  const v = { f, rig, ghosts: [], mixer: null };
-
-  WX.Shadows.enableShadows(rig.hip);
-  v.contact = new WX.Shadows.ContactShadow(scene, .34*f.scale);
-  for (let i = 0; i < 5; i++) { const g = makeRig(f.def, { ghost: true }); g.root.visible = false; scene.add(g.root); v.ghosts.push(g); }
-  v.aura = V.sprite('#ffffff', 1.6, 0.6); v.aura.position.y = 0.6; rig.root.add(v.aura);
-  v.handGlow = V.sprite('#ffffff', 0.35, 1); rig.armF.hand.add(v.handGlow);
-  v.ice = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.25, 0.6), new THREE.MeshPhysicalMaterial({ color: '#bfefff', transparent: true, opacity: 0.4, roughness: 0.05, transmission: 0, depthWrite: false })); v.ice.position.y = 0.62; rig.root.add(v.ice);
-  if (!rig.tip){rig.tip=rig.armF.hand;rig.base=rig.armF.up;}
-  if (rig.tip) v.trail = makeTrail(!f.def.weapon?(f.def.id==='duanyu'?'#70d8ff':'#ffd076'):f.def.id === 'yangguo' ? '#4a5262' : f.def.weapon === 'staff' ? (f.def.id === 'huangrong' ? '#7dff9a' : '#9fe870') : '#bfe0ff');
-  attachModel(v, f.def); return v;
+  // Effect anchors have no geometry; loading/error states can never show a capsule.
+  const root=new THREE.Group(),body=new THREE.Group(),hip=new THREE.Group(),hand=new THREE.Group();
+  root.add(body,hand);body.add(hip);hip.visible=false;scene.add(root);
+  const rig={root,body,hip,armF:{hand},tip:hand,base:hand};
+  const v={f,rig,ghosts:[],mixer:null,native:true};
+  v.contact=new WX.Shadows.ContactShadow(scene,.43*f.scale);
+  v.aura=V.sprite('#ffffff',1.6,.6);v.aura.position.y=.9;v.aura.visible=false;root.add(v.aura);
+  v.handGlow=V.sprite('#ffffff',.35,1);v.handGlow.visible=false;hand.add(v.handGlow);
+  v.ice=new THREE.Mesh(new THREE.BoxGeometry(.65,1.8,.65),new THREE.MeshPhysicalMaterial({color:'#bfefff',transparent:true,opacity:.4,roughness:.05,transmission:0,depthWrite:false}));v.ice.position.y=.9;v.ice.visible=false;root.add(v.ice);
+  v.trail=makeTrail(!f.def.weapon?'#ffd076':'#bfe0ff');
+  attachModel(v,f.def);return v;
 }
-// GLTFLoader creates a fresh asset instance per load. Textures and bone textures
-// belong to that instance; shared procedural GLOW/portrait textures do not.
+// Cached source geometry/maps are immutable and bounded to the playable roster.
+// Each fighter/afterimage owns its cloned materials, bones and GPU bone texture.
 function disposeModelTextures(root){
  const textures=new Set(),images=new Set(),skeletons=new Set();
- root.traverse(o=>{if(o.skeleton)skeletons.add(o.skeleton);for(const m of [].concat(o.material||[]))for(const t of Object.values(m))if(t?.isTexture&&t!==GLOW)textures.add(t);});
- for(const t of textures){if(t.image?.close)images.add(t.image);t.dispose();}images.forEach(i=>i.close());skeletons.forEach(s=>s.dispose());
+ root.traverse(o=>{if(o.skeleton)skeletons.add(o.skeleton);if(!o.userData.nativeSharedGeometry)for(const m of [].concat(o.material||[]))for(const t of Object.values(m))if(t?.isTexture&&t!==GLOW)textures.add(t);});
+ textures.forEach(t=>{if(t.image?.close)images.add(t.image);t.dispose();});images.forEach(i=>i.close());skeletons.forEach(s=>s.dispose());
 }
-function disposeObj(o) { scene.remove(o); o.traverse(x => { if(x.isInstancedMesh)x.dispose();if (x.geometry) x.geometry.dispose(); if (x.material) [].concat(x.material).forEach(m => m.dispose()); }); }
-function clearViews() { views.forEach(v => { v.disposed = true; v.contact.dispose(); if(v.imported)disposeModelTextures(v.imported);if(v.mixer){v.mixer.stopAllAction();v.mixer.uncacheRoot(v.imported);} if(v.anim) { v.anim.mixer.stopAllAction(); v.anim.mixer.uncacheRoot(v.anim.rig.root); } disposeObj(v.rig.root); v.ghosts.forEach(g => disposeObj(g.root)); if (v.trail) disposeObj(v.trail.m); }); views = []; }
+function disposeObj(o) { o.removeFromParent(); const geometries=new Set(),materials=new Set();o.traverse(x=>{if(x.isInstancedMesh)x.dispose();if(x.geometry&&!x.userData.nativeSharedGeometry)geometries.add(x.geometry);if(x.material)[].concat(x.material).forEach(m=>materials.add(m));});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose()); }
+function clearViews() { views.forEach(v=>{v.disposed=true;v.contact.dispose();v.anim?.player.dispose();if(v.imported)disposeModelTextures(v.imported);disposeObj(v.rig.root);v.ghosts.forEach(g=>{if(g.native)disposeModelTextures(g.model);disposeObj(g.root);});if(v.trail)disposeObj(v.trail.m);});views=[]; }
 V.previewCharacter = index => {
-  clearViews();const f=new WX.Fighter(WX.CHARS[index],0,WX.blank());f.p=WX.v3(0,0,0);f.opp=f;f.state='idle';f.inv=0;f.yaw=0;
+  clearViews();const f=new WX.Fighter(WX.CHARS[index],0,WX.blank());f.p=WX.v3(0,0,0);f.opp=f;f.state='idle';f.inv=0;f.yaw=-Math.PI/2;
   V.previewActive=true;V.previewF=f;views=[makeView(f)];
 };
 V.stopPreview=()=>{V.previewActive=false;V.previewF=null;clearViews();};
@@ -328,20 +323,23 @@ const AURA = [['parry', '#e8f4ff'], ['counter', '#c9a0ff'], ['superArmor', '#ffd
 const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
 function syncViews(dt) {
   views.forEach(v => {
-    const f = v.f; poseRig(v.rig, f); if(v.model)v.rig.body.rotation.z=0; updateAnim(v, f, dt); RigConstraints.apply(v); retarget(v, f);if(v.model)updateRigInstances(v.rig); playClip(v, f); if (v.mixer && !G.hitstop) v.mixer.update(dt*(G.slow ? .4 : 1));
+    const f=v.f;v.rig.root.position.set(f.p.x,f.p.y,f.p.z);v.rig.root.rotation.y=f.yaw||0;updateAnim(v,f,dt);
     // After every animation/IK path; physics jumps and knockback retain their real height.
-    if (v.grounder) v.grounder.update(dt, f.p.y > .015 || f.v.y > .02 || f.dead || f.state === 'tumble'||f.state==='hit'&&f.lastReact==='get_up');
+    if(v.grounder){const air=f.p.y>.015||f.v.y>.02||['jump','dodge','knockdown','get_up','defeat'].includes(v.anim?.key);v.grounder.update(dt,air,f.p.y);}
     v.contact.update(f.p, 0, f.yaw);
     v.rig.root.visible = G.cine ? (G.cine.t/G.cine.max<=.72 || G.cine.f===f) : !(f.inv > 0 && f.ghostT <= 0 && G.frame % 4 < 2 && !f.dead);
     const a = AURA.find(x => f.b(x[0])); v.aura.visible = !!a && !!G.cine; if (a) { v.aura.material.color.set(a[1]); const s = 1.5 + Math.sin(G.frame * 0.25) * 0.12; v.aura.scale.set(s * 0.8, s * 1.15, 1); }
     v.handGlow.visible = !!(f.glow && f.glow.t > 0); if (v.handGlow.visible) { v.handGlow.material.color.set(f.glow.c).multiplyScalar(2); v.handGlow.material.opacity = Math.min(.35, f.glow.t / 36); }
     v.ice.visible = f.b('freeze') > 0;
-    v.ghosts.forEach((g, i) => { const s = f.ghosts[i]; g.root.visible = !!s; if (s) { poseRig(g, s); g.root.traverse(o => { if (o.material) o.material.opacity = s.alpha * 0.6; }); } });
+    v.ghosts.forEach(g=>{const snapshot=f.ghosts.at(-1);g.root.visible=!!snapshot&&!!v.ready;if(!snapshot||!v.ready)return;
+      if(g.snapshot!==snapshot){g.snapshot=snapshot;g.root.position.set(snapshot.p.x,snapshot.p.y,snapshot.p.z);g.root.rotation.y=snapshot.yaw||0;g.holder.position.y=v.model.holder.position.y;v.imported.traverse(o=>{if(!o.isBone)return;const b=g.bones.get(o.name);if(b){b.position.copy(o.position);b.quaternion.copy(o.quaternion);b.scale.copy(o.scale);}});}
+      g.root.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))m.opacity=snapshot.alpha*.22;});
+    });
     if (v.trail) {
       const tr = v.trail, swing = f.state === 'act' && f.action && ['sword','counter','punch','combo','palm','finger','kick'].includes(f.action.pose);
       v.rig.root.updateMatrixWorld(true);
       if (swing) {
-        (f.def.weapon?v.rig.tip:(v.model?.B.handR||v.rig.tip)).getWorldPosition(tmpA);v.rig.base.getWorldPosition(tmpB);if(!f.def.weapon)tmpB.copy(tmpA).add(new THREE.Vector3(0,-.2,0));
+        (v.rig.tip||v.model?.B.handR||v.rig.armF.hand).getWorldPosition(tmpA);v.rig.base.getWorldPosition(tmpB);if(!f.def.weapon)tmpB.copy(tmpA).add(new THREE.Vector3(0,-.2,0));
         const speed=tr.hist.length ? tmpA.distanceTo(tr.hist[0][1]) : .04;
         tr.hist.unshift([tmpA.clone().lerp(tmpB,clamp(speed*3,.12,.45)),tmpA.clone()]);
       } else if (tr.hist.length) tr.hist.pop();

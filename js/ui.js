@@ -14,9 +14,10 @@ controls.drawSkill=icon;
 
 /* 选人 */
 const sel = [null, null]; let picking = 0;
+const failedModels=new Set();
 const modeSelect=$('modeSelect');
 const grid = $('grid');
-const portrait=(d,mode)=>'<img src="'+(mode==='bust'?'assets/portraits/'+d.id+'.png':'img/'+d.id+'_full.webp')+'" alt="'+d.name+'"'+(mode==='bust'?' onerror="this.onerror=null;this.src=\'img/'+d.id+'_bust.webp\'"':'')+'>';
+const portrait=(d,mode)=>'<img src="'+(d.model?.portraits?.[mode]||(mode==='bust'?'assets/portraits/'+d.id+'.png':'img/'+d.id+'_full.webp'))+'" alt="'+d.name+'"'+(!d.model?.portraits&&mode==='bust'?' onerror="this.onerror=null;this.src=\'img/'+d.id+'_bust.webp\'"':'')+'>';
 grid.innerHTML = CHARS.map((d, i) => '<button type="button" class="card" data-i="' + i + '"><span class="who"></span>' +
   (d.hidden ? '<span class="tag">隐世高手</span>' : '') + '<div class="face">' +
   (d.model ? portrait(d, 'bust') : '<img src="assets/portraits/'+d.id+'.png" alt="'+d.name+'" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><canvas width="160" height="160"></canvas>') +
@@ -63,6 +64,7 @@ const schools={duanyu:'大理段氏',duanyanqing:'大理段氏',qiaofeng:'丐帮
 function attributes(d){return '<div class="attributes">'+[['攻',d.pow/2.4],['速',d.spd/8],['防',d.hp/1800],['气',(d.stars||3)/5]].map(([n,v])=>'<span>'+n+'</span><i><em style="width:'+Math.round(Math.min(1,v)*100)+'%"></em></i>').join('')+'</div>';}
 function showDetail(i) {
   const d = CHARS[i], detail = $('detail');
+  if(!d||failedModels.has(d.id))return;
   $('selection-hero').innerHTML='<div class="hero-school">'+(schools[d.id]||d.title)+'</div><h2 class="hero-title cal">'+d.name+'</h2>'+attributes(d)+'<div class="hero-ult cal">'+d.ult.name+'</div>';
   if($('launch').hidden)WX.V.previewCharacter(i);
   detail.innerHTML = '<div class="figure">' + (d.model ? portrait(d, 'full') : '<canvas width="160" height="160"></canvas>') +
@@ -83,19 +85,27 @@ $('enterBtn').onclick = () => {
   $('launch').hidden = true;
   $('menu').classList.remove('hide');
   if(sel[0]===null)sel[0]=0;showDetail(sel[0]);refresh();
-  $('menu').querySelector('button.on').focus({ preventScroll: true });
+  $('menu').querySelector('button.on')?.focus({ preventScroll: true });
 };
 function refresh() {
   grid.querySelectorAll('.card').forEach(el => { const i = +el.dataset.i; el.classList.toggle('p1', sel[0] === i); el.classList.toggle('p2', sel[1] === i); const w = el.querySelector('.who'); w.textContent = sel[0] === i && sel[1] === i ? '1P·电脑' : sel[0] === i ? '1P' : sel[1] === i ? '电脑' : ''; el.setAttribute('aria-pressed', String(sel.includes(i))); });
   $('s0').textContent = sel[0] == null ? '未选' : CHARS[sel[0]].name; $('s1').textContent = sel[1] == null ? '未选' : CHARS[sel[1]].name;
-  document.querySelectorAll('.slot').forEach(s => s.classList.toggle('cur', +s.dataset.s === picking)); $('startBtn').disabled = sel[0] == null || (modeSelect.value==='duel'&&sel[1]==null);
+  document.querySelectorAll('.slot').forEach(s => s.classList.toggle('cur', +s.dataset.s === picking)); $('startBtn').disabled = sel[0] == null || failedModels.has(CHARS[sel[0]]?.id) || (modeSelect.value==='duel'&&(sel[1]==null||failedModels.has(CHARS[sel[1]]?.id))) || (modeSelect.value==='arcade'&&CHARS.filter(d=>!failedModels.has(d.id)).length<2);
 }
-$('newGold').onclick=()=>{picking=0;grid.querySelector('[data-i="'+CHARS.findIndex(d=>d.id==='golden_warrior')+'"]').click();$('detail').scrollIntoView({block:'nearest',behavior:'smooth'});};
-$('newHood').onclick=()=>{picking=0;grid.querySelector('[data-i="'+CHARS.findIndex(d=>d.id==='hooded_knight')+'"]').click();$('detail').scrollIntoView({block:'nearest',behavior:'smooth'});};
-grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (!c) return; const i = +c.dataset.i; sel[modeSelect.value==='arcade'?0:picking] = i; showDetail(i); if (modeSelect.value==='duel' && picking === 0 && sel[1] == null) picking = 1; refresh(); });
+function assetError({id,error}={}){
+ if(id){failedModels.add(id);const index=CHARS.findIndex(d=>d.id===id);if(index>=0){CHARS[index].available=false;const card=grid.querySelector('[data-i="'+index+'"]');if(card){card.disabled=true;card.hidden=true;card.style.display='none';card.setAttribute('aria-disabled','true');}for(let s=0;s<sel.length;s++)if(sel[s]===index)sel[s]=null;}}
+ const output=$('assetError'),reason=/404|Not Found/i.test(error?.message||'')?'模型文件暂不可用，请刷新后重试。':/fetch|network|HTTP/i.test(error?.message||'')?'模型下载未完成，请检查网络后刷新重试。':'模型或动作尚未准备好，请稍后重试。';
+ output.hidden=false;output.textContent='人物加载失败：'+(CHARS.find(d=>d.id===id)?.name||'侠客')+'。'+reason;refresh();
+}
+EV.on('assetError',assetError);
+for(const [button,id]of [['newGold','golden_warrior'],['newHood','hooded_knight']]){
+ const index=CHARS.findIndex(d=>d.id===id);$(button).hidden=index<0;$(button).style.display=index<0?'none':'';
+ $(button).onclick=()=>{const card=grid.querySelector('[data-i="'+index+'"]');if(!card||card.disabled)return;picking=0;card.click();$('detail').scrollIntoView({block:'nearest',behavior:'smooth'});};
+}
+grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (!c||c.disabled) return; const i = +c.dataset.i;if(failedModels.has(CHARS[i].id))return; sel[modeSelect.value==='arcade'?0:picking] = i; showDetail(i); if (modeSelect.value==='duel' && picking === 0 && sel[1] == null) picking = 1; refresh(); });
 document.querySelectorAll('.slot').forEach(s => s.addEventListener('click', () => { picking = +s.dataset.s; refresh(); }));
-$('rndBtn').onclick=()=>{const slot=modeSelect.value==='arcade'?0:1;sel[slot]=Math.floor(Math.random()*CHARS.length);showDetail(sel[slot]);refresh();};
-modeSelect.onchange=()=>{if(arcade.state!=='select'&&Number.isFinite(arcade.baseDiff))G.diff=arcade.baseDiff;arcade.cancel();picking=0;$('menu').classList.toggle('mode-arcade',modeSelect.value==='arcade');$('menu').classList.toggle('mode-duel',modeSelect.value==='duel');$('rndBtn').textContent=modeSelect.value==='arcade'?'随机侠客':'随机对手';refresh();};
+$('rndBtn').onclick=()=>{const choices=CHARS.map((d,i)=>failedModels.has(d.id)?-1:i).filter(i=>i>=0);if(!choices.length)return;const slot=modeSelect.value==='arcade'?0:1;sel[slot]=choices[Math.floor(Math.random()*choices.length)];showDetail(sel[slot]);refresh();};
+modeSelect.onchange=()=>{$('roster-note').textContent=modeSelect.value==='arcade'?'乔峰 · 李莫愁｜三场递进挑战，每场三局两胜':'乔峰 · 李莫愁｜自由对决，三局两胜';if(arcade.state!=='select'&&Number.isFinite(arcade.baseDiff))G.diff=arcade.baseDiff;arcade.cancel();picking=0;$('menu').classList.toggle('mode-arcade',modeSelect.value==='arcade');$('menu').classList.toggle('mode-duel',modeSelect.value==='duel');$('rndBtn').textContent=modeSelect.value==='arcade'?'随机侠客':'随机对手';refresh();};
 document.querySelectorAll('#diffRow .b').forEach(b => b.onclick = () => { G.diff = +b.dataset.d; document.querySelectorAll('#diffRow .b').forEach(x => x.classList.toggle('on', x === b)); });
 let matchRequest=0,lastOpponent=null,lastArena=null;
 const stageSelect=$('stageSelect'),pauseStageSelect=$('pauseStageSelect');
@@ -118,32 +128,40 @@ function fighterArt(i,mode='full'){
  const source=grid.querySelector('[data-i="'+i+'"] canvas');return '<img alt="'+d.name+'" src="'+source.toDataURL('image/png')+'">';
 }
 async function launchMatch(config){
- const request=++matchRequest,{p1,p2,difficulty}=config,d=CHARS[p1];sel[0]=p1;sel[1]=p2;G.sel=[p1,p2];G.diff=difficulty;G.paused=false;
+ const request=++matchRequest,{p1,p2,difficulty}=config,d=CHARS[p1];
+ if(!d||!CHARS[p2]||failedModels.has(d.id)||failedModels.has(CHARS[p2].id)){assetError({error:Error('请选择可用侠客。')});return false;}
+ sel[0]=p1;sel[1]=p2;G.sel=[p1,p2];G.diff=difficulty;G.paused=false;$('assetError').hidden=true;
  for(const id of ['menu','endOv','pauseOv','endingOv'])$(id).classList.add('hide');
  WX.V.stopPreview();WX.toMenu();controls.skillIndex=0;controls.configure(d);$('menuBtn').style.display='none';
  const opp=CHARS[p2].id;let id=stageSelect.value;
  if(id==='auto'){
-  if(config.total){if(config.index===0||!arcade.arenas){const used=new Set();arcade.arenas=arcade.ladder.map(i=>{const home=WX.V.stages.homeStageOf(CHARS[i].id);const chosen=!used.has(home)?home:WX.STAGES.find(s=>s.id!=='legacy'&&!used.has(s.id)).id;used.add(chosen);return chosen;});}id=arcade.arenas[config.index];}
+  if(config.total){if(config.index===0||!arcade.arenas){const used=new Set();arcade.arenas=arcade.ladder.map(i=>{const home=WX.V.stages.homeStageOf(CHARS[i].id);const chosen=!used.has(home)?home:(WX.STAGES.find(s=>s.id!=='legacy'&&!used.has(s.id))?.id||home);used.add(chosen);return chosen;});}id=arcade.arenas[config.index];}
   else{id=WX.V.stages.homeStageOf(opp);if(lastOpponent!==null&&lastOpponent!==opp&&id===lastArena)id=WX.STAGES.find(s=>s.id!=='legacy'&&s.id!==lastArena).id;}
  }
  const stage=WX.V.stages.def(id),vs=$('vs-screen');
- vs.innerHTML='<article class="vs-fighter">'+fighterArt(p1)+'<h2 class="cal">'+d.name+'</h2></article><article class="vs-fighter">'+fighterArt(p2)+'<h2 class="cal">'+CHARS[p2].name+'</h2></article><b class="vs-mark">VS</b><div class="vs-stage"><b class="cal">'+stage.name+'</b><small>'+(config.total?'第 '+(config.index+1)+' / '+config.total+' 战'+(config.boss?' · 最终决战':''):'三局两胜 · 自由对决')+'</small><small id="vs-status">山河入画…</small></div>';vs.hidden=false;
- const loading=loadArena(id,true).then(()=>{if(request===matchRequest)$('vs-status').textContent='即将交锋';});
- await Promise.all([loading,sleep(2000)]);if(request!==matchRequest)return;
+ vs.innerHTML='<article class="vs-fighter">'+fighterArt(p1)+'<h2 class="cal">'+d.name+'</h2></article><article class="vs-fighter">'+fighterArt(p2)+'<h2 class="cal">'+CHARS[p2].name+'</h2></article><b class="vs-mark">VS</b><div class="vs-stage"><b class="cal">'+stage.name+'</b><small>'+(config.total?'第 '+(config.index+1)+' / '+config.total+' 战'+(config.boss?' · 最终决战':''):'三局两胜 · 自由对决')+'</small><small id="vs-status">正在准备双方侠客与场景…</small></div>';vs.hidden=false;
+ try{
+  await Promise.all([loadArena(id,true),WX.V.prepareFighters([p1,p2]),sleep(2000)]);
+ }catch(error){
+  if(request!==matchRequest)return false;
+  vs.hidden=true;WX.toMenu();controls.reset();$('menu').classList.remove('hide');$('menuBtn').style.display='none';G.stageLoading=false;$('stage-loading').hidden=true;assetError({id:error.characterId,error});return false;
+ }
+ if(request!==matchRequest)return false;
+ $('vs-status').textContent='即将交锋';
  lastOpponent=opp;lastArena=WX.V.stages.current?.id||'legacy';vs.hidden=true;$('menuBtn').style.display='block';
  const progress=$('arcade-progress');progress.hidden=!config.total;progress.textContent=config.total?'江湖闯关 '+(config.index+1)+' / '+config.total+(config.boss?' · 最终决战':''):'';
- EV.emit('sfx','skill');WX.startMatch();
+ EV.emit('sfx','skill');WX.startMatch();return true;
 }
 const arcade=WX.arcade=new WX.ArcadeFlow({
  startMatch:launchMatch,
  win:async({index,total})=>{$('endT').textContent='胜！下一战 · '+(index+1)+' / '+total;$('endQ').textContent='「'+CHARS[sel[0]].quote+'」';$('endOv').classList.remove('hide');$('nextBtn').hidden=true;$('againBtn').hidden=true;await sleep(2500);},
  lose:({draw})=>{$('againBtn').hidden=false;$('againBtn').textContent=draw?'再分高下':'继续挑战';$('nextBtn').hidden=true;},
- ending:({player,bestCombo,total})=>{$('endOv').classList.add('hide');$('endingArt').innerHTML=fighterArt(player);$('endingArt').querySelector('img').className='ending-portrait';$('endingName').textContent=CHARS[player].name;$('endingText').textContent='连胜 '+total+' 位高手 · 最高 '+bestCombo+' 连击。山河远阔，江湖因你再起传说。';$('endingOv').classList.remove('hide');$('arcade-progress').hidden=true;}
+ ending:({player,bestCombo,total})=>{$('endOv').classList.add('hide');$('endingArt').innerHTML=fighterArt(player);$('endingArt').querySelector('img').className='ending-portrait';$('endingName').textContent=CHARS[player].name;$('endingText').textContent='连胜 '+total+' 场对决 · 最高 '+bestCombo+' 连击。山河远阔，江湖因你再起传说。';$('endingOv').classList.remove('hide');$('arcade-progress').hidden=true;}
 },CHARS);
 async function go(){
- if(sel[0]===null)return;const confirm=++matchRequest;$('startBtn').disabled=true;WX.tryLockLandscape();WX.V.previewSalute();await sleep(800);if(confirm!==matchRequest)return;
+ if(sel[0]===null||failedModels.has(CHARS[sel[0]]?.id)||(modeSelect.value==='duel'&&sel[1]===null))return;const confirm=++matchRequest;$('startBtn').disabled=true;WX.tryLockLandscape();WX.V.previewSalute();await sleep(800);if(confirm!==matchRequest)return;
  $('againBtn').hidden=false;$('againBtn').textContent='再 战';
- if(modeSelect.value==='arcade')return arcade.begin(sel[0],G.diff);
+ if(modeSelect.value==='arcade'){try{return await arcade.begin(sel[0],G.diff);}catch(error){assetError({error});return false;}}
  arcade.cancel();return launchMatch({p1:sel[0],p2:sel[1],difficulty:G.diff});
 }
 $('startBtn').onclick=go;

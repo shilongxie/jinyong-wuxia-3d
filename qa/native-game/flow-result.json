@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "initial": {
+    "ids": [
+      "qiaofeng",
+      "limochou"
+    ],
+    "all": 24,
+    "index": 0,
+    "total": 3,
+    "stage": "taohua",
+    "buttons": 4
+  },
+  "next": {
+    "index": 1,
+    "stage": "huashan",
+    "menuHidden": true
+  },
+  "bestOfThree": true,
+  "loseContinue": true,
+  "ending": true,
+  "legacyRequests": [],
+  "errors": [],
+  "realIPhoneSafariTested": false
+}

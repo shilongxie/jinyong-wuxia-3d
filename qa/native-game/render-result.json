@@ -1,0 +1,192 @@
+{
+  "passed": true,
+  "samples": [
+    {
+      "id": "qiaofeng",
+      "key": "jab",
+      "native": true,
+      "height": 1.7499951463359067
+    },
+    {
+      "id": "qiaofeng",
+      "key": "hook",
+      "native": true,
+      "height": 1.6954822210658524
+    },
+    {
+      "id": "qiaofeng",
+      "key": "finisher_kick",
+      "native": true,
+      "height": 1.6942592849869929
+    },
+    {
+      "id": "qiaofeng",
+      "key": "palm",
+      "failed": false,
+      "skill": 0
+    },
+    {
+      "id": "qiaofeng",
+      "key": "palm",
+      "failed": false,
+      "skill": 1
+    },
+    {
+      "id": "qiaofeng",
+      "key": "hook",
+      "failed": false,
+      "skill": 2
+    },
+    {
+      "id": "qiaofeng",
+      "key": "palm",
+      "failed": false,
+      "skill": 3
+    },
+    {
+      "id": "qiaofeng",
+      "key": "palm",
+      "failed": false,
+      "skill": 4
+    },
+    {
+      "id": "qiaofeng",
+      "key": "palm",
+      "failed": false,
+      "skill": 5
+    },
+    {
+      "side": 0,
+      "react": "hit_head",
+      "key": "hit_head"
+    },
+    {
+      "side": 0,
+      "react": "hit_body",
+      "key": "hit_body"
+    },
+    {
+      "side": 0,
+      "react": "interrupted",
+      "key": "interrupted"
+    },
+    {
+      "side": 0,
+      "react": "stagger_back",
+      "key": "stagger_back"
+    },
+    {
+      "side": 0,
+      "react": "knockdown",
+      "key": "knockdown"
+    },
+    {
+      "side": 0,
+      "react": "get_up",
+      "key": "get_up"
+    },
+    {
+      "id": "limochou",
+      "key": "slash_1",
+      "native": true,
+      "height": 1.7555367528787373
+    },
+    {
+      "id": "limochou",
+      "key": "slash_2",
+      "native": true,
+      "height": 1.6831959544571566
+    },
+    {
+      "id": "limochou",
+      "key": "slash_spin",
+      "native": true,
+      "height": 1.9750795356001025
+    },
+    {
+      "id": "limochou",
+      "key": "cast",
+      "failed": false,
+      "skill": 0
+    },
+    {
+      "id": "limochou",
+      "key": "palm",
+      "failed": false,
+      "skill": 1
+    },
+    {
+      "id": "limochou",
+      "key": "slash_1",
+      "failed": false,
+      "skill": 2
+    },
+    {
+      "id": "limochou",
+      "key": "cast",
+      "failed": false,
+      "skill": 3
+    },
+    {
+      "id": "limochou",
+      "key": "cast",
+      "failed": false,
+      "skill": 4
+    },
+    {
+      "id": "limochou",
+      "key": "cast",
+      "failed": false,
+      "skill": 5
+    },
+    {
+      "side": 1,
+      "react": "hit_head",
+      "key": "hit_head"
+    },
+    {
+      "side": 1,
+      "react": "hit_body",
+      "key": "hit_body"
+    },
+    {
+      "side": 1,
+      "react": "interrupted",
+      "key": "interrupted"
+    },
+    {
+      "side": 1,
+      "react": "stagger_back",
+      "key": "stagger_back"
+    },
+    {
+      "side": 1,
+      "react": "knockdown",
+      "key": "knockdown"
+    },
+    {
+      "side": 1,
+      "react": "get_up",
+      "key": "get_up"
+    }
+  ],
+  "independent": {
+    "differentRoot": true,
+    "differentHand": true,
+    "differentMixer": true,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "legacyRuntime": false
+  },
+  "ghost": {
+    "count": 1,
+    "visible": true,
+    "native": true,
+    "capsules": 0
+  },
+  "errors": [],
+  "realIPhoneSafariTested": false
+}

@@ -109,3 +109,15 @@ apply; these assets are not labeled CC0. Only normalized, WebP/Meshopt processed
 preview GLBs ship. Raw GLBs, reference prompts, FBXs and Blender sources remain
 in the gitignored source directory. This gallery adds no shared animations,
 film soundtrack or third-party scanned environment assets.
+
+## Native playable release (2026-12-03)
+
+The main game now uses only the verified QiaoFeng and regenerated LiMochou
+own-character native animation sets. All 24 skill definitions are retained;
+unverified models are not offered as combat fighters. The seven replacement
+static designs remain separately accessible in the model gallery.
+The legacy runtime retargeting and hand-guessing scripts are no longer loaded.
+Three.js SkeletonUtils clones independent skeletons for each fighter and native
+afterimage; meshes and maps are shared through a bounded character cache.
+Current selection artwork is rendered from these same native GLBs.
+This release does not certify physical iPhone Safari performance.

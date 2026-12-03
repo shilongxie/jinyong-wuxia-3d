@@ -117,10 +117,11 @@ body.cine #stage-caption{display:none}
   <section id="launch" aria-labelledby="launchTitle">
    <h1 id="launchTitle" class="cal">华山论剑</h1>
    <button id="enterBtn" class="b cal">点击开始</button>
-   <a class="b" href="model-preview.html" style="margin-top:16px;color:var(--gold)">新模型 · 动作预览</a>
+   <p style="color:var(--gold);font-size:14px;margin-top:14px">乔峰、李莫愁已可对战 · 新侠制作中</p>
+   <a class="b" href="model-replacements.html?v=20261203-models" style="margin-top:8px;color:var(--gold)">新人物模型预览（测试用）</a>
   </section>
   <div id="menu" class="ov hide mode-arcade"><div id="selection-hero"></div><div id="selection-panel">
-   <h1 class="cal">选择侠客</h1><div class="row" id="modeRow"><label>模式 <select class="b" id="modeSelect"><option value="arcade">江湖闯关</option><option value="duel">自由对决</option></select></label></div>
+   <h1 class="cal">选择侠客</h1><p id="roster-note" style="font-size:13px;color:var(--gold);margin:6px 0">乔峰 · 李莫愁｜三场递进挑战，每场三局两胜</p><div class="row" id="modeRow"><label>模式 <select class="b" id="modeSelect"><option value="arcade">江湖闯关</option><option value="duel">自由对决</option></select></label></div>
    <div class="row" id="diffRow">
     <span style="font-size:14px;opacity:.7">电脑难度</span>
     <button class="b" data-d="0">初出江湖</button>
@@ -134,7 +135,7 @@ body.cine #stage-caption{display:none}
     <button class="b" id="rndBtn">随机对手</button>
    </div>
       <div class="row"><button class="b" id="newGold">新侠 · 金甲武士</button><button class="b" id="newHood">新侠 · 兜帽骑士</button></div><div id="grid"></div>
-   <div id="detail"></div>
+   <output id="assetError" hidden role="alert" style="color:#ffb599;margin:8px 0"></output><div id="detail"></div>
    <label class="row">对决场景 <select id="stageSelect" class="b" aria-label="对决场景"><option value="auto">随对手换景</option><option value="huashan">华山之巅</option><option value="bamboo">竹林幽径</option><option value="legacy">云海寺院（原场景）</option></select></label>
    <button class="b big cal" id="startBtn" disabled>开 战</button>
    <p class="keys">WASD：相机方向走位，远离对手自动防御；J 攻（按住连击）· K 技 · L 闪 · I 绝 · 空格 跳。<br>
@@ -144,7 +145,7 @@ body.cine #stage-caption{display:none}
   </div>
   <div id="pauseOv" class="ov hide">
    <h2 class="cal">暂停</h2>
-   <details id="control-help"><summary>四键操作说明</summary><p>左半屏拖动走位，远离对手自动防御。右半屏空白上划跳跃。</p><p>攻：点按／按住连击，向对手推杆＋攻突进，下划重击。<br>技：点按当前武功，左右划换招（不出招），上划小绝技。<br>闪：跟随摇杆方向，无方向时后撤。绝：内力满时亮起。</p><p>键盘 WASD 走位，J 攻，K 技，L 闪，I 绝，空格跳；Q/E 换招，1–5 出招，M 小绝，H 重击，F 防御。独孤九剑等原有破招机制保留。</p></details>
+   <details id="control-help"><summary>四键操作说明</summary><p>左半屏拖动走位，远离对手自动防御。右半屏空白上划跳跃。</p><p>攻：点按／按住连击，向对手推杆＋攻突进，下划重击。<br>技：点按当前武功，左右划换招（不出招），上划小绝技。<br>闪：跟随摇杆方向，无方向时后撤。绝：内力满时亮起。</p><p>键盘 WASD 走位，J 攻，K 技，L 闪，I 绝，空格跳；Q/E 换招，1–5 出招，M 小绝，H 重击，F 防御。出招前摇被打会触发破招，连击命中可接技能。</p></details>
    <label class="row">画质 <select id="qualitySelect" class="b" aria-label="画质"><option value="high">高 · 实时阴影与泛光</option><option value="medium">中 · 实时阴影</option><option value="low">低 · 脚底接触阴影</option></select></label>
    <label class="row">切换场景 <select id="pauseStageSelect" class="b" aria-label="切换场景"><option value="huashan">华山之巅</option><option value="bamboo">竹林幽径</option><option value="legacy">云海寺院（原场景）</option></select></label>
    <output id="renderStats" style="font-size:13px;color:var(--gold)" aria-live="off"></output>
@@ -178,19 +179,19 @@ body.cine #stage-caption{display:none}
 <div id="rotate-tip" hidden><div>⟲</div><p>请把手机横过来</p><small>横屏后继续对决</small></div>
 <div id="stage-loading" hidden aria-live="polite"><b class="cal">山河入画</b><span id="stage-load-text">正在准备场景…</span></div>
 <div id="stage-caption"><b class="cal"></b><small></small></div>
-<script src="lib/three-r161.bundle.js?v=20261129-v3a"></script>
+<script src="lib/three-r161.bundle.js?v=20261203-nativegame"></script>
 <script src="lib/meshopt_decoder.js"></script>
-<script src="js/rig-constraints.js?v=20261129-v3a"></script><script src="js/rig-animation.js?v=20261129-v3a"></script>
+<script src="js/native-animation.js?v=20261203-nativegame"></script>
 <script src="js/core.js?v=20261129-v3a"></script>
 <script src="js/chars.js?v=20261129-v3a"></script>
 <script src="js/model-trials.js?v=20261129-v3a"></script>
-<script src="js/animation-models.js?v=20261129-v3a"></script>
+<script src="js/animation-models.js?v=20261203-nativegame"></script>
 <script src="js/fx2.js?v=20261129-v3a"></script>
 <script src="js/fx.js?v=20261129-v3a"></script>
 <script src="js/fx/static-batch.js?v=20261129-v3a"></script>
 <script src="js/fx/shadows.js?v=20261129-v3a"></script>
 <script src="js/fx/grounding.js?v=20261129-v3a"></script>
-<script src="js/view.js?v=20261129-v3a"></script>
+<script src="js/view.js?v=20261203-nativegame"></script>
 <script src="js/world.js?v=20261129-v3a"></script>
 <script src="js/stage/stages.js?v=20261129-v3a"></script>
 <script src="js/stage/particles.js?v=20261129-v3a"></script>
@@ -199,7 +200,7 @@ body.cine #stage-caption{display:none}
 <script src="js/audio-files.js?v=2"></script>
 <script src="js/audio.js?v=2"></script>
 <script src="js/input/touch.js?v=20261129-v3a"></script>
-<script src="js/game/ArcadeFlow.js?v=20261129-v3a"></script>
-<script src="js/ui.js?v=20261129-v3a"></script>
+<script src="js/game/ArcadeFlow.js?v=20261203-nativegame"></script>
+<script src="js/ui.js?v=20261203-nativegame"></script>
 </body>
 </html>

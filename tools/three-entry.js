@@ -9,4 +9,5 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-globalThis.THREE = { ...THREE, GLTFLoader, RGBELoader, GroundedSkybox, EffectComposer, RenderPass, ShaderPass, UnrealBloomPass, FXAAShader, mergeGeometries };
+import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
+globalThis.THREE = { ...THREE, GLTFLoader, RGBELoader, GroundedSkybox, EffectComposer, RenderPass, ShaderPass, UnrealBloomPass, FXAAShader, mergeGeometries, cloneSkeleton };
