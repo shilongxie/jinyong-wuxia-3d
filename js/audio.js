@@ -3,6 +3,29 @@
 const { G, EV } = WX;
 let AC = null, master, musicBus, sfxBus, noiseBuf, muted = false, started = false;
 const FILES = window.AUDIO_FILES || {}, buffers = {}, tracks = {};
+// Keep one low-priority audio transfer active so first-click samples cannot
+// occupy every connection while character metadata and GLBs are loading.
+const audioQueue = []; let audioLoading = false;
+function queueFiles() {
+  const urls = new Map();
+  for (const [key, files] of Object.entries(FILES)) [].concat(files).forEach((url, index) => {
+    if (!urls.has(url)) urls.set(url, { url, slots: [] });
+    urls.get(url).slots.push({ key, index });
+  });
+  audioQueue.push(...urls.values()); pumpAudio();
+}
+async function pumpAudio() {
+  if (audioLoading || muted || !audioQueue.length || !AC) return;
+  audioLoading = true; const job = audioQueue.shift(), abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 20000);
+  try {
+    const response = await fetch(job.url, { priority: 'low', signal: abort.signal });
+    if (!response.ok) throw Error(response.status);
+    const buffer = await AC.decodeAudioData(await response.arrayBuffer());
+    for (const { key, index } of job.slots) (buffers[key] ||= [])[index] = buffer;
+  } catch (_) { /* Existing synthesized sounds remain available. */ }
+  finally { clearTimeout(timer); audioLoading = false; pumpAudio(); }
+}
 let musicEpoch;
 function init() {
   if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
@@ -16,7 +39,7 @@ function init() {
   for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.8); }
   conv.buffer = ir; const wet = AC.createGain(); wet.gain.value = 0.32; conv.connect(wet); wet.connect(comp); musicBus.reverb = conv;
   noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const nd = noiseBuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-  Object.entries(FILES).forEach(([k, v]) => [].concat(v).forEach((url, i) => fetch(url).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(b => AC.decodeAudioData(b)).then(buf => { (buffers[k] = buffers[k] || [])[i] = buf; }).catch(() => {})));
+  queueFiles();
   if (!started) { started = true; setInterval(schedule, 25); }
 }
 ['pointerdown', 'keydown', 'touchend'].forEach(t => addEventListener(t, init, { passive: true }));
@@ -151,6 +174,6 @@ EV.on('roundStart',()=>{
 
 /* ---------------- 静音按钮 ---------------- */
 const btn = document.getElementById('muteBtn');
-if (btn) btn.onclick = e => { e.stopPropagation(); init(); muted = !muted; if (master) master.gain.value = muted ? 0 : 0.9; btn.textContent = muted ? '🔇' : '🔊';  };
+if (btn) btn.onclick = e => { e.stopPropagation(); init(); muted = !muted; if (master) master.gain.value = muted ? 0 : 0.9; btn.textContent = muted ? '🔇' : '🔊'; if (!muted) pumpAudio(); };
 WX.audio = { init, get layers(){ return Object.keys(tracks); }, get muted() { return muted; } };
 })();

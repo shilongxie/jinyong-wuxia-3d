@@ -168,28 +168,57 @@ function nativeBones(root) {
 }
 function nativeAsset(d) {
   if (!d.model?.native || !loader) return Promise.reject(assetError(d,new Error('人物尚未完成自身原生动作：'+d.name)));
+  if(typeof THREE.cloneSkeleton!=='function'||typeof NativeCharacterAnimation!=='function')return Promise.reject(assetError(d,new Error('人物引擎尚未更新，请刷新页面后重试')));
   const key=d.model.url+'|'+d.model.metadata;
-  if(nativeAssets.has(key))return nativeAssets.get(key);
-  const promise=(async()=>{
-    const response=await fetch(d.model.metadata);if(!response.ok)throw new Error('人物信息 HTTP '+response.status);
-    const metadata=await response.json();
+  const progress=(phase,loaded=0,total=0,done=false)=>EV.emit('assetProgress',{id:d.id,loaded,total,phase,done});
+  const ready=asset=>{progress('model',asset.metadata.bytes||0,asset.metadata.bytes||0,true);return asset;};
+  if(nativeAssets.has(key))return nativeAssets.get(key).then(ready);
+  const context={cancelled:false,scenes:new Set(),expected:{model:0,weapon:0},last:{}},controller=new AbortController();let timer;
+  const release=gl=>{disposeModelTextures(gl.scene);disposeObj(gl.scene);};
+  const sceneLoad=(url,phase)=>{
+    progress(phase);
+    return loader.loadAsync(url,event=>{if(!context.cancelled){const loaded=event.loaded||0,total=event.total||context.expected[phase]||0;context.last[phase]={loaded,total};progress(phase,loaded,total,false);}}).then(gl=>{
+      if(context.cancelled){release(gl);throw new Error('人物加载已结束');}
+      context.scenes.add(gl);const last=context.last[phase]||{},size=last.total||context.expected[phase]||last.loaded||0;progress(phase,size,size,false);return gl;
+    });
+  };
+  const knownWeapon=d.model.weapon;
+  // Start critical requests together. No GLB waits behind the JSON round trip.
+  progress('metadata');
+  const metadataLoad=fetch(d.model.metadata,{signal:controller.signal,priority:'high'}).then(async response=>{
+    if(!response.ok)throw new Error('人物信息 HTTP '+response.status);
+    const text=await response.text(),metadata=JSON.parse(text);
     if(metadata.id!==d.id||metadata.runtimeRetargeting!==false)throw new Error('人物原生动作信息不匹配');
-    const gl=await loader.loadAsync(d.model.url);
-    try {
-      const names=new Set(gl.animations.map(c=>c.name)),style=d.model.animationSet||(d.weapon==='sword'?'sword':'unarmed');
-      const attacks=style==='heavy'?['great_slash_1','great_slash_2','great_slash_3']:style==='sword'?['slash_1','slash_2','slash_spin']:['jab','hook','finisher_kick'];
-      const missing=[...COMMON_CLIPS,...attacks].filter(n=>!names.has(n));
-      if(names.size!==gl.animations.length||missing.length)throw new Error('缺少或重名原生动作：'+missing.join('、'));
-      if(!Array.isArray(metadata.nativeAnimations)||metadata.nativeAnimations.length!==names.size||metadata.nativeAnimations.some(n=>!names.has(n)))throw new Error('人物动作版本与信息清单不一致');
-      const B=nativeBones(gl.scene);if(!B.hips||!B.handR||!B.head)throw new Error('原生骨骼不完整');
-      // Validate binding targets without transferring or modifying any bone tracks.
-      for(const clip of gl.animations)for(const track of clip.tracks){const path=THREE.PropertyBinding.parseTrackName(track.name);if(!THREE.PropertyBinding.findNode(gl.scene,path.nodeName))throw new Error('动作骨骼不存在：'+track.name);}
-      const weapon=metadata.weapon||d.model.weapon;let weaponGL=null;
-      if(weapon){if(weapon.bone!=='mixamorigRightHand'||!Array.isArray(weapon.pos)||!Array.isArray(weapon.rot)||weapon.scale==null)throw new Error('武器缺少固定右手挂点');weaponGL=await loader.loadAsync(weapon.url);}
-      characterMaterials(gl.scene);if(weaponGL)characterMaterials(weaponGL.scene);
-      return {gl,metadata,weapon,weaponGL};
-    }catch(error){disposeModelTextures(gl.scene);disposeObj(gl.scene);throw error;}
-  })().catch(error=>{nativeAssets.delete(key);throw assetError(d,error);});
+    context.expected.model=metadata.bytes||0;context.expected.weapon=metadata.weaponBytes||0;
+    if(!context.cancelled)progress('metadata',new TextEncoder().encode(text).length,new TextEncoder().encode(text).length,false);
+    return metadata;
+  });
+  const modelLoad=sceneLoad(d.model.url,'model'),weaponLoad=knownWeapon?sceneLoad(knownWeapon.url,'weapon'):Promise.resolve(null);
+  const work=(async()=>{
+    const [metadata,gl,knownWeaponGL]=await Promise.all([metadataLoad,modelLoad,weaponLoad]);
+    const names=new Set(gl.animations.map(c=>c.name)),style=d.model.animationSet||(d.weapon==='sword'?'sword':'unarmed');
+    const attacks=style==='heavy'?['great_slash_1','great_slash_2','great_slash_3']:style==='sword'?['slash_1','slash_2','slash_spin']:['jab','hook','finisher_kick'];
+    const missing=[...COMMON_CLIPS,...attacks].filter(n=>!names.has(n));
+    if(names.size!==gl.animations.length||missing.length)throw new Error('缺少或重名原生动作：'+missing.join('、'));
+    if(!Array.isArray(metadata.nativeAnimations)||metadata.nativeAnimations.length!==names.size||metadata.nativeAnimations.some(n=>!names.has(n)))throw new Error('人物动作版本与信息清单不一致');
+    const B=nativeBones(gl.scene);if(!B.hips||!B.handR||!B.head)throw new Error('原生骨骼不完整');
+    for(const clip of gl.animations)for(const track of clip.tracks){const path=THREE.PropertyBinding.parseTrackName(track.name);if(!THREE.PropertyBinding.findNode(gl.scene,path.nodeName))throw new Error('动作骨骼不存在：'+track.name);}
+    const weapon=metadata.weapon||knownWeapon;let weaponGL=knownWeaponGL;
+    if(weapon){
+      if(weapon.bone!=='mixamorigRightHand'||!Array.isArray(weapon.pos)||!Array.isArray(weapon.rot)||weapon.scale==null||!B.handR)throw new Error('武器缺少固定右手挂点');
+      if(knownWeapon){
+        const path=url=>{const u=new URL(url,location.href);return u.origin+u.pathname;};
+        if(path(weapon.url)!==path(knownWeapon.url)||['bone','pos','rot','scale'].some(k=>JSON.stringify(weapon[k])!==JSON.stringify(knownWeapon[k])))throw new Error('武器信息版本不一致，请刷新后重试');
+      }else weaponGL=await sceneLoad(weapon.url,'weapon');
+    }
+    if(context.cancelled)throw new Error('人物加载已结束');
+    characterMaterials(gl.scene);if(weaponGL)characterMaterials(weaponGL.scene);
+    return {gl,metadata,weapon,weaponGL};
+  })();
+  const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('人物加载超时，请检查网络后刷新重试')),60000);});
+  const promise=Promise.race([work,timeout]).then(asset=>{clearTimeout(timer);context.scenes.clear();return ready(asset);}).catch(error=>{
+    clearTimeout(timer);context.cancelled=true;controller.abort();context.scenes.forEach(release);context.scenes.clear();nativeAssets.delete(key);throw assetError(d,error);
+  });
   nativeAssets.set(key,promise);return promise;
 }
 V.prepareFighters=async entries=>{

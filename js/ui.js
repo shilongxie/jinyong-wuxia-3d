@@ -15,6 +15,7 @@ controls.drawSkill=icon;
 /* 选人 */
 const sel = [null, null]; let picking = 0;
 const failedModels=new Set();
+const nativeProgress=new Map();let arenaReady=false;
 const modeSelect=$('modeSelect');
 const grid = $('grid');
 const portrait=(d,mode)=>'<img src="'+(d.model?.portraits?.[mode]||(mode==='bust'?'assets/portraits/'+d.id+'.png':'img/'+d.id+'_full.webp'))+'" alt="'+d.name+'"'+(!d.model?.portraits&&mode==='bust'?' onerror="this.onerror=null;this.src=\'img/'+d.id+'_bust.webp\'"':'')+'>';
@@ -94,10 +95,23 @@ function refresh() {
 }
 function assetError({id,error}={}){
  if(id){failedModels.add(id);const index=CHARS.findIndex(d=>d.id===id);if(index>=0){CHARS[index].available=false;const card=grid.querySelector('[data-i="'+index+'"]');if(card){card.disabled=true;card.hidden=true;card.style.display='none';card.setAttribute('aria-disabled','true');}for(let s=0;s<sel.length;s++)if(sel[s]===index)sel[s]=null;}}
- const output=$('assetError'),reason=/404|Not Found/i.test(error?.message||'')?'模型文件暂不可用，请刷新后重试。':/fetch|network|HTTP/i.test(error?.message||'')?'模型下载未完成，请检查网络后刷新重试。':'模型或动作尚未准备好，请稍后重试。';
+ const output=$('assetError'),reason=/超时|timeout/i.test(error?.message||'')?'资源下载超时，请检查网络后刷新重试。':/404|Not Found/i.test(error?.message||'')?'模型文件暂不可用，请刷新后重试。':/fetch|network|HTTP/i.test(error?.message||'')?'模型下载未完成，请检查网络后刷新重试。':'模型或动作尚未准备好，请稍后重试。';
  output.hidden=false;output.textContent='人物加载失败：'+(CHARS.find(d=>d.id===id)?.name||'侠客')+'。'+reason;refresh();
 }
 EV.on('assetError',assetError);
+function showNativeProgress(){
+ const output=$('vs-status');if(!output||$('vs-screen').hidden)return;
+ const labels={metadata:'人物信息',model:'人物',gltf:'人物',weapon:'兵器',validate:'动作校验',validating:'动作校验'};
+ output.textContent=G.sel.map(index=>{
+  const d=CHARS[index],p=nativeProgress.get(d?.id);if(!d)return '';
+  if(p?.done||p?.phase==='ready')return d.name+' 已就绪';
+  const label=labels[p?.phase]||'准备中';
+  if(p?.total>0)return d.name+' '+label+' '+Math.min(100,Math.round(p.loaded/p.total*100))+'%';
+  if(p?.loaded>0)return d.name+' '+label+' '+(p.loaded/1048576).toFixed(1)+' MB';
+  return d.name+' '+label+'…';
+ }).filter(Boolean).join(' · ')+(arenaReady?'':' · 场景加载中');
+}
+EV.on('assetProgress',progress=>{if(progress?.id){nativeProgress.set(progress.id,progress);showNativeProgress();}});
 for(const [button,id]of [['newGold','golden_warrior'],['newHood','hooded_knight']]){
  const index=CHARS.findIndex(d=>d.id===id);$(button).hidden=index<0;$(button).style.display=index<0?'none':'';
  $(button).onclick=()=>{const card=grid.querySelector('[data-i="'+index+'"]');if(!card||card.disabled)return;picking=0;card.click();$('detail').scrollIntoView({block:'nearest',behavior:'smooth'});};
@@ -140,12 +154,14 @@ async function launchMatch(config){
  }
  const stage=WX.V.stages.def(id),vs=$('vs-screen');
  vs.innerHTML='<article class="vs-fighter">'+fighterArt(p1)+'<h2 class="cal">'+d.name+'</h2></article><article class="vs-fighter">'+fighterArt(p2)+'<h2 class="cal">'+CHARS[p2].name+'</h2></article><b class="vs-mark">VS</b><div class="vs-stage"><b class="cal">'+stage.name+'</b><small>'+(config.total?'第 '+(config.index+1)+' / '+config.total+' 战'+(config.boss?' · 最终决战':''):'三局两胜 · 自由对决')+'</small><small id="vs-status">正在准备双方侠客与场景…</small></div>';vs.hidden=false;
+ arenaReady=false;showNativeProgress();let deadline;
  try{
-  await Promise.all([loadArena(id,true),WX.V.prepareFighters([p1,p2]),sleep(2000)]);
+  const sceneReady=loadArena(id,true).then(()=>{if(request===matchRequest){arenaReady=true;showNativeProgress();}});
+  await Promise.race([Promise.all([sceneReady,WX.V.prepareFighters([p1,p2]),sleep(2000)]),new Promise((_,reject)=>{deadline=setTimeout(()=>reject(Error('对战资源加载超时，请检查网络后刷新重试。')),60000);})]);
  }catch(error){
   if(request!==matchRequest)return false;
   vs.hidden=true;WX.toMenu();controls.reset();$('menu').classList.remove('hide');$('menuBtn').style.display='none';G.stageLoading=false;$('stage-loading').hidden=true;assetError({id:error.characterId,error});return false;
- }
+ }finally{clearTimeout(deadline);}
  if(request!==matchRequest)return false;
  $('vs-status').textContent='即将交锋';
  lastOpponent=opp;lastArena=WX.V.stages.current?.id||'legacy';vs.hidden=true;$('menuBtn').style.display='block';
@@ -214,6 +230,8 @@ $('rndBtn').textContent='随机侠客';
 refresh();
 if (!window.THREE) { $('detail').innerHTML = '<b style="color:#ff8a6a">3D 引擎没能加载（需要联网加载 three.js），请刷新重试。</b>'; return; }
 WX.V.init();
+// Start the small native release while the title is visible, before first-click audio.
+WX.V.prepareFighters(CHARS.map((_,index)=>index)).catch(error=>assetError({id:error.characterId,error}));
 const procedural = [...grid.querySelectorAll('.card canvas')].map(canvas => ({
   def: CHARS[+canvas.closest('.card').dataset.i], canvas
 }));

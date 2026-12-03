@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "method": "Hold metadata response 1.5s, assert body and known weapon requests start before metadata completes",
+  "starts": {
+    "/assets/models/chars/qiaofeng.json": 5248,
+    "/assets/models/chars/qiaofeng.glb": 5249,
+    "/assets/models/chars/limochou.json": 5249,
+    "/assets/models/chars/limochou.glb": 5249,
+    "/assets/models/weapons/limochou_weapon.glb": 5249
+  },
+  "metadataFinished": {
+    "/assets/models/chars/qiaofeng.json": 6767,
+    "/assets/models/chars/limochou.json": 6767
+  }
+}
