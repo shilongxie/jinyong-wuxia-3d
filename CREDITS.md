@@ -84,3 +84,28 @@ grounding. The original source GLBs/FBXs and reference renders stay in the ignor
 source directory; the bundled character GLBs are game runtime assets, not an
 animation stock library. Existing v3 game assets remain unchanged pending sample
 acceptance and the subsequent eight-character batch.
+
+## Replacement model gallery (2026-12-03)
+
+At the user's request, `model-replacements.html` publishes processed static
+previews of seven replacement character designs: DuanYu, DuanYanQing, LiQiuShui,
+DaiQiSi, JinLun, Golden Warrior and Hooded Knight. These are explicitly unrigged
+previews, not completed combat characters. The main game is unchanged.
+
+References were created with built-in imagegen, then generated in the user's
+existing paid Tripo account using H3.5, 2K PBR textures and 60 credits per asset.
+Body asset IDs, in the order above: `2d5f9426-8d0b-407c-bea9-23fe7db8e637`,
+`14fb329d-63e2-4f24-915d-d520e4a291d8`, `635fa95e-b510-41d3-b0ca-2d63701d1939`,
+`3d3df064-0eb7-49cb-824e-66f46023293a`, `96972cb9-db2b-4333-95ea-712f441d4570`,
+`79460e1a-885c-4a9a-a767-ed9809780eea`, `64c1903b-a4f2-4e79-943d-0e8ea5078108`.
+Separate staff, katana and greatsword IDs: `ff8df97a-74cb-458c-961c-cd7689ad190b`,
+`d1cc268c-6037-4faa-b2bf-78952b80c663`, `e997acaa-08cc-42c6-b079-c26749f7f0a7`.
+Weapon geometry was cleaned and its dimensions authored offline; hand sockets
+and animated clearance are pending. The gallery displays weapons separately.
+
+[Tripo terms](https://www.tripo3d.ai/terms) and
+[paid-content commercial rights](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially)
+apply; these assets are not labeled CC0. Only normalized, WebP/Meshopt processed
+preview GLBs ship. Raw GLBs, reference prompts, FBXs and Blender sources remain
+in the gitignored source directory. This gallery adds no shared animations,
+film soundtrack or third-party scanned environment assets.

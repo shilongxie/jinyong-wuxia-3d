@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171b21">
+<title>替换人物模型预览</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"PingFang SC",sans-serif;color:#f1e5ca;background:#171b21}*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden}header{padding:14px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));background:linear-gradient(180deg,#28251f,#1b1d22);border-bottom:1px solid #61503b;flex-shrink:0}h1{font-size:21px;margin:0 0 5px;letter-spacing:.08em}.note{font-size:12px;color:#d3bc8e;margin:0}.toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:11px}label{font-size:13px}button,select,a{font:inherit}button,select{border:1px solid #7f6a48;border-radius:8px;background:#2b2b2b;color:#f1e5ca;padding:8px 11px;min-height:36px}select{font-size:15px;min-width:125px;max-width:45vw}button{font-size:13px;cursor:pointer}button:disabled{opacity:.4;cursor:default}button[aria-pressed=true]{background:#574627;border-color:#d4b36e;color:#fff5d9}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #edcf89;outline-offset:3px}#viewer{position:relative;flex:1;min-height:0;overflow:hidden;background:#242b34}canvas{display:block;width:100%;height:100%;touch-action:none}#message{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:13px 18px;border:1px solid #77603e;background:#171b21ed;border-radius:10px;text-align:center;max-width:90%;font-size:14px;z-index:2}#message[hidden]{display:none}#errorRetry{display:block;margin:10px auto 0}#errorRetry[hidden]{display:none}#caption{position:absolute;left:14px;top:12px;pointer-events:none;max-width:85%;text-shadow:0 1px 4px #000}#modelName{font-size:19px;font-weight:600}#modelInfo{margin-top:4px;font-size:12px;color:#dac6a2}#viewerHint{position:absolute;bottom:11px;left:0;right:0;text-align:center;pointer-events:none;font-size:12px;color:#d9d8d5b8}footer{flex-shrink:0;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));font-size:12px;background:#171b21;border-top:1px solid #414347}footer a{color:#d8bc7e;text-decoration:none}#status{color:#b6b9c1}#fps{font-variant-numeric:tabular-nums;color:#8e949f;margin-left:auto}
+@media(max-width:540px){h1{font-size:19px}.toolbar{gap:5px;margin-top:9px}button{padding:7px 9px;min-height:33px}select{min-height:34px;padding:6px 9px}#weapon{flex:1}footer{gap:7px;font-size:11px}#caption{top:10px;left:12px}#modelName{font-size:17px}}
+@media(max-height:500px){header{padding-top:6px;padding-bottom:6px}h1{font-size:16px;display:inline-block;margin:0 10px 0 0}.note{display:inline;font-size:11px}.toolbar{margin-top:6px;gap:5px}button,select{min-height:29px;padding:4px 9px;font-size:12px}footer{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom));font-size:11px}#caption{top:8px}#modelName{font-size:16px}#modelInfo,#viewerHint{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+<h1>替换人物模型预览</h1><p class="note">静态模型，骨骼和动作待完成 · 测试用</p>
+<div class="toolbar">
+<label for="character">人物</label><select id="character" aria-label="角色" disabled><option>读取名单…</option></select>
+<button id="front" type="button">正面</button><button id="side" type="button">侧面</button><button id="back" type="button">背面</button>
+<button id="rotate" type="button" aria-pressed="false">自动旋转</button><button id="weapon" type="button" aria-pressed="false" disabled>查看独立武器</button>
+</div>
+</header>
+<main id="viewer" aria-label="三维模型查看区"><div id="caption"><div id="modelName"></div><div id="modelInfo"></div></div><div id="message" role="status"><span id="messageText">正在准备三维查看器…</span><button id="errorRetry" type="button" hidden>重试加载</button></div><div id="viewerHint">拖动旋转 · 双指或滚轮缩放</div></main>
+<footer><span id="status">一次只加载当前模型</span><a href="model-preview.html?v=20261202-rig4">已完成动作样板</a><a href="index.html?v=20261203-models">正式游戏（当前上一版）</a><span id="fps"></span></footer>
+<script src="lib/three-r161.bundle.js"></script><script src="lib/meshopt_decoder.js"></script><script src="js/model-replacements.js?v=20261203-models"></script>
+</body>
+</html>

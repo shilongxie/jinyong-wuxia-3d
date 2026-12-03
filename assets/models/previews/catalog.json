@@ -1,0 +1,80 @@
+[
+  {
+    "id": "duanyu",
+    "name": "段誉",
+    "url": "assets/models/previews/duanyu.glb?v=20261203-models",
+    "bytes": 920112,
+    "triangles": 56674,
+    "height": 1.75,
+    "status": "static"
+  },
+  {
+    "id": "duanyanqing",
+    "name": "段延庆",
+    "url": "assets/models/previews/duanyanqing.glb?v=20261203-models",
+    "bytes": 996316,
+    "triangles": 58348,
+    "height": 1.75,
+    "status": "static",
+    "weapon": {
+      "url": "assets/models/previews/duanyanqing_weapon.glb?v=20261203-models",
+      "bytes": 636364,
+      "triangles": 5436
+    }
+  },
+  {
+    "id": "liqiushui",
+    "name": "李秋水",
+    "url": "assets/models/previews/liqiushui.glb?v=20261203-models",
+    "bytes": 939988,
+    "triangles": 58422,
+    "height": 1.75,
+    "status": "static"
+  },
+  {
+    "id": "daiqisi",
+    "name": "黛绮丝",
+    "url": "assets/models/previews/daiqisi.glb?v=20261203-models",
+    "bytes": 951408,
+    "triangles": 59364,
+    "height": 1.75,
+    "status": "static",
+    "weapon": {
+      "url": "assets/models/previews/daiqisi_weapon.glb?v=20261203-models",
+      "bytes": 570160,
+      "triangles": 8912
+    }
+  },
+  {
+    "id": "jinlun",
+    "name": "金轮法王",
+    "url": "assets/models/previews/jinlun.glb?v=20261203-models",
+    "bytes": 1203944,
+    "triangles": 58950,
+    "height": 1.75,
+    "status": "static"
+  },
+  {
+    "id": "golden_warrior",
+    "name": "金甲武士",
+    "url": "assets/models/previews/golden_warrior.glb?v=20261203-models",
+    "bytes": 1128972,
+    "triangles": 58434,
+    "height": 1.7500481950820888,
+    "status": "static",
+    "weapon": {
+      "url": "assets/models/previews/golden_warrior_weapon.glb?v=20261203-models",
+      "bytes": 746980,
+      "triangles": 18278
+    }
+  },
+  {
+    "id": "hooded_knight",
+    "name": "兜帽骑士",
+    "url": "assets/models/previews/hooded_knight.glb?v=20261203-models",
+    "bytes": 1234564,
+    "triangles": 58130,
+    "height": 1.7501062642455842,
+    "status": "static"
+  }
+]

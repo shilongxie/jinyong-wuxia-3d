@@ -1,0 +1,466 @@
+{
+  "version": "20261203-replacements",
+  "status": "Gallery-only processed copies. New native skeleton/actions and game integration pending.",
+  "assets": [
+    {
+      "id": "duanyu",
+      "kind": "body",
+      "file": "assets/models/previews/duanyu.glb",
+      "bytes": 920112,
+      "sha256": "9bd1575c3d6b6d3e2c74f47611050dd34df478e2d21955a69855399351419847",
+      "triangles": 56674,
+      "height": 1.75,
+      "bounds": {
+        "min": [
+          -0.8375080111087374,
+          0,
+          -0.17421491134372996
+        ],
+        "max": [
+          0.8375080111087374,
+          1.75,
+          0.17421491134372996
+        ],
+        "size": [
+          1.6750160222174748,
+          1.75,
+          0.3484298226874599
+        ]
+      },
+      "textures": [
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "skins": 0,
+      "animations": [],
+      "status": "static_unrigged"
+    },
+    {
+      "id": "duanyanqing",
+      "kind": "body",
+      "file": "assets/models/previews/duanyanqing.glb",
+      "bytes": 996316,
+      "sha256": "c5a559c753535ccfb7ca026bfa0546d29ac1e5c364b3f89bbf0041bd45c32a5c",
+      "triangles": 58348,
+      "height": 1.75,
+      "bounds": {
+        "min": [
+          -0.5177846613971373,
+          0,
+          -0.22006515701773127
+        ],
+        "max": [
+          0.5177846613971373,
+          1.75,
+          0.22006515701773127
+        ],
+        "size": [
+          1.0355693227942746,
+          1.75,
+          0.44013031403546254
+        ]
+      },
+      "textures": [
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "skins": 0,
+      "animations": [],
+      "status": "static_unrigged"
+    },
+    {
+      "id": "liqiushui",
+      "kind": "body",
+      "file": "assets/models/previews/liqiushui.glb",
+      "bytes": 939988,
+      "sha256": "624776aa1665df2f844d98f0c3b08c36932aecce9c2f6a4f49eb7783b309a416",
+      "triangles": 58422,
+      "height": 1.75,
+      "bounds": {
+        "min": [
+          -0.5677739799188207,
+          0,
+          -0.1531723990600299
+        ],
+        "max": [
+          0.5677739799188207,
+          1.75,
+          0.1531723990600299
+        ],
+        "size": [
+          1.1355479598376415,
+          1.75,
+          0.3063447981200598
+        ]
+      },
+      "textures": [
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "skins": 0,
+      "animations": [],
+      "status": "static_unrigged"
+    },
+    {
+      "id": "daiqisi",
+      "kind": "body",
+      "file": "assets/models/previews/daiqisi.glb",
+      "bytes": 951408,
+      "sha256": "69d9b91f199931005751393a4b7aba7a0aa23c63f680b59426f78558c8be931a",
+      "triangles": 59364,
+      "height": 1.75,
+      "bounds": {
+        "min": [
+          -0.5840098269600513,
+          0,
+          -0.152317880794702
+        ],
+        "max": [
+          0.5840098269600513,
+          1.75,
+          0.152317880794702
+        ],
+        "size": [
+          1.1680196539201027,
+          1.75,
+          0.304635761589404
+        ]
+      },
+      "textures": [
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "skins": 0,
+      "animations": [],
+      "status": "static_unrigged"
+    },
+    {
+      "id": "jinlun",
+      "kind": "body",
+      "file": "assets/models/previews/jinlun.glb",
+      "bytes": 1203944,
+      "sha256": "27d024a4103de1fcc24057cd12b9d1eb69678b59f7da10a79fbe92dd8199e81a",
+      "triangles": 58950,
+      "height": 1.75,
+      "bounds": {
+        "min": [
+          -0.5823007904293954,
+          0,
+          -0.2205992309335612
+        ],
+        "max": [
+          0.5823007904293954,
+          1.75,
+          0.2205992309335612
+        ],
+        "size": [
+          1.1646015808587908,
+          1.75,
+          0.4411984618671224
+        ]
+      },
+      "textures": [
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "skins": 0,
+      "animations": [],
+      "status": "static_unrigged"
+    },
+    {
+      "id": "golden_warrior",
+      "kind": "body",
+      "file": "assets/models/previews/golden_warrior.glb",
+      "bytes": 1128972,
+      "sha256": "b5b1302cafa70d811c551d37794539933956d4aa117864fbca4895d8e9075bcb",
+      "triangles": 58434,
+      "height": 1.7500481950820888,
+      "bounds": {
+        "min": [
+          -0.9637294411659241,
+          -0.00002409754104448769,
+          -0.2520278811411116
+        ],
+        "max": [
+          0.9637294411659241,
+          1.7500240975410444,
+          0.2520278811411116
+        ],
+        "size": [
+          1.9274588823318481,
+          1.7500481950820888,
+          0.5040557622822232
+        ]
+      },
+      "textures": [
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "skins": 0,
+      "animations": [],
+      "status": "static_unrigged"
+    },
+    {
+      "id": "hooded_knight",
+      "kind": "body",
+      "file": "assets/models/previews/hooded_knight.glb",
+      "bytes": 1234564,
+      "sha256": "0f7b506e0f2550b6d48ca868f0016c2aca612f0ae57f2c720e270c4c10faa7e9",
+      "triangles": 58130,
+      "height": 1.7501062642455842,
+      "bounds": {
+        "min": [
+          -0.8965033292770386,
+          -0.00005313212279201007,
+          -0.18287387471809216
+        ],
+        "max": [
+          0.8965033292770386,
+          1.7500531321227921,
+          0.18287387471809216
+        ],
+        "size": [
+          1.7930066585540771,
+          1.7501062642455842,
+          0.3657477494361843
+        ]
+      },
+      "textures": [
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "skins": 0,
+      "animations": [],
+      "status": "static_unrigged"
+    },
+    {
+      "id": "duanyanqing_weapon",
+      "kind": "weapon",
+      "file": "assets/models/previews/duanyanqing_weapon.glb",
+      "bytes": 636364,
+      "sha256": "25d56e66b2696cb220e085cb2600a2b2b9199afe0b38801b83475ef40dcb0978",
+      "triangles": 5436,
+      "height": 1.6000000834465027,
+      "bounds": {
+        "min": [
+          -0.05215003171241997,
+          -0.7200000286102295,
+          -0.025977356620793465
+        ],
+        "max": [
+          0.05215003171241997,
+          0.8800000548362732,
+          0.025977356620793465
+        ],
+        "size": [
+          0.10430006342483994,
+          1.6000000834465027,
+          0.05195471324158693
+        ]
+      },
+      "textures": [
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "skins": 0,
+      "animations": [],
+      "status": "standalone_weapon_socket_not_calibrated"
+    },
+    {
+      "id": "daiqisi_weapon",
+      "kind": "weapon",
+      "file": "assets/models/previews/daiqisi_weapon.glb",
+      "bytes": 570160,
+      "sha256": "5920b292c2a65cadc8514a3e94789b8cd07b640ea9ed768460d8c9da655a2c0e",
+      "triangles": 8912,
+      "height": 0.9995957314968109,
+      "bounds": {
+        "min": [
+          -0.043820269721559814,
+          -0.1397201120853424,
+          -0.014524538704042722
+        ],
+        "max": [
+          0.047820270377210906,
+          0.8598756194114685,
+          0.013663164042716313
+        ],
+        "size": [
+          0.09164054009877072,
+          0.9995957314968109,
+          0.028187702746759035
+        ]
+      },
+      "textures": [
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "skins": 0,
+      "animations": [],
+      "status": "standalone_weapon_socket_not_calibrated"
+    },
+    {
+      "id": "golden_warrior_weapon",
+      "kind": "weapon",
+      "file": "assets/models/previews/golden_warrior_weapon.glb",
+      "bytes": 746980,
+      "sha256": "f8981e9a76bccb7ab62938697ca4f448e6e762caca69d948aa14628a502b4890",
+      "triangles": 18278,
+      "height": 1.2000000476837158,
+      "bounds": {
+        "min": [
+          -0.08188726787990322,
+          -0.24000000953674316,
+          -0.022486038675429598
+        ],
+        "max": [
+          0.08188726787990322,
+          0.9600000381469727,
+          0.022486038675429598
+        ],
+        "size": [
+          0.16377453575980644,
+          1.2000000476837158,
+          0.044972077350859195
+        ]
+      },
+      "textures": [
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "mime": "image/webp",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "skins": 0,
+      "animations": [],
+      "status": "standalone_weapon_socket_not_calibrated"
+    }
+  ]
+}
