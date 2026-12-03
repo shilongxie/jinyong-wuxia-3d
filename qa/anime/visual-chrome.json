@@ -1,0 +1,50 @@
+{
+  "mode": "chrome",
+  "errors": [],
+  "sizes": [
+    {
+      "aspect": 1.7777777777777777,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "heightFraction": 0.42179614181827585,
+          "centerX": 0.3359479390300694
+        },
+        {
+          "id": "duanyu",
+          "heightFraction": 0.41630855175859843,
+          "centerX": 0.5809473648379678
+        }
+      ],
+      "calls": 94,
+      "triangles": 60642,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "aspect": 1.7769230769230768,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "heightFraction": 0.421796141818276,
+          "centerX": 0.3358690299098337
+        },
+        {
+          "id": "duanyu",
+          "heightFraction": 0.41630855175859854,
+          "centerX": 0.5809863005593907
+        }
+      ],
+      "calls": 94,
+      "triangles": 60642,
+      "viewport": {
+        "width": 844,
+        "height": 390
+      }
+    }
+  ],
+  "physicalIPhoneTested": false,
+  "passed": true
+}

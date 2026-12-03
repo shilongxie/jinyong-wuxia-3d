@@ -1,0 +1,415 @@
+{
+  "version": "20261203-anime1",
+  "technique": "approved-sheet-cutout-skeleton",
+  "characters": {
+    "qiaofeng": {
+      "height": 1.75,
+      "source": "assets/concepts/anime-v1/qiaofeng-sheet-v1.png",
+      "parts": {
+        "head": {
+          "file": "parts/qiaofeng-head.webp",
+          "width": 112,
+          "height": 117,
+          "pivot": [
+            64,
+            107
+          ],
+          "mirror": true
+        },
+        "torso": {
+          "file": "parts/qiaofeng-torso.webp",
+          "width": 217,
+          "height": 168,
+          "pivot": [
+            118,
+            156
+          ],
+          "squash": 0.78
+        },
+        "coat": {
+          "file": "parts/qiaofeng-coat.webp",
+          "width": 175,
+          "height": 108,
+          "pivot": [
+            80,
+            5
+          ],
+          "squash": 0.78
+        },
+        "upper": {
+          "file": "parts/qiaofeng-upper.webp",
+          "width": 49,
+          "height": 78,
+          "pivot": [
+            19,
+            10
+          ],
+          "end": [
+            22,
+            59
+          ]
+        },
+        "fore": {
+          "file": "parts/qiaofeng-fore.webp",
+          "width": 45,
+          "height": 78,
+          "pivot": [
+            20,
+            7
+          ],
+          "end": [
+            13,
+            60
+          ]
+        },
+        "pelvis": {
+          "file": "parts/qiaofeng-pelvis.webp",
+          "width": 170,
+          "height": 94,
+          "pivot": [
+            85,
+            27
+          ],
+          "authored": true
+        },
+        "thigh": {
+          "file": "parts/qiaofeng-thigh.webp",
+          "width": 101,
+          "height": 165,
+          "pivot": [
+            48,
+            9
+          ],
+          "end": [
+            10,
+            139
+          ],
+          "authored": true
+        },
+        "calf": {
+          "file": "parts/qiaofeng-calf.webp",
+          "width": 55,
+          "height": 95,
+          "pivot": [
+            31,
+            6
+          ],
+          "end": [
+            0,
+            79
+          ]
+        },
+        "shoe": {
+          "file": "parts/qiaofeng-shoe.webp",
+          "width": 88,
+          "height": 36,
+          "pivot": [
+            37,
+            8
+          ]
+        },
+        "joint": {
+          "file": "parts/qiaofeng-joint.webp",
+          "width": 58,
+          "height": 58,
+          "pivot": [
+            29,
+            29
+          ],
+          "authored": true
+        },
+        "fist": {
+          "file": "parts/qiaofeng-fist.webp",
+          "width": 64,
+          "height": 68,
+          "pivot": [
+            29,
+            53
+          ],
+          "authored": true
+        },
+        "palm": {
+          "file": "parts/qiaofeng-palm.webp",
+          "width": 75,
+          "height": 103,
+          "pivot": [
+            37,
+            94
+          ],
+          "authored": true
+        },
+        "finger": {
+          "file": "parts/qiaofeng-finger.webp",
+          "width": 66,
+          "height": 109,
+          "pivot": [
+            33,
+            99
+          ],
+          "authored": true
+        },
+        "full": {
+          "file": "parts/qiaofeng-full.webp",
+          "width": 321,
+          "height": 595,
+          "pivot": [
+            158,
+            593
+          ]
+        },
+        "bust": {
+          "file": "parts/qiaofeng-bust.webp",
+          "width": 348,
+          "height": 324,
+          "pivot": [
+            172,
+            310
+          ]
+        },
+        "roar": {
+          "file": "parts/qiaofeng-roar.webp",
+          "width": 358,
+          "height": 317,
+          "pivot": [
+            187,
+            307
+          ]
+        },
+        "injured": {
+          "file": "parts/qiaofeng-injured.webp",
+          "width": 348,
+          "height": 317,
+          "pivot": [
+            174,
+            305
+          ]
+        }
+      }
+    },
+    "duanyu": {
+      "height": 1.75,
+      "source": "assets/concepts/anime-v1/duanyu-sheet-v1.png",
+      "parts": {
+        "head": {
+          "file": "parts/duanyu-head.webp",
+          "width": 106,
+          "height": 145,
+          "pivot": [
+            63,
+            103
+          ],
+          "mirror": true
+        },
+        "torso": {
+          "file": "parts/duanyu-torso.webp",
+          "width": 187,
+          "height": 148,
+          "pivot": [
+            93,
+            137
+          ],
+          "squash": 0.78
+        },
+        "coat": {
+          "file": "parts/duanyu-coat.webp",
+          "width": 132,
+          "height": 72,
+          "pivot": [
+            71,
+            7
+          ],
+          "squash": 0.8
+        },
+        "upper": {
+          "file": "parts/duanyu-upper.webp",
+          "width": 58,
+          "height": 87,
+          "pivot": [
+            16,
+            16
+          ],
+          "end": [
+            28,
+            59
+          ]
+        },
+        "fore": {
+          "file": "parts/duanyu-fore.webp",
+          "width": 77,
+          "height": 161,
+          "pivot": [
+            29,
+            18
+          ],
+          "end": [
+            21,
+            79
+          ]
+        },
+        "skirtF": {
+          "file": "parts/duanyu-skirtF.webp",
+          "width": 117,
+          "height": 307,
+          "pivot": [
+            28,
+            8
+          ],
+          "authored": true
+        },
+        "skirtB": {
+          "file": "parts/duanyu-skirtB.webp",
+          "width": 112,
+          "height": 301,
+          "pivot": [
+            78,
+            8
+          ],
+          "authored": true
+        },
+        "skirtC": {
+          "file": "parts/duanyu-skirtC.webp",
+          "width": 143,
+          "height": 317,
+          "pivot": [
+            71,
+            8
+          ],
+          "authored": true
+        },
+        "thigh": {
+          "file": "parts/duanyu-thigh.webp",
+          "width": 91,
+          "height": 165,
+          "pivot": [
+            43,
+            7
+          ],
+          "end": [
+            7,
+            142
+          ],
+          "authored": true
+        },
+        "calf": {
+          "file": "parts/duanyu-calf.webp",
+          "width": 75,
+          "height": 109,
+          "pivot": [
+            35,
+            7
+          ],
+          "end": [
+            3,
+            91
+          ],
+          "authored": true
+        },
+        "shoe": {
+          "file": "parts/duanyu-shoe.webp",
+          "width": 72,
+          "height": 39,
+          "pivot": [
+            29,
+            11
+          ]
+        },
+        "fan": {
+          "file": "parts/duanyu-fan.webp",
+          "width": 44,
+          "height": 167,
+          "pivot": [
+            24,
+            154
+          ],
+          "scale": 0.85
+        },
+        "fanOpen": {
+          "file": "parts/duanyu-fanOpen.webp",
+          "width": 260,
+          "height": 187,
+          "pivot": [
+            132,
+            172
+          ],
+          "scale": 0.65
+        },
+        "joint": {
+          "file": "parts/duanyu-joint.webp",
+          "width": 58,
+          "height": 58,
+          "pivot": [
+            29,
+            29
+          ],
+          "authored": true
+        },
+        "fist": {
+          "file": "parts/duanyu-fist.webp",
+          "width": 64,
+          "height": 68,
+          "pivot": [
+            29,
+            53
+          ],
+          "authored": true
+        },
+        "palm": {
+          "file": "parts/duanyu-palm.webp",
+          "width": 75,
+          "height": 103,
+          "pivot": [
+            37,
+            94
+          ],
+          "authored": true
+        },
+        "finger": {
+          "file": "parts/duanyu-finger.webp",
+          "width": 66,
+          "height": 109,
+          "pivot": [
+            33,
+            99
+          ],
+          "authored": true
+        },
+        "full": {
+          "file": "parts/duanyu-full.webp",
+          "width": 291,
+          "height": 595,
+          "pivot": [
+            149,
+            593
+          ]
+        },
+        "bust": {
+          "file": "parts/duanyu-bust.webp",
+          "width": 323,
+          "height": 325,
+          "pivot": [
+            163,
+            314
+          ]
+        },
+        "roar": {
+          "file": "parts/duanyu-roar.webp",
+          "width": 326,
+          "height": 323,
+          "pivot": [
+            166,
+            311
+          ]
+        },
+        "injured": {
+          "file": "parts/duanyu-injured.webp",
+          "width": 310,
+          "height": 322,
+          "pivot": [
+            164,
+            312
+          ]
+        }
+      }
+    }
+  }
+}

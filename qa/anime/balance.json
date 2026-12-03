@@ -1,0 +1,2131 @@
+{
+  "note": "60 deterministic actual AI-versus-AI rounds; 20 each difficulty, alternating player side; timings use real 60Hz anime simulation. This is combat logic QA, not a physical iPhone performance measurement.",
+  "summary": [
+    {
+      "difficulty": 0,
+      "matches": 20,
+      "wins": {
+        "qiaofeng": 10,
+        "duanyu": 10,
+        "draw": 0
+      },
+      "medianSeconds": 25.65,
+      "minSeconds": 18,
+      "maxSeconds": 35.833,
+      "guardFrames": 471,
+      "confirmedUltimates": 22,
+      "launches": 76,
+      "antiAirUses": 14
+    },
+    {
+      "difficulty": 1,
+      "matches": 20,
+      "wins": {
+        "qiaofeng": 12,
+        "duanyu": 8,
+        "draw": 0
+      },
+      "medianSeconds": 19.4665,
+      "minSeconds": 15.1,
+      "maxSeconds": 27.833,
+      "guardFrames": 972,
+      "confirmedUltimates": 21,
+      "launches": 54,
+      "antiAirUses": 26
+    },
+    {
+      "difficulty": 2,
+      "matches": 20,
+      "wins": {
+        "qiaofeng": 12,
+        "duanyu": 8,
+        "draw": 0
+      },
+      "medianSeconds": 18.075,
+      "minSeconds": 14.683,
+      "maxSeconds": 30.167,
+      "guardFrames": 3611,
+      "confirmedUltimates": 19,
+      "launches": 52,
+      "antiAirUses": 27
+    }
+  ],
+  "rows": [
+    {
+      "difficulty": 0,
+      "match": 0,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 35.833,
+      "health": [
+        224,
+        0
+      ],
+      "guardFrames": [
+        37,
+        0
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 6,
+      "moves": {
+        "heavy_launch": 4,
+        "fan_poke": 4,
+        "fan_sweep": 4,
+        "spin_kick": 4,
+        "jab": 5,
+        "hook": 4,
+        "jianlong": 2,
+        "kanglong": 1,
+        "qinlong": 2,
+        "elbow": 3,
+        "blink": 2,
+        "shaoshang": 1,
+        "shangyang": 2,
+        "ult_start": 2
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 1,
+      "first": "duanyu",
+      "winner": "duanyu",
+      "seconds": 22.333,
+      "health": [
+        868,
+        0
+      ],
+      "guardFrames": [
+        0,
+        14
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 7,
+      "launches": 3,
+      "moves": {
+        "jianlong": 1,
+        "fan_poke": 2,
+        "fan_sweep": 2,
+        "spin_kick": 2,
+        "kanglong": 1,
+        "heavy_launch": 2,
+        "blink": 1,
+        "shangyang": 3,
+        "jab": 1,
+        "shaoshang": 2,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 2,
+      "first": "qiaofeng",
+      "winner": "duanyu",
+      "seconds": 23.083,
+      "health": [
+        0,
+        221
+      ],
+      "guardFrames": [
+        20,
+        0
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 7,
+      "launches": 5,
+      "moves": {
+        "shangyang": 2,
+        "shaoshang": 4,
+        "fan_poke": 1,
+        "fan_sweep": 1,
+        "spin_kick": 1,
+        "jianlong": 3,
+        "jab": 2,
+        "hook": 2,
+        "heavy_launch": 2,
+        "qinlong": 1,
+        "elbow": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 3,
+      "first": "duanyu",
+      "winner": "duanyu",
+      "seconds": 21.55,
+      "health": [
+        768,
+        0
+      ],
+      "guardFrames": [
+        21,
+        14
+      ],
+      "ultimates": [
+        0,
+        0
+      ],
+      "strikes": 0,
+      "launches": 3,
+      "moves": {
+        "shaoshang": 4,
+        "jab": 2,
+        "beiming": 1,
+        "beiming_counter": 1,
+        "heavy_launch": 3,
+        "qinlong": 2,
+        "kanglong": 1,
+        "fan_poke": 3,
+        "fan_sweep": 2,
+        "spin_kick": 1,
+        "ult_start": 1,
+        "hook": 1,
+        "elbow": 1
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 4,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 21.667,
+      "health": [
+        498,
+        0
+      ],
+      "guardFrames": [
+        53,
+        0
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 3,
+      "moves": {
+        "heavy_launch": 1,
+        "qinlong": 2,
+        "shaoshang": 3,
+        "shangyang": 2,
+        "jab": 1,
+        "hook": 1,
+        "jianlong": 1,
+        "kanglong": 2,
+        "fan_poke": 2,
+        "fan_sweep": 1,
+        "spin_kick": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 5,
+      "first": "duanyu",
+      "winner": "duanyu",
+      "seconds": 34.35,
+      "health": [
+        634,
+        0
+      ],
+      "guardFrames": [
+        8,
+        33
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 7,
+      "launches": 3,
+      "moves": {
+        "heavy_launch": 4,
+        "shangyang": 3,
+        "shaoshang": 1,
+        "qinlong": 2,
+        "fan_poke": 2,
+        "fan_sweep": 2,
+        "spin_kick": 1,
+        "jab": 6,
+        "hook": 3,
+        "elbow": 3,
+        "beiming": 2,
+        "blink": 1,
+        "beiming_counter": 1,
+        "ult_start": 1,
+        "jianlong": 1
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 6,
+      "first": "qiaofeng",
+      "winner": "duanyu",
+      "seconds": 26.333,
+      "health": [
+        0,
+        465
+      ],
+      "guardFrames": [
+        0,
+        0
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 7,
+      "launches": 5,
+      "moves": {
+        "kanglong": 2,
+        "shaoshang": 4,
+        "heavy_launch": 4,
+        "fan_poke": 3,
+        "jab": 3,
+        "shangyang": 1,
+        "hook": 2,
+        "elbow": 2,
+        "fan_sweep": 1,
+        "spin_kick": 1,
+        "qinlong": 2,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 7,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 33.983,
+      "health": [
+        0,
+        32
+      ],
+      "guardFrames": [
+        14,
+        20
+      ],
+      "ultimates": [
+        1,
+        1
+      ],
+      "strikes": 25,
+      "launches": 5,
+      "moves": {
+        "shaoshang": 2,
+        "fan_poke": 3,
+        "fan_sweep": 1,
+        "spin_kick": 1,
+        "shangyang": 2,
+        "heavy_launch": 2,
+        "qinlong": 2,
+        "kanglong": 1,
+        "jianlong": 1,
+        "jab": 2,
+        "hook": 2,
+        "elbow": 1,
+        "ult_start": 2
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 8,
+      "first": "qiaofeng",
+      "winner": "duanyu",
+      "seconds": 21.833,
+      "health": [
+        0,
+        684
+      ],
+      "guardFrames": [
+        23,
+        0
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 7,
+      "launches": 4,
+      "moves": {
+        "heavy_launch": 3,
+        "shaoshang": 4,
+        "shangyang": 2,
+        "fan_poke": 3,
+        "fan_sweep": 2,
+        "spin_kick": 2,
+        "blink": 1,
+        "jab": 1,
+        "hook": 1,
+        "elbow": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 9,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 30.65,
+      "health": [
+        0,
+        446
+      ],
+      "guardFrames": [
+        0,
+        45
+      ],
+      "ultimates": [
+        0,
+        0
+      ],
+      "strikes": 0,
+      "launches": 5,
+      "moves": {
+        "heavy_launch": 6,
+        "qinlong": 3,
+        "jab": 4,
+        "fan_poke": 5,
+        "hook": 4,
+        "elbow": 4,
+        "shaoshang": 1,
+        "kanglong": 2,
+        "fan_sweep": 2,
+        "spin_kick": 1,
+        "shangyang": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 10,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 30.317,
+      "health": [
+        6,
+        0
+      ],
+      "guardFrames": [
+        40,
+        20
+      ],
+      "ultimates": [
+        1,
+        1
+      ],
+      "strikes": 25,
+      "launches": 6,
+      "moves": {
+        "kanglong": 3,
+        "shangyang": 2,
+        "jab": 2,
+        "qinlong": 1,
+        "shaoshang": 2,
+        "hook": 1,
+        "jianlong": 1,
+        "heavy_launch": 4,
+        "fan_poke": 3,
+        "fan_sweep": 2,
+        "spin_kick": 2,
+        "ult_start": 2
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 11,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 22.667,
+      "health": [
+        0,
+        800
+      ],
+      "guardFrames": [
+        0,
+        0
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 18,
+      "launches": 5,
+      "moves": {
+        "heavy_launch": 4,
+        "qinlong": 1,
+        "jab": 3,
+        "hook": 3,
+        "elbow": 3,
+        "fan_poke": 2,
+        "fan_sweep": 2,
+        "spin_kick": 2,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 12,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 18,
+      "health": [
+        866,
+        0
+      ],
+      "guardFrames": [
+        43,
+        0
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 3,
+      "moves": {
+        "heavy_launch": 2,
+        "kanglong": 1,
+        "shaoshang": 2,
+        "qinlong": 2,
+        "jab": 2,
+        "hook": 2,
+        "elbow": 2,
+        "fan_poke": 1,
+        "jianlong": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 13,
+      "first": "duanyu",
+      "winner": "duanyu",
+      "seconds": 34.433,
+      "health": [
+        52,
+        0
+      ],
+      "guardFrames": [
+        0,
+        0
+      ],
+      "ultimates": [
+        1,
+        1
+      ],
+      "strikes": 25,
+      "launches": 3,
+      "moves": {
+        "shaoshang": 2,
+        "qinlong": 3,
+        "heavy_launch": 3,
+        "jab": 2,
+        "hook": 2,
+        "elbow": 2,
+        "fan_poke": 6,
+        "fan_sweep": 5,
+        "spin_kick": 5,
+        "kanglong": 1,
+        "jianlong": 1,
+        "ult_start": 2
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 14,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 30.083,
+      "health": [
+        5,
+        0
+      ],
+      "guardFrames": [
+        0,
+        0
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 7,
+      "launches": 4,
+      "moves": {
+        "shaoshang": 3,
+        "fan_poke": 4,
+        "fan_sweep": 3,
+        "spin_kick": 3,
+        "jab": 5,
+        "hook": 5,
+        "elbow": 5,
+        "heavy_launch": 3,
+        "kanglong": 1,
+        "ult_start": 2
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 15,
+      "first": "duanyu",
+      "winner": "duanyu",
+      "seconds": 24.967,
+      "health": [
+        646,
+        0
+      ],
+      "guardFrames": [
+        20,
+        20
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 7,
+      "launches": 1,
+      "moves": {
+        "heavy_launch": 2,
+        "fan_poke": 4,
+        "fan_sweep": 3,
+        "spin_kick": 3,
+        "shaoshang": 2,
+        "qinlong": 2,
+        "jab": 2,
+        "hook": 2,
+        "elbow": 2,
+        "shangyang": 2,
+        "kanglong": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 16,
+      "first": "qiaofeng",
+      "winner": "duanyu",
+      "seconds": 27.167,
+      "health": [
+        0,
+        397
+      ],
+      "guardFrames": [
+        0,
+        25
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 7,
+      "launches": 3,
+      "moves": {
+        "fan_poke": 6,
+        "fan_sweep": 6,
+        "spin_kick": 6,
+        "heavy_launch": 2,
+        "jianlong": 1,
+        "qinlong": 1,
+        "jab": 2,
+        "hook": 2,
+        "elbow": 2,
+        "kanglong": 1,
+        "shaoshang": 1,
+        "blink": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 17,
+      "first": "duanyu",
+      "winner": "duanyu",
+      "seconds": 30.5,
+      "health": [
+        272,
+        0
+      ],
+      "guardFrames": [
+        0,
+        0
+      ],
+      "ultimates": [
+        1,
+        1
+      ],
+      "strikes": 25,
+      "launches": 4,
+      "moves": {
+        "shaoshang": 1,
+        "jab": 4,
+        "blink": 1,
+        "shangyang": 2,
+        "fan_poke": 3,
+        "hook": 2,
+        "elbow": 2,
+        "qinlong": 1,
+        "kanglong": 3,
+        "heavy_launch": 2,
+        "fan_sweep": 2,
+        "spin_kick": 2,
+        "ult_start": 2
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 18,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 23.417,
+      "health": [
+        477,
+        0
+      ],
+      "guardFrames": [
+        0,
+        1
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 2,
+      "moves": {
+        "shangyang": 2,
+        "jab": 4,
+        "hook": 4,
+        "elbow": 4,
+        "shaoshang": 1,
+        "qinlong": 3,
+        "fan_poke": 1,
+        "kanglong": 1,
+        "fan_sweep": 1,
+        "spin_kick": 1,
+        "heavy_launch": 1,
+        "ult_start": 1,
+        "beiming": 1
+      }
+    },
+    {
+      "difficulty": 0,
+      "match": 19,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 23.75,
+      "health": [
+        0,
+        680
+      ],
+      "guardFrames": [
+        0,
+        0
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 18,
+      "launches": 3,
+      "moves": {
+        "jab": 4,
+        "hook": 4,
+        "elbow": 3,
+        "qinlong": 2,
+        "heavy_launch": 1,
+        "shangyang": 2,
+        "fan_poke": 1,
+        "fan_sweep": 1,
+        "spin_kick": 1,
+        "jianlong": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 0,
+      "first": "qiaofeng",
+      "winner": "duanyu",
+      "seconds": 19.35,
+      "health": [
+        0,
+        658
+      ],
+      "guardFrames": [
+        27,
+        27
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 7,
+      "launches": 1,
+      "moves": {
+        "shaoshang": 3,
+        "qinlong": 3,
+        "kanglong": 2,
+        "shangyang": 2,
+        "jab": 1,
+        "hook": 1,
+        "elbow": 1,
+        "heavy_launch": 1,
+        "blink": 1,
+        "fan_poke": 2,
+        "fan_sweep": 1,
+        "spin_kick": 1,
+        "ult_start": 2
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 1,
+      "first": "duanyu",
+      "winner": "duanyu",
+      "seconds": 15.5,
+      "health": [
+        890,
+        0
+      ],
+      "guardFrames": [
+        0,
+        27
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 7,
+      "launches": 2,
+      "moves": {
+        "shaoshang": 5,
+        "qinlong": 2,
+        "shangyang": 1,
+        "fan_poke": 2,
+        "fan_sweep": 2,
+        "spin_kick": 2,
+        "kanglong": 1,
+        "heavy_launch": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 2,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 15.1,
+      "health": [
+        875,
+        0
+      ],
+      "guardFrames": [
+        0,
+        27
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 3,
+      "moves": {
+        "heavy_launch": 1,
+        "jab": 2,
+        "hook": 2,
+        "jianlong": 2,
+        "qinlong": 3,
+        "kanglong": 1,
+        "shaoshang": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 3,
+      "first": "duanyu",
+      "winner": "duanyu",
+      "seconds": 22.9,
+      "health": [
+        308,
+        0
+      ],
+      "guardFrames": [
+        27,
+        47
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 7,
+      "launches": 2,
+      "moves": {
+        "heavy_launch": 2,
+        "fan_poke": 3,
+        "fan_sweep": 2,
+        "spin_kick": 1,
+        "shangyang": 3,
+        "jab": 4,
+        "hook": 4,
+        "jianlong": 1,
+        "elbow": 3,
+        "qinlong": 2,
+        "ult_start": 1,
+        "shaoshang": 2
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 4,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 22.25,
+      "health": [
+        437,
+        0
+      ],
+      "guardFrames": [
+        0,
+        72
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 4,
+      "moves": {
+        "kanglong": 2,
+        "shaoshang": 4,
+        "qinlong": 3,
+        "jab": 3,
+        "beiming": 1,
+        "beiming_counter": 1,
+        "heavy_launch": 3,
+        "hook": 2,
+        "elbow": 1,
+        "shaoze": 1,
+        "jianlong": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 5,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 19.167,
+      "health": [
+        0,
+        390
+      ],
+      "guardFrames": [
+        0,
+        0
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 18,
+      "launches": 4,
+      "moves": {
+        "shaoshang": 4,
+        "heavy_launch": 1,
+        "jianlong": 3,
+        "qinlong": 3,
+        "shangyang": 1,
+        "jab": 2,
+        "hook": 2,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 6,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 21.483,
+      "health": [
+        289,
+        0
+      ],
+      "guardFrames": [
+        0,
+        96
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 3,
+      "moves": {
+        "shangyang": 2,
+        "kanglong": 2,
+        "jab": 3,
+        "hook": 3,
+        "elbow": 2,
+        "qinlong": 3,
+        "heavy_launch": 2,
+        "fan_poke": 2,
+        "fan_sweep": 2,
+        "spin_kick": 1,
+        "shaoshang": 2,
+        "ult_start": 2,
+        "jianlong": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 7,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 27.833,
+      "health": [
+        0,
+        150
+      ],
+      "guardFrames": [
+        105,
+        54
+      ],
+      "ultimates": [
+        1,
+        1
+      ],
+      "strikes": 25,
+      "launches": 3,
+      "moves": {
+        "shangyang": 3,
+        "kanglong": 3,
+        "qinlong": 4,
+        "heavy_launch": 1,
+        "fan_poke": 4,
+        "fan_sweep": 2,
+        "spin_kick": 2,
+        "jab": 1,
+        "hook": 1,
+        "elbow": 1,
+        "ult_start": 2,
+        "beiming": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 8,
+      "first": "qiaofeng",
+      "winner": "duanyu",
+      "seconds": 15.85,
+      "health": [
+        0,
+        793
+      ],
+      "guardFrames": [
+        10,
+        0
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 7,
+      "launches": 2,
+      "moves": {
+        "kanglong": 2,
+        "shaoshang": 2,
+        "shangyang": 3,
+        "heavy_launch": 2,
+        "fan_poke": 2,
+        "fan_sweep": 2,
+        "spin_kick": 2,
+        "qinlong": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 9,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 20.25,
+      "health": [
+        0,
+        617
+      ],
+      "guardFrames": [
+        1,
+        25
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 18,
+      "launches": 3,
+      "moves": {
+        "qinlong": 3,
+        "jab": 4,
+        "beiming": 1,
+        "beiming_counter": 1,
+        "fan_poke": 2,
+        "fan_sweep": 2,
+        "shangyang": 1,
+        "spin_kick": 1,
+        "shaoshang": 1,
+        "hook": 3,
+        "jianlong": 2,
+        "elbow": 1,
+        "ult_start": 2
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 10,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 19.267,
+      "health": [
+        790,
+        0
+      ],
+      "guardFrames": [
+        17,
+        7
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 4,
+      "moves": {
+        "shangyang": 2,
+        "jab": 3,
+        "beiming": 1,
+        "fan_poke": 1,
+        "fan_sweep": 1,
+        "spin_kick": 1,
+        "qinlong": 2,
+        "heavy_launch": 2,
+        "jianlong": 2,
+        "hook": 2,
+        "elbow": 1,
+        "ult_start": 2
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 11,
+      "first": "duanyu",
+      "winner": "duanyu",
+      "seconds": 15.183,
+      "health": [
+        890,
+        0
+      ],
+      "guardFrames": [
+        15,
+        0
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 7,
+      "launches": 2,
+      "moves": {
+        "shaoshang": 5,
+        "kanglong": 1,
+        "jianlong": 1,
+        "shangyang": 1,
+        "qinlong": 2,
+        "heavy_launch": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 12,
+      "first": "qiaofeng",
+      "winner": "duanyu",
+      "seconds": 19.583,
+      "health": [
+        0,
+        745
+      ],
+      "guardFrames": [
+        54,
+        24
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 7,
+      "launches": 2,
+      "moves": {
+        "kanglong": 3,
+        "shaoshang": 4,
+        "fan_poke": 2,
+        "fan_sweep": 2,
+        "shangyang": 2,
+        "jab": 2,
+        "hook": 2,
+        "elbow": 2,
+        "qinlong": 1,
+        "heavy_launch": 2,
+        "spin_kick": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 13,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 16.517,
+      "health": [
+        0,
+        827
+      ],
+      "guardFrames": [
+        0,
+        0
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 18,
+      "launches": 2,
+      "moves": {
+        "kanglong": 1,
+        "shangyang": 2,
+        "heavy_launch": 2,
+        "jianlong": 1,
+        "qinlong": 2,
+        "shaoshang": 1,
+        "jab": 3,
+        "hook": 3,
+        "elbow": 3,
+        "fan_poke": 1,
+        "fan_sweep": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 14,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 24.317,
+      "health": [
+        180,
+        0
+      ],
+      "guardFrames": [
+        56,
+        27
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 3,
+      "moves": {
+        "shangyang": 2,
+        "shaoshang": 5,
+        "kanglong": 1,
+        "jab": 5,
+        "heavy_launch": 2,
+        "fan_poke": 1,
+        "fan_sweep": 1,
+        "spin_kick": 1,
+        "hook": 4,
+        "elbow": 2,
+        "qinlong": 1,
+        "ult_start": 2,
+        "jianlong": 2
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 15,
+      "first": "duanyu",
+      "winner": "duanyu",
+      "seconds": 18.433,
+      "health": [
+        658,
+        0
+      ],
+      "guardFrames": [
+        1,
+        27
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 7,
+      "launches": 1,
+      "moves": {
+        "shaoshang": 3,
+        "kanglong": 2,
+        "fan_poke": 3,
+        "heavy_launch": 2,
+        "fan_sweep": 3,
+        "spin_kick": 3,
+        "jianlong": 2,
+        "qinlong": 2,
+        "jab": 1,
+        "hook": 1,
+        "elbow": 1,
+        "beiming": 1,
+        "beiming_counter": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 16,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 21.25,
+      "health": [
+        735,
+        0
+      ],
+      "guardFrames": [
+        71,
+        2
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 5,
+      "moves": {
+        "kanglong": 2,
+        "shaoshang": 3,
+        "qinlong": 1,
+        "jab": 3,
+        "hook": 3,
+        "elbow": 2,
+        "heavy_launch": 2,
+        "jianlong": 2,
+        "ult_start": 2,
+        "fan_poke": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 17,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 21.25,
+      "health": [
+        0,
+        290
+      ],
+      "guardFrames": [
+        18,
+        27
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 18,
+      "launches": 3,
+      "moves": {
+        "shaoshang": 5,
+        "jab": 3,
+        "fan_poke": 2,
+        "hook": 2,
+        "elbow": 1,
+        "qinlong": 3,
+        "jianlong": 2,
+        "heavy_launch": 1,
+        "kanglong": 1,
+        "blink": 1,
+        "beiming": 1,
+        "beiming_counter": 1,
+        "fan_sweep": 1,
+        "spin_kick": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 18,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 16.667,
+      "health": [
+        717,
+        0
+      ],
+      "guardFrames": [
+        0,
+        0
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 4,
+      "moves": {
+        "kanglong": 1,
+        "shaoshang": 1,
+        "heavy_launch": 1,
+        "jianlong": 3,
+        "shangyang": 2,
+        "fan_poke": 1,
+        "fan_sweep": 1,
+        "jab": 2,
+        "hook": 2,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 1,
+      "match": 19,
+      "first": "duanyu",
+      "winner": "duanyu",
+      "seconds": 21.5,
+      "health": [
+        536,
+        0
+      ],
+      "guardFrames": [
+        27,
+        54
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 7,
+      "launches": 1,
+      "moves": {
+        "shaoshang": 2,
+        "kanglong": 2,
+        "fan_poke": 5,
+        "fan_sweep": 4,
+        "shangyang": 3,
+        "spin_kick": 1,
+        "qinlong": 2,
+        "jab": 2,
+        "hook": 2,
+        "elbow": 2,
+        "ult_start": 2,
+        "heavy_launch": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 0,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 19.833,
+      "health": [
+        588,
+        0
+      ],
+      "guardFrames": [
+        199,
+        68
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 4,
+      "moves": {
+        "kanglong": 1,
+        "shaoshang": 4,
+        "shangyang": 2,
+        "qinlong": 4,
+        "heavy_launch": 1,
+        "jianlong": 3,
+        "blink": 1,
+        "fan_poke": 1,
+        "shaoze": 1,
+        "jab": 2,
+        "hook": 2,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 1,
+      "first": "duanyu",
+      "winner": "duanyu",
+      "seconds": 14.917,
+      "health": [
+        1000,
+        0
+      ],
+      "guardFrames": [
+        0,
+        88
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 7,
+      "launches": 3,
+      "moves": {
+        "kanglong": 1,
+        "shangyang": 4,
+        "shaoshang": 3,
+        "shaoze": 1,
+        "fan_poke": 1,
+        "fan_sweep": 1,
+        "heavy_launch": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 2,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 15.933,
+      "health": [
+        877,
+        0
+      ],
+      "guardFrames": [
+        90,
+        52
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 3,
+      "moves": {
+        "kanglong": 1,
+        "shangyang": 1,
+        "heavy_launch": 2,
+        "fan_poke": 1,
+        "shaoshang": 1,
+        "qinlong": 2,
+        "jab": 3,
+        "hook": 3,
+        "jianlong": 2,
+        "elbow": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 3,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 16.333,
+      "health": [
+        0,
+        942
+      ],
+      "guardFrames": [
+        65,
+        211
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 18,
+      "launches": 2,
+      "moves": {
+        "shaoshang": 4,
+        "qinlong": 4,
+        "jab": 3,
+        "hook": 3,
+        "elbow": 2,
+        "shangyang": 1,
+        "jianlong": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 4,
+      "first": "qiaofeng",
+      "winner": "duanyu",
+      "seconds": 24.583,
+      "health": [
+        0,
+        68
+      ],
+      "guardFrames": [
+        24,
+        158
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 7,
+      "launches": 2,
+      "moves": {
+        "kanglong": 2,
+        "shangyang": 4,
+        "qinlong": 3,
+        "jab": 3,
+        "hook": 3,
+        "elbow": 2,
+        "heavy_launch": 4,
+        "fan_poke": 2,
+        "fan_sweep": 1,
+        "jianlong": 1,
+        "ult_start": 3,
+        "beiming": 2,
+        "shaoshang": 1,
+        "beiming_counter": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 5,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 14.917,
+      "health": [
+        0,
+        875
+      ],
+      "guardFrames": [
+        83,
+        65
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 18,
+      "launches": 2,
+      "moves": {
+        "shangyang": 1,
+        "kanglong": 2,
+        "shaoshang": 2,
+        "qinlong": 2,
+        "jab": 2,
+        "hook": 2,
+        "jianlong": 1,
+        "feilong": 1,
+        "elbow": 1,
+        "ult_start": 1,
+        "beiming": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 6,
+      "first": "qiaofeng",
+      "winner": "duanyu",
+      "seconds": 15.25,
+      "health": [
+        0,
+        890
+      ],
+      "guardFrames": [
+        235,
+        0
+      ],
+      "ultimates": [
+        0,
+        0
+      ],
+      "strikes": 0,
+      "launches": 0,
+      "moves": {
+        "kanglong": 1,
+        "shaoshang": 7,
+        "shangyang": 4,
+        "qinlong": 3,
+        "heavy_launch": 1,
+        "fan_poke": 2,
+        "fan_sweep": 1,
+        "spin_kick": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 7,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 20.417,
+      "health": [
+        0,
+        616
+      ],
+      "guardFrames": [
+        6,
+        205
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 18,
+      "launches": 4,
+      "moves": {
+        "shaoshang": 4,
+        "qinlong": 4,
+        "blink": 1,
+        "heavy_launch": 5,
+        "beiming": 1,
+        "beiming_counter": 1,
+        "fan_poke": 2,
+        "fan_sweep": 1,
+        "spin_kick": 1,
+        "jab": 1,
+        "hook": 1,
+        "jianlong": 2,
+        "ult_start": 2
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 8,
+      "first": "qiaofeng",
+      "winner": "duanyu",
+      "seconds": 20.683,
+      "health": [
+        0,
+        329
+      ],
+      "guardFrames": [
+        115,
+        104
+      ],
+      "ultimates": [
+        0,
+        0
+      ],
+      "strikes": 0,
+      "launches": 2,
+      "moves": {
+        "shangyang": 3,
+        "qinlong": 4,
+        "beiming": 2,
+        "beiming_counter": 2,
+        "fan_poke": 3,
+        "fan_sweep": 3,
+        "spin_kick": 3,
+        "shaoshang": 3,
+        "jab": 3,
+        "hook": 2,
+        "elbow": 2,
+        "ult_start": 1,
+        "heavy_launch": 3,
+        "jianlong": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 9,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 14.683,
+      "health": [
+        0,
+        640
+      ],
+      "guardFrames": [
+        0,
+        0
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 18,
+      "launches": 3,
+      "moves": {
+        "shaoshang": 2,
+        "kanglong": 1,
+        "shangyang": 1,
+        "qinlong": 2,
+        "heavy_launch": 1,
+        "jab": 2,
+        "hook": 2,
+        "elbow": 1,
+        "fan_poke": 1,
+        "jianlong": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 10,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 30.167,
+      "health": [
+        4,
+        0
+      ],
+      "guardFrames": [
+        248,
+        77
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 3,
+      "moves": {
+        "kanglong": 2,
+        "shangyang": 4,
+        "qinlong": 5,
+        "fan_poke": 4,
+        "fan_sweep": 3,
+        "spin_kick": 2,
+        "shaoshang": 4,
+        "jab": 2,
+        "ult_start": 3,
+        "heavy_launch": 4,
+        "jianlong": 2,
+        "hook": 1,
+        "elbow": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 11,
+      "first": "duanyu",
+      "winner": "duanyu",
+      "seconds": 22,
+      "health": [
+        523,
+        0
+      ],
+      "guardFrames": [
+        184,
+        235
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 7,
+      "launches": 1,
+      "moves": {
+        "kanglong": 2,
+        "shaoshang": 5,
+        "jab": 3,
+        "hook": 1,
+        "elbow": 1,
+        "qinlong": 4,
+        "shangyang": 3,
+        "beiming": 2,
+        "fan_poke": 3,
+        "heavy_launch": 3,
+        "beiming_counter": 1,
+        "fan_sweep": 2,
+        "spin_kick": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 12,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 15.833,
+      "health": [
+        875,
+        0
+      ],
+      "guardFrames": [
+        71,
+        37
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 3,
+      "moves": {
+        "shangyang": 2,
+        "qinlong": 2,
+        "jab": 2,
+        "hook": 2,
+        "jianlong": 2,
+        "elbow": 1,
+        "shaoshang": 2,
+        "kanglong": 1,
+        "beiming": 1,
+        "heavy_launch": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 13,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 22.983,
+      "health": [
+        0,
+        310
+      ],
+      "guardFrames": [
+        35,
+        142
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 18,
+      "launches": 5,
+      "moves": {
+        "shaoshang": 5,
+        "kanglong": 1,
+        "shangyang": 3,
+        "shaoze": 1,
+        "fan_poke": 2,
+        "fan_sweep": 2,
+        "spin_kick": 1,
+        "qinlong": 2,
+        "heavy_launch": 4,
+        "jab": 1,
+        "hook": 1,
+        "jianlong": 1,
+        "ult_start": 2
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 14,
+      "first": "qiaofeng",
+      "winner": "qiaofeng",
+      "seconds": 17,
+      "health": [
+        733,
+        0
+      ],
+      "guardFrames": [
+        143,
+        69
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 18,
+      "launches": 2,
+      "moves": {
+        "kanglong": 2,
+        "shaoshang": 2,
+        "shangyang": 1,
+        "fan_poke": 1,
+        "jab": 3,
+        "fan_sweep": 1,
+        "spin_kick": 1,
+        "qinlong": 2,
+        "hook": 2,
+        "elbow": 2,
+        "beiming": 1,
+        "heavy_launch": 2,
+        "ult_start": 2
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 15,
+      "first": "duanyu",
+      "winner": "duanyu",
+      "seconds": 15.083,
+      "health": [
+        890,
+        0
+      ],
+      "guardFrames": [
+        68,
+        36
+      ],
+      "ultimates": [
+        1,
+        0
+      ],
+      "strikes": 7,
+      "launches": 1,
+      "moves": {
+        "shangyang": 2,
+        "qinlong": 2,
+        "shaoshang": 5,
+        "jab": 2,
+        "beiming": 1,
+        "fan_poke": 1,
+        "fan_sweep": 1,
+        "spin_kick": 1,
+        "jianlong": 1,
+        "shaoze": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 16,
+      "first": "qiaofeng",
+      "winner": "duanyu",
+      "seconds": 19.15,
+      "health": [
+        0,
+        333
+      ],
+      "guardFrames": [
+        45,
+        26
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 7,
+      "launches": 3,
+      "moves": {
+        "kanglong": 1,
+        "shaoshang": 6,
+        "shangyang": 2,
+        "qinlong": 2,
+        "jab": 3,
+        "hook": 3,
+        "jianlong": 1,
+        "elbow": 2,
+        "heavy_launch": 1,
+        "ult_start": 2
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 17,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 20.75,
+      "health": [
+        0,
+        437
+      ],
+      "guardFrames": [
+        105,
+        116
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 18,
+      "launches": 4,
+      "moves": {
+        "shaoshang": 5,
+        "kanglong": 3,
+        "qinlong": 3,
+        "jab": 3,
+        "shangyang": 1,
+        "hook": 2,
+        "jianlong": 2,
+        "heavy_launch": 2,
+        "beiming": 1,
+        "beiming_counter": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 18,
+      "first": "qiaofeng",
+      "winner": "duanyu",
+      "seconds": 16.083,
+      "health": [
+        0,
+        632
+      ],
+      "guardFrames": [
+        0,
+        136
+      ],
+      "ultimates": [
+        0,
+        1
+      ],
+      "strikes": 7,
+      "launches": 1,
+      "moves": {
+        "kanglong": 2,
+        "shangyang": 3,
+        "shaoshang": 2,
+        "qinlong": 2,
+        "beiming": 2,
+        "beiming_counter": 1,
+        "fan_poke": 1,
+        "fan_sweep": 1,
+        "jab": 4,
+        "blink": 1,
+        "hook": 1,
+        "elbow": 1,
+        "ult_start": 1
+      }
+    },
+    {
+      "difficulty": 2,
+      "match": 19,
+      "first": "duanyu",
+      "winner": "qiaofeng",
+      "seconds": 22.333,
+      "health": [
+        0,
+        85
+      ],
+      "guardFrames": [
+        70,
+        0
+      ],
+      "ultimates": [
+        1,
+        1
+      ],
+      "strikes": 25,
+      "launches": 4,
+      "moves": {
+        "shangyang": 2,
+        "shaoshang": 3,
+        "qinlong": 2,
+        "heavy_launch": 1,
+        "jab": 3,
+        "hook": 3,
+        "jianlong": 2,
+        "feilong": 2,
+        "ult_start": 2,
+        "beiming": 1
+      }
+    }
+  ]
+}

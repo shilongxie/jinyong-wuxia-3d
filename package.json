@@ -3,10 +3,10 @@
   "scripts": {
     "build:three": "esbuild tools/three-entry.js --bundle --format=iife --minify --legal-comments=eof --outfile=lib/three-r161.bundle.js",
     "test:grounding": "node tools/check-grounding.cjs",
-    "test:controls": "node tools/check-controls.cjs",
+    "test:controls": "node tools/check-anime-controls.cjs",
     "test:framing": "node tools/qa-v3.cjs",
     "test:rigs": "node tools/check-rigs-v3.cjs",
-    "test:combat": "node tools/check-combat-v3.cjs && node tools/check-combat.cjs",
+    "test:combat": "node tools/check-combat-v3.cjs && node tools/check-combat.cjs && node tools/check-anime-combat.cjs",
     "test:rigs-v3": "node tools/check-rigs-v3.cjs",
     "qa:v3": "node tools/qa-v3.cjs",
     "optimize:animations": "node tools/optimize-baked.mjs",

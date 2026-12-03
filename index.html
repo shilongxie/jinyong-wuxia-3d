@@ -102,7 +102,7 @@ body.cine #touch-ui{opacity:0;pointer-events:none}body.cine #btn-cluster,body.ci
 body.cine #stage-caption{display:none}
 </style>
 <link rel="stylesheet" href="css/interface.css">
-<link rel="stylesheet" href="css/touch.css?v=20261129-v3a">
+<link rel="stylesheet" href="css/touch.css?v=20261203-anime1">
 <link rel="stylesheet" href="css/arcade.css?v=20261129-v3a">
 </head>
 <body>
@@ -111,22 +111,24 @@ body.cine #stage-caption{display:none}
  <div id="stage">
   <canvas id="c3"></canvas>
   <canvas id="hud" width="960" height="540"></canvas>
+  <div class="energy-meter" id="energy-meter" hidden role="meter" aria-valuemin="0" aria-valuemax="100" aria-label="玩家能量，三格"><i></i><i></i><i></i></div>
+  <div class="energy-meter enemy" id="energy-meter-p2" hidden role="meter" aria-valuemin="0" aria-valuemax="100" aria-label="电脑能量，三格"><i></i><i></i><i></i></div>
   <output id="perfBadge" hidden style="position:absolute;left:1%;top:25%;z-index:4;background:#100d09b8;padding:4px 8px;border:1px solid #a8804a;border-radius:5px;font:12px system-ui;pointer-events:none"></output>
   <button id="menuBtn">☰ 菜单</button>
   <button id="muteBtn" title="音乐开关">🔊</button>
   <section id="launch" aria-labelledby="launchTitle">
    <h1 id="launchTitle" class="cal">华山论剑</h1>
    <button id="enterBtn" class="b cal">点击开始</button>
-   <p style="color:var(--gold);font-size:14px;margin-top:14px">乔峰、李莫愁已可对战 · 新侠制作中</p>
-   <a class="b" href="model-replacements.html?v=20261203-models" style="margin-top:8px;color:var(--gold)">新人物模型预览（测试用）</a>
+   <p style="color:var(--gold);font-size:14px;margin-top:14px">乔峰 · 段誉｜热血动漫格斗</p>
+   <a class="b" href="assets/concepts/anime-v1/qiaofeng-sheet-v1.png" target="_blank" rel="noopener" style="margin-top:8px;color:var(--gold)">已确认角色设定图 · 乔峰</a><a class="b" href="assets/concepts/anime-v1/duanyu-sheet-v1.png" target="_blank" rel="noopener" style="margin-top:8px;color:var(--gold)">已确认角色设定图 · 段誉</a>
   </section>
   <div id="menu" class="ov hide mode-arcade"><div id="selection-hero"></div><div id="selection-panel">
-   <h1 class="cal">选择侠客</h1><p id="roster-note" style="font-size:13px;color:var(--gold);margin:6px 0">乔峰 · 李莫愁｜三场递进挑战，每场三局两胜</p><div class="row" id="modeRow"><label>模式 <select class="b" id="modeSelect"><option value="arcade">江湖闯关</option><option value="duel">自由对决</option></select></label></div>
+   <h1 class="cal">选择侠客</h1><p id="roster-note" style="font-size:13px;color:var(--gold);margin:6px 0">乔峰 · 段誉｜三场递进挑战，每场三局两胜</p><div class="row" id="modeRow"><label>模式 <select class="b" id="modeSelect"><option value="arcade">江湖闯关</option><option value="duel">自由对决</option></select></label></div>
    <div class="row" id="diffRow">
     <span style="font-size:14px;opacity:.7">电脑难度</span>
-    <button class="b" data-d="0">初出江湖</button>
-    <button class="b on" data-d="1">名动一方</button>
-    <button class="b" data-d="2">天下第一</button>
+    <button class="b" data-d="0">简单</button>
+    <button class="b on" data-d="1">普通</button>
+    <button class="b" data-d="2">困难</button>
    </div>
    <div id="slots">
     <div class="slot cur" data-s="0">1P<b id="s0">未选</b></div>
@@ -138,14 +140,20 @@ body.cine #stage-caption{display:none}
    <output id="assetError" hidden role="alert" style="color:#ffb599;margin:8px 0"></output><div id="detail"></div>
    <label class="row">对决场景 <select id="stageSelect" class="b" aria-label="对决场景"><option value="auto">随对手换景</option><option value="huashan">华山之巅</option><option value="bamboo">竹林幽径</option><option value="legacy">云海寺院（原场景）</option></select></label>
    <button class="b big cal" id="startBtn" disabled>开 战</button>
-   <p class="keys">WASD：相机方向走位，远离对手自动防御；J 攻（按住连击）· K 技 · L 闪 · I 绝 · 空格 跳。<br>
-   手机：左半屏拖动走位，右侧四键；右半屏空白上划跳。攻键下划重击；技键左右划换招、上划小绝。<br>
-   全部招式保留：键盘 1–5 直接出招、Q/E 换招、M 小绝、H 重击、F 防御；暂停菜单可查看完整操作。</p>
+   <p class="keys">WASD 移动 · J 轻攻（三连）· K 重攻（击飞）· L 必杀 · 空格 跳 · U 瞬身 · I 大招。<br>
+   方向＋必杀：向对手＝前，上＝对空，下＝抓取／反击；空中另有空中必杀。后拉自动防御。<br>
+   手机：左摇杆＋右侧五键；双击左摇杆瞬身。暂停菜单内有完整出招表。</p>
   </div>
   </div>
   <div id="pauseOv" class="ov hide">
    <h2 class="cal">暂停</h2>
-   <details id="control-help"><summary>四键操作说明</summary><p>左半屏拖动走位，远离对手自动防御。右半屏空白上划跳跃。</p><p>攻：点按／按住连击，向对手推杆＋攻突进，下划重击。<br>技：点按当前武功，左右划换招（不出招），上划小绝技。<br>闪：跟随摇杆方向，无方向时后撤。绝：内力满时亮起。</p><p>键盘 WASD 走位，J 攻，K 技，L 闪，I 绝，空格跳；Q/E 换招，1–5 出招，M 小绝，H 重击，F 防御。出招前摇被打会触发破招，连击命中可接技能。</p></details>
+   <details id="control-help" open><summary>五键操作与出招表</summary>
+    <p>键盘：WASD 移动，J 轻攻，K 重攻，L 必杀，空格跳，U 瞬身，I 大招。按住 J 自动三连，第 3 下击退。重攻击飞后，前＋轻攻或瞬身追击。</p>
+    <p>手机：左边拖动走位，右边轻、重、必杀、跳、大招五键。双击摇杆瞬身，第二次拖动后松手定向。远离对手方向＝后拉防御。</p>
+    <p>方向＋必杀：上＋L（手机摇杆上推）对空，下＋L 用抓取／反击，向对手＋L 用前方必杀；不推方向用默认必杀。连招命中后可以取消接必杀。</p>
+    <p class="meter-help">能量共三格，命中和受击积累；EX 消耗一格，大招消耗三格。乔峰按住必杀可蓄力，满蓄力且有一格能量时出 EX 破防。</p>
+    <div id="move-list"></div>
+   </details>
    <label class="row">画质 <select id="qualitySelect" class="b" aria-label="画质"><option value="high">高 · 实时阴影与泛光</option><option value="medium">中 · 实时阴影</option><option value="low">低 · 脚底接触阴影</option></select></label>
    <label class="row">切换场景 <select id="pauseStageSelect" class="b" aria-label="切换场景"><option value="huashan">华山之巅</option><option value="bamboo">竹林幽径</option><option value="legacy">云海寺院（原场景）</option></select></label>
    <output id="renderStats" style="font-size:13px;color:var(--gold)" aria-live="off"></output>
@@ -169,10 +177,11 @@ body.cine #stage-caption{display:none}
 <div id="touch-ui" hidden>
  <div id="joy-zone" aria-label="浮动摇杆"><div id="joy-base"><div id="joy-knob"></div></div><span class="joy-help">拖动走位 · 后拉防御</span></div>
  <div id="btn-cluster">
-  <button class="tbtn big" data-btn="attack" data-k="L" aria-label="攻击，按住连击，下划重击"><b>攻</b><small>按住连击</small></button>
-  <button class="tbtn skill" data-btn="skill" data-k="S0" aria-label="技能，左右划换招，上划小绝"><canvas width="32" height="32"></canvas><b>技</b><small id="skill-name"></small><i class="cd"></i><output class="seconds"></output></button>
-  <button class="tbtn" data-btn="dodge" data-k="D" aria-label="闪身，无方向时后撤"><b>闪</b><small>方向闪身</small><i class="cd"></i><output class="seconds"></output></button>
-  <button class="tbtn ult" data-btn="ult" data-k="U" id="kU" disabled aria-label="绝招，内力满时可用"><b>绝</b><small>内力蓄积</small><i class="cd"></i><output class="seconds"></output></button>
+  <button class="tbtn big" data-btn="attack" data-k="L" aria-label="轻攻，按住自动三连"><b>轻</b><small>轻攻三连</small></button>
+  <button class="tbtn heavy" data-btn="heavy" data-k="H" aria-label="重攻，击飞后可追击"><b>重</b><small>击飞</small></button>
+  <button class="tbtn skill" data-btn="skill" data-k="special" aria-label="方向加必杀"><canvas width="32" height="32"></canvas><b>必杀</b><small id="skill-name"></small><i class="cd"></i><output class="seconds"></output></button>
+  <button class="tbtn jump" data-btn="jump" data-k="jump" aria-label="跳跃"><b>跳</b><small>空中连打</small></button>
+  <button class="tbtn ult" data-btn="ult" data-k="U" id="kU" disabled aria-label="大招，三格能量满时可用"><b>绝</b><small>0 / 3 格</small><i class="cd"></i><output class="seconds"></output></button>
  </div>
  <output id="move-hint" aria-live="polite"></output>
 </div>
@@ -182,17 +191,20 @@ body.cine #stage-caption{display:none}
 <script src="lib/three-r161.bundle.js?v=20261203-nativegame"></script>
 <script src="lib/meshopt_decoder.js"></script>
 <script src="js/native-animation.js?v=20261203-v4b"></script>
-<script src="js/core.js?v=20261129-v3a"></script>
+<script src="js/core.js?v=20261203-anime1"></script>
 <script src="js/chars.js?v=20261129-v3a"></script>
+<script src="js/anime-combat.js?v=20261203-anime1"></script>
 <script src="js/model-trials.js?v=20261129-v3a"></script>
-<script src="js/animation-models.js?v=20261203-nativegame"></script>
-<script src="js/fx2.js?v=20261129-v3a"></script>
-<script src="js/fx.js?v=20261129-v3a"></script>
+<script src="js/animation-models.js?v=20261203-anime1"></script>
+<script src="js/fx2.js?v=20261203-anime1"></script>
+<script src="js/fx.js?v=20261203-anime1"></script>
 <script src="js/fx/static-batch.js?v=20261129-v3a"></script>
 <script src="js/fx/shadows.js?v=20261129-v3a"></script>
 <script src="js/fx/grounding.js?v=20261129-v3a"></script>
 <script src="js/secondary-motion.js?v=20261203-v4b"></script>
-<script src="js/view.js?v=20261203-v4b"></script>
+<script src="js/anime-fighter.js?v=20261203-anime1"></script>
+<script src="js/anime-fx.js?v=20261203-anime1"></script>
+<script src="js/view.js?v=20261203-anime1"></script>
 <script src="js/world.js?v=20261129-v3a"></script>
 <script src="js/stage/stages.js?v=20261129-v3a"></script>
 <script src="js/stage/particles.js?v=20261129-v3a"></script>
@@ -200,8 +212,8 @@ body.cine #stage-caption{display:none}
 <script src="js/stage/StageManager.js?v=20261203-nativegame-net2"></script>
 <script src="js/audio-files.js?v=2"></script>
 <script src="js/audio.js?v=20261203-nativegame-net1"></script>
-<script src="js/input/touch.js?v=20261129-v3a"></script>
+<script src="js/input/touch.js?v=20261203-anime1"></script>
 <script src="js/game/ArcadeFlow.js?v=20261203-nativegame"></script>
-<script src="js/ui.js?v=20261203-nativegame-net2"></script>
+<script src="js/ui.js?v=20261203-anime1"></script>
 </body>
 </html>

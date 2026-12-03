@@ -121,3 +121,21 @@ Three.js SkeletonUtils clones independent skeletons for each fighter and native
 afterimage; meshes and maps are shared through a bounded character cache.
 Current selection artwork is rendered from these same native GLBs.
 This release does not certify physical iPhone Safari performance.
+
+## Confirmed anime character release (2026-12-03)
+
+The user approved the original Qiao Feng and Duan Yu concept sheets in
+`assets/concepts/anime-v1/`. They were produced with built-in imagegen; prompts
+are preserved alongside the sheets. The runtime uses the user's permitted
+2D cutout-skeleton approach in the existing Three.js arena. Each character's
+head, clothing and limb images are reused for every pose; animation frames are
+not independently generated. `tools/anime/build-parts.cjs` records the source
+cuts, transparency masks and small authored fan/hand parts.
+
+The cel-painted dragon, sword energy, palm prints, dust, impact flashes and
+speed lines are original Canvas/Three.js artwork in `js/anime-fx.js`.
+No Dragon Ball characters, costume assets, logos, aura artwork, move names,
+music or sound samples were imported. Music and sampled audio retain their
+existing attributions in `audio/LICENSES.md`; this release adds no audio files.
+The main roster is Qiao Feng and Duan Yu. Prior character skill definitions are
+preserved for later releases, and prior scene assets remain unchanged.

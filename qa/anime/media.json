@@ -1,0 +1,323 @@
+{
+  "version": "20261203-anime1",
+  "technique": "same-artwork-cutout-skeleton",
+  "framesIndependentlyGenerated": false,
+  "errors": [],
+  "status": {
+    "metrics": {
+      "fps": 61,
+      "calls": 89,
+      "triangles": 38529,
+      "quality": "medium",
+      "geometries": 71,
+      "textures": 48,
+      "programs": 15
+    },
+    "roster": [
+      "qiaofeng",
+      "duanyu"
+    ],
+    "techniques": [
+      "cutout-skeleton",
+      "cutout-skeleton"
+    ],
+    "physicalIPhoneTested": false
+  },
+  "segments": [
+    {
+      "character": "qiaofeng",
+      "id": "light",
+      "label": "轻拳三连",
+      "input": "J 连按／按住",
+      "start": 10.24,
+      "duration": 2.8,
+      "result": {
+        "enemyHP": 667.7999999999998,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 771
+      },
+      "file": "qiaofeng-light.webm",
+      "poster": "qiaofeng-light.png",
+      "wallStart": 13.063
+    },
+    {
+      "character": "qiaofeng",
+      "id": "heavy",
+      "label": "重掌浮空与追击",
+      "input": "K → 前＋J",
+      "start": 13.96,
+      "duration": 2.8,
+      "result": {
+        "enemyHP": 903.2,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 960
+      },
+      "file": "qiaofeng-heavy.webm",
+      "poster": "qiaofeng-heavy.png",
+      "wallStart": 16.773
+    },
+    {
+      "character": "qiaofeng",
+      "id": "qinlong",
+      "label": "擒龙功",
+      "input": "前＋L",
+      "start": 17.04,
+      "duration": 2.6,
+      "result": {
+        "enemyHP": 890,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 1209
+      },
+      "file": "qiaofeng-qinlong.webm",
+      "poster": "qiaofeng-qinlong.png",
+      "wallStart": 19.94
+    },
+    {
+      "character": "qiaofeng",
+      "id": "jianlong",
+      "label": "见龙在田",
+      "input": "W＋L",
+      "start": 21.2,
+      "duration": 2.8,
+      "result": {
+        "enemyHP": 862.5,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 1400
+      },
+      "file": "qiaofeng-jianlong.webm",
+      "poster": "qiaofeng-jianlong.png",
+      "wallStart": 24.074
+    },
+    {
+      "character": "qiaofeng",
+      "id": "kanglong",
+      "label": "亢龙有悔",
+      "input": "L",
+      "start": 24.36,
+      "duration": 2.6,
+      "result": {
+        "enemyHP": 868,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 1737
+      },
+      "file": "qiaofeng-kanglong.webm",
+      "poster": "qiaofeng-kanglong.png",
+      "wallStart": 27.256
+    },
+    {
+      "character": "qiaofeng",
+      "id": "kanglong_ex",
+      "label": "亢龙有悔·EX",
+      "input": "按住 L 至蓄满",
+      "start": 30,
+      "duration": 3.2,
+      "result": {
+        "enemyHP": 846,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 1952
+      },
+      "file": "qiaofeng-kanglong_ex.webm",
+      "poster": "qiaofeng-kanglong_ex.png",
+      "wallStart": 32.89
+    },
+    {
+      "character": "qiaofeng",
+      "id": "feilong",
+      "label": "飞龙在天",
+      "input": "空中＋L",
+      "start": 33.56,
+      "duration": 2.8,
+      "result": {
+        "enemyHP": 857,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 2141
+      },
+      "file": "qiaofeng-feilong.webm",
+      "poster": "qiaofeng-feilong.png",
+      "wallStart": 36.458
+    },
+    {
+      "character": "qiaofeng",
+      "id": "blink",
+      "label": "瞬身",
+      "input": "U／摇杆双击",
+      "start": 36.72,
+      "duration": 2.4,
+      "result": {
+        "enemyHP": 1000,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 2308
+      },
+      "file": "qiaofeng-blink.webm",
+      "poster": "qiaofeng-blink.png",
+      "wallStart": 39.618
+    },
+    {
+      "character": "qiaofeng",
+      "id": "ult",
+      "label": "降龙十八掌",
+      "input": "三格内力＋I",
+      "start": 10.4,
+      "duration": 6,
+      "result": {
+        "enemyHP": 648.0000000000008,
+        "playerHP": 1000,
+        "strikes": 18,
+        "frame": 931
+      },
+      "file": "qiaofeng-ult.webm",
+      "poster": "qiaofeng-ult.png",
+      "wallStart": 12.926
+    },
+    {
+      "character": "duanyu",
+      "id": "light",
+      "label": "折扇三连",
+      "input": "J 连按／按住",
+      "start": 45.84,
+      "duration": 2.8,
+      "result": {
+        "enemyHP": 760,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 2879
+      },
+      "file": "duanyu-light.webm",
+      "poster": "duanyu-light.png",
+      "wallStart": 48.741
+    },
+    {
+      "character": "duanyu",
+      "id": "heavy",
+      "label": "重击浮空与追击",
+      "input": "K → 前＋J",
+      "start": 49,
+      "duration": 2.8,
+      "result": {
+        "enemyHP": 922,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 3068
+      },
+      "file": "duanyu-heavy.webm",
+      "poster": "duanyu-heavy.png",
+      "wallStart": 51.906
+    },
+    {
+      "character": "duanyu",
+      "id": "shaoshang",
+      "label": "少商剑",
+      "input": "L",
+      "start": 52.16,
+      "duration": 2.6,
+      "result": {
+        "enemyHP": 875,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 3247
+      },
+      "file": "duanyu-shaoshang.webm",
+      "poster": "duanyu-shaoshang.png",
+      "wallStart": 55.06
+    },
+    {
+      "character": "duanyu",
+      "id": "shangyang",
+      "label": "商阳剑",
+      "input": "前＋L",
+      "start": 55.16,
+      "duration": 2.8,
+      "result": {
+        "enemyHP": 890,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 3437
+      },
+      "file": "duanyu-shangyang.webm",
+      "poster": "duanyu-shangyang.png",
+      "wallStart": 58.035
+    },
+    {
+      "character": "duanyu",
+      "id": "shaoze",
+      "label": "少泽剑",
+      "input": "W＋L",
+      "start": 58.32,
+      "duration": 2.8,
+      "result": {
+        "enemyHP": 885,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 3626
+      },
+      "file": "duanyu-shaoze.webm",
+      "poster": "duanyu-shaoze.png",
+      "wallStart": 61.201
+    },
+    {
+      "character": "duanyu",
+      "id": "beiming",
+      "label": "北冥神功",
+      "input": "S＋L 迎击近身攻击",
+      "start": 61.48,
+      "duration": 2.8,
+      "result": {
+        "enemyHP": 890,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 3943
+      },
+      "file": "duanyu-beiming.webm",
+      "poster": "duanyu-beiming.png",
+      "wallStart": 64.372
+    },
+    {
+      "character": "duanyu",
+      "id": "blink",
+      "label": "凌波微步",
+      "input": "方向＋U／摇杆双击",
+      "start": 66.76,
+      "duration": 2.4,
+      "result": {
+        "enemyHP": 1000,
+        "playerHP": 1000,
+        "strikes": 0,
+        "frame": 4109
+      },
+      "file": "duanyu-blink.webm",
+      "poster": "duanyu-blink.png",
+      "wallStart": 69.64
+    },
+    {
+      "character": "duanyu",
+      "id": "ult",
+      "label": "六脉神剑",
+      "input": "三格内力＋I",
+      "start": 16.68,
+      "duration": 6,
+      "result": {
+        "enemyHP": 680,
+        "playerHP": 1000,
+        "strikes": 7,
+        "frame": 1391
+      },
+      "file": "duanyu-ult.webm",
+      "poster": "duanyu-ult.png",
+      "wallStart": 19.311
+    }
+  ],
+  "fight": {
+    "file": "fight-20s.webm",
+    "seconds": 20,
+    "start": 24.16
+  },
+  "encoded": true
+}

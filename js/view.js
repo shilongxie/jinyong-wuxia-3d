@@ -167,6 +167,10 @@ function nativeBones(root) {
   return {hips:bone('Hips'),spine:bone('Spine'),chest:bone('Spine2'),head:bone('Head'),handR:bone('RightHand'),handL:bone('LeftHand'),armR:bone('RightArm'),foreR:bone('RightForeArm'),thighR:bone('RightUpLeg'),shinR:bone('RightLeg')};
 }
 function nativeAsset(d) {
+  if(d.model?.spriteRig){
+    if(typeof AnimeFighter!=='function')return Promise.reject(assetError(d,new Error('动漫人物模块尚未加载，请刷新')));
+    return AnimeFighter.load(d).then(asset=>{EV.emit('assetProgress',{id:d.id,phase:'ready',done:true});return asset;}).catch(error=>{throw assetError(d,error);});
+  }
   if (!d.model?.native || !loader) return Promise.reject(assetError(d,new Error('人物尚未完成自身原生动作：'+d.name)));
   if(typeof THREE.cloneSkeleton!=='function'||typeof NativeCharacterAnimation!=='function')return Promise.reject(assetError(d,new Error('人物引擎尚未更新，请刷新页面后重试')));
   const key=d.model.url+'|'+d.model.metadata;
@@ -287,6 +291,21 @@ function updateAnim(v,f,dt) {
 }
 function attachModel(v,d) {
   v.ready=false;
+  if(d.model?.spriteRig){
+    nativeAsset(d).then(()=>{
+      if(v.disposed)return;
+    const actor=v.anime=new AnimeFighter(d);
+      v.rig.root.add(actor.root);
+      const B=actor.bones;
+      v.model={holder:actor.root,B,finger:B.handR,ok:true,anime:true};
+      v.rig.base=B.handR;v.rig.tip=B.handR;v.rig.armF.hand=B.handR;
+      B.handR.add(v.handGlow);v.handGlow.position.set(0,0,.015);
+      const ghostMap=new THREE.TextureLoader().load(d.model.portraits.full);ghostMap.colorSpace=THREE.SRGBColorSpace;v.animeGhostMap=ghostMap;
+      v.animeGhosts=Array.from({length:3},()=>{const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:ghostMap,color:d.id==='duanyu'?'#9fe5ee':'#edd1a1',transparent:true,opacity:0,depthWrite:false,toneMapped:false}));sprite.scale.set(.84,1.75,1);sprite.visible=false;scene.add(sprite);return sprite;});
+      v.ready=true;
+    }).catch(error=>{if(!v.disposed){v.loadError=error;assetError(d,error);}});
+    return;
+  }
   nativeAsset(d).then(asset=>{
     if(v.disposed)return;
     const m=cloneNative(asset.gl.scene),holder=new THREE.Group();holder.name='native_visual';holder.add(m);v.rig.root.add(holder);v.imported=m;
@@ -354,7 +373,7 @@ function disposeModelTextures(root){
  textures.forEach(t=>{if(t.image?.close)images.add(t.image);t.dispose();});images.forEach(i=>i.close());skeletons.forEach(s=>s.dispose());
 }
 function disposeObj(o) { o.removeFromParent(); const geometries=new Set(),materials=new Set();o.traverse(x=>{if(x.isInstancedMesh)x.dispose();if(x.geometry&&!x.userData.nativeSharedGeometry)geometries.add(x.geometry);if(x.material)[].concat(x.material).forEach(m=>materials.add(m));});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose()); }
-function clearViews() { views.forEach(v=>{v.disposed=true;v.secondary?.dispose();v.contact.dispose();v.anim?.player.dispose();if(v.imported)disposeModelTextures(v.imported);disposeObj(v.rig.root);v.ghosts.forEach(g=>{if(g.native)disposeModelTextures(g.model);disposeObj(g.root);});if(v.trail)disposeObj(v.trail.m);});views=[]; }
+function clearViews() { views.forEach(v=>{v.disposed=true;v.anime?.dispose();v.animeGhosts?.forEach(g=>disposeObj(g));v.animeGhostMap?.dispose();v.secondary?.dispose();v.contact.dispose();v.anim?.player?.dispose();if(v.imported)disposeModelTextures(v.imported);disposeObj(v.rig.root);v.ghosts.forEach(g=>{if(g.native)disposeModelTextures(g.model);disposeObj(g.root);});if(v.trail)disposeObj(v.trail.m);});views=[];WX.AnimeFX?.clear(); }
 V.previewCharacter = index => {
   clearViews();const f=new WX.Fighter(WX.CHARS[index],0,WX.blank());f.p=WX.v3(0,0,0);f.opp=f;f.state='idle';f.inv=0;f.yaw=-Math.PI/2;
   V.previewActive=true;V.previewF=f;views=[makeView(f)];
@@ -365,15 +384,18 @@ const AURA = [['parry', '#e8f4ff'], ['counter', '#c9a0ff'], ['superArmor', '#ffd
 const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
 function syncViews(dt) {
   views.forEach(v => {
-    const f=v.f;v.rig.root.position.set(f.p.x,f.p.y,f.p.z);v.rig.root.rotation.y=f.yaw||0;v.secondary?.prepare();updateAnim(v,f,dt);
+    const f=v.f;v.rig.root.position.set(f.p.x,f.p.y,f.p.z);v.rig.root.rotation.y=v.anime?0:f.yaw||0;
+    if(v.anime){v.anime.update(f,G.paused||G.hitstop>0||G.ultIntro?0:dt,camera);v.anime.root.position.set(0,0,0);v.anime.root.updateMatrixWorld(true);const flash=!!f.hitFlash&&f.hitFlash!==v.lastFlash;v.anime.setFlash(flash);v.lastFlash=f.hitFlash;}
+    else{v.secondary?.prepare();updateAnim(v,f,dt);}
     // After every animation/IK path; physics jumps and knockback retain their real height.
     if(v.grounder){const air=f.p.y>.015||f.v.y>.02||['jump','dodge','knockdown','get_up','defeat'].includes(v.anim?.key);v.grounder.update(dt,air,f.p.y);}
     v.secondary?.update(G.paused||G.hitstop>0?0:v.anim?.visualDelta??dt);
     v.contact.update(f.p, 0, f.yaw);
-    v.rig.root.visible = G.cine ? (G.cine.t/G.cine.max<=.72 || G.cine.f===f) : !(f.inv > 0 && f.ghostT <= 0 && G.frame % 4 < 2 && !f.dead);
+    v.rig.root.visible = v.anime ? true : G.cine ? (G.cine.t/G.cine.max<=.72 || G.cine.f===f) : !(f.inv > 0 && f.ghostT <= 0 && G.frame % 4 < 2 && !f.dead);
     const a = AURA.find(x => f.b(x[0])); v.aura.visible = !!a && !!G.cine; if (a) { v.aura.material.color.set(a[1]); const s = 1.5 + Math.sin(G.frame * 0.25) * 0.12; v.aura.scale.set(s * 0.8, s * 1.15, 1); }
     v.handGlow.visible = !!(f.glow && f.glow.t > 0); if (v.handGlow.visible) { v.handGlow.material.color.set(f.glow.c).multiplyScalar(2); v.handGlow.material.opacity = Math.min(.35, f.glow.t / 36); }
-    v.ice.visible = f.b('freeze') > 0;
+    v.ice.visible = !v.anime && f.b('freeze') > 0;
+    v.animeGhosts?.forEach((sprite,i)=>{const snap=f.ghosts[i];sprite.visible=!!snap;if(snap){sprite.position.set(snap.p.x,snap.p.y+.87,snap.p.z);sprite.material.opacity=Math.min(.33,snap.alpha*.6);}});
     v.ghosts.forEach(g=>{const snapshot=f.ghosts.at(-1);g.root.visible=!!snapshot&&!!v.ready;if(!snapshot||!v.ready)return;
       if(g.snapshot!==snapshot){g.snapshot=snapshot;g.root.position.set(snapshot.p.x,snapshot.p.y,snapshot.p.z);g.root.rotation.y=snapshot.yaw||0;g.holder.position.y=v.model.holder.position.y;v.imported.traverse(o=>{if(!o.isBone)return;const b=g.bones.get(o.name);if(b){b.position.copy(o.position);b.quaternion.copy(o.quaternion);b.scale.copy(o.scale);}});}
       g.root.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))m.opacity=snapshot.alpha*.22;});
@@ -428,10 +450,22 @@ function updateCamera() {
       const dc = T3(center(dead)); wantP.copy(dc).addScaledVector(right, cam.side * 2.0).addScaledVector(flat, dead === f ? -0.6 : 0.6).add(new THREE.Vector3(0, 0.9, 0)); wantL.copy(dc); k = 0.04; fov = 36;
     }
   }
+  if(G.F.length&&G.phase!=='select'&&G.F.every(f=>f.def.model?.spriteRig)){
+    const [a,b]=G.F,mid=T3(a.p).lerp(T3(b.p),.5),axis=T3(b.p).sub(T3(a.p)).setY(0).normalize();
+    if(G.cine?.anime&&G.cine.finalAt!=null){mid.copy(T3(G.cine.origin)).lerp(T3(G.cine.targetOrigin),.5);axis.copy(T3(G.cine.targetOrigin).sub(T3(G.cine.origin))).setY(0).normalize();}
+    if(axis.lengthSq()<.1)axis.set(1,0,0);
+    const side=new THREE.Vector3(-axis.z,0,axis.x).multiplyScalar(cam.side);
+    // 1.75m / (2 * 6.4m * tan(18deg)) = 42% of landscape height.
+    const bottom=Math.min(a.p.y,b.p.y),top=Math.max(a.p.y,b.p.y)+1.75,eye=(bottom+top)/2+.05;
+    const distance=G.cine?5.4:G.finisher?5.8:Math.max(6.4,(top-bottom+.2)/(2*Math.tan(Math.PI/10)*.88));
+    wantP.copy(mid).addScaledVector(side,distance);wantP.y=eye+.35;
+    wantL.copy(mid);wantL.y=eye;
+    wantL.addScaledVector(axis,.3);fov=36;k=.16;
+  }
   if(V.previewActive){wantP.set(0,1.25,3.9);wantL.set(-.1,1.08,0);fov=35;k=.12;}
   const now = performance.now(), fdt = Math.min(30, (now - (cam.t || now)) / 16.67) || 1; cam.t = now; k = 1 - Math.pow(1 - k, Math.max(1, fdt));
   cam.p.lerp(wantP,k);cam.l.lerp(wantL,k);
-  if(G.F.length&&G.phase!=='select'&&!G.cine&&!G.finisher){const m=T3(G.F[0].p).lerp(T3(G.F[1].p),.5);const away=cam.p.clone().sub(m).setY(0);if(away.length()>7){away.setLength(7);cam.p.x=m.x+away.x;cam.p.z=m.z+away.z;}cam.p.y=1.35;}
+  if(G.F.length&&G.phase!=='select'&&!G.cine&&!G.finisher&&!G.F.every(f=>f.def.model?.spriteRig)){const m=T3(G.F[0].p).lerp(T3(G.F[1].p),.5);const away=cam.p.clone().sub(m).setY(0);if(away.length()>7){away.setLength(7);cam.p.x=m.x+away.x;cam.p.z=m.z+away.z;}cam.p.y=1.35;}
   if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * 0.15; camera.updateProjectionMatrix(); }
   const sh = G.shake * 0.004; camera.position.set(cam.p.x + (Math.random() - 0.5) * sh, Math.max(0.2, cam.p.y + (Math.random() - 0.5) * sh), cam.p.z + (Math.random() - 0.5) * sh);
   camera.lookAt(cam.l);
@@ -444,7 +478,32 @@ function toScreen(p) { const v = T3(p).project(camera); return [(v.x + 1) / 2 * 
 
 /* ---------------- HUD ---------------- */
 function txt(s, x, y, size, c, align, stroke) { hctx.font = size + 'px ' + FONT; hctx.textAlign = align || 'center'; if (stroke) { hctx.lineWidth = stroke; hctx.strokeStyle = 'rgba(0,0,0,.85)'; hctx.strokeText(s, x, y); } hctx.fillStyle = c; hctx.fillText(s, x, y); }
+const animePortraits=new Map();
+function drawAnimeIntro(intro=G.ultIntro){
+  if(!intro)return;
+  const f=intro.f,c=f.def.id==='qiaofeng'?'#ffc64b':'#d9bbff',url=f.def.model.portraits.roar;
+  let image=animePortraits.get(url);if(!image){image=new Image();image.src=url;animePortraits.set(url,image);}
+  const progress=1-intro.t/intro.max;
+  hctx.fillStyle='rgba(5,7,15,.86)';hctx.fillRect(0,0,W,H);
+  hctx.save();hctx.beginPath();hctx.moveTo(0,0);hctx.lineTo(W*.65,0);hctx.lineTo(W*.5,H);hctx.lineTo(0,H);hctx.closePath();hctx.clip();
+  hctx.fillStyle=f.def.id==='qiaofeng'?'#493014':'#253240';hctx.fillRect(0,0,W*.65,H);
+  for(let i=0;i<24;i++){hctx.strokeStyle=i%2?c:'#fff';hctx.globalAlpha=.16;hctx.lineWidth=1+i%3;hctx.beginPath();hctx.moveTo(0,i*27-80);hctx.lineTo(W*.7,i*16-40);hctx.stroke();}
+  hctx.globalAlpha=1;
+  if(image.complete&&image.naturalWidth){const h=H*.97,w=h*image.naturalWidth/image.naturalHeight;hctx.drawImage(image,60+Math.max(0,1-progress*7)*-100,H-h,w,h);}
+  hctx.restore();
+  txt(f.def.name,W*.76,H*.34,38,'#fff',null,5);
+  txt(f.def.ult.name,W*.73,H*.54,f.def.id==='qiaofeng'?58:64,c,null,8);
+  txt('三格内力 · 绝招',W*.76,H*.68,19,'#fff',null,4);
+}
 function drawCinematicHUD(){
+  if(G.cine?.anime){
+    const c=G.cine,elapsed=c.elapsed||0,color=c.f.def.id==='qiaofeng'?'#ffe2a0':'#e1ccff';
+    if(elapsed<54){drawAnimeIntro({f:c.f,t:54-elapsed,max:54});return;}
+    hctx.save();hctx.fillStyle='rgba(7,9,15,.18)';hctx.fillRect(0,0,W,H);
+    txt(c.name,W/2,88,36,color,null,5);
+    if(c.strike>0){txt(c.strike+' / '+c.total,W*.12,H*.38,43,color,null,5);txt(c.f.def.id==='qiaofeng'?'降龙连掌':'六剑齐发',W*.12,H*.44,17,'#fff',null,3);}
+    hctx.restore();return;
+  }
   if (G.cine) { const c = G.cine, p = 1 - c.t / c.max, al = Math.min(1, .25 + p * 5, c.t / 8), bh = 55, by = H - bh - 15;
     hctx.save(); hctx.globalAlpha=al;hctx.fillStyle='#070503';
     hctx.fillRect(0,0,W,59);hctx.fillRect(0,H-59,W,59);
@@ -460,13 +519,15 @@ function drawCinematicHUD(){
 }
 function drawHUD() {
   const dpr = hud.width / W; hctx.setTransform(dpr, 0, 0, dpr, 0, 0); hctx.clearRect(0, 0, W, H);
+  WX.AnimeFX?.drawHUD(hctx,W,H);
   if (G.flash > 0 && !post) { hctx.fillStyle = 'rgba(255,255,255,' + G.flash * 0.7 + ')'; hctx.fillRect(0, 0, W, H); }
   if (!G.F.length || G.phase === 'select') return;
+  if(G.ultIntro){drawAnimeIntro();return;}
   if(G.cine||G.finisher){if(G.cine)drawCinematicHUD();return;}
   const touch = document.body.classList.contains('touch'), [a, b] = G.F;
   [a, b].forEach((f, i) => {
     // 四层血条，打空一层就露出下一层的颜色。
-    const bw = 380, bh = 30, x = i ? W - 22 - bw : 22, y = 12, L = WX.HPX || 3, per = f.maxHp / L, sk = 14;
+    const bw = 380, bh = 30, x = i ? W - 22 - bw : 22, y = 12, L = f.def.anime?1:WX.HPX || 3, per = f.maxHp / L, sk = 14;
     const layer = Math.max(1, Math.ceil(f.hp / per - 1e-6)), fr = f.hp <= 0 ? 0 : (f.hp - (layer - 1) * per) / per, lagL = Math.ceil(f.hpLag / per - 1e-6), lagFr = lagL > layer ? 1 : Math.max(fr, (f.hpLag - (layer - 1) * per) / per);
     const COLS = [['#ff4a3a', '#b8140c'], ['#ffa030', '#e0600c'], ['#ffe44a', '#f0a81a'], ['#c8f89a', '#57a350']];
     const bar = (x0, w, c0, c1) => { if (w <= 0) return; const g = hctx.createLinearGradient(0, y, 0, y + bh); g.addColorStop(0, c0); g.addColorStop(0.5, c1); g.addColorStop(1, c0); hctx.fillStyle = g; hctx.fillRect(x0, y, w, bh); };
@@ -489,6 +550,7 @@ function drawHUD() {
       hctx.fillStyle = on ? COLS[k][0] : 'rgba(40,30,20,.7)'; hctx.fill(); hctx.strokeStyle = '#1a120a'; hctx.lineWidth = 1.5; hctx.stroke(); }
     txt(f.def.name, i ? x + bw - 70 : x + 70, y + bh + 30, 24, '#fff', i ? 'right' : 'left', 4);
     hctx.font = '12px "Noto Serif SC",serif'; hctx.fillStyle = '#ffe9c0'; hctx.textAlign = i ? 'right' : 'left'; hctx.fillText(Math.ceil(f.hp) + ' / ' + f.maxHp, i ? x + bw - 70 - f.def.name.length * 25 - 8 : x + 70 + f.def.name.length * 25 + 8, y + bh + 28);
+    if(!f.def.anime){
     const qw = 230, qx = i ? W - 22 - qw : 22, qy = y + bh + 40, full = f.qi >= 100;
     hctx.fillStyle='#16100e';hctx.fillRect(qx-2,qy-2,qw+4,12);
     hctx.strokeStyle='#aa7946';hctx.lineWidth=1;hctx.strokeRect(qx-2,qy-2,qw+4,12);
@@ -504,13 +566,15 @@ function drawHUD() {
       hctx.save();hctx.shadowBlur=6;hctx.shadowColor='#43d5ff';hctx.fillStyle = fr >= 1 ? (G.frame % 24 < 12 ? '#9ff0ff' : '#39c6ff') : '#2a7fa8'; hctx.fillRect(i ? gx + gw * (1 - fr) : gx, sy0, gw * fr, 7);hctx.restore(); }
     hctx.font = '12px "Noto Serif SC",serif'; hctx.fillStyle = f.sp >= SC ? '#9ff0ff' : '#8fb8c8'; hctx.textAlign = i ? 'right' : 'left';
     hctx.fillText('小绝技 ×' + Math.floor(f.sp / SC) + (f.def.mini ? ' · ' + f.def.mini.name : ''), i ? sx0 - 8 : sx0 + sw + 8, sy0 + 8);
+    }
     for (let k = 0; k < G.wins[i]; k++) { hctx.fillStyle = '#c8312b'; hctx.beginPath(); hctx.arc(i ? W / 2 + 44 + k * 18 : W / 2 - 44 - k * 18, 62, 7, 0, 7); hctx.fill(); }
     if (f.combo >= 2 && f.comboT > 0) {
       txt(Math.round(f.comboDmg||0)+' 伤害',i?W-60:60,219,17,'#fff',i?'right':'left',3);
       const age=70-f.comboT, bounce=age<18 ? Math.sin(age/18*Math.PI)*12 : 0;
       txt(f.combo+' 连击',i?W-60:60,190-bounce,34+bounce*.6,'#ffd86b',i?'right':'left',5);
     }
-    if (!touch && i === 0) {
+    if(!touch&&i===0&&f.def.anime){hctx.save();hctx.font='12px system-ui';hctx.textAlign='center';hctx.strokeStyle='#111';hctx.lineWidth=3;const keys='WASD 移动 · J 轻 · K 重 · 方向+L 必杀 · U 瞬身 · I 绝 · 空格 跳';hctx.strokeText(keys,W/2,H-12);hctx.fillStyle='#f3e6ce';hctx.fillText(keys,W/2,H-12);hctx.restore();}
+    if (!touch && i === 0 && !f.def.anime) {
       const selected=WX.controls?.skillIndex||0, items=f.def.skills.map((s,k)=>({label:(k===selected?'K / ':'')+(k+1)+' '+s.name,ratio:f.cd[k]/(s.cd*60),selected:k===selected}));
       if(f.def.mini)items.push({label:'M '+f.def.mini.name,ratio:Math.max(0,1-f.sp/WX.SPCOST)});
       items.push({label:'I '+f.def.ult.name,ratio:1-f.qi/100});let left=18;
@@ -529,7 +593,7 @@ function drawHUD() {
   txt(String(Math.ceil(Math.max(0,G.timer)/60)),W/2,51,33,'#ffebbc');
   // 锁定标记 + 距离
   const [sx, sy, ok] = toScreen(center(b));
-  if (ok && !G.cine) { hctx.strokeStyle = 'rgba(255,90,60,.85)'; hctx.lineWidth = 2; hctx.beginPath(); hctx.arc(sx, sy, 22, 0, 7); hctx.stroke();
+  if (ok && !G.cine && !a.def.anime) { hctx.strokeStyle = 'rgba(255,90,60,.85)'; hctx.lineWidth = 2; hctx.beginPath(); hctx.arc(sx, sy, 22, 0, 7); hctx.stroke();
     [0, 1, 2, 3].forEach(k => { const an = k * Math.PI / 2 + G.frame * 0.03; hctx.beginPath(); hctx.moveTo(sx + Math.cos(an) * 16, sy + Math.sin(an) * 16); hctx.lineTo(sx + Math.cos(an) * 30, sy + Math.sin(an) * 30); hctx.stroke(); });
     hctx.font = '12px "Noto Serif SC",serif'; hctx.fillStyle = '#ffd0c0'; hctx.textAlign = 'center'; hctx.fillText(WX.dist(a, b).toFixed(1) + ' 米', sx, sy + 44); }
   G.texts.forEach(t => { const [x, y, vis] = toScreen(t.p); if (!vis) return; hctx.globalAlpha = Math.min(1, t.life / 15); txt(t.text, x, Math.max(134,y), t.size, t.c, null, 4); }); hctx.globalAlpha = 1;
@@ -561,6 +625,7 @@ function resize() {
   R.setPixelRatio(dpr); R.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); hud.width = W * dpr; hud.height = H * dpr; if (post) post.setSize(w, h, dpr);
 }
 V.init = () => {
+  for(const d of WX.CHARS){if(d.model?.spriteRig){const image=new Image(),url=d.model.portraits.roar;image.src=url;animePortraits.set(url,image);}}
   R = new THREE.WebGLRenderer({ canvas: document.getElementById('c3'), antialias: !LOW, powerPreference: 'high-performance' }); WX.Shadows.setupRenderer(R); R.info.autoReset = false;
   scene = V.scene = new THREE.Scene(); camera = V.camera = new THREE.PerspectiveCamera(35, 16 / 9, 0.1, 1200);
   const lights=V.buildWorld(scene);sun=lights.sun;
@@ -583,13 +648,15 @@ V.init = () => {
   EV.on('roundStart', () => { V.previewActive=false;V.previewF=null;clearViews(); views = G.F.map(makeView); WX.FX.clear(); });
   let last = performance.now(), acc = 0, fpsN = 0, fpsT = last;
   let whiteFrame=-1,whiteFrames=0;
-  const loop = now => { const dt = Math.min(100, now - last); WX.controls?.update(dt/1000); WX.advanceCinematic(dt/1000); document.body.classList.toggle("cine",!!(G.cine||G.finisher)); acc += dt * WX.GAME_SPEED; last = now;
+  const loop = now => { const dt = Math.min(100, now - last),speed=WX.CHARS.every(d=>d.model?.spriteRig)?1:WX.GAME_SPEED; WX.controls?.update(dt/1000); WX.advanceCinematic(dt/1000); document.body.classList.toggle("cine",!!(G.cine||G.finisher||G.ultIntro)); acc += dt * speed; last = now;
     while (acc >= 1000 / 60) { if (!G.paused && !G.orientationHold) { WX.step(); WX.FX.tick(); if(V.stages.current?.id==='legacy'||!V.stages.current)V.tickWorld(G.frame);else V.stages.update(1/60); } acc -= 1000 / 60; }
     if (G.phase === 'select' && views.length && !V.previewActive) { clearViews(); WX.FX.clear(); }
     if(V.previewF){const f=V.previewF;f.p.x=camera.aspect>=1?-.55:0;f.yaw+=dt*.00025;if(f.action)f.action.t=Math.min(f.action.dur,f.action.t+dt*.06);}
-    syncViews(G.paused || G.orientationHold ? 0 : dt/1000*WX.GAME_SPEED);
-    R.info.reset(); WX.FX.sync(); updateCamera();const renderPost=WX.Quality.config.post||!!((G.cine||G.finisher)&&WX.Quality.value!=='low');WX.FX2.depth(R,camera,renderPost);
-    const white=G.whiteFlash!==undefined&&G.whiteFlash!==whiteFrame;
+    syncViews(G.paused || G.orientationHold ? 0 : dt/1000*speed);
+    R.info.reset(); WX.FX.sync(); updateCamera();WX.AnimeFX?.update(V,dt/1000);
+    const animeRelease=WX.CHARS.every(d=>d.model?.spriteRig);
+    const renderPost=!animeRelease&&(WX.Quality.config.post||!!((G.cine||G.finisher)&&WX.Quality.value!=='low'));WX.FX2.depth(R,camera,renderPost);
+    const white=!animeRelease&&G.whiteFlash!==undefined&&G.whiteFlash!==whiteFrame;
     if(white){whiteFrame=G.whiteFlash;whiteFrames=G.finisher?2:1;}
     if (post && renderPost) {
       R.toneMapping=THREE.NoToneMapping; WX.FX2.post(camera);post.refraction.uniforms.warp.value.copy(WX.FX2.distort);

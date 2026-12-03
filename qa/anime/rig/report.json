@@ -1,0 +1,439 @@
+{
+  "technique": "deterministic-cutout-skeleton",
+  "independentAIAnimationFrames": false,
+  "errors": [],
+  "poses": [
+    {
+      "clip": "idle",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "idle",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "idle",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "jab",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "jab",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "jab",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "hook",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "hook",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "hook",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "elbow",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "elbow",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "elbow",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "fan_poke",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "fan_poke",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "fan_poke",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "fan_sweep",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "fan_sweep",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "fan_sweep",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "spin_kick",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "spin_kick",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "spin_kick",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "heavy_launch",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "heavy_launch",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "heavy_launch",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "qinlong",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "qinlong",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "qinlong",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "jianlong",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "jianlong",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "jianlong",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "kanglong",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "kanglong",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "kanglong",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "feilong",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "feilong",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "feilong",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "shaoshang",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "shaoshang",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "shaoshang",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "shangyang",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "shangyang",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "shangyang",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "shaoze",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "shaoze",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "shaoze",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "beiming",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "beiming",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "beiming",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "blink",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "blink",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "blink",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "ult_start",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "ult_start",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "ult_start",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "ult_combo",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "ult_combo",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "ult_combo",
+          "finite": true
+        }
+      ]
+    },
+    {
+      "clip": "ult_finish",
+      "drawCalls": 76,
+      "triangles": 152,
+      "characters": [
+        {
+          "id": "qiaofeng",
+          "meshes": 24,
+          "height": 1.75,
+          "currentClip": "ult_finish",
+          "finite": true
+        },
+        {
+          "id": "duanyu",
+          "meshes": 26,
+          "height": 1.75,
+          "currentClip": "ult_finish",
+          "finite": true
+        }
+      ]
+    }
+  ],
+  "memory": {
+    "pre": {
+      "geometries": 44,
+      "textures": 29
+    },
+    "post": {
+      "geometries": 0,
+      "textures": 29
+    },
+    "sharedTexturesCached": true
+  },
+  "passed": true
+}

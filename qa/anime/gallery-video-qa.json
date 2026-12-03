@@ -1,0 +1,230 @@
+[
+  {
+    "engine": "chrome",
+    "errors": [],
+    "clips": [
+      {
+        "file": "fight-20s.webm",
+        "duration": 20,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-light.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-heavy.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-qinlong.webm",
+        "duration": 2.6,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-jianlong.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-kanglong.webm",
+        "duration": 2.6,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-kanglong_ex.webm",
+        "duration": 3.2,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-feilong.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-blink.webm",
+        "duration": 2.4,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-ult.webm",
+        "duration": 6,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-light.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-heavy.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-shaoshang.webm",
+        "duration": 2.6,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-shangyang.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-shaoze.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-beiming.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-blink.webm",
+        "duration": 2.4,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-ult.webm",
+        "duration": 6,
+        "width": 960,
+        "height": 540
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "errors": [],
+    "clips": [
+      {
+        "file": "fight-20s.webm",
+        "duration": 20,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-light.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-heavy.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-qinlong.webm",
+        "duration": 2.6,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-jianlong.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-kanglong.webm",
+        "duration": 2.6,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-kanglong_ex.webm",
+        "duration": 3.2,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-feilong.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-blink.webm",
+        "duration": 2.4,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "qiaofeng-ult.webm",
+        "duration": 6,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-light.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-heavy.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-shaoshang.webm",
+        "duration": 2.6,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-shangyang.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-shaoze.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-beiming.webm",
+        "duration": 2.8,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-blink.webm",
+        "duration": 2.4,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "file": "duanyu-ult.webm",
+        "duration": 6,
+        "width": 960,
+        "height": 540
+      }
+    ]
+  }
+]

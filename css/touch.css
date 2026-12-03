@@ -45,3 +45,43 @@ body.touch #muteBtn { width:28px;height:28px;top:20%;left:calc(env(safe-area-ins
 /* v3 cinematics own the screen; the canvas HUD renders only the skill title. */
 body.cine #touch-ui,body.cine #menuBtn,body.cine #arcade-progress,body.cine #stage-caption{visibility:hidden!important}
 .letterbox{position:fixed;left:0;right:0;height:0;background:#030303;z-index:30;pointer-events:none;transition:height .12s}.letterbox.top{top:0}.letterbox.bottom{bottom:0}body.cine .letterbox{height:9vh}
+
+/* Confirmed anime roster: five translucent controls, with no sixth skill button. */
+#btn-cluster { width:44vmin;height:33vmin;right:calc(env(safe-area-inset-right) + 2.5vmin);bottom:calc(env(safe-area-inset-bottom) + 2.5vmin); }
+.tbtn { width:13vmin;height:13vmin;opacity:.72;background:radial-gradient(ellipse at 35% 24%,#d5d8d528,transparent 52%),linear-gradient(150deg,#334e488c,#1128229c);border-color:#e1e0bc88;box-shadow:inset 0 0 0 1px #f6eed72b,inset 0 -4px 8px #0005,0 2px 5px #0004; }
+.tbtn.big { width:16vmin;height:16vmin;right:0;bottom:0; }
+.tbtn.big b { font-size:7vmin; }
+.tbtn.heavy { right:17vmin;bottom:0;background:linear-gradient(145deg,#8f55397a,#32221bb0); }
+.tbtn[data-btn=skill] { right:14vmin;bottom:14vmin; }
+.tbtn.skill b { font-size:4.4vmin; }
+.tbtn.skill small { font-size:clamp(8px,1.8vmin,11px); }
+.tbtn.jump { right:31vmin;bottom:3vmin;width:12vmin;height:12vmin; }
+.tbtn.ult { right:0;bottom:17.5vmin;width:12vmin;height:12vmin;background:linear-gradient(145deg,#ae593d80,#4c1d1db0); }
+.tbtn .seconds { right:1.3vmin;bottom:.7vmin;font-size:2.4vmin; }
+.tbtn:active,.tbtn.down { opacity:.96; }
+.tbtn:disabled { opacity:.29; }
+.tbtn.skill canvas { width:2.8vmin;height:2.8vmin;left:.7vmin;top:.7vmin;opacity:.6; }
+#move-hint { bottom:calc(env(safe-area-inset-bottom) + 1.5vmin);font-size:clamp(9px,2.5vmin,12px); }
+.joy-help { bottom:calc(env(safe-area-inset-bottom) + 2vmin);font-size:clamp(9px,2.4vmin,12px); }
+.energy-meter { position:absolute;z-index:4;top:16.5%;left:1.5%;width:24%;height:1.5%;min-height:5px;display:flex;gap:3px;pointer-events:none;filter:drop-shadow(0 1px 2px #000); }
+.energy-meter[hidden] { display:none; }
+.energy-meter.enemy { left:auto;right:1.5%;flex-direction:row-reverse; }
+.energy-meter i { --fill:0%;position:relative;flex:1;overflow:hidden;border:1px solid #e0d6b4a3;background:#10141dcc;transform:skewX(-12deg); }
+.energy-meter i::after { content:"";position:absolute;inset:0 auto 0 0;width:var(--fill);background:linear-gradient(#eaffef,#52c9c6 45%,#298b9d);box-shadow:0 0 5px #75e9e0; }
+.energy-meter.enemy i::after { inset:0 0 0 auto;background:linear-gradient(#f7eaff,#ae86e9 45%,#6c5aa8); }
+body.cine .energy-meter,body.ult-intro .energy-meter { visibility:hidden; }
+#control-help { width:min(92%,720px);max-width:720px; }
+#control-help>summary { font-size:18px; }
+#control-help .meter-help { color:#f6cf87;border-left:2px solid #d7a952;padding-left:10px; }
+#move-list { display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0; }
+.move-character { border:1px solid #8d6c3d;background:#130f0ce8;border-radius:7px;padding:10px; }
+.move-character summary { color:#f2d18c;text-align:left;font:22px "Ma Shan Zheng","STKaiti",serif;cursor:pointer; }
+.move-character table { border-collapse:collapse;width:100%;font:12px/1.55 system-ui; }
+.move-character th,.move-character td { text-align:left;padding:6px 3px;border-bottom:1px solid #be9d5f24;vertical-align:top; }
+.move-character th { color:#f2d18c;white-space:nowrap;font-weight:500; }
+.move-character td span { display:block;color:#dfc898;font-size:11px; }
+@media (max-width:600px) { #move-list { grid-template-columns:1fr; }.move-character table { font-size:11px; } }
+/* A duel needs both selection slots on short landscape phone screens. */
+@media (orientation:landscape) and (max-height:500px){
+  .mode-duel #selection-panel #slots .slot{display:block!important;min-width:64px;padding:3px 6px}
+}

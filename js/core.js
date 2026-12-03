@@ -38,14 +38,15 @@ function callout(f, text, c) { floatText(add(headP(f), v3(0, 0.35, 0)), '「' + 
 
 /* ---------------- 招式工具 ---------------- */
 function act(f, dur, pose, ev = {}, opt = {}) {
-  const frame = t => Math.ceil(t * ACTION_SCALE);
+  const scale = f.def.anime ? 1 : ACTION_SCALE;
+  const frame = t => Math.ceil(t * scale);
   f.action = { hasActive:false,dur: frame(dur), t: 0, pose, clip: opt.clip, ult: f.castingUlt,
     ev: Object.fromEntries(Object.entries(ev).map(([t, fire]) => [frame(t), fire])),
     startup: frame(opt.startup ?? Math.min(...Object.keys(ev).map(Number),dur*.3)),cancel: frame(opt.cancel ?? dur * .65),
-    move: opt.move && (t => opt.move(t / ACTION_SCALE)), end: opt.end };
+    move: opt.move && (t => opt.move(t / scale)), end: opt.end };
 }
 function addHit(h) { h.action=h.owner.action;if(h.action)h.action.hasActive=true;
- if(h.basic&&h.action?.rush){const st=h.action.rush;
+ if(h.basic&&h.action?.rush&&!h.owner.def.anime){const st=h.action.rush;
   if(st<=2){h.stun=Math.max(h.stun||0,Math.ceil(h.action.dur*.75)+12);h.kb=.06;h.react=st===1?'hit_head':'hit_body';}
   else{const back=h.owner.input.back||h.owner.input.my<-.5;h.react=back?'stagger_back':'knockdown';h.kb=back?.22:.42;h.stun=back?40:70;h.finisher=true;}
  }
@@ -110,7 +111,7 @@ function doBreak(t, h) {
 /* ---------------- 角色实体 ---------------- */
 class Fighter {
   constructor(def, side, input) {
-    Object.assign(this, { def, side, input, p: v3(0, 0, side ? -.9 : .9), v: v3(0, 0, 0), yaw: 0, flying: false, maxHp: def.hp * HPX, hp: def.hp * HPX, hpLag: def.hp * HPX, qi: G.round > 1 ? 15 : 0, sp: 0,
+    Object.assign(this, { def, side, input, p: v3(0, 0, side ? -.9 : .9), v: v3(0, 0, 0), yaw: 0, flying: false, maxHp: def.anime ? 1000 : def.hp * HPX, hp: def.anime ? 1000 : def.hp * HPX, hpLag: def.anime ? 1000 : def.hp * HPX, qi: G.round > 1 ? 15 : 0, sp: 0,
       state: 'idle', action: null, cd: def.skills.map(() => 0), guardT: 0, dodgeShown: 0, dashCd: 0, passiveCd: 0, buffs: {}, hitstun: 0, tumble: 0, blockstun: 0, inv: 0, combo: 0, comboT: 0,
       dead: false, ghostT: 0, ghosts: [], glow: null, scale: def.scale || 1, chain: 0, chainT: 0, moving: 0 });
   }
@@ -127,9 +128,9 @@ class Fighter {
       const ps = this.b('poison'); if (ps) { this.hp -= ps / 60; if (G.frame % 9 === 0) burst(add(center(this), v3(rand(-0.2, 0.2), rand(-0.3, 0.5), rand(-0.2, 0.2))), this.buffs.poison.c || '#9be15d', 1); }
       const ss = this.b('shengsi'); if (ss) { this.hp -= ss / 60; if (this.buffs.shengsi.t % 110 === 55) { this.setBuff('freeze', 34, 1); this.action = null; floatText(headP(this), '生死符发作！', '#bfefff', 20); } }
       if (this.hp <= 0) ko(this, dirTo(o, this));
-      this.gainQi(0.004);
+      if(!this.def.anime)this.gainQi(0.004);
     }
-    ['inv', 'dashCd', 'passiveCd', 'chainT', 'lockT'].forEach(k => { if (this[k] > 0) this[k]--; });
+    ['inv', 'dashCd', 'passiveCd', 'chainT', 'lockT', 'whiteT'].forEach(k => { if (this[k] > 0) this[k]--; });
     for (let i = 0; i < this.cd.length; i++) if (this.cd[i] > 0) this.cd[i]--;
     if (this.dodgeShown > 0) this.dodgeShown--;
     if (this.comboT > 0 && --this.comboT === 0) this.combo = 0;
@@ -193,12 +194,14 @@ class Fighter {
   }
   // 冲刺：推杆向前 = 疾冲到对手面前；左右 = 侧闪（短暂无敌）；向后 = 后撤
   startDash(mx, my) {
+    if(this.def.anime&&WX.AnimeCombat)return WX.AnimeCombat.blink(this,mx,my);
     const f = this, o = this.opp, fd = flatDir(f, o); this.dashCd = 24; sfx('dash'); f.ghostT = 14;
     if (Math.abs(mx) > 0.5 && Math.abs(my) < 0.6) { const d = mul(rightOf(fd), Math.sign(mx)); f.inv = 12; act(f, 16, 'dash', {}, { move: t => { f.v = mul(d, 0.34 * (1 - t / 20)); }, cancel: 10 }); }
     else if (my < -0.5) { const d = mul(fd, -1); f.inv = 8; act(f, 16, 'dash', {}, { move: t => { f.v = mul(d, 0.32 * (1 - t / 20)); }, cancel: 10 }); }
     else act(f, 40, 'flyMove', {}, { cancel: 2, move: t => { if (dist(f, o) < 1.6) { f.action.t = f.action.dur; f.v = v3(0, 0, 0); return; } f.v = mul(dirTo(f, o), 0.42); if (dirTo(f, o).y > 0.3) f.flying = true; } });
   }
   tryInputs(cancel) {
+    if(this.def.anime&&WX.AnimeCombat)return WX.AnimeCombat.tryInputs(this,cancel);
     if(this.lockT>0)return;
     const p = this.input.press, ns = this.b('noSkill');
     const current=this.action;
@@ -219,6 +222,7 @@ class Fighter {
   }
   // Both players and AI enter exactly the same action/cancel path.
   rush(stage) {
+    if(this.def.anime&&WX.AnimeCombat)return WX.AnimeCombat.light(this,stage);
     const f=this,weapon=f.def.weapon,armed=['sword','heavy','staff'].includes(weapon),last=stage===3;
     const family=weapon==='heavy'?'heavy':armed?'sword':'unarmed';
     const clips={unarmed:['jab','hook','finisher_kick'],sword:['slash_1','slash_2','slash_spin'],heavy:['great_slash_1','great_slash_2','great_slash_3']};
@@ -229,15 +233,17 @@ class Fighter {
   }
 
   basic(heavy) {
+    if(this.def.anime&&WX.AnimeCombat)return heavy?WX.AnimeCombat.heavy(this):WX.AnimeCombat.light(this,1);
     if (this.def.basic) return this.def.basic(this, heavy);
     const f = this, wp = f.def.weapon, armed = wp === 'sword' || wp === 'heavy', cat = armed ? 'sword' : 'fist';
     if (!heavy) { const n = f.chainT > 0 ? (f.chain + 1) % 3 : 0, last = n === 2; f.chain = n; f.chainT = 40;
       act(f, 18, armed ? 'sword' : n === 1 ? 'kick' : 'punch', { 5: () => melee(f, { basic: last ? 1.5 : 1, dmg: last ? 34 : 24, r: 0.6, stun: last ? 24 : 14, kb: last ? 0.22 : 0.05, life: 4, cat, fx: armed ? 'slash' : null }) }, { cancel: 9, move: lunge(f, 6) }); }
     else act(f, 30, armed ? 'sword' : 'kick', { 11: () => melee(f, { basic: 2, dmg: 52, r: 0.72, reach: 0.95, stun: 30, kb: 0.55, life: 5, cat, fx: armed ? 'slash' : 'palmhit', color: '#ffe3a0' }) }, { cancel: 18, move: lunge(f, 8) });
   }
-  useSkill(i) { const s = this.def.skills[i]; this.cd[i] = Math.round(s.cd * 60); this.glow = { c: this.def.trim, t: 24 }; callout(this, s.name, this.side ? '#ffb3a0' : '#bfe0ff'); sfx('skill'); s.use(this, this.opp); }
+  useSkill(i) { if(this.def.anime&&WX.AnimeCombat)return WX.AnimeCombat.special(this,i);const s = this.def.skills[i]; this.cd[i] = Math.round(s.cd * 60); this.glow = { c: this.def.trim, t: 24 }; callout(this, s.name, this.side ? '#ffb3a0' : '#bfe0ff'); sfx('skill'); s.use(this, this.opp); }
   useMini() { this.sp -= SPCOST; this.inv = Math.max(this.inv, 8); this.glow = { c: '#7fe3ff', t: 36 }; G.hitstop = 4; floatText(add(headP(this), v3(0, 0.55, 0)), '小绝技', '#7fe3ff', 18); callout(this, this.def.mini.name, '#9ff0ff'); sfx('skill'); EV.emit('mini', { f: this }); this.def.mini.use(this, this.opp); }
   useUlt() {
+    if(this.def.anime&&WX.AnimeCombat)return WX.AnimeCombat.ultimate(this);
     this.qi=0;this.inv=Math.max(this.inv,14);this.glow={c:'#ffd86b',t:60};
     this.ultToken={shown:false};sfx('ult');EV.emit('ult',{f:this});
     this.castingUlt=true;try{this.def.ult.use(this,this.opp);}finally{this.castingUlt=false;}
@@ -260,6 +266,7 @@ function hitSource(h) { return h.kind === 'proj' ? h.pos : h.kind === 'beam' ? h
 function applyHit(h, t) {
   const a = h.owner;
   if (t.dead) return 'miss';
+  if(t.def.anime&&WX.AnimeCombat?.counter(t,h))return 'counter';
   if (t.inv > 0) { if (t.ghostT > 0 && t.dodgeShown <= 0 && h.owner !== t) { t.dodgeShown = 20; floatText(headP(t), '闪！', '#cfe7ff', 22); t.gainQi(1); sfx('dash'); } return 'miss'; } // 闪身躲过
   if (t.b('parry') && !h.noBreak) { // 独孤九剑：令狐冲的每一式只破对应类别；风清扬（parryCats 为空）样样都破
     if (!t.parryCats || t.parryCats.includes(h.cat)) return doBreak(t, h);
@@ -283,6 +290,7 @@ function applyHit(h, t) {
     burst(hp, '#9fd0ff', 8); sfx('block'); if (t.hp <= 0) ko(t, mul(from, -1)); return 'block';
   }
   if(h.action)h.action.confirmed=true;
+  if(h.animeUltimate && WX.AnimeCombat){WX.AnimeCombat.confirmUltimate(a,t,h,hp);return 'hit';}
   if(h.ult && h.ultToken && !h.ultToken.shown){
     h.ultToken.shown=true;G.cine={t:192,max:192,f:a,name:a.def.ult.name,impact:()=>hurt(t,(h.pctCur?Math.min(t.hp*h.pctCur,h.pctMax?t.maxHp*h.pctMax:Infinity):h.dmg*a.mul()),a,h,hp)};
     EV.emit('cineStart',{f:a});return 'hit';
@@ -290,21 +298,28 @@ function applyHit(h, t) {
   hurt(t, (h.pctCur ? Math.min(t.hp * h.pctCur, h.pctMax ? t.maxHp * h.pctMax : Infinity) : h.dmg * a.mul()), a, h, hp); return 'hit';
 }
 function hurt(t, dmg, a, h, hp) {
-  dmg *= (h.pctCur ? 1 : DAMAGE_SCALE) * (1 - t.b('armor')); const away = norm(sub(center(t), hitSource(h.kind ? h : { kind: 'x', owner: a }) || center(a)));
+  // Counters and cinematic strikes call hurt directly instead of addHit.
+  // Their visual/audio events need the same explicit owner as hit volumes.
+  h.owner ||= a;
+  dmg *= (h.pctCur || a.def.anime ? 1 : DAMAGE_SCALE) * (1 - t.b('armor')) * (t.def.anime&&t.def.id==='duanyu'?1.1:1); const away = norm(sub(center(t), hitSource(h.kind ? h : { kind: 'x', owner: a }) || center(a)));
   const wasStun = t.hitstun > 0 || t.b('freeze') > 0;
-  dmg*=Math.max(.4,1-.1*(wasStun?(a.combo||0):0));
+  if(!h.noScale)dmg*=Math.max(.4,1-.1*(wasStun?(a.combo||0):0));
+  if(h.animeCine&&!h.cineFinal)dmg=Math.max(0,Math.min(dmg,t.hp-1));
   a.comboDmg=(wasStun?(a.comboDmg||0):0)+Math.round(dmg);
-  t.hp -= dmg; a.gainQi(dmg * 0.02); t.gainQi(dmg * 0.018); if (h.basic) a.gainSp(h.basic * 8);
+  t.hp -= dmg; a.gainQi(dmg * (a.def.anime?.12:.02)); if(!h.noMeterTarget)t.gainQi(dmg * (t.def.anime?.1:.018)); if (h.basic) a.gainSp(h.basic * 8);
   a.combo = wasStun ? a.combo + 1 : 1; a.comboT = 70; G.bestCombo[a.side] = Math.max(G.bestCombo[a.side], a.combo);
   floatText(add(hp, v3(0, 0.3, 0)), Math.round(dmg) + '', '#ffffff', dmg > 100 ? 26 : 18);
   burst(hp, h.color || '#ffe3a0', dmg > 80 ? 26 : 12);
-  const heavy = h.basic === 2 || (h.dmg ?? dmg / DAMAGE_SCALE) > 75;
-  G.hitstop = Math.max(G.hitstop, h.ult ? 12 : heavy ? 8 : 4);
-  if(h.finisher){G.finisher={f:a,t:30,max:30};G.slow=Math.max(G.slow,30);G.hitstop=Math.max(G.hitstop,8);G.whiteFlash=(G.whiteFlash||0)+1;EV.emit('finisher',{a,t});}
+  const heavy = a.def.anime ? (h.basic===2||!!h.heavy||!!h.cineFinal) : h.basic === 2 || (h.dmg ?? dmg / DAMAGE_SCALE) > 75;
+  // A confirmed anime sequence owns its raw-time final impact stop. Its small
+  // rapid hits must not leave the fixed-step hitstop latched for the whole movie.
+  if(!h.animeCine)G.hitstop = Math.max(G.hitstop, a.def.anime ? (h.ult?12:h.special?8:heavy?6:3) : h.ult ? 12 : heavy ? 8 : 4);
+  if(a.def.anime)t.hitFlash=(t.hitFlash||0)+1;
+  if(h.finisher&&!a.def.anime){G.finisher={f:a,t:30,max:30};G.slow=Math.max(G.slow,30);G.hitstop=Math.max(G.hitstop,8);G.whiteFlash=(G.whiteFlash||0)+1;EV.emit('finisher',{a,t});}
   if (heavy && !h.ult) G.slow = Math.max(G.slow, Math.round(.15 * 60 * GAME_SPEED));
   if (h.cat === 'sword' || h.cat === 'staff') G.whiteFlash = (G.whiteFlash||0)+1;
   EV.emit('impact', { h, p: hp, target: t, heavy });
-  G.shake = Math.max(G.shake, Math.min(14, dmg / 9)); sfx(dmg > 90 ? 'big' : 'hit');
+  if(!a.def.anime||heavy||h.ult||h.animeCine)G.shake = Math.max(G.shake, Math.min(14, dmg / 9)); sfx(dmg > 90 ? 'big' : 'hit');
   if (h.drain) { const v = dmg * h.drain; a.hp = Math.min(a.maxHp, a.hp + v); floatText(headP(a), '+' + Math.round(v), '#7bed9f', 20); }
   if (h.qiSteal) { const s = Math.min(t.qi, h.qiSteal); t.qi -= s; a.qi = Math.min(100, a.qi + s); }
   if (h.noQi) t.setBuff('noQi', h.noQi, 1);
@@ -319,10 +334,13 @@ function hurt(t, dmg, a, h, hp) {
     t.hitstun = h.stun; t.action = null;
     G.hits.forEach(x => { if (x.owner === t && x.kind !== 'proj') x.life = 0; });
     const kb = h.kb || 0; t.v = add(mul(away, kb), v3(0, kb * 0.25, 0));
+    if(h.launch){t.v.y=Math.max(t.v.y,h.launch);t.airKnock=true;t.tumble=h.stun;t.recoil=null;}
     if (kb >= 0.35) { t.recoil=null;t.tumble=h.stun;t.airKnock=true;if(t.p.y<.1)t.v.y=Math.max(t.v.y,.23); }
     if(interrupted){if(!h.finisher){t.lastReact='interrupted';t.v=add(mul(away,.18),v3(0,0,0));}t.lockT=24;t.hitstun=Math.max(24,t.hitstun);t.reactDuration=t.hitstun;floatText(headP(t),'破招','#ffd27a',18);}
     if(h.react==='stagger_back'){t.v=mul(away,.22);t.tumble=0;}
     if(h.action?.rush<=2)t.recoil={dir:cp(away),left:.15};
+    if(h.animeRecoil)t.recoil={dir:cp(away),left:h.animeRecoil};
+    if(h.launch){t.recoil=null;t.v.y=Math.max(t.v.y,h.launch);t.airKnock=true;t.tumble=h.stun;}
     if(h.react==='stagger_back')t.recoil={dir:cp(away),left:1.5};
     if(interrupted&&!h.finisher)t.recoil={dir:cp(away),left:.8};
 
@@ -411,6 +429,7 @@ function getPose(f) {
 class AI {
   constructor(f, diff) { this.f = f; this.diff = diff; this.t = 42; this.holdT = 0; this.rest = 0; this.lastSkill = null; }
   update() {
+    if(this.f.def.anime&&WX.AnimeCombat)return WX.AnimeCombat.ai(this);
     const f = this.f, o = f.opp, inp = f.input;
     if (this.holdT > 0) this.holdT--; else { inp.mx = 0; inp.my = 0; inp.guard = false; }
     const dy = o.p.y - f.p.y; inp.up = GROUND ? false : dy > 0.8; inp.down = !GROUND && dy < -0.8 && f.flying;
@@ -456,7 +475,7 @@ function startRound() {
   IN[0] = blank();
   const C = WX.CHARS, a = new Fighter(C[G.sel[0]], 0, IN[0]), b = new Fighter(C[G.sel[1]], 1, blank());
   a.opp = b; b.opp = a; G.F = [a, b]; ai = new AI(b, G.diff);
-  G.hits = []; G.texts = []; G.cine = null; G.finisher=null; G.bigText = null; G.slow = G.hitstop = 0; G.timer = 150 * 60; G.phase = 'intro'; G.introT = 110;
+  G.hits = []; G.texts = []; G.cine = null; G.ultIntro=null; G.finisher=null; G.bigText = null; G.slow = G.hitstop = 0; G.timer = 150 * 60; G.phase = 'intro'; G.introT = 110;
   G.banner = { text: '第' + '一二三四五'[G.round - 1] + '回合', sub: a.def.name + '　对　' + b.def.name, t: 60, max: 60 };
   EV.emit('roundStart');
 }
@@ -478,7 +497,12 @@ function step() {
   if (G.banner && --G.banner.t <= 0) G.banner = null;
   if (G.bigText && --G.bigText.t <= 0) G.bigText = null;
   if (G.phase === 'select' || G.phase === 'end' || G.paused || G.stageLoading) return;
-  if (G.cine) {if(!G.cine.impact && G.frame%4===0)G.cine.f.opp.update();return;}
+  if(G.ultIntro)return;
+  if (G.cine) {
+    if(G.cine.anime){if(!G.cine.stop)G.hitstop=0;}
+    else if(!G.cine.impact && G.frame%4===0)G.cine.f.opp.update();
+    return;
+  }
   if (G.hitstop > 0) { G.hitstop--; return; }
   if (G.slow > 0) { G.slow--; if (G.finisher ? G.frame % 4 !== 0 : G.frame % 5 >= 2) return; }
   if (G.phase === 'intro') { if (--G.introT === 50) G.banner = { text: '开　战！', t: 50, max: 50 }; if (G.introT <= 0) G.phase = 'fight'; return; }
@@ -493,15 +517,17 @@ function step() {
 }
 function advanceCinematic(dt){
   if(G.paused||G.orientationHold)return;
+  if(G.ultIntro&&(G.ultIntro.t-=Math.min(dt,.05)*60)<=0)G.ultIntro=null;
+  if(G.cine?.anime){WX.AnimeCombat.advanceCinematic(dt);return;}
   if(G.finisher && (G.finisher.t-=Math.min(dt,.05)*60)<=0)G.finisher=null;
   if(!G.cine)return;
   const c=G.cine;c.t-=Math.min(dt,.05)*60;
   if(c.t<=90 && c.impact){const impact=c.impact;c.impact=null;impact();if(!c.f.opp.dead){c.f.opp.state=c.f.opp.tumble?'tumble':'hit';c.f.opp.hitstun=Math.max(c.f.opp.hitstun,90);}}
   if(c.t<=0){G.cine=null;EV.emit('cineEnd',{});}
 }
-function toMenu() { G.finisher=null; G.phase = 'select'; G.F = []; G.hits = []; G.cine = null; G.banner = null; G.bigText = null; }
+function toMenu() { G.ultIntro=null;G.finisher=null; G.phase = 'select'; G.F = []; G.hits = []; G.cine = null; G.banner = null; G.bigText = null; }
 
 Object.assign(WX, { GROUND, GAME_SPEED, INPUT_BUFFER, HPX, SPMAX, SPCOST, ARENA, CEIL, G, EV, IN, blank, rand, clamp, lerp, pick, v3, add, sub, mul, dot, len, norm, cp, UP, center, headP, dirTo, flatDir, hand, dist,
   act, melee, meleeCenter, proj, beam, teleportNear, teleportBehind, lunge, combo, surround, floatText, callout, burst, sfx, BREAK,
-  advanceCinematic, Fighter, AI, getPose, startMatch, startRound, step, toMenu });
+  applyHit, hurt, hitTest, advanceCinematic, Fighter, AI, getPose, startMatch, startRound, step, toMenu });
 })();

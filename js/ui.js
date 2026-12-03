@@ -8,7 +8,7 @@ const inp = () => WX.IN[0];
 
 /* 音乐和音效在 audio.js */
 
-/* Four-button adapter keeps the existing frame-based core and roster. */
+/* Five-button adapter keeps the existing frame-based core and match flow. */
 const controls = WX.controls = new WX.Controls();
 controls.drawSkill=icon;
 
@@ -73,8 +73,8 @@ function showDetail(i) {
     '</span></h3><div>' + d.desc + '</div><div class="stat">体力 ' + d.hp + ' · 力量 ' + Math.round(d.pow * 100) +
     ' · 速度 ' + d.spd + '</div>'+attributes(d)+'<div class="sk">' +
     d.skills.map(s => skillLabel(s) + '<span>' + s.desc + '（冷却 ' + s.cd + ' 秒）</span>').join('') +
-    (d.mini ? skillLabel(d.mini,'小·') + '<span>' + d.mini.desc + '（平A攒满一格）</span>' : '') +
-    skillLabel(d.ult,'绝·') + '<span>' + d.ult.desc + '（内力满）</span></div></div>';
+    (d.mini ? skillLabel(d.mini,'小·') + '<span>' + d.mini.desc + '（一格能量）</span>' : '') +
+    skillLabel(d.ult,'绝·') + '<span>' + d.ult.desc + '（消耗三格能量）</span></div></div>';
   const moves=d.skills.concat(d.mini ? [d.mini,d.ult] : [d.ult]);
   detail.querySelectorAll('.skillIcon').forEach((canvas,i)=>icon(canvas,moves[i]));
   if (!d.model) {
@@ -122,7 +122,7 @@ for(const [button,id]of [['newGold','golden_warrior'],['newHood','hooded_knight'
 grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (!c||c.disabled) return; const i = +c.dataset.i;if(failedModels.has(CHARS[i].id))return; sel[modeSelect.value==='arcade'?0:picking] = i; showDetail(i); if (modeSelect.value==='duel' && picking === 0 && sel[1] == null) picking = 1; refresh(); });
 document.querySelectorAll('.slot').forEach(s => s.addEventListener('click', () => { picking = +s.dataset.s; refresh(); }));
 $('rndBtn').onclick=()=>{const choices=CHARS.map((d,i)=>failedModels.has(d.id)?-1:i).filter(i=>i>=0);if(!choices.length)return;const slot=modeSelect.value==='arcade'?0:1;sel[slot]=choices[Math.floor(Math.random()*choices.length)];showDetail(sel[slot]);refresh();};
-modeSelect.onchange=()=>{$('roster-note').textContent=modeSelect.value==='arcade'?'乔峰 · 李莫愁｜三场递进挑战，每场三局两胜':'乔峰 · 李莫愁｜自由对决，三局两胜';if(arcade.state!=='select'&&Number.isFinite(arcade.baseDiff))G.diff=arcade.baseDiff;arcade.cancel();picking=0;$('menu').classList.toggle('mode-arcade',modeSelect.value==='arcade');$('menu').classList.toggle('mode-duel',modeSelect.value==='duel');$('rndBtn').textContent=modeSelect.value==='arcade'?'随机侠客':'随机对手';refresh();};
+modeSelect.onchange=()=>{$('roster-note').textContent=CHARS.map(d=>d.name).join(' · ')+(modeSelect.value==='arcade'?'｜三场递进挑战，每场三局两胜':'｜自由对决，三局两胜');if(arcade.state!=='select'&&Number.isFinite(arcade.baseDiff))G.diff=arcade.baseDiff;arcade.cancel();picking=0;$('menu').classList.toggle('mode-arcade',modeSelect.value==='arcade');$('menu').classList.toggle('mode-duel',modeSelect.value==='duel');$('rndBtn').textContent=modeSelect.value==='arcade'?'随机侠客':'随机对手';refresh();};
 document.querySelectorAll('#diffRow .b').forEach(b => b.onclick = () => { G.diff = +b.dataset.d; document.querySelectorAll('#diffRow .b').forEach(x => x.classList.toggle('on', x === b)); });
 let matchRequest=0,lastOpponent=null,lastArena=null;
 const stageSelect=$('stageSelect'),pauseStageSelect=$('pauseStageSelect');
@@ -203,8 +203,36 @@ function toMenu() {
   for (const id of ['endOv','pauseOv']) $(id).classList.add('hide');
   $('menu').classList.remove('hide'); $('menuBtn').style.display = 'none';showDetail(sel[0]??0);refresh();
 }
+
+const moveLists={
+ qiaofeng:[
+ ['轻拳三连','J × 3／按住 J','直拳 → 摆拳 → 肘击；第三下击退'],
+ ['重攻','K','上挑击飞；前＋轻攻或瞬身追上空中连打'],
+ ['亢龙有悔','L（不推方向）','蓄力半秒突进推掌；持续按住 0.85 秒且有一格能量＝EX 破防'],
+ ['擒龙功','前＋L／下＋L','两身位内隔空吸到身前，可接轻拳'],
+ ['见龙在田','上＋L','上升掌法，金龙气柱对空'],
+ ['飞龙在天','空中＋L','斜下方掌法，落地爆开冲击波'],
+ ['瞬身','U／双击摇杆','消耗少量能量，闪至对手身后；第二次松手触发，空中可追击'],
+ ['降龙十八掌','I／大招键','三格能量；首掌命中后连续十八掌演出，最后金龙合推']
+ ],
+ duanyu:[
+ ['轻攻三连','J × 3／按住 J','折扇点 → 折扇扫 → 转身踢；第三下击退'],
+ ['重攻','K','上挑击飞；前＋轻攻或凌波微步追击'],
+ ['少商剑','L／空中＋L','拇指射出粗短紫白剑气，中速高伤'],
+ ['商阳剑','前＋L','食指快速连射三道剑气'],
+ ['少泽剑','上＋L','斜向上剑气，对空拦截'],
+ ['北冥神功','下＋L','半秒反击架势；近身命中触发反击，吸走一格能量'],
+ ['凌波微步','方向＋U／双击摇杆','第二次拖动后松手定向；瞬移三个身位，三道淡青残影、六帧无敌'],
+ ['六脉神剑','I／大招键','三格能量；六剑交叉连击，最后合一贯穿全屏']
+ ]
+};
+function renderMoveList(){
+ const current=G.F[0]?.def.id||CHARS[sel[0]??0]?.id;
+ $('move-list').innerHTML=CHARS.filter(d=>moveLists[d.id]).map(d=>'<details class="move-character"'+(d.id===current?' open':'')+'><summary>'+d.name+' · 出招表</summary><table><tbody>'+moveLists[d.id].map(([name,input,desc])=>'<tr><th>'+name+'</th><td>'+input+'<span>'+desc+'</span></td></tr>').join('')+'</tbody></table></details>').join('');
+}
+
 function pause(value) {
-  G.paused=value;controls.reset();
+  G.paused=value;controls.reset();if(value)renderMoveList();
   Object.keys(inp().press).forEach(k=>delete inp().press[k]);
   $('pauseOv').classList.toggle('hide',!value);
   $('menuBtn').style.display=value?'none':'block';
@@ -240,6 +268,7 @@ EV.on('matchEnd',({w})=>{
 function title(){toMenu();$('menu').classList.add('hide');WX.V.stopPreview();$('launch').hidden=false;}
 $('titleBtn').onclick=title;$('endingTitle').onclick=title;$('endingSelect').onclick=toMenu;$('endingAgain').onclick=()=>{G.diff=arcade.baseDiff??1;arcade.begin(sel[0],G.diff);};
 $('rndBtn').textContent='随机侠客';
+renderMoveList();
 refresh();
 if (!window.THREE) { $('detail').innerHTML = '<b style="color:#ff8a6a">3D 引擎没能加载（需要联网加载 three.js），请刷新重试。</b>'; return; }
 WX.V.init();

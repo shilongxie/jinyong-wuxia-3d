@@ -226,6 +226,7 @@ function decal(p,ice) {
   m.rotation.x=-Math.PI/2;m.position.set(p.x,.026,p.z); V.scene.add(m);bursts.push({m,max:115,life:115});
 }
 function impact({h,p}) {
+  if(h.owner.def.anime)return;
   if (!V) return;
   const key=keyFor(h), ice=h.fx==='ice'||!!h.freeze, dragonHit=h.fx==='dragon';
   const color=ice?'#b7eaff':h.color||'#ffd69b';
@@ -259,7 +260,7 @@ function disposeBurst(m) {
 function tick() {
   if(!V||frame===G.frame)return;
   frame=G.frame;
-  if(G.cine){
+  if(G.cine&&!G.cine.anime){
     const f=G.cine.f;
     emit({x:f.p.x+(Math.random()-.5)*.65,y:f.p.y+.1,z:f.p.z+(Math.random()-.5)*.65},'#ffbd52',7,3);
   }
@@ -303,7 +304,7 @@ WX.FX2={init,emit,tick,post,depth,shader,keyFor,get focus(){return focus;},get c
   }};
 EV.on('impact',impact);
 EV.on('land',({p})=>{if(!V)return;emit(p,'#b9ac91',12,2,1.8);decal(p,false);});
-EV.on('cineStart',({f})=>{if(!V)return;const p=vec(WX.center(f));if(f.def.id==='duanyu'){for(let i=0;i<6;i++){const h={owner:f,color:'#78dcff'},o=sword(h,false);o.position.copy(p).add(new T.Vector3(0,(i-2.5)*.12,0));o.quaternion.setFromUnitVectors(X,vec(WX.dirTo(f,f.opp)));o.children[0].material.uniforms.reveal.value=0;V.scene.add(o);bursts.push({m:o,life:90,max:90,blade:o.children[0]});}}
+EV.on('cineStart',({f})=>{if(!V||f.def.anime)return;const p=vec(WX.center(f));if(f.def.id==='duanyu'){for(let i=0;i<6;i++){const h={owner:f,color:'#78dcff'},o=sword(h,false);o.position.copy(p).add(new T.Vector3(0,(i-2.5)*.12,0));o.quaternion.setFromUnitVectors(X,vec(WX.dirTo(f,f.opp)));o.children[0].material.uniforms.reveal.value=0;V.scene.add(o);bursts.push({m:o,life:90,max:90,blade:o.children[0]});}}
  else if(['linghuchong','fengqingyang'].includes(f.def.id)){for(let i=0;i<7;i++){const o=sword({color:'#e9f7ff'},false);o.position.copy(p).add(new T.Vector3(Math.sin(i)*.5,i*.15-.3,Math.cos(i)*.4));o.rotation.z=i*.4;o.children[0].material.uniforms.reveal.value=0;V.scene.add(o);bursts.push({m:o,life:90,max:90,blade:o.children[0]});}}
  else if(f.def.id==='xiaolongnv'){emit(p,'#ffb9d7',70,4,2);}
  else if(f.def.id==='qiaofeng'){const type=WX.FX.T.dragon,h={owner:f,pos:WX.center(f),vel:WX.dirTo(f,f.opp),size:.6,color:'#ffd46a'},o=type.make(h);o.position.copy(p);V.scene.add(o);bursts.push({m:o,life:90,max:90,theme:true});}

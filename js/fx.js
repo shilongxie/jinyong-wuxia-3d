@@ -130,7 +130,7 @@ WX.FX = {
   sync() {
     if (!V) { V = WX.V; textures(); WX.FX2.init(V); WX.FX2.install(T); }
     const seen = new Set();
-    G.hits.forEach(h => { const key = WX.FX2.keyFor(h); if (!key || !T[key]) return; seen.add(h.id);
+    G.hits.forEach(h => { if(h.owner.def.anime)return;const key = WX.FX2.keyFor(h); if (!key || !T[key]) return; seen.add(h.id);
       let o = map.get(h.id); if (!o) { o = T[key].make(h); V.scene.add(o); map.set(h.id, o); if (key === 'dragon' && h.t <= 2) coilFx(h.owner); } T[key].upd(o, h, Math.max(0, h.life / h.max)); });
     map.forEach((o, id) => { if (seen.has(id)) return; const u = o.userData; if (u.fade === undefined) u.fade = 8; u.fade--;
       o.traverse(x => { if (x.material) [].concat(x.material).forEach(m => { m.transparent = true; m.opacity *= 0.78; }); }); if (u.fade <= 0) { remove(o); map.delete(id); } });
@@ -138,6 +138,6 @@ WX.FX = {
   clear() { map.forEach(remove); map.clear(); once.splice(0).forEach(o=>remove(o.g)); WX.FX2.clear(); }
 };
 function remove(o) { V.scene.remove(o); o.traverse(x => { if (x.material) [].concat(x.material).forEach(m => m.dispose()); if (x.geometry && !Object.values(geoCache).includes(x.geometry)) x.geometry.dispose(); }); }
-EV.on('burst', d => { if (V) { spark(d.p, d.c, d.n);  } });
+EV.on('burst', d => { if (V && !G.F.every(f=>f.def.anime)) { spark(d.p, d.c, d.n);  } });
 EV.on('break', d => { if (V) { breakFx(d.p); spark(d.p, '#ffffff', 30, 1.6); } });
 })();
