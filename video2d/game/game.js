@@ -6,7 +6,8 @@
 (() => {
 'use strict';
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
-const VW = 1280, VH = 720, GROUND = 640, STAGE_W = 2200, CHAR_PX = 330; // 角色在画面里约 330px 高（占 46%）
+let VW = 1280, VH = 720;
+const GROUND=640, STAGE_W = 2200, CHAR_PX = 330; // 角色在画面里约 330px 高（占 46%）
 const DEBUG = /debug=1/.test(location.search);
 const PORTRAIT = id => `../../assets/anime/portraits/${id}-roar.webp`;
 const BUST = id => `../../assets/anime/portraits/${id}-bust.webp`;
@@ -59,7 +60,7 @@ function shadowAtlas(img) {
 async function loadChar(id) {
   SPR[id] = {};
   let list = [];
-  try { list = await (await fetch(`data/sprites/${id}/index.json?v=5`)).json(); } catch (e) { }
+  try { list = await (await fetch(`data/sprites/${id}/index.json?v=7`)).json(); } catch (e) { }
   await Promise.all(list.map(async clip => {
     try {
       const meta = await (await fetch(`data/sprites/${id}/${clip}.json`)).json();
@@ -101,56 +102,102 @@ function palmAt(f, ms = f.t) {
   return { x: f.x + f.face * (a[0] + k * (b[0]-a[0])), y: GROUND - f.y - a[1] - k * (b[1]-a[1]) };
 }
 
+// Positions are expressed in world space, so a camera pan or phone rotation cannot move a hit.
+const flightRoutes = [
+  { delay:0,   approach:55, tail:138, size:.92, ink:.97, face:1 },
+  { delay:30,  approach:66, tail:116, size:.64, ink:.77, face:1 },
+  { delay:61,  approach:70, tail:54, size:.79, ink:.92, face:-1 },
+  { delay:93,  approach:65, tail:59, size:.62, ink:.79, face:1 },
+  { delay:126, approach:69, tail:62, size:.96, ink:.98, face:-1 }
+];
+function chest(f) {
+  if (!f.fall) return {x:f.x,y:GROUND-f.y-CHAR_PX*.64};
+  const a=f.fall.frame, standing=ease((a-30)/19);
+  const lean=ease(a/24)*(1-standing);
+  return {x:f.x-f.face*91*lean,y:GROUND-f.y-CHAR_PX*(.64-.47*lean)};
+}
 function launchDragon(f, move) {
-  const target = opp(f), origin = palmAt(f, 400), dir = f.face;
-  const reach = move.grab || (move.beam ? STAGE_W : move.high ? 530 : 820);
-  const aim = clamp(dir * (target.x - origin.x), 70, reach);
-  const handRise = Math.min(28, aim * .20);
-  const slope = clamp((GROUND - target.y - CHAR_PX * .64 - origin.y + handRise) / aim, -.68, .55);
-  dragons.push({ owner: f, target, move, origin, dir, age: 0, aim, slope, handRise,
-    reach: Math.max(40, reach - dir*(origin.x-f.x)), speed: move.beam ? 26 : move.grab ? 17 : 21,
-    x: origin.x, y: origin.y, previousTargetX: target.x, previousTargetY: target.y, touched: false, exit: null, fadeAt: null });
+  const target=opp(f), hand=palmAt(f,400), palm=palmAt(f,450), dir=f.face, body=chest(target);
+  const reach=move.grab || (move.beam ? STAGE_W : move.high ? 530 : 820);
+  const distance=clamp((body.x-hand.x)*dir,20,Math.max(40,reach-47));
+  const end={x:hand.x+dir*distance,y:body.y};
+  const cast={owner:f,target,move,dir,origin:hand,reach,castX:f.x,struck:false};
+  // The lead leaves the wrist. The other four enter low from the caster's
+  // flank, dive from behind the rival, descend from overhead, and rise back in.
+  const local=(x,y)=>({x:hand.x+dir*x,y});
+  const ty=body.y, mid=distance*.5;
+  const routes=[
+    [palm,local(Math.max(126,distance*.42),palm.y-50),local(distance*.72,ty-27)],
+    [local(-180,GROUND-75),local(-90,GROUND-24),local(mid,ty+120)],
+    [local(distance+260,ty-218),local(distance+230,ty-328),local(distance+108,ty-142)],
+    [local(mid-128,ty-305),local(mid-70,ty-385),local(distance-36,ty-180)],
+    [local(distance+250,GROUND-55),local(distance+142,GROUND-15),local(distance+146,ty+104)]
+  ];
+  flightRoutes.forEach((route,i)=>{
+    const [start,c1,c2]=routes[i];
+    dragons.push({cast,route,index:i,start,c1,c2,aim:end,end:{...end},age:-route.delay,
+      approach:route.approach+(i===0?Math.round(Math.max(distance-360,0)/17):0),
+      x:i===0?hand.x:start.x,y:i===0?hand.y:start.y,previousChest:body,contact:false});
+  });
 }
-
-function dragonPoint(d, age, lane = 0) {
-  const t = Math.max(0, age);
-  const extend = ease(t / 5);
-  const distance = Math.min(96, d.aim * .58) * extend + Math.max(0, t - 5) * d.speed;
-  const travelled = clamp(distance / d.aim, 0, 1);
-  const arc = Math.sin(travelled * Math.PI);
-  const rise = d.move.high ? 125 * ease((distance-d.aim) / 270) : 0;
-  const side = lane * (38 + (lane > 0 ? 22 : 11)) * ease(t/13) * Math.sin(.38 + t*.043);
-  return { x: d.origin.x + d.dir * distance, y: d.origin.y + distance*d.slope -
-    d.handRise*extend - arc * (d.move.high ? 45 : 12) - rise + side, distance };
+function dragonPoint(d,age) {
+  const t=Math.max(0,age), lead=d.index===0 ? 5 : 0;
+  if (lead && t<lead) {
+    const f=ease(t/lead),o=d.cast.origin;
+    return {x:o.x+(d.start.x-o.x)*f,y:o.y+(d.start.y-o.y)*f};
+  }
+  const z=(t-lead)/(d.approach-lead);
+  const {start:a,c1:b,end:e}=d;
+  const c={x:d.c2.x+.8*(e.x-d.aim.x),y:d.c2.y+.8*(e.y-d.aim.y)};
+  if (z<=1) {
+    const k=z*(.64+.36*z), r=1-k;
+    return {x:r*r*r*a.x+3*r*r*k*b.x+3*r*k*k*c.x+k*k*k*e.x,
+      y:r*r*r*a.y+3*r*r*k*b.y+3*r*k*k*c.y+k*k*k*e.y};
+  }
+  const u=t-d.approach, vx=(e.x-c.x)*4.08/(d.approach-lead), vy=(e.y-c.y)*4.08/(d.approach-lead);
+  const horizontal=d.cast.dir*d.route.face;
+  if (d.index<2) {
+    // The first two remain visible across the arena as more dragons arrive.
+    // Their outgoing tangents decay into separate, distant arcs.
+    const drift=u/(1+u/25), far=ease(u/d.route.tail);
+    const destX=d.index===0 ? e.x+horizontal*90 : d.cast.origin.x+horizontal*60;
+    const destY=GROUND-(d.index===0 ? 530 : 350);
+    return {x:e.x+(1-far)*vx*drift+(destX-e.x)*far,
+      y:e.y+(1-far)*vy*drift+(destY-e.y)*far};
+  }
+  // Carry the tangent through the body, then curve up or away from the floor.
+  const bend=u*u/(u+42);
+  const exitY=e.y+vy*u+((d.index%2 ? -3.6 : -1.4)-vy)*bend-Math.max(0,vy)*bend*.48;
+  const skim=GROUND-92;
+  return {x:e.x+vx*u+(horizontal*6-vx)*bend,
+    y:exitY>skim ? skim+48*Math.tanh((exitY-skim)/48) : exitY};
 }
-
 function updateDragons() {
   for (const d of dragons) {
-    const p = dragonPoint(d, ++d.age), o = d.target;
-    // Sweep the nose through the moving torso in relative coordinates, including
-    // point-blank casts. A dodge above or past the jaw stays a genuine miss.
-    const before = d.dir * (d.x - d.previousTargetX), after = d.dir * (p.x-o.x);
-    if (!d.touched && d.fadeAt === null && before <= 14 && after >= -10 && after >= before && game.mode === 'fight') {
-      const u = clamp((-8-before)/Math.max(.001,after-before),0,1);
-      const noseY = d.y + (p.y-d.y)*u;
-      const targetY = d.previousTargetY*(1-u) + o.y*u;
-      if (Math.abs(noseY-(GROUND-targetY-CHAR_PX*.64)) < 55) {
-        d.touched = true;
-        if (o.inv <= 0 && o.state !== 'ko') {
-          const m = d.move;
-          const hit = { ...m, hitstop: m.beam ? 5 : 3 };
-          if (m.beam) Object.assign(hit, {kb: 26, launch: 16, knock: true, shake: 12});
-          applyHit(d.owner, o, hit, {unblockable: Boolean(m.grab || m.beam), contact: {x:d.x+(p.x-d.x)*u,y:noseY,dir:d.dir}});
-          if (m.grab && o.state === 'hit') o.pullTo = d.owner.x + d.dir*140;
-          d.exit = p.distance + (m.beam ? 520 : 390);
-        }
-      }
+    const body=chest(d.cast.target), old=d.previousChest;
+    if (++d.age<=0) { d.previousChest=body;continue; }
+    // Later apparitions follow the already-launched body only. An untouched
+    // opponent is free to move out of the trajectories established at release.
+    if (d.cast.struck && d.age<=d.approach && d.cast.target.fall) {
+      d.end.x+=(body.x-d.end.x)*.14; d.end.y+=(body.y-d.end.y)*.14;
     }
-    d.previousTargetX=o.x; d.previousTargetY=o.y;
-    d.x=p.x; d.y=p.y;
-    if (d.fadeAt === null && (p.distance >= (d.exit ?? d.reach) || p.x < -380 || p.x > STAGE_W+380)) d.fadeAt = d.age;
+    const p=dragonPoint(d,d.age);
+    const ax=d.x-old.x, ay=d.y-old.y, dx=p.x-body.x-ax, dy=p.y-body.y-ay;
+    const k=clamp(-(ax*dx+ay*dy)/Math.max(.001,dx*dx+dy*dy),0,1);
+    const close=Math.hypot((ax+dx*k)/23,(ay+dy*k)/40)<=1;
+    const cast=d.cast, target=cast.target;
+    const ahead=(target.x-cast.castX)*cast.dir;
+    if (!d.contact && close && (cast.struck || (ahead>=-15 && ahead<=cast.reach)) && (d.index===0 || d.age>=6)) {
+      d.contact=true;
+      const spot={x:d.x+(p.x-d.x)*k,y:d.y+(p.y-d.y)*k,dir:cast.dir*d.route.face};
+      if (!cast.struck && game.mode==='fight' && target.inv<=0 && !target.fall) {
+        cast.struck=true;
+        applyHit(cast.owner,target,{...cast.move,hitstop:3},{unblockable:!!(cast.move.beam||cast.move.grab),contact:spot});
+      } else if (cast.struck && target.fall) spawnSpark(target,'#ffd28a',6,true,spot);
+    }
+    d.x=p.x;d.y=p.y;d.previousChest=body;
   }
-  dragons = dragons.filter(d => d.fadeAt === null || d.age-d.fadeAt < 15);
+  dragons=dragons.filter(d=>d.age<d.approach+d.route.tail);
 }
 
 /* ---------------- 输入 ---------------- */
@@ -166,17 +213,25 @@ const BTNS = [
   { k: 'light', t: '轻', x: 1080, y: 560, r: 54 }, { k: 'heavy', t: '重', x: 1190, y: 480, r: 54 },
   { k: 'special', t: '技', x: 970, y: 610, r: 50 }, { k: 'jump', t: '跳', x: 1190, y: 620, r: 46 },
   { k: 'dash', t: '闪', x: 1080, y: 420, r: 42 }, { k: 'ult', t: '绝', x: 1200, y: 340, r: 44 }];
+let buttons = BTNS;
+function controlStick() { return {x:143,y:VH-142,r:78}; }
 let isTouch = matchMedia('(pointer:coarse)').matches;
 function toView(t) { const r = cv.getBoundingClientRect(); return { x: (t.clientX - r.left - view.ox) / view.s, y: (t.clientY - r.top - view.oy) / view.s }; }
 function handleTouches(e) {
   e.preventDefault(); isTouch = true;
+  if (game.mode === 'select') return;
   const now = {}; let stick = null;
   for (const t of e.touches) {
     const p = toView(t);
-    if (p.x < VW * 0.45) { stick = stick || { id: t.identifier, p }; continue; }
-    for (const b of BTNS) if (Math.hypot(p.x - b.x, p.y - b.y) < b.r * 1.25) now[b.k] = true;
+    if (p.x < VW * 0.45 && (!view.portrait || p.y > view.floor+22)) { stick = stick || { id: t.identifier, p }; continue; }
+    let nearest = null, distance = Infinity;
+    for (const b of buttons) {
+      const gap = Math.hypot(p.x-b.x,p.y-b.y);
+      if (gap < distance && gap < b.r*1.17) { nearest=b; distance=gap; }
+    }
+    if (nearest) now[nearest.k]=true;
   }
-  for (const b of BTNS) { if (now[b.k] && !touch.btn[b.k]) pressed[b.k] = true; touch.btn[b.k] = !!now[b.k]; keys[b.k] = !!now[b.k]; }
+  for (const b of buttons) { if (now[b.k] && !touch.btn[b.k]) pressed[b.k] = true; touch.btn[b.k] = !!now[b.k]; keys[b.k] = !!now[b.k]; }
   if (stick) {
     if (!touch.stick || touch.stick.id !== stick.id) touch.stick = { id: stick.id, ox: stick.p.x, oy: stick.p.y };
     touch.dx = clamp((stick.p.x - touch.stick.ox) / 60, -1, 1); touch.dy = clamp((stick.p.y - touch.stick.oy) / 60, -1, 1);
@@ -187,7 +242,15 @@ function handleTouches(e) {
   if (e.type === 'touchstart' && game.mode !== 'select') pressed.start = true;
 }
 ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(ev => cv.addEventListener(ev, handleTouches, { passive: false }));
-cv.addEventListener('mousedown', e => { if (game.mode === 'select') { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left - view.ox) / view.s; if (x > 300 && x < 980 && Math.abs(x - VW / 2) > 60) game.pick = x > VW / 2 ? 1 : 0; } pressed.start = true; });
+function pickAt(p) {
+  for (const [i, box] of selectionBoxes().entries()) {
+    if (p.x>=box.x && p.x<=box.x+box.w && p.y>=box.y && p.y<=box.y+box.h) game.pick=i;
+  }
+}
+cv.addEventListener('mousedown', e => {
+  if (game.mode === 'select') pickAt(toView(e));
+  pressed.start = true;
+});
 
 /* ---------------- 战斗对象 ---------------- */
 let F = [], projs = [], parts = [], texts = [], ghosts = [];
@@ -209,6 +272,7 @@ function setClip(f, clip, state) { f.clip = clip; f.t = 0; if (state) f.state = 
 
 function startMove(f, key) {
   const m = f.d.moves[key]; if (!m) return false;
+  if (m.dragon && dragons.some(d=>d.cast.owner===f)) return false;
   if (m.cd && (f.cd[key] || 0) > 0) return false;
   if (m.cost && f.qi < m.cost) return false;
   if (m.cost) f.qi -= m.cost;
@@ -228,7 +292,7 @@ function keysFor(f) { return f.cpu ? f.ai.keys || {} : keys; }
 
 /* ---------------- 判定与受击 ---------------- */
 function applyHit(att, def, m, opts = {}) {
-  if (def.inv > 0 || def.state === 'ko') return;
+  if (def.inv > 0 || def.state === 'ko' || def.fall) return;
   def.pullTo = null;
   // 北冥神功：架势中被近身攻击，自动反击并吸能量
   if (def.act && def.act.key === 'beiming' && def.t < 520 && !opts.proj) {
@@ -241,13 +305,16 @@ function applyHit(att, def, m, opts = {}) {
     ((def.face > 0 && keysFor(def).left) || (def.face < 0 && keysFor(def).right));
   if (blocking && !opts.unblockable) {
     def.hp -= Math.round(m.dmg * 0.1); setClip(def, 'block', 'block'); def.stun = 14; def.vx = -def.face * 5;
-    spawnSpark(def, '#ffffff', 8, true, opts.contact); game.hitstop = 4; att.qi = Math.min(300, att.qi + 4); return;
+    spawnSpark(def, '#ffffff', 8, true, opts.contact); game.hitstop = 4; att.qi = Math.min(300, att.qi + 4);
+    if (def.hp<=0) {def.hp=0;ko(att,def);}
+    return;
   }
   def.hp -= m.dmg; def.white = 5; def.qi = Math.min(300, def.qi + 6); att.qi = Math.min(300, att.qi + 10);
   const dir = Math.sign(def.x - att.x) || att.face;
   def.vx = dir * (m.kb || 4);
-  if (m.launch || (m.knock && def.y > 0) || def.y > 0) { def.vy = m.launch || 9; def.y = Math.max(def.y, 1); }
-  if (m.knock || m.launch || def.hp <= 0) { setClip(def, 'knockdown', 'knock'); def.stun = 70; }
+  if (!m.dragon && (m.launch || (m.knock && def.y > 0) || def.y > 0)) { def.vy = m.launch || 9; def.y = Math.max(def.y, 1); }
+  if (m.dragon) beginFall(def,att,m);
+  else if (m.knock || m.launch || def.hp <= 0) { setClip(def, 'knockdown', 'knock'); def.stun = 70; }
   else { setClip(def, 'hit', 'hit'); def.stun = m.stun || 16; }
   def.reactionTicks = def.stun; def.act = null;
   att.comboCount = att.comboTimer > 0 ? att.comboCount + 1 : 1; att.comboTimer = 60;
@@ -299,11 +366,47 @@ function fireBeam(f, m) {
 }
 
 /* ---------------- 每帧逻辑 ---------------- */
+function beginFall(f, attacker, move) {
+  const dir=Math.sign(f.x-attacker.x)||attacker.face;
+  const travel=move.grab ? 90 : move.beam ? 315 : move.high ? 220 : 245;
+  f.fall={age:0,frame:0,x:f.x,y:f.y,dir,travel,air:move.high?108:96,
+    height:move.beam?180:move.high?206:137,hold:40,rise:104,
+    pull:move.grab ? Math.min(178,Math.max(0,Math.abs(f.x-attacker.x)-145)) : 0};
+  f.act=null;f.buffer=null;f.pullTo=null;f.vx=f.vy=0;f.face=-dir;
+  f.stun=0;f.white=3;setClip(f,'fall','knock');
+}
+function advanceFall(f) {
+  const a=f.fall, age=++a.age, u=clamp(age/a.air,0,1);
+  const lying=f.hp<=0 || f.state==='ko';
+  if (age<=a.air) {
+    const crest=.41;
+    const lift=u<crest ? Math.sin(u/crest*Math.PI/2) : Math.cos((u-crest)/(1-crest)*Math.PI/2);
+    f.y=a.y*(1-ease(u))+a.height*lift;
+    f.x=clamp(a.x+a.dir*(a.travel*(1-(1-u)**2)-a.pull*ease(u/.42)),120,STAGE_W-120);
+    a.frame=u<.21 ? 8*ease(u/.21) : u<crest ? 8+5*ease((u-.21)/(crest-.21)) : 13+11*ease((u-crest)/(1-crest));
+    if (age===a.air) {
+      f.y=0;
+      for (let i=0;i<9;i++) parts.push({dust:true,x:f.x+rnd(-54,54),y:GROUND-3,r:rnd(4,9),vx:a.dir*rnd(.2,1.3),t:24+i,max:24+i});
+    }
+  } else if (lying || age<a.air+a.hold) {
+    f.y=0;a.frame=24;
+    if (!lying) f.state='down';
+  } else {
+    f.state='rise';
+    const t=clamp((age-a.air-a.hold)/a.rise,0,1);
+    // Sit, plant the hand, lift onto one knee, then take weight on both feet.
+    a.frame=t<.34 ? 24+8*ease(t/.34) : t<.70 ? 32+9*ease((t-.34)/.36) : 41+12*ease((t-.70)/.30);
+    if (t>=1) { f.fall=null;setClip(f,'idle','idle'); }
+  }
+}
+
 function updateFighter(f, dt) {
   const o = opp(f), k = keysFor(f), pr = f.cpu ? (f.ai.pressed || {}) : pressed;
   if (f.cd) for (const c in f.cd) if (f.cd[c] > 0) f.cd[c]--;
   if (f.inv > 0) f.inv--; if (f.white > 0) f.white--; if (f.comboTimer > 0) f.comboTimer--;
-  f.t += dt;
+  const extending=f.act?.m.dragon && f.t>=465 && f.t<635;
+  f.t += dt*(extending ? .34 : 1);
+  if (f.fall) {advanceFall(f);return;}
   const grounded = f.y <= 0;
   if (f.state !== 'ko' && !f.act && grounded && f.state !== 'knock') f.face = o.x > f.x ? 1 : -1;
 
@@ -396,10 +499,11 @@ function aiCombo(f) { // 让电脑连招
 
 /* ---------------- 回合流程 ---------------- */
 function ko(att, def) {
-  def.state = 'ko'; setClip(def, 'knockdown'); def.vy = 14; def.vx = att.face * 10; def.y = 1;
+  if (!def.fall) beginFall(def,att,{});
+  def.state = 'ko';
   game.slow = 70; game.msg = { t: 150, text: 'K.O.', big: true };
   att.act = null;
-  game.mode = 'ko'; game.winner = att; game.koTicks = 144;
+  game.mode = 'ko'; game.winner = att; game.koTicks = Math.max(148,...dragons.map(d=>d.approach+d.route.tail-d.age+4));
 }
 function endRound(winner) {
   game.wins[winner.side]++;
@@ -452,35 +556,70 @@ function step() {
     if (Math.abs(p.x - o.x) < p.w * 0.5 + 40 && Math.abs(p.y - oy) < CHAR_PX * 0.5 && o.state !== 'ko') { applyHit(p.owner, o, p.m, { proj: true }); p.life = 0; }
   }
   projs = projs.filter(p => p.life > 0 && p.x > 0 && p.x < STAGE_W);
-  for (const p of parts) { if (p.delay > 0) { p.delay--; continue; } p.t--; if (p.line) { p.x += p.vx; p.y += p.vy; p.vx *= 0.9; p.vy *= 0.9; } if (p.ring) p.r += p.grow; }
+  for (const p of parts) { if (p.delay > 0) { p.delay--; continue; } p.t--; if (p.dust) {p.x+=p.vx;p.y-=.23;p.r+=.38;} if (p.line) { p.x += p.vx; p.y += p.vy; p.vx *= 0.9; p.vy *= 0.9; } if (p.ring) p.r += p.grow; }
   parts = parts.filter(p => p.t > 0); texts.forEach(t => { t.t--; t.y -= t.big ? 0.3 : 1; }); texts = texts.filter(t => t.t > 0);
   ghosts.forEach(g => g.life--); ghosts = ghosts.filter(g => g.life > 0);
   if (game.msg && --game.msg.t <= 0) game.msg = null;
   if (game.shake > 0) game.shake *= 0.85; if (game.shake < 0.5) game.shake = 0; if (game.flash > 0) game.flash--;
   // 镜头：跟随两人中点，距离近时推近
-  const mid = (F[0].x + F[1].x) / 2, gap = Math.abs(F[0].x - F[1].x);
-  camera.x += (mid - camera.x) * 0.12;
-  const wantZoom = clamp(1.25 - (gap - 250) / 1400, 0.95, 1.25);
-  camera.zoom += (wantZoom - camera.zoom) * 0.06;
+  const gap=Math.abs(F[0].x-F[1].x);
+  let left=Infinity,right=-Infinity;
+  for (const f of F) {
+    const margin=f.fall?220:f.act?164:110;
+    left=Math.min(left,f.x-margin);right=Math.max(right,f.x+margin);
+  }
+  // Include the entrances while they form. Flight beyond the victim need not
+  // pull the camera off the fighters during their descent.
+  for (const d of dragons) if (d.age<d.approach+7) {
+    const x=d.age<0?d.start.x:d.x;
+    left=Math.min(left,x-75);right=Math.max(right,x+75);
+  }
+  const mid=(left+right)/2,fit=(VW-52)/(right-left);
+  camera.x+=(mid-camera.x)*.115;
+  const wantZoom=Math.min(zoomForGap(gap),fit,dragons.length && !view.portrait ? 1.03 : 1.25);
+  camera.zoom+=(wantZoom-camera.zoom)*(wantZoom<camera.zoom ? .105 : .045);
 }
 
 /* ---------------- 绘制 ---------------- */
-const view = { s: 1, ox: 0, oy: 0 };
-function resize() {
-  const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
-  const s = Math.min(innerWidth / VW, innerHeight / VH); view.s = s; view.ox = (innerWidth - VW * s) / 2; view.oy = (innerHeight - VH * s) / 2; view.dpr = dpr;
+const view = {s:1, ox:0, oy:0, portrait:false};
+function zoomForGap(gap) {
+  const normal=clamp(1.25-(gap-250)/1400,.95,1.25);
+  return Math.min(normal, (VW-54)/(gap+250));
 }
-addEventListener('resize', resize); resize();
+function resize() {
+  const rect = cv.getBoundingClientRect();
+  const width=rect.width || innerWidth, height=rect.height || innerHeight;
+  const dpr=Math.min(devicePixelRatio || 1,2);
+  cv.width=Math.round(width*dpr);cv.height=Math.round(height*dpr);
+  view.portrait=height>width;
+  VW=view.portrait ? 760 : 1280;
+  view.s=view.portrait ? width/VW : Math.min(width/VW,height/720);
+  VH=view.portrait ? height/view.s : 720;
+  view.floor=view.portrait ? Math.min(VH*.66,VH-290) : 640;
+  view.ox=(width-VW*view.s)/2; view.oy=(height-VH*view.s)/2;view.dpr=dpr;
+  if (view.portrait) {
+    const positions={light:[.585,-221],heavy:[.755,-221],ult:[.925,-221],
+      special:[.585,-101],jump:[.755,-101],dash:[.925,-101]};
+    buttons=BTNS.map(b=>({...b,x:VW*positions[b.k][0],y:VH+positions[b.k][1],r:52}));
+  } else buttons=BTNS;
+  if (F.length===2) camera.zoom=zoomForGap(Math.abs(F[0].x-F[1].x));
+  if (touch.stick || Object.values(touch.btn).some(Boolean)) {
+    touch.stick=null; touch.dx=0; touch.dy=0; touch.btn={};
+    for (const k of Object.keys(keys)) keys[k]=false;
+    for (const k of Object.keys(pressed)) delete pressed[k];
+  }
+}
+addEventListener('resize',resize);resize();
 const W2S = x => (x - camera.x) * camera.zoom + VW / 2;
-const Y2S = y => (y - GROUND) * camera.zoom + GROUND;
+const Y2S = y => (y - GROUND) * camera.zoom + view.floor;
 
 function drawStage() {
   const far = IMG.stage_far, mid = IMG.stage_mid, near = IMG.stage_near;
   if (far) drawLayer(far, 0.2, 0); else {
-    const g = ctx.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, '#2b3f63'); g.addColorStop(0.55, '#e7b98a'); g.addColorStop(1, '#6b4a3a');
+    const g = ctx.createLinearGradient(0, 0, 0, view.floor+80); g.addColorStop(0, '#2b3f63'); g.addColorStop(0.55, '#e7b98a'); g.addColorStop(1, '#6b4a3a');
     ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
-    ctx.fillStyle = '#f6e3c4'; ctx.beginPath(); ctx.arc(VW * 0.72 - (camera.x - STAGE_W / 2) * 0.05, 210, 60, 0, 7); ctx.fill();
-    mountains(0.15, 360, '#58607a', 7); mountains(0.35, 450, '#3e4459', 11);
+    ctx.fillStyle = '#f6e3c4'; ctx.beginPath(); ctx.arc(VW * 0.72 - (camera.x - STAGE_W / 2) * 0.05, view.floor-430, 60, 0, 7); ctx.fill();
+    mountains(0.15, view.floor-280, '#58607a', 7); mountains(0.35, view.floor-190, '#3e4459', 11);
   }
   if (mid) drawLayer(mid, 0.5, 0);
   ctx.fillStyle = '#3a2c24'; ctx.fillRect(0, Y2S(GROUND) - 2, VW, VH);
@@ -496,6 +635,8 @@ function mountains(par, base, color, seed) {
 }
 function poseIndex(f, s, t) {
   let i = Math.floor(t / 1000 * s.fps); i = s.loop ? i % s.frames : Math.min(i, s.frames - 1);
+  if (s.id === 'fall' && f.fall) return Math.min(s.frames-1, Math.round(f.fall.frame));
+  if (s.id === 'hit' && f.fall) return Math.round((s.frames-1)*(.18+.57*Math.sin(Math.PI*Math.min(1,f.fall.frame/53))));
   if (s.id === 'jump' && s.phases) {
     const [lift, apex, land] = s.phases;
     if (f.state === 'jumpPrep') i = Math.round(lift * clamp(t / 100, 0, 1));
@@ -550,7 +691,7 @@ function drawFighter(f) {
 }
 
 function flightAlpha(d) {
-  return d.fadeAt === null ? 1 : 1 - ease((d.age - d.fadeAt) / 15);
+  return ease(d.age/22)*(1-ease((d.age-d.approach-d.route.tail+35)/35));
 }
 function drawFlightFrame(img, frame, palm, tether) {
   const srcX=frame%4*640, srcY=Math.floor(frame%12/4)*320;
@@ -573,27 +714,31 @@ function drawFlightFrame(img, frame, palm, tether) {
   }
   ctx.drawImage(img,srcX+joint,srcY,640-joint,320,joint-600,-154,640-joint,320);
 }
-function drawDragon(d, lane) {
-  // The two afterimages have independent positions, scale and animation phases.
-  const lag = lane > 0 ? 6 : lane < 0 ? 10 : 0, t = d.age - lag;
-  if (t <= 0) return;
-  const p = dragonPoint(d,t,lane), previous = dragonPoint(d,t-1,lane);
-  const angle = Math.atan2(p.y-previous.y, Math.max(1, (p.x-previous.x)*d.dir));
-  const depth = lane > 0 ? .65 : lane < 0 ? .48 : 1;
-  const size = (.105 + .85*ease(t/18)) * depth * (d.move.beam ? 1.28 : d.move.grab ? .83 : 1);
-  const fade = flightAlpha(d)*ease(t/6);
-  const elapsedFrames = Math.floor(t*.9);
+function drawDragon(d) {
+  const t=d.age;if (t<=0) return;
+  const p={x:d.x,y:d.y},previous=dragonPoint(d,t-1);
+  const dir=d.cast.dir*d.route.face, raw=Math.atan2(p.y-previous.y,(p.x-previous.x)*dir);
+  const yaw=Number.isFinite(raw)?raw:0, z=clamp(t/d.approach,0,1.7);
+  const near=.5+.5*Math.cos((z-.91)*Math.PI);
+  const recede=d.index<2 ? ease((t-d.approach-10)/(d.route.tail*.74)) : 0;
+  const size=(1-.51*recede)*(.16+.84*ease(t/32))*d.route.size*(.78+.22*near)*(d.cast.move.beam?1.12:1);
+  const fade=flightAlpha(d)*(1-.38*recede)*d.route.ink*(d.index===0 ? .82+.18*near : .32+.68*near);
+  const elapsedFrames = Math.floor(t*.57);
   const frame = elapsedFrames <= 47 ? elapsedFrames : 47 - Math.abs((elapsedFrames-32)%30-15);
   const texture = flightSheets[Math.floor(frame/12)];
   ctx.save();
-  ctx.translate(W2S(p.x),Y2S(p.y)); ctx.scale(d.dir*camera.zoom,camera.zoom);
-  const yaw=clamp(angle,-.66,.65);
-  ctx.rotate(yaw); ctx.scale(size,size);
-  ctx.globalAlpha=fade*(lane ? (lane>0 ? .54 : .34) : .97);
+  ctx.translate(W2S(p.x),Y2S(p.y)); ctx.scale(dir*camera.zoom,camera.zoom);
+  const bank=1+(clamp(Math.cos(yaw)/.26,-1,1)-1)*ease(recede/.38);
+  ctx.rotate(yaw); ctx.scale(size,size*bank);
+  ctx.globalAlpha=fade;
   if (texture) {
-    const tether = ease((t-3)/6) * (1-ease((d.age-21)/16));
-    const wrist = d.owner.act?.m === d.move ? palmAt(d.owner) : d.origin;
-    const dx=(wrist.x-p.x)*d.dir, dy=wrist.y-p.y;
+    const tail=dragonPoint(d,Math.max(0,t-32));
+    let tether=.60*ease(t/13)*(1-ease((t-d.approach)/25));
+    if (d.index===0 && t<34 && d.cast.owner.act?.m===d.cast.move) {
+      const wrist=palmAt(d.cast.owner),hold=1-ease((t-17)/17);
+      tail.x+=(wrist.x-tail.x)*hold;tail.y+=(wrist.y-tail.y)*hold;tether+=.36*hold;
+    }
+    const dx=(tail.x-p.x)*dir,dy=tail.y-p.y;
     const palm={x:(dx*Math.cos(yaw)+dy*Math.sin(yaw))/size,y:(dy*Math.cos(yaw)-dx*Math.sin(yaw))/size};
     drawFlightFrame(texture,frame,palm,tether);
   } else {
@@ -604,10 +749,11 @@ function drawDragon(d, lane) {
   ctx.restore();
 }
 function drawDragonLight(d) {
-  const strength = flightAlpha(d) * ease(d.age/12);
+  if (d.age <= 0) return;
+  const strength = flightAlpha(d)*d.route.ink*clamp(1-(GROUND-d.y)/580,.05,.9);
   const radius = (140 + 50 * ease(d.age/22)) * camera.zoom;
   ctx.save(); ctx.globalCompositeOperation='screen';
-  ctx.translate(W2S(d.x - d.dir*54), Y2S(GROUND) + 5); ctx.scale(1,.14);
+  ctx.translate(W2S(d.x - d.cast.dir*d.route.face*54), Y2S(GROUND) + 5); ctx.scale(1,.14);
   const g=ctx.createRadialGradient(0,0,0,0,0,radius);
   g.addColorStop(0,'rgba(255,170,58,' + (.31*strength) + ')');g.addColorStop(1,'rgba(255,155,55,0)');
   ctx.fillStyle=g;ctx.fillRect(-radius,-radius,2*radius,2*radius);ctx.restore();
@@ -644,6 +790,13 @@ function drawFX() {
     ctx.restore(); }
   for (const p of parts) {
     const a = p.t / (p.max || 20);
+    if (p.dust) {
+      const r=p.r*camera.zoom;
+      ctx.save();ctx.translate(W2S(p.x),Y2S(p.y));ctx.scale(1,.34);ctx.globalAlpha=.20*p.t/p.max;
+      const dust=ctx.createRadialGradient(0,0,0,0,0,r);
+      dust.addColorStop(0,'#e7c595');dust.addColorStop(1,'rgba(200,169,129,0)');
+      ctx.fillStyle=dust;ctx.fillRect(-r,-r,2*r,2*r);ctx.restore();
+    }
     if (p.glint) {
       const strength = p.t/11, radius = (23 + 23*(1-strength))*camera.zoom;
       ctx.save(); ctx.translate(W2S(p.x),Y2S(p.y)); ctx.scale(1.32,.67);
@@ -665,13 +818,13 @@ function drawFX() {
 }
 function drawHUD() {
   for (const f of F) {
-    const L = f.side === 0, x = L ? 30 : VW - 30, w = 500;
+    const L = f.side === 0, x = L ? 26 : VW - 26, w = view.portrait ? VW/2-87 : 500;
     const hpw = w * f.hp / f.d.hp;
     ctx.fillStyle = '#1a1210'; ctx.fillRect(L ? x : x - w, 24, w, 26);
     const g = ctx.createLinearGradient(0, 24, 0, 50); g.addColorStop(0, '#ffde7a'); g.addColorStop(1, '#d8401c');
     ctx.fillStyle = g; ctx.fillRect(L ? x + (w - hpw) : x - w, 24, hpw, 26);
     ctx.strokeStyle = '#e8c98a'; ctx.lineWidth = 2; ctx.strokeRect(L ? x : x - w, 24, w, 26);
-    const reaction = f.clip === 'hit' || f.clip === 'knockdown';
+    const reaction = f.clip === 'hit' || f.clip === 'knockdown' || f.clip === 'fall';
     const sprite = spr(f, reaction ? 'hit' : 'jump');
     const portraitX = L ? x + 33 : x - 33, portraitY = 88;
     let nameOffset = 0;
@@ -687,13 +840,26 @@ function drawHUD() {
     }
     ctx.fillStyle = '#fff'; ctx.font = 'bold 26px serif'; ctx.textAlign = L ? 'left' : 'right';
     ctx.fillText(f.d.name, x + (L ? nameOffset : -nameOffset), 83);
-    for (let i = 0; i < 3; i++) { const bx = L ? x + i * 92 : x - 88 - i * 92, fill = clamp(f.qi / 100 - i, 0, 1);
-      ctx.fillStyle = '#222'; ctx.fillRect(bx, VH - 40, 88, 14); ctx.fillStyle = fill >= 1 ? f.d.color : '#7a6a50'; ctx.fillRect(bx, VH - 40, 88 * fill, 14); }
-    for (let i = 0; i < 2; i++) { ctx.fillStyle = game.wins[f.side] > i ? '#ffd45a' : '#333'; ctx.beginPath(); ctx.arc(L ? x + 480 - i * 22 : x - 480 + i * 22, 66, 7, 0, 7); ctx.fill(); }
+    for (let i = 0; i < 3; i++) { const bar=view.portrait ? 62 : 88, by=view.portrait ? 116 : VH-40;
+      const bx = L ? x+i*(bar+4) : x-bar-i*(bar+4), fill = clamp(f.qi / 100 - i, 0, 1);
+      ctx.fillStyle = '#222'; ctx.fillRect(bx, by, bar, 14); ctx.fillStyle = fill >= 1 ? f.d.color : '#7a6a50'; ctx.fillRect(bx, by, bar*fill, 14); }
+    for (let i = 0; i < 2; i++) { ctx.fillStyle = game.wins[f.side] > i ? '#ffd45a' : '#333'; ctx.beginPath(); ctx.arc(L ? x + w - 12 - i * 22 : x - w + 12 + i * 22, 66, 7, 0, 7); ctx.fill(); }
   }
   ctx.fillStyle = '#fff'; ctx.font = 'bold 44px serif'; ctx.textAlign = 'center'; ctx.fillText(Math.ceil(game.timer / 60), VW / 2, 56);
-  if (isTouch) for (const b of BTNS) { ctx.globalAlpha = keys[b.k] ? 0.55 : 0.28; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill();
-    ctx.globalAlpha = 0.8; ctx.fillStyle = '#fff'; ctx.font = 'bold 26px serif'; ctx.fillText(b.t, b.x, b.y + 9); ctx.globalAlpha = 1; }
+  if (isTouch && view.portrait) {
+    const stick=controlStick(), g=ctx.createLinearGradient(0,view.floor+18,0,VH);
+    g.addColorStop(0,'rgba(25,19,21,0)');g.addColorStop(.66,'rgba(31,25,29,.86)');g.addColorStop(1,'#211b1c');
+    ctx.fillStyle=g;ctx.fillRect(0,view.floor+18,VW,VH-view.floor-18);
+    if (!touch.stick) {
+      ctx.strokeStyle='#a48a65';ctx.lineWidth=2;ctx.fillStyle='#332d29';
+      ctx.beginPath();ctx.arc(stick.x,stick.y,stick.r,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#685745';ctx.beginPath();ctx.arc(stick.x,stick.y,28,0,7);ctx.fill();
+      ctx.fillStyle='#d9c2a1';ctx.font='22px serif';ctx.fillText('‹',stick.x-59,stick.y+6);ctx.fillText('›',stick.x+59,stick.y+6);
+    }
+  }
+  if (isTouch) for (const b of buttons) { ctx.globalAlpha = view.portrait ? .95 : (keys[b.k] ? .55 : .28); ctx.fillStyle = view.portrait ? (keys[b.k] ? '#866033' : b.k==='special' ? '#65503a' : '#342f2d') : '#000'; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill();
+    if (view.portrait) {ctx.strokeStyle=b.k==='special'?'#efc984':'#907c63';ctx.lineWidth=2;ctx.stroke();}
+    ctx.globalAlpha = .94; ctx.fillStyle = '#fff'; ctx.font = view.portrait ? 'bold 33px serif' : 'bold 26px serif'; ctx.fillText(b.t, b.x, b.y + 9); ctx.globalAlpha = 1; }
   if (isTouch && touch.stick) { ctx.globalAlpha = 0.3; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(touch.stick.ox, touch.stick.oy, 60, 0, 7); ctx.fill();
     ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.arc(touch.stick.ox + touch.dx * 50, touch.stick.oy + touch.dy * 50, 26, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
   if (!isTouch) { ctx.globalAlpha = 0.6; ctx.font = '16px sans-serif'; ctx.fillText('A/D 移动 · 按住后退=防御 · W/空格 跳 · J 轻(连按连招) · K 重 · L 技(配合方向) · U 闪身 · I 绝招', VW / 2, VH - 10); ctx.globalAlpha = 1; }
@@ -708,7 +874,8 @@ function drawCutin() {
 }
 function drawMsg() {
   for (const t of texts) { ctx.globalAlpha = Math.min(1, t.t / 15); ctx.fillStyle = t.c; ctx.font = t.big ? 'bold 34px serif' : 'bold 28px serif'; ctx.textAlign = 'center';
-    ctx.strokeStyle = '#000'; ctx.lineWidth = 5; ctx.strokeText(t.text, W2S(t.x), Y2S(t.y)); ctx.fillText(t.text, W2S(t.x), Y2S(t.y)); }
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 5; const margin=t.big ? 106 : 28, tx=clamp(W2S(t.x),margin,VW-margin);
+    ctx.strokeText(t.text, tx, Y2S(t.y)); ctx.fillText(t.text, tx, Y2S(t.y)); }
   ctx.globalAlpha = 1;
   const m = game.msg; if (!m) return;
   ctx.textAlign = 'center'; ctx.font = m.big ? 'bold 110px serif' : 'bold 48px serif'; ctx.lineWidth = 10; ctx.strokeStyle = '#2a0a00'; ctx.fillStyle = '#ffd45a';
@@ -716,17 +883,29 @@ function drawMsg() {
   ctx.strokeText(m.text, x, y); ctx.fillText(m.text, x, y);
   if (m.sub) { ctx.font = '28px serif'; ctx.fillStyle = '#fff'; ctx.fillText(m.sub, VW / 2, VH / 2 + 70); }
 }
+function selectionBoxes() {
+  const portrait=view.portrait, w=portrait?306:340, h=portrait?462:400;
+  const y=portrait ? VH*.48-h/2 : 170;
+  return [-1,1].map(sign=>({x:VW/2+sign*(portrait?169:230)-w/2,y,w,h}));
+}
 function drawSelect() {
-  const g = ctx.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, '#1b1410'); g.addColorStop(1, '#3a2418'); ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
-  ctx.fillStyle = '#ffd45a'; ctx.font = 'bold 72px serif'; ctx.textAlign = 'center'; ctx.fillText('华山论剑', VW / 2, 110);
-  ['qiaofeng', 'duanyu'].forEach((id, i) => {
-    const x = VW / 2 + (i ? 230 : -230), sel = game.pick === i, img = IMG[id + '_bust'];
-    ctx.fillStyle = sel ? '#6b3a1c' : '#2a1d16'; ctx.fillRect(x - 170, 170, 340, 400); ctx.strokeStyle = sel ? '#ffd45a' : '#5a4636'; ctx.lineWidth = 4; ctx.strokeRect(x - 170, 170, 340, 400);
-    if (img) { const h = 330, w = img.width / img.height * h; ctx.drawImage(img, x - w / 2, 190, w, h); }
-    else drawSprite({ id, d: CHARS[id] }, 'idle', performance.now(), 0, 0, i ? -1 : 1, 1, false);
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 40px serif'; ctx.fillText(CHARS[id].name, x, 555);
+  const g=ctx.createLinearGradient(0,0,0,VH);g.addColorStop(0,'#1b1410');g.addColorStop(1,'#3a2418');
+  ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
+  const boxes=selectionBoxes();
+  ctx.fillStyle='#ffd45a';ctx.font='bold 72px serif';ctx.textAlign='center';
+  ctx.fillText('华山论剑',VW/2,boxes[0].y-60);
+  ['qiaofeng','duanyu'].forEach((id,i)=>{
+    const {x,y,w,h}=boxes[i],sel=game.pick===i,img=IMG[id+'_bust'];
+    ctx.fillStyle=sel?'#6b3a1c':'#2a1d16';ctx.fillRect(x,y,w,h);
+    ctx.strokeStyle=sel?'#ffd45a':'#5a4636';ctx.lineWidth=4;ctx.strokeRect(x,y,w,h);
+    if (img) {
+      const k=Math.min((h-68)/img.height,(w-12)/img.width),iw=img.width*k,ih=img.height*k;
+      ctx.drawImage(img,x+(w-iw)/2,y+(h-54-ih)/2,iw,ih);
+    }
+    ctx.fillStyle='#fff';ctx.font='bold 40px serif';ctx.fillText(CHARS[id].name,x+w/2,y+h-17);
   });
-  ctx.fillStyle = '#ddd'; ctx.font = '26px serif'; ctx.fillText(isTouch ? '点击开始（左右滑动换人）' : '← → 选人，回车开始', VW / 2, 650);
+  ctx.fillStyle='#e6d7c1';ctx.font='28px serif';
+  ctx.fillText(isTouch?'点选人物开始':'← → 选人，回车开始',VW/2,boxes[0].y+boxes[0].h+78);
 }
 function draw() {
   ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, innerWidth, innerHeight);
@@ -735,13 +914,13 @@ function draw() {
   if (game.mode === 'select') { drawSelect(); ctx.restore(); return; }
   ctx.save(); if (game.shake) ctx.translate(rnd(-1, 1) * game.shake, rnd(-1, 1) * game.shake);
   drawStage();
-  const order = dragons.length ? [dragons[0].owner, dragons[0].target] : [...F].sort((a, b) => Number(!!a.act) - Number(!!b.act));
+  const order = dragons.length ? [dragons[0].cast.owner, dragons[0].cast.target] : [...F].sort((a, b) => Number(!!a.act) - Number(!!b.act));
   for (const f of order) drawSprite(f, f.clip, f.t, f.x, f.y, f.face, 1, false, true);
-  for (const d of dragons) { drawDragonLight(d); drawDragon(d,-1); drawDragon(d,1); }
+  for (const d of dragons) {drawDragonLight(d);if (d.index===1 || d.index===3) drawDragon(d);}
   // The jaw emerges from the palm in front of the caster and passes behind
   // the struck silhouette. It becomes visible on the far side of the body.
   for (const f of order) {
-    for (const d of dragons) if (d.target === f) drawDragon(d,0);
+    for (const d of dragons) if (d.cast.target===f && (d.index===0 || d.index===2 || d.index===4)) drawDragon(d);
     drawFighter(f);
   }
   drawFX(); drawMsg(); ctx.restore();
@@ -755,7 +934,7 @@ function draw() {
   await Promise.all([loadChar('qiaofeng'), loadChar('duanyu'), loadStage(), loadSkillEffects()]);
   // 选人界面左右滑动
   let sx = null; cv.addEventListener('touchstart', e => { if (game.mode === 'select') sx = e.touches[0].clientX; });
-  cv.addEventListener('touchend', e => { if (game.mode === 'select' && sx != null) { const dx = (e.changedTouches[0].clientX - sx); if (Math.abs(dx) > 40) game.pick ^= 1; else pressed.start = true; sx = null; } });
+  cv.addEventListener('touchend', e => { if (game.mode === 'select' && sx != null) { const dx = (e.changedTouches[0].clientX - sx); if (Math.abs(dx) > 40) game.pick ^= 1; else {pickAt(toView(e.changedTouches[0])); pressed.start = true;} sx = null; } });
   requestAnimationFrame(tick);
 })();
 })();
