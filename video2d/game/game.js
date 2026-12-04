@@ -11,6 +11,7 @@ const DEBUG = /debug=1/.test(location.search);
 const PORTRAIT = id => `../../assets/anime/portraits/${id}-roar.webp`;
 const BUST = id => `../../assets/anime/portraits/${id}-bust.webp`;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a);
+const SWORD_COLORS = ['#ff3542', '#ffb425', '#42e85c', '#19e5ef', '#397fff', '#c052ff'];
 
 /* ---------------- 角色与招式数据 ---------------- */
 const CHARS = {
@@ -33,9 +34,9 @@ const CHARS = {
       light2: { clip: 'light2', dmg: 33, reach: 170, stun: 16, kb: 4 },
       light3: { clip: 'light3', dmg: 38, reach: 190, stun: 24, kb: 12, knock: true },
       heavy:  { clip: 'heavy', dmg: 78, reach: 175, stun: 30, kb: 6, launch: 18, knock: true, shake: 8 },
-      shaoshang: { name: '少商剑', clip: 'shaoshang', proj: { speed: 14, dmg: 110, w: 90, h: 26, color: '#e8dcff' }, cd: 80 },
-      shangyang: { name: '商阳剑', clip: 'shangyang', proj: { speed: 22, dmg: 28, w: 60, h: 10, color: '#d6c4ff', count: 3, gap: 6 }, cd: 60 },
-      shaoze:    { name: '少泽剑', clip: 'shaoze', proj: { speed: 15, dmg: 80, w: 70, h: 18, color: '#f1e8ff', angle: -0.75, launch: 14 }, cd: 90 },
+      shaoshang: { name: '少商剑', clip: 'shaoshang', proj: { speed: 14, dmg: 110, w: 90, h: 26 }, cd: 80 },
+      shangyang: { name: '商阳剑', clip: 'shangyang', proj: { speed: 22, dmg: 28, w: 60, h: 10, count: 3, gap: 6 }, cd: 60 },
+      shaoze:    { name: '少泽剑', clip: 'shaoze', proj: { speed: 15, dmg: 80, w: 70, h: 18, angle: -0.75, launch: 14 }, cd: 90 },
       beiming:   { name: '北冥神功', clip: 'beiming', counter: 32, cd: 150 },
       dash:      { name: '凌波微步', clip: 'lingbo', dash: 300, cost: 30, inv: 16, ghosts: true },
       ult: { name: '六脉神剑', clip: 'ult', dmg: 320, beam: '#d9c8ff', six: true, cost: 300 }
@@ -81,12 +82,48 @@ async function loadStage() {
 // Every flight frame has its live-action snout registered at (600, 154).
 const flightSheets = [];
 let dragons = [], flightRig = [];
+
+// Bake six tints once. The filmed transparency shapes the trails, and only
+// the brightest photographed details come back as near-white highlights.
+function tintSwordAtlas(img) {
+  if (!img) return null;
+  const width = img.width * .75, height = img.height * .75;
+  function sheet() {
+    const canvas = document.createElement('canvas');
+    canvas.width = width; canvas.height = height;
+    return canvas;
+  }
+  const source = sheet();
+  const src = source.getContext('2d');
+  src.drawImage(img, 0, 0, width, height);
+  const highlights = sheet();
+  const pixels = src.getImageData(0, 0, width, height);
+  const data = pixels.data;
+  for (let i = 0; i < data.length; i += 4) {
+    const light = (data[i] + 2 * data[i + 1] + data[i + 2]) * data[i + 3] / (4 * 255 * 255);
+    data[i + 3] = 210 * clamp((light - .62) / .38, 0, 1) ** 2;
+    data[i] = data[i + 1] = data[i + 2] = 255;
+  }
+  highlights.getContext('2d').putImageData(pixels, 0, 0);
+  const variants = {};
+  for (const color of SWORD_COLORS) {
+    const variant = sheet(), ink = variant.getContext('2d');
+    ink.drawImage(source, 0, 0);
+    ink.globalCompositeOperation = 'source-in';
+    ink.fillStyle = color; ink.fillRect(0, 0, width, height);
+    ink.globalCompositeOperation = 'source-atop';
+    ink.drawImage(highlights, 0, 0);
+    variants[color] = variant;
+  }
+  return variants;
+}
+
 async function loadSkillEffects() {
   const poses = [0, 1, 2, 3].map(async i => {
     flightSheets[i] = await loadImg('data/fx/palm-flight/flight-' + i + '.webp');
   });
-  poses.push(loadImg('data/fx/sword-accents.webp').then(img=>{ IMG.swordAccents=img; }));
-  poses.push(loadImg('data/fx/six-swords.webp').then(img=>{ IMG.swords=img; }));
+  poses.push(loadImg('data/fx/sword-accents.webp').then(img=>{ IMG.swordAccents=tintSwordAtlas(img); }));
+  poses.push(loadImg('data/fx/six-swords.webp').then(img=>{ IMG.swords=tintSwordAtlas(img); }));
   await Promise.all([...poses, fetch('data/fx/palm-flight/rig.json').then(r => r.json()).then(rig => { flightRig = rig; }).catch(() => {})]);
 }
 
@@ -217,6 +254,14 @@ function startMove(f, key) {
   if (m.cost) f.qi -= m.cost;
   if (m.cd) f.cd[key] = m.cd;
   f.act = { key, m, impactAt: impactMs(f, m.clip), len: clipLen(f, m.clip), fired: false, dashLeft: m.dash || 0 };
+  if (m.six || m.proj) {
+    const count = m.six ? SWORD_COLORS.length : m.proj.count || 1;
+    const pool = SWORD_COLORS.filter(color => count > 1 || color !== f.lastSingleColor);
+    f.act.swordColors = Array.from({ length: count }, () => {
+      const index = Math.floor(Math.random() * pool.length);
+      return pool.splice(index, 1)[0];
+    });
+  }
   if (m.dragon) {
     f.act.impactAt = 12 / 30 * 1000;
     f.act.dashLeft = Math.min(m.dash || 0, Math.max(0, (opp(f).x-f.x)*f.face-345));
@@ -264,7 +309,7 @@ function applyHit(att, def, m, opts = {}) {
   if (att.comboCount >= 2) game.msg = { t: 50, text: att.comboCount + ' 连击', side: att.side };
   game.hitstop = m.hitstop || (m.dmg > 200 ? 16 : m.dmg > 90 ? 9 : 5);
   game.shake = Math.max(game.shake, m.shake || (m.dmg > 60 ? 6 : 2));
-  spawnSpark(def, att.d.color, m.dmg > 60 ? 24 : 12, false, opts.contact);
+  spawnSpark(def, opts.color || att.d.color, m.dmg > 60 ? 24 : 12, false, opts.contact);
   texts.push({ x: def.x, y: GROUND - CHAR_PX * 0.9, text: String(m.dmg), t: 40, c: '#fff' });
   if (def.hp <= 0) { def.hp = 0; ko(att, def); }
 }
@@ -309,16 +354,17 @@ function fireSixSwords(f,m) {
   const offsets=[-10,13,-34,35,-58,58];
   for(const [i,lane] of offsets.entries()) {
     projs.push({owner:f,group,sword:true,dir:f.face,x:hand.x,y:hand.y,origin:hand,age:0,
-      lane,delay:i*2,vx:(33-i*.6)*f.face,vy:0,w:18,h:12,life:78,m:hit,index:i});
+      lane,delay:i*2,vx:(33-i*.6)*f.face,vy:0,w:18,h:12,life:78,m:hit,index:i,color:f.act.swordColors[i]});
   }
   game.shake=Math.max(game.shake,3);
 }
-function drawSwordAccent(frame,x,y,size,dir,opacity=1) {
-  const atlas=IMG.swordAccents;
+function drawSwordAccent(frame,x,y,size,dir,color,opacity=1) {
+  const atlas=IMG.swordAccents?.[color];
   if (!atlas) return;
+  const cell=atlas.width/6;
   ctx.save();ctx.translate(W2S(x),Y2S(y));ctx.scale(dir*camera.zoom,camera.zoom);
   ctx.globalCompositeOperation='screen';ctx.globalAlpha=opacity;
-  ctx.drawImage(atlas,frame%6*160,Math.floor(frame/6)*160,160,160,-size/2,-size/2,size,size);
+  ctx.drawImage(atlas,frame%6*cell,Math.floor(frame/6)*cell,cell,cell,-size/2,-size/2,size,size);
   ctx.restore();
 }
 function drawSwordCharge(f) {
@@ -326,11 +372,12 @@ function drawSwordCharge(f) {
   const t=clamp((f.t/f.act.impactAt-.55)/.45,0,1);
   if (t<=0) return;
   const hand=swordHand(f);
-  drawSwordAccent(Math.min(7,Math.floor(t*8)),hand.x,hand.y,f.act.m.six?94:65,f.face,t);
+  drawSwordAccent(Math.min(7,Math.floor(t*8)),hand.x,hand.y,f.act.m.six?94:65,f.face,f.act.swordColors[0],t);
 }
 function drawSword(p) {
-  const atlas=IMG.swords;
+  const atlas=IMG.swords?.[p.color];
   if (!atlas) return false;
+  const cellW=atlas.width/6, cellH=atlas.height/4;
   const age=p.age||0, idx=p.index||0;
   const frame=(Math.floor(age*.73)+idx*3)%24;
   const scale=camera.zoom;
@@ -341,13 +388,14 @@ function drawSword(p) {
   ctx.save();ctx.translate(W2S(p.x),Y2S(p.y));ctx.scale(Math.sign(p.vx),1);
   ctx.rotate(Math.atan2(p.vy,Math.abs(p.vx)));
   ctx.globalCompositeOperation='screen';ctx.globalAlpha=p.group ? .84+.16*(idx%2) : .97;
-  ctx.drawImage(atlas,frame%6*384,Math.floor(frame/6)*96,384,96,-reach,-height*.5,reach,height);
+  ctx.drawImage(atlas,frame%6*cellW,Math.floor(frame/6)*cellH,cellW,cellH,-reach,-height*.5,reach,height);
   ctx.restore();return true;
 }
 function fireProj(f, m) {
   const p = m.proj, n = p.count || 1, hand=swordHand(f);
+  if (n === 1) f.lastSingleColor = f.act.swordColors[0];
   for (let i = 0; i < n; i++) projs.push({ owner: f, sword:true, origin:hand, age:0, x:hand.x, y:hand.y, vx: Math.cos(p.angle || 0) * p.speed * f.face,
-    vy: Math.sin(p.angle || 0) * p.speed, w: p.w, h: p.h, color: p.color, delay: i * (p.gap || 0), life: 90, m: { dmg: p.dmg, kb: 6, stun: 22, launch: p.launch, knock: !!p.launch } });
+    vy: Math.sin(p.angle || 0) * p.speed, w: p.w, h: p.h, color: f.act.swordColors[i], delay: i * (p.gap || 0), life: 90, m: { dmg: p.dmg, kb: 6, stun: 22, launch: p.launch, knock: !!p.launch } });
 }
 function fireBeam(f, m) {
   if (m.six) { fireSixSwords(f,m); return; }
@@ -517,9 +565,9 @@ function step() {
     const o = opp(p.owner); const oy = GROUND - o.y - CHAR_PX * 0.55;
     const nearX=o.x>=Math.min(previousX,p.x)-28 && o.x<=Math.max(previousX,p.x)+28;
     if (nearX && Math.abs(p.y-oy)<CHAR_PX*.5 && o.state!=='ko' && o.inv<=0 && !p.group?.hit) {
-      applyHit(p.owner,o,p.m,{proj:true,unblockable:!!p.group});
+      applyHit(p.owner,o,p.m,{proj:true,unblockable:!!p.group,color:p.color});
       if (p.sword) parts.push({swordBurst:true,x:o.x,y:clamp(p.y,GROUND-o.y-CHAR_PX,GROUND-o.y-18),
-        dir:Math.sign(p.vx),size:p.group?210:130,t:16,max:16});
+        dir:Math.sign(p.vx),size:p.group?210:130,t:16,max:16,color:p.color});
       if (p.group) p.group.hit=true;
       else p.life=0;
     }
@@ -726,7 +774,7 @@ function drawFX() {
     ctx.restore(); }
   for (const p of parts) {
     if (p.swordBurst) {
-      drawSwordAccent(8+Math.min(15,p.max-p.t),p.x,p.y,p.size,p.dir);
+      drawSwordAccent(8+Math.min(15,p.max-p.t),p.x,p.y,p.size,p.dir,p.color);
       continue;
     }
     const a = p.t / (p.max || 20);
