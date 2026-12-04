@@ -1,5 +1,5 @@
 {
-  "_说明": "每个角色的动作片段。所有视频都用同一张站姿图做首帧和尾帧，角色面朝右，纯绿背景，固定机位。pre_ms=起手到命中帧的时长，post_ms=命中帧到收势的时长，hold=命中帧额外停留帧数（打击感），impact=命中帧检测方式：reach_right(最向右伸展)/reach_up(最高)/lowest(最低)/none。loop=循环动作。",
+  "_说明": "每个角色的动作片段。动作视频首尾使用同一张参考图。地面、升空和初次悬浮用站姿，其他空中动作用该角色 hover 原片第 0 帧。角色面朝右，纯绿背景，固定机位。pre_ms=起手到命中帧的时长，post_ms=命中帧到收势的时长，hold=命中帧额外停留帧数（打击感），impact=命中帧检测方式：reach_right(最向右伸展)/reach_up(最高)/lowest(最低)/none。loop=循环动作。",
   "style_prompt": "二维日本动漫赛璐璐风格，粗黑描边，平涂上色，二到三层硬边阴影。与首帧图片完全相同的角色、脸、发型、服装、配色和画风，全程保持一致。正侧面全身，角色面朝画面右侧，角色全身始终完整在画面内。固定机位，镜头完全不动，不推拉、不摇移、不切镜。纯绿色背景(#00FF00)，没有地面、没有阴影、没有文字、没有光效特效、没有烟尘、没有其他人物。",
   "action_suffix": "动作要有力度和重心：先有明显的蓄力预备，再快速有力地出招，出招后短暂停顿，最后收势，回到与首帧完全相同的格斗站姿并保持静止到结束。整套动作在前三秒内完成。",
   "loop_suffix": "动作循环自然，结尾与开头的姿势完全相同。",
@@ -7,6 +7,7 @@
     "qiaofeng": {
       "name": "乔峰",
       "ref_prompt": "乔峰，高大魁梧的中国武侠豪杰，肩宽体壮，头身比约1比7，浓眉，短胡须，头发在头顶束成发髻，额前几缕碎发。深褐色粗布短打上衣，土黄色宽腰带和衣边，深褐色长裤，土黄色绑腿，黑色布鞋，赤手空拳。正侧面全身，面朝画面右侧，双脚前后分开、膝盖微弯的格斗架势，双拳握紧放在胸前，前手略高。",
+      "ult_cinematic": {"id": "ult_cinematic", "duration_seconds": 3.5, "style": "沿用批准的角色站姿图、面孔、衣装和赛璐璐笔触。动态山巅背景，无文字无边框，单人连续镜头。", "variants": {"landscape": "0–1 秒，山巅松影下从腰侧低角度仰拍乔峰沉肩收掌，近处落叶掠过镜头。1–2.5 秒，镜头绕肩弧行约六十度，夕光在胡须、袖边勾出金线，五缕龙形金气由掌前聚拢。2.5–3.5 秒，乔峰看向右侧猛然推掌，五个龙头迎向右侧画外，最后收在手掌发力的瞬间，接回游戏发射。横屏 16:9，人物偏左，右半留给龙势。", "portrait": "0–1 秒，从下向上沿腰带和前臂抬镜至乔峰眉眼，衣袂在风中起伏。1–2.5 秒，机位在胸前小弧绕到三分侧面，山峰和云层前后错动，五缕金色龙气盘在手臂下方。2.5–3.5 秒，乔峰推向右前方，五龙沿画面对角线汇向掌前。竖屏 9:16，脸、手和龙头始终在中央安全区，结尾定在出掌瞬间。"}},
       "clips": [
         {"id": "idle",     "loop": true,  "target_ms": 1200, "action": "原地格斗架势的呼吸起伏，身体随呼吸轻微上下，双拳在胸前微微晃动，双脚不移动。"},
         {"id": "walk",     "loop": true,  "target_ms": 900,  "action": "保持格斗架势原地向前踏步滑步，像在跑步机上一样，身体不离开画面中央，步伐沉稳有力。"},
@@ -22,12 +23,25 @@
         {"id": "qinlong",  "loop": false, "target_ms": 700,  "pre_ms": 250, "post_ms": 450, "impact": "reach_right", "hold": 2, "action": "单手五指张开向右前方隔空一抓，然后用力把手拉回胸前，像把远处的东西吸过来。"},
         {"id": "jianlong", "loop": false, "target_ms": 750,  "pre_ms": 300, "post_ms": 450, "impact": "reach_up", "hold": 3, "action": "半蹲蓄力，然后双掌向右上方托起猛推，身体随之伸展，气势磅礴。"},
         {"id": "kanglong", "lock_ground": true, "loop": false, "target_ms": 900,  "pre_ms": 450, "post_ms": 450, "impact": "reach_right", "hold": 4, "action": "双掌收在腰侧深深蓄力，然后向右跨出一大步，单掌全力向右推出，手臂完全伸直，身体前倾，力道千钧。"},
-        {"id": "ult",      "loop": false, "target_ms": 1600, "pre_ms": 1000,"post_ms": 600, "impact": "reach_right", "hold": 8, "action": "双脚扎马步，仰天怒吼运气，双臂缓缓画圆蓄力，然后双掌同时向右全力推出，手臂伸直，身体前压，衣服和头发向后飘。"}
+        {"id": "ult",      "loop": false, "target_ms": 1600, "pre_ms": 1000,"post_ms": 600, "impact": "reach_right", "hold": 8, "action": "双脚扎马步，仰天怒吼运气，双臂缓缓画圆蓄力，然后双掌同时向右全力推出，手臂伸直，身体前压，衣服和头发向后飘。"},
+        {"id": "fly_up", "source_window": [0.18, 2.2], "reference": "stance", "lock_ground": true, "loop": false, "target_ms": 500, "action": "屈膝蹬地向上腾起，收膝停在空中。", "prompt": "乔峰升空起势。横版二维武侠格斗游戏单人动作。完全沿用参考图中的乔峰面孔、发髻、胡须、衣服、笔触和比例，侧身朝右，全身完整入画，固定镜头、固定大小。先明显沉肩屈膝压低重心，双掌收向腰间，眉峰紧收；脚掌蹬地，腰背展开，肘向后带，身体拔高，双脚离地并微收膝。衣摆腰带和发梢慢半拍追上，最高点短暂定姿后柔和收回参考尾帧。动作有重量，位移克制保证头脚全程完整。背景纯色绿幕 RGB(0,255,0)，无地平线、无阴影、无光效、无文字、无其他角色。"},
+        {"id": "hover", "source_window": [1.65, 3.85], "reference": "stance", "lock_ground": true, "loop": true, "target_ms": 1100, "action": "两腿错开微屈浮空戒备，头发、衣袖随呼吸迎风摆动。", "prompt": "乔峰云中悬浮。横版二维武侠格斗游戏单人动作。完全沿用参考图中的乔峰面孔、发髻、胡须、衣服、笔触和比例，侧身朝右，全身完整入画，固定镜头、固定大小。由首帧自然收膝，双脚离地，双腿一前一后微屈，双掌在胸前戒备；胸口随呼吸起伏，眼神专注，发梢衣摆和腰带有层次地迎风摆动。中间连续稳定悬浮两轮呼吸，最后柔和回到参考尾帧。人物处于画面中心，纯色绿幕 RGB(0,255,0)，无地平线、无阴影、无云朵、无特效、无文字、无其他角色。"},
+        {"id": "air_dash", "source_window": [1.55, 3.92], "reference": "hover", "lock_ground": true, "loop": false, "target_ms": 330, "action": "双脚离地，前倾收肘向右冲刺，减速后收膝回到原姿。", "prompt": "乔峰空中前冲。参考首尾图均为同一次悬浮视频的第一帧。横版二维武侠格斗游戏单人动作，沿用参考图的脸、胡须、发髻、衣装和笔触。全身朝右，双脚悬空；先收肘收膝蓄力，再头肩带动前探，躯干斜向前倾、后腿向后伸展，衣带和发梢受风后扬。冲刺有清楚的发力、延伸和减速，最后收膝回到原始首帧。固定侧面镜头与人物大小，身体中心只小幅前移，头脚始终完整入画。纯绿幕 RGB(0,255,0)，无阴影、无速度线、无特效、无地面、无其他角色、无文字。"},
+        {"id": "air_punch", "reference": "hover", "lock_ground": true, "loop": false, "target_ms": 330, "action": "悬空转腰，出拳前送，再收肘回浮空架势。"},
+        {"id": "air_kick", "reference": "hover", "lock_ground": true, "loop": false, "target_ms": 400, "action": "提起前膝在空中踢出，另一腿维持平衡，收腿回正。"},
+        {"id": "dive", "reference": "hover", "lock_ground": true, "loop": false, "target_ms": 470, "action": "空中收身，斜向右下俯冲，下压发力，再回原姿。"},
+        {"id": "air_hit", "reference": "hover", "lock_ground": true, "loop": false, "target_ms": 420, "action": "胸口受到冲击，肩和头向后，腿失去平衡下垂，复位。"},
+        {"id": "kick", "reference": "stance", "loop": false, "target_ms": 450, "impact": "reach_right", "action": "侧身提膝向前正蹬，胯部带动脚跟伸出。"},
+        {"id": "knee", "reference": "stance", "loop": false, "target_ms": 450, "impact": "reach_right", "action": "冲步提膝，用膝锋向右撞出。"},
+        {"id": "launcher", "reference": "stance", "loop": false, "target_ms": 450, "impact": "reach_right", "action": "下蹲借力，一条腿由下向上挑踢。"},
+        {"id": "sweep", "reference": "stance", "loop": false, "target_ms": 450, "impact": "reach_right", "action": "屈腿贴地转胯，另一腿横向扫出。"},
+        {"id": "quake", "reference": "stance", "loop": false, "target_ms": 450, "impact": "lowest", "action": "俯身左脚踏实，右掌重拍地面。"}
       ]
     },
     "duanyu": {
       "name": "段誉",
       "ref_prompt": "段誉，身形修长的中国武侠书生，清秀俊朗，头身比约1比7.5，头戴白色小发冠，黑色长发披在背后。浅青色长衫外袍，白色内衫，宽大的袖子，腰系青色腰带，黑色布鞋，右手握着一把合起的折扇。正侧面全身，面朝画面右侧，轻松灵巧的站姿，身体微侧，左手剑指放在胸前，右手折扇自然下垂。",
+      "ult_cinematic": {"id": "ult_cinematic", "duration_seconds": 3.5, "style": "沿用批准的角色站姿图、面孔、衣装和赛璐璐笔触。动态山巅背景，无文字无边框，单人连续镜头。", "variants": {"landscape": "0–1 秒，从山巅石面低机位仰拍段誉抬起剑指，近景花瓣掠过，青衫长袖由内向外展开。1–2.5 秒，镜头从侧后绕到前侧约六十度，红、金、绿、青、蓝、紫六色剑光依次映上手指与脸。2.5–3.5 秒，目光定住右方，指尖六色蓄满，停在将发未发的动作，随后接回游戏。横屏 16:9，人物在左，右侧留出剑路。", "portrait": "0–1 秒，从折扇和衣摆向上仰拍段誉，花瓣近镜虚化。1–2.5 秒，小弧绕至人物前侧，发带与长袖随风摆动；六种独立色光由下而上绕过前臂，照出专注的眼神。2.5–3.5 秒，手指朝右前方送出，取脸和指尖同框，停在发射前一刻。竖屏 9:16 独立构图，人物不贴边。"}},
       "clips": [
         {"id": "idle",     "loop": true,  "target_ms": 1400, "action": "轻松站立，身体随呼吸轻轻起伏，衣袖和长衫下摆微微飘动，双脚不移动。"},
         {"id": "walk",     "loop": true,  "target_ms": 900,  "action": "轻盈地原地向前踏步，像在跑步机上，身体不离开画面中央，长衫下摆随步伐摆动。"},
@@ -45,7 +59,19 @@
         {"id": "shaoze",   "loop": false, "target_ms": 600,  "pre_ms": 250, "post_ms": 350, "impact": "reach_up", "hold": 2, "action": "左手伸出小拇指，向右上方斜指，手臂伸直，身体随之向上舒展。"},
         {"id": "lingbo",   "loop": false, "target_ms": 450,  "pre_ms": 150, "post_ms": 300, "impact": "none", "action": "脚踩奇特的步法，身体快速向右滑步，衣袖飘起，然后停在原位恢复站姿。"},
         {"id": "beiming",  "loop": false, "target_ms": 800,  "pre_ms": 300, "post_ms": 500, "impact": "reach_right", "hold": 2, "action": "双手掌心向右前方张开，身体后坐摆出吸纳的架势，然后双手向后收回胸前，像在吸取力量。"},
-        {"id": "ult",      "loop": false, "target_ms": 1700, "pre_ms": 1100,"post_ms": 600, "impact": "reach_right", "hold": 8, "action": "闭目凝神双手合十运气，长发和衣袖向上飘扬，然后睁眼，双手十指同时向右前方张开猛指，手臂伸直，身体前倾，气势惊人。"}
+        {"id": "ult",      "loop": false, "target_ms": 1700, "pre_ms": 1100,"post_ms": 600, "impact": "reach_right", "hold": 8, "action": "闭目凝神双手合十运气，长发和衣袖向上飘扬，然后睁眼，双手十指同时向右前方张开猛指，手臂伸直，身体前倾，气势惊人。"},
+        {"id": "fly_up", "reference": "stance", "lock_ground": true, "loop": false, "target_ms": 500, "action": "屈膝蹬地向上腾起，收膝停在空中。"},
+        {"id": "hover", "reference": "stance", "lock_ground": true, "loop": true, "target_ms": 1100, "action": "两腿错开微屈浮空戒备，头发、衣袖随呼吸迎风摆动。"},
+        {"id": "air_dash", "reference": "hover", "lock_ground": true, "loop": false, "target_ms": 330, "action": "双脚离地，前倾收肘向右冲刺，减速后收膝回到原姿。"},
+        {"id": "air_punch", "reference": "hover", "lock_ground": true, "loop": false, "target_ms": 330, "action": "悬空转腰，出拳前送，再收肘回浮空架势。"},
+        {"id": "air_kick", "reference": "hover", "lock_ground": true, "loop": false, "target_ms": 400, "action": "提起前膝在空中踢出，另一腿维持平衡，收腿回正。"},
+        {"id": "dive", "reference": "hover", "lock_ground": true, "loop": false, "target_ms": 470, "action": "空中收身，斜向右下俯冲，下压发力，再回原姿。"},
+        {"id": "air_hit", "reference": "hover", "lock_ground": true, "loop": false, "target_ms": 420, "action": "胸口受到冲击，肩和头向后，腿失去平衡下垂，复位。"},
+        {"id": "kick", "reference": "stance", "loop": false, "target_ms": 450, "impact": "reach_right", "action": "提膝向右快速侧踢，青袍下摆翻起。"},
+        {"id": "knee", "reference": "stance", "loop": false, "target_ms": 450, "impact": "reach_right", "action": "凌波滑步后踢出一脚，折扇留在胸前。"},
+        {"id": "launcher", "reference": "stance", "loop": false, "target_ms": 450, "impact": "reach_right", "action": "错步轻跃，前腿从下往上踢高。"},
+        {"id": "sweep", "reference": "stance", "loop": false, "target_ms": 450, "impact": "reach_right", "action": "单腿屈膝降低重心，另一脚贴地横扫。"},
+        {"id": "zhongchong", "reference": "hover", "loop": false, "target_ms": 450, "impact": "reach_right", "action": "悬浮半转身，中指斜向右下点出，袖口追随手腕。"}
       ]
     }
   }

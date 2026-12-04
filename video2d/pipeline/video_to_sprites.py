@@ -22,8 +22,9 @@ CHAR_H = 520          # 站姿时角色的像素高度（所有动作统一）
 MAX_ATLAS_W = 4096
 
 
-def extract_frames(video, tmp):
-    subprocess.run(['ffmpeg', '-v', 'error', '-i', str(video), '-vf', 'fps=30', str(tmp / '%04d.png')], check=True)
+def extract_frames(video, tmp, flight=False):
+    filters = 'fps=30,scale=min(1440\\,iw):-2' if flight else 'fps=30'
+    subprocess.run(['ffmpeg', '-v', 'error', '-i', str(video), '-vf', filters, str(tmp / '%04d.png')], check=True)
     return sorted(tmp.glob('*.png'))
 
 
@@ -120,12 +121,17 @@ def build(char, clip):
     vid = ROOT / f'videos/{char}/{clip["id"]}.mp4'
     if not vid.exists(): print('  跳过（没有视频）', vid); return
     with tempfile.TemporaryDirectory() as t:
-        paths = extract_frames(vid, pathlib.Path(t))
+        paths = extract_frames(vid, pathlib.Path(t), flight='reference' in clip)
         first = cv2.imread(str(paths[0]))
         if green_ratio(first) < 0.6:
             print(f'警告：{vid.name} 首帧背景不是纯绿')
         frames = [key_green(cv2.imread(str(p))) for p in paths]
     a, b, diffs = find_active(frames, clip.get('loop'))
+    if 'source_window' in clip:
+        start_s, end_s = clip['source_window']
+        a, b = max(0, round(start_s * 30)), min(len(frames)-1, round(end_s * 30))
+        if b <= a:
+            raise ValueError(f'原片不含标注的动作区间 {vid}')
 
     # 重新调速：起手段压到 pre_ms，命中后压到 post_ms，命中帧额外停留 hold 帧
     imp = None if clip.get('loop') else find_impact(frames, a, b, clip.get('impact', 'none'))
@@ -149,12 +155,20 @@ def build(char, clip):
         peak = a + int(np.argmax(diffs[a:b + 1]))
         order = resample_motion(frames, a, peak, 7) + resample_motion(frames, peak, b, 12)[1:]
         imp = None
+    elif clip.get('loop') and clip.get('source_window'):
+        # Retain the airborne hold. Ground preparation/recovery at either end of the film
+        # must not replay in the middle of a long hover. Pick the closest matching contour.
+        first_mask = frames[a][:, :, 3]
+        candidates = range(a + (b - a) // 2, b + 1)
+        end = min(candidates, key=lambda i: cv2.norm(first_mask, frames[i][:, :, 3], cv2.NORM_L1))
+        n = max(4, round(clip['target_ms'] / 1000 * OUT_FPS))
+        order = resample(a, end, n + 1)[:-1]
     elif clip.get('loop'):
         n = max(4, round(clip['target_ms'] / 1000 * OUT_FPS))
         order = resample(a, b, n)
     elif imp is None:
         n = max(3, round(clip['target_ms'] / 1000 * OUT_FPS))
-        order = resample(a, b, n)
+        order = resample_motion(frames, a, b, n) if clip.get('source_window') else resample(a, b, n)
     else:
         n1 = max(2, round(clip.get('pre_ms', 150) / 1000 * OUT_FPS))
         n2 = max(2, round(clip.get('post_ms', 250) / 1000 * OUT_FPS))
