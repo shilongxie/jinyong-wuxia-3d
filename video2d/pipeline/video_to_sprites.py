@@ -121,15 +121,35 @@ def build(char, clip):
     if not vid.exists(): print('  跳过（没有视频）', vid); return
     with tempfile.TemporaryDirectory() as t:
         paths = extract_frames(vid, pathlib.Path(t))
-        raw = [cv2.imread(str(p)) for p in paths]
-    if green_ratio(raw[0]) < 0.6:
-        print(f'  警告：{vid.name} 背景不是纯绿，抠像可能不干净，建议重新生成或改用 rembg')
-    frames = [key_green(f) for f in raw]
+        first = cv2.imread(str(paths[0]))
+        if green_ratio(first) < 0.6:
+            print(f'警告：{vid.name} 首帧背景不是纯绿')
+        frames = [key_green(cv2.imread(str(p))) for p in paths]
     a, b, diffs = find_active(frames, clip.get('loop'))
 
     # 重新调速：起手段压到 pre_ms，命中后压到 post_ms，命中帧额外停留 hold 帧
     imp = None if clip.get('loop') else find_impact(frames, a, b, clip.get('impact', 'none'))
-    if clip.get('loop'):
+    phases = None
+    if clip['id'] == 'jump':
+        foot = np.array([bbox(frame)[3] for frame in frames])
+        airborne = foot[0] - foot
+        peak = int(np.argmax(airborne[a:b + 1])) + a
+        threshold = max(5, 0.04 * airborne[peak])
+        above = np.flatnonzero(airborne[a:peak + 1] > threshold)
+        below = np.flatnonzero(airborne[peak:b + 1] <= threshold)
+        lift = max(a, a + int(above[0]) - 1) if len(above) else a
+        land = peak + int(below[0]) if len(below) else b
+        order = resample_motion(frames, a, lift, 5)
+        order += resample_motion(frames, lift, peak, 10)[1:]
+        order += resample_motion(frames, peak, land, 10)[1:]
+        order += resample_motion(frames, land, b, 8)[1:]
+        phases = [4, 13, 22]
+        imp = None
+    elif clip['id'] == 'hit':
+        peak = a + int(np.argmax(diffs[a:b + 1]))
+        order = resample_motion(frames, a, peak, 7) + resample_motion(frames, peak, b, 12)[1:]
+        imp = None
+    elif clip.get('loop'):
         n = max(4, round(clip['target_ms'] / 1000 * OUT_FPS))
         order = resample(a, b, n)
     elif imp is None:
@@ -148,7 +168,7 @@ def build(char, clip):
     foot_y = bb0[3]
     rows = np.where(a0[max(0, foot_y - 12):foot_y + 1].any(axis=0))[0]
     foot_x = int(rows.mean()) if len(rows) else (bb0[0] + bb0[2]) // 2
-    if clip.get('lock_ground'):
+    if clip.get('lock_ground') or clip['id'] in ('jump', 'hit'):
         # 横版场景共用一条地线。保留迈步时两只脚的相对高度。
         for i, frame in enumerate(sel):
             bounds = bbox(frame)
@@ -179,6 +199,10 @@ def build(char, clip):
         'anchor': [round((foot_x - x0) * scale), round((foot_y - y0) * scale)],
         'charH': CHAR_H, 'loop': bool(clip.get('loop')), 'impact': impact_out,
     }
+    if clip['id'] in ('jump', 'hit'):
+        meta['sourceFrames30'] = [int(i) for i in order]
+    if phases:
+        meta['phases'] = phases
     (outdir / f'{clip["id"]}.json').write_text(json.dumps(meta), encoding='utf-8')
 
     # 审片总览图：每帧缩略 + 命中帧红框

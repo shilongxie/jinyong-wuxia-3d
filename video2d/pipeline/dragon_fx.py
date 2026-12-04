@@ -1,60 +1,79 @@
-"""Convert the black-background Seedance dragon clip to a mobile-sized RGBA atlas."""
+"""Build full-HD game frames from the original dragon film, preserving its black levels."""
 import argparse
 from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image
+
+WIDTH, HEIGHT = 1920, 1080
+COUNT = 120
+SMALL = (768, 432)
 
 
-def extract_rgba(bgr, size):
-    rgb = cv2.cvtColor(cv2.resize(bgr, size, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)
-    peak = np.max(rgb, axis=2).astype(np.float32) / 255
-    opacity = np.clip((peak - 0.018) / 0.86, 0, 1) ** 0.74
-    # Infer soft coverage inside the lit scales to retain their shaded side.
-    interior = cv2.GaussianBlur(np.uint8(peak > 0.20) * 255, (0, 0), 2) / 255
-    opacity = np.maximum(opacity, 0.82 * interior)
-    straight_rgb = np.uint8(np.clip(rgb / np.maximum(opacity[:, :, None], 1 / 255), 0, 255))
-    # Dissolve the edges where the source camera passes close to the dragon.
-    ys, xs = np.indices(peak.shape)
-    edge_x = np.minimum(xs, size[0] - 1 - xs) / (size[0] * 0.095)
-    edge_y = np.minimum(ys, size[1] - 1 - ys) / (size[1] * 0.13)
-    edge = np.clip(np.minimum(edge_x, edge_y), 0, 1)
-    alpha = np.uint8(np.round(opacity * edge * edge * (3 - 2 * edge) * 255))
-    return Image.fromarray(np.dstack((straight_rgb, alpha)))
+def smooth(value):
+    v = np.clip(value, 0, 1)
+    return v * v * (3 - 2 * v)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path)
-    parser.add_argument("target", type=Path)
-    parser.add_argument("--start", type=float, default=0.0)
-    parser.add_argument("--end", type=float)
-    args = parser.parse_args()
-    width, height, frames, columns = 512, 288, 42, 7
-    cap = cv2.VideoCapture(str(args.source))
+def add_echo(scene, frames, t, upper):
+    # Each echo follows a different arc and is at another point in the turn.
+    src_t = t * (0.85 if upper else 0.72) + (0.13 if upper else 0.08)
+    opacity = (0.65 if upper else 0.48) * smooth((t - 0.035) / 0.18) * (1 - smooth((t - 0.58) / 0.23))
+    if opacity <= 0:
+        return
+    img = frames[min(len(frames) - 1, round(src_t * (len(frames) - 1)))]
+    progress = smooth((t - 0.13) / 0.60)
+    x = WIDTH * ((0.49 if upper else 0.36) + (0.36 if upper else 0.41) * progress)
+    y = HEIGHT * ((0.29 if upper else 0.82) + (-0.13 if upper else 0.03) * progress)
+    scale = (0.74 if upper else 0.89) + 0.35 * progress
+    mat = cv2.getRotationMatrix2D((SMALL[0] / 2, SMALL[1] / 2), (12 if upper else -10), scale)
+    mat[:, 2] += (x - SMALL[0] / 2, y - SMALL[1] / 2)
+    echo = cv2.warpAffine(img, mat, (WIDTH, HEIGHT))
+    # Optical screen blend keeps the main dragon's lit scales intact.
+    echo = cv2.convertScaleAbs(echo, alpha=opacity)
+    scene[:] = 255 - cv2.multiply(255 - scene, 255 - echo, scale=1 / 255)
+
+
+def build(source, target):
+    cap = cv2.VideoCapture(str(source))
     if not cap.isOpened():
-        raise SystemExit("Could not decode dragon video")
-    fps = cap.get(cv2.CAP_PROP_FPS)
-    last = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) - 1
-    first = round(args.start * fps)
-    if args.end is not None:
-        last = min(last, round(args.end * fps))
-    if not 0 <= first < last:
-        raise SystemExit("Invalid source time range")
-    atlas = Image.new("RGBA", (width * columns, height * ((frames + columns - 1) // columns)))
-    selected = np.rint(np.linspace(first, last, frames)).astype(int)
-    cap.set(cv2.CAP_PROP_POS_FRAMES, first)
-    for i in range(first, last + 1):
-        ok, frame = cap.read()
+        raise ValueError(source)
+    small_frames = []
+    ys, xs = np.indices((SMALL[1], SMALL[0]))
+    edge = np.minimum(np.minimum(xs, SMALL[0] - 1 - xs) / 65, np.minimum(ys, SMALL[1] - 1 - ys) / 47)
+    taper = smooth(edge)[:, :, None]
+    while True:
+        ok, img = cap.read()
         if not ok:
-            raise SystemExit(f"Missing video frame {i}")
-        for slot in np.flatnonzero(selected == i):
-            atlas.paste(extract_rgba(frame, (width, height)), (int(slot % columns) * width, int(slot // columns) * height))
+            break
+        small = cv2.resize(img, SMALL, interpolation=cv2.INTER_AREA)
+        small_frames.append(np.uint8(cv2.GaussianBlur(small, (0, 0), 0.85) * taper))
+    cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+    indices = np.rint(np.linspace(0, len(small_frames) - 1, COUNT)).astype(int)
+    sheet = np.empty((HEIGHT * 2, WIDTH * 2, 3), np.uint8)
+    target.mkdir(exist_ok=True, parents=True)
+    source_index = -1
+    for i, idx in enumerate(indices):
+        while source_index < idx:
+            ok, frame = cap.read()
+            if not ok:
+                raise ValueError(f'Missing source frame {idx}')
+            source_index += 1
+        scene = frame.copy()
+        add_echo(scene, small_frames, i / (COUNT - 1), True)
+        add_echo(scene, small_frames, i / (COUNT - 1), False)
+        x, y = i % 2 * WIDTH, i % 4 // 2 * HEIGHT
+        sheet[y:y + HEIGHT, x:x + WIDTH] = scene
+        if i % 4 == 3:
+            name = target / f'{i // 4:02}.webp'
+            if not cv2.imwrite(str(name), sheet, [cv2.IMWRITE_WEBP_QUALITY, 90]):
+                raise OSError(name)
     cap.release()
-    args.target.parent.mkdir(parents=True, exist_ok=True)
-    atlas.save(args.target, quality=89, method=5)
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path)
+    parser.add_argument('target', type=Path)
+    args = parser.parse_args()
+    build(args.source, args.target)
