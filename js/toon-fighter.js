@@ -2,7 +2,7 @@
  * Gameplay remains in core/anime-combat; no runtime retarget or cutout limbs. */
 (function (scope) {
  'use strict';
- const VERSION='20261203-toon-game2',ASSET_VERSION='20261203-toon-b1',BASE=new URL('assets/toon-b/',document.baseURI),CLIPS=['idle','walk','light_combo','high_kick'];
+ const VERSION='20261203-toon-game3',ASSET_VERSION='20261203-toon-b1',BASE=new URL('assets/toon-b/',document.baseURI),CLIPS=['idle','walk','light_combo','high_kick'];
  const ready=new Map(),pending=new Map();let manifestPromise;
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t;
  const aborted=()=>Object.assign(new Error('人物图集读取已取消'),{name:'AbortError'});
@@ -11,10 +11,10 @@
  async function imageLoader(url,parentSignal){
   const controller=new AbortController(),signal=controller.signal,forwardAbort=()=>controller.abort();let timedOut=false,image,objectURL,released=false;
   parentSignal.addEventListener('abort',forwardAbort,{once:true});if(parentSignal.aborted)controller.abort();
-  const timer=setTimeout(()=>{timedOut=true;controller.abort();},20000);
+  const timer=setTimeout(()=>{timedOut=true;controller.abort();},60000);
   const dispose=()=>{if(image){image.onload=image.onerror=null;image.src='';}if(objectURL&&!released){released=true;URL.revokeObjectURL(objectURL);}};
   try{
-   const response=await fetch(url,{signal,cache:'force-cache'});if(!response.ok)throw Error('人物图集 HTTP '+response.status);
+   const response=await fetch(url,{signal,cache:'force-cache',priority:'high'});if(!response.ok)throw Error('人物图集 HTTP '+response.status);
    const blob=await response.blob();if(signal.aborted)throw aborted();objectURL=URL.createObjectURL(blob);image=new Image();
    await new Promise((resolve,reject)=>{
    const abort=()=>{signal.removeEventListener('abort',abort);dispose();reject(aborted());};

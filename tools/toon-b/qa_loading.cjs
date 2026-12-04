@@ -1,6 +1,6 @@
 /* Targeted slow-network loading/cancellation checks, not a repeated combat run. */
 const {chromium}=require('playwright'),fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
-const BASE=process.env.QA_URL||'http://localhost:8766/?v=20261203-toon-game2',OUT='qa/toon-b/full-game';
+const BASE=process.env.QA_URL||'http://localhost:8766/?v=20261203-toon-game3',OUT='qa/toon-b/full-game';
 const report={url:BASE,status:'running',networkFixture:{atlasDelayMs:750,stageDelayMs:2500,source:'Unchanged local production bytes delayed at HTTP response; no model/scene quality substitution'},physicalIPhoneTested:false,errors:[],failedRequests:[],checks:{}};
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));let browser,page;
 (async()=>{

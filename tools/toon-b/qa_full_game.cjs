@@ -2,7 +2,7 @@
  * actual title/select/VS, controls, combat and production ArcadeFlow are used. */
 const {chromium}=require('playwright');
 const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
-const OUT='qa/toon-b/full-game',URL=process.env.QA_URL||'http://localhost:8766/?v=20261203-toon-game2';
+const OUT='qa/toon-b/full-game',URL=process.env.QA_URL||'http://localhost:8766/?v=20261203-toon-game3';
 const report={url:URL,status:'running',physicalIPhoneTested:false,checks:{},errors:[],badResponses:[],oldCutoutRequests:[],screenshots:[],combat:[],fixtures:{resultCountdowns:true,description:'Only completed KO countdowns/win totals are shortened for ladder flow. Combat checks use controlled start positions and a stunned defender, with production inputs and hit logic.'}};
 let browser,page;
 function observe(p){p.setDefaultTimeout(20000);p.on('pageerror',e=>report.errors.push(e.stack||e.message));p.on('response',r=>{if(r.status()>=400&&!/fonts\.(googleapis|gstatic)\.com|favicon/.test(r.url()))report.badResponses.push({status:r.status(),url:r.url()});});p.on('request',r=>{if(/\/assets\/anime\/(rig\.json|parts\/)/.test(r.url()))report.oldCutoutRequests.push(r.url());});}
