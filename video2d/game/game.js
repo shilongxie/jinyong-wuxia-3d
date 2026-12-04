@@ -63,6 +63,9 @@ async function loadChar(id) {
 async function loadStage() {
   for (const k of ['far', 'mid', 'near']) IMG['stage_' + k] = await loadImg(`data/stage/${k}.webp`);
 }
+async function loadSkillEffects() {
+  IMG.dragon = await loadImg('data/fx/palm-dragon.webp');
+}
 
 /* ---------------- 输入 ---------------- */
 const keys = {}, pressed = {};
@@ -180,6 +183,11 @@ function spawnSpark(f, color, n, small) {
   parts.push({ x: f.x, y, r: 10, grow: small ? 6 : 12, t: 12, ring: true, c: color });
 }
 function callout(f, text) { texts.push({ x: f.x, y: GROUND - CHAR_PX * 1.15, text: '「' + text + '」', t: 60, c: f.d.color, big: true }); }
+function releaseDragon(f, width, angle, life, options = {}) {
+  parts.push({ dragon: true, x: f.x + f.face * (options.originX ?? 115),
+    y: GROUND - f.y - (options.height ?? 240), dir: f.face, width, angle,
+    max: life, t: life, ...options });
+}
 function startCutin(f) { game.cutin = { f, t: 0, len: 48 }; game.flash = 0; }
 function fireProj(f, m) {
   const p = m.proj, n = p.count || 1;
@@ -189,7 +197,15 @@ function fireProj(f, m) {
 function fireBeam(f, m) {
   // 大招：全屏光波，正前方无视距离命中
   const o = opp(f); const inFront = (o.x - f.x) * f.face > 0;
-  parts.push({ beam: true, x: f.x + f.face * 90, y: GROUND - CHAR_PX * 0.6, dir: f.face, t: 40, max: 40, c: m.beam, six: m.six });
+  if (f.id === 'qiaofeng' && IMG.dragon) {
+    const width = Math.max(620, Math.abs(o.x - f.x) + 220);
+    for (let wave = 0; wave < 3; wave++) {
+      releaseDragon(f, width * (0.75 + wave * 0.12), [-0.18, 0.12, -0.04][wave], 48,
+        { delay: wave * 6, originX: 58, height: 158 + wave * 32, advance: 0.55 });
+    }
+  } else {
+    parts.push({ beam: true, x: f.x + f.face * 90, y: GROUND - CHAR_PX * 0.6, dir: f.face, t: 40, max: 40, c: m.beam, six: m.six });
+  }
   game.shake = 22; game.flash = 6;
   if (inFront) { o.inv = 0; applyHit(f, o, { dmg: m.dmg, kb: 26, launch: 16, knock: true, shake: 20, hitstop: 20 }, { unblockable: true }); }
 }
@@ -221,8 +237,18 @@ function updateFighter(f, dt) {
       a.fired = true;
       if (m.proj) fireProj(f, m);
       else if (m.beam) fireBeam(f, m);
-      else if (m.grab) { const dx = (o.x - f.x) * f.face; if (dx > 0 && dx < m.grab && o.y < 60 && o.inv <= 0) { o.x = f.x + f.face * 140; applyHit(f, o, m, { unblockable: true }); spawnSpark(o, f.d.color, 18); } }
-      else if (m.reach) { meleeCheck(f, m); if (m.fx) parts.push({ fx: m.fx, x: f.x + f.face * 120, y: GROUND - f.y, dir: f.face, t: 24, max: 24, c: f.d.color }); }
+      else if (m.grab) {
+        const dx = (o.x - f.x) * f.face;
+        releaseDragon(f, clamp(dx, 210, m.grab), -0.03, 32, { reel: true, height: 188, originX: 40 });
+        if (dx > 0 && dx < m.grab && o.y < 60 && o.inv <= 0) {
+          o.x = f.x + f.face * 140; applyHit(f, o, m, { unblockable: true }); spawnSpark(o, f.d.color, 18);
+        }
+      }
+      else if (m.reach) {
+        meleeCheck(f, m);
+        if (m.fx === 'dragonHead') releaseDragon(f, 460, -0.055, 44, { originX: 118, height: 238 });
+        if (m.fx === 'dragonPillar') releaseDragon(f, 465, -1.19, 40, { originX: 72, height: 55 });
+      }
     }
     // 连招：轻攻命中帧之后再按轻攻，接下一段
     if (pr.light && /^light[12]$/.test(a.key) && f.t > a.impactAt) f.buffer = 'light' + (+a.key[5] + 1);
@@ -330,7 +356,7 @@ function step() {
     if (Math.abs(p.x - o.x) < p.w * 0.5 + 40 && Math.abs(p.y - oy) < CHAR_PX * 0.5 && o.state !== 'ko') { applyHit(p.owner, o, p.m, { proj: true }); p.life = 0; }
   }
   projs = projs.filter(p => p.life > 0 && p.x > 0 && p.x < STAGE_W);
-  for (const p of parts) { p.t--; if (p.line) { p.x += p.vx; p.y += p.vy; p.vx *= 0.9; p.vy *= 0.9; } if (p.ring) p.r += p.grow; }
+  for (const p of parts) { if (p.delay > 0) { p.delay--; continue; } p.t--; if (p.line) { p.x += p.vx; p.y += p.vy; p.vx *= 0.9; p.vy *= 0.9; } if (p.ring) p.r += p.grow; }
   parts = parts.filter(p => p.t > 0); texts.forEach(t => { t.t--; t.y -= t.big ? 0.3 : 1; }); texts = texts.filter(t => t.t > 0);
   ghosts.forEach(g => g.life--); ghosts = ghosts.filter(g => g.life > 0);
   if (game.msg && --game.msg.t <= 0) game.msg = null;
@@ -397,9 +423,61 @@ function drawFighter(f) {
   drawSprite(f, f.clip, f.t, f.x, f.y, f.face, 1, f.white > 0);
   if (DEBUG && f.act && f.act.m.reach) { ctx.strokeStyle = 'red'; ctx.strokeRect(W2S(f.x), Y2S(GROUND - f.y) - 200, f.act.m.reach * f.face * camera.zoom, 150); }
 }
+// The changing perspective, twisting scales and smoke are recorded in the video atlas.
+function drawDragonPhase(phase, x, y, width) {
+  if (!IMG.dragon) return;
+  const frame = clamp(Math.round(phase * 41), 0, 41);
+  const h = width * 288 / 512;
+  ctx.drawImage(IMG.dragon, (frame % 7) * 512, Math.floor(frame / 7) * 288, 512, 288,
+    x, y - h * 0.5, width, h);
+}
+function drawPalmCharge(f) {
+  const a = f.act;
+  if (a?.key !== 'kanglong' || a.fired || !IMG.dragon) return;
+  const u = clamp(f.t / a.impactAt, 0, 1);
+  const gather = Math.min(1, u / 0.65), thrust = clamp((u - 0.65) / 0.35, 0, 1);
+  const palm = 22 - 50 * gather + 175 * thrust;
+  const height = 228 - 62 * gather + 82 * thrust;
+  ctx.save(); ctx.translate(W2S(f.x), Y2S(GROUND - f.y)); ctx.scale(f.face * camera.zoom, camera.zoom);
+  ctx.translate(palm, -height);
+  const radius = 17 + 31 * u;
+  const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+  glow.addColorStop(0, 'rgba(255,253,196,0.92)'); glow.addColorStop(0.28, 'rgba(255,181,45,0.48)'); glow.addColorStop(1, 'rgba(251,127,26,0)');
+  ctx.globalAlpha = Math.min(1, u * 4); ctx.fillStyle = glow; ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+  for (let i = 0; i < 11; i++) {
+    const angle = 5.5 * u + i * 2.4;
+    const r = (1 - u) * 53 + 8 + i % 3 * 5;
+    const z = (1 + Math.sin(angle)) * 0.5;
+    ctx.globalAlpha = u * (0.28 + z * 0.72); ctx.fillStyle = z > 0.5 ? '#fff3b2' : '#e9953d';
+    ctx.beginPath(); ctx.ellipse(Math.cos(angle) * r, Math.sin(angle) * r * 0.47, 1.8 + z * 2, 1 + z, angle, 0, 7); ctx.fill();
+  }
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = Math.min(0.94, u * 1.7);
+  drawDragonPhase(0.45 * u, -60 * u, 0, 145 + 117 * u); ctx.restore();
+}
+function drawReleasedDragon(p) {
+  if (p.delay > 0) return;
+  const u = 1 - p.t / p.max;
+  const surge = 1 - (1 - u) ** 3;
+  const width = p.width * (p.reel ? 1 - 0.74 * surge : 0.57 + 0.43 * surge);
+  const travel = p.reel ? 0 : (p.advance ?? 0.28) * p.width * surge;
+  ctx.save();
+  ctx.translate(W2S(p.x), Y2S(p.y)); ctx.scale(p.dir * camera.zoom, camera.zoom); ctx.rotate(p.angle);
+  const phase = 0.45 + 0.55 * u, x = -width * 0.24 + travel;
+  const mist = clamp((u - 0.45) / 0.30, 0, 1);
+  if (mist < 1) {
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 0.92 * (1 - mist);
+    drawDragonPhase(phase, x, 0, width);
+  }
+  if (mist > 0) {
+    ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = mist * Math.min(1, (1 - u) * 4);
+    drawDragonPhase(phase, x, 0, width);
+  }
+  ctx.restore();
+}
 function drawFX() {
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   for (const g of ghosts) drawSprite(g.f, g.clip, g.t, g.x, g.y, g.face, g.life / 14 * 0.5, false);
+  for (const f of F) drawPalmCharge(f);
   for (const p of projs) { if (p.delay > 0) continue; const x = W2S(p.x), y = Y2S(p.y) ;
     const ang = Math.atan2(p.vy, p.vx); ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
     for (let i = 3; i >= 0; i--) { ctx.globalAlpha = 0.25 + (3 - i) * 0.2; ctx.fillStyle = i ? p.color : '#fff';
@@ -414,9 +492,7 @@ function drawFX() {
       for (const r of rows) for (let i = 3; i >= 0; i--) { ctx.globalAlpha = (0.2 + (3 - i) * 0.22) * e; ctx.fillStyle = i ? p.c : '#fff';
         const h = (p.six ? 16 : 90) * (1 + i * 0.5) * camera.zoom; ctx.fillRect(Math.min(x, x + len), y + r * camera.zoom - h / 2, Math.abs(len), h); }
       if (!p.six) { ctx.globalAlpha = e; ctx.fillStyle = p.c; ctx.font = `bold ${120 * camera.zoom}px serif`; ctx.textAlign = 'center'; ctx.fillText('龍', x + p.dir * 160, y + 40); } }
-    if (p.fx === 'dragonHead' || p.fx === 'dragonPillar') { const x = W2S(p.x), y = Y2S(GROUND); ctx.globalAlpha = a; ctx.fillStyle = p.c;
-      if (p.fx === 'dragonPillar') { const g = ctx.createLinearGradient(0, y, 0, y - 420); g.addColorStop(0, p.c); g.addColorStop(1, 'rgba(255,200,80,0)'); ctx.fillStyle = g; ctx.fillRect(x - 50, y - 420, 100, 420); }
-      else { ctx.beginPath(); ctx.ellipse(x + p.dir * 40, y - CHAR_PX * 0.6 * camera.zoom, 110 * camera.zoom, 60 * camera.zoom, 0, 0, 7); ctx.fill(); } }
+    if (p.dragon) drawReleasedDragon(p);
   }
   ctx.restore();
 }
@@ -487,7 +563,7 @@ function draw() {
 /* ---------------- 启动 ---------------- */
 (async () => {
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
-  await Promise.all([loadChar('qiaofeng'), loadChar('duanyu'), loadStage()]);
+  await Promise.all([loadChar('qiaofeng'), loadChar('duanyu'), loadStage(), loadSkillEffects()]);
   // 选人界面左右滑动
   let sx = null; cv.addEventListener('touchstart', e => { if (game.mode === 'select') sx = e.touches[0].clientX; });
   cv.addEventListener('touchend', e => { if (game.mode === 'select' && sx != null) { const dx = (e.changedTouches[0].clientX - sx); if (Math.abs(dx) > 40) game.pick ^= 1; else pressed.start = true; sx = null; } });
