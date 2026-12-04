@@ -1,7 +1,10 @@
 # Route B: own-model Mixamo → Blender cel render → sprite atlas
 
-Only `idle`, `walk`, `light_combo`, and `high_kick` are in scope. The existing
-game remains unchanged until both characters' rendered samples are reviewed.
+The source render scope is `idle`, `walk`, `light_combo`, and `high_kick`.
+After the samples were published, the user explicitly requested integration
+into the formal game. `js/toon-fighter.js` plays these same frames in the
+existing Three.js arena; other skills retain their combat rules and use
+representative native punch/kick poses until dedicated clips are made.
 
 All raw GLBs, FBXs, Blender files, PNG sequences and technical renders belong in
 the gitignored `assets/models/source/toon-b/` directory. Never publish the old
@@ -329,5 +332,6 @@ and retain compatibility with existing WebM. The QA verifies all source frames
 were observed, pause/step controls, two decoded atlas pages, a fixed high-kick
 comparison, and an 844×390 Chrome viewport. This viewport is not an iPhone device
 test or a physical-device frame-rate claim. Verify final playback in native
-Safari as well. Keep the review labeled as a test, and wait for user approval
-before replacing the formal game's characters or creating additional moves.
+Safari as well. Keep the review labeled as a test. The user subsequently
+authorized formal-game integration; further animation work follows the user's
+next requested scope.

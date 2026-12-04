@@ -1,0 +1,16 @@
+{
+  "version": "20261203-toon-game1",
+  "browser": "native macOS Safari",
+  "method": "cua_repl accessibility and screenshot",
+  "url": "http://localhost:8766/?v=20261203-toon-game1",
+  "observed": [
+    "Title click-start opens selection",
+    "New native-atlas Qiao Feng animated preview plus new same-model busts for both characters",
+    "Start button opens formal arcade battle with both new characters facing each other",
+    "Keyboard movement/attack input delivered through native browser",
+    "Full best-of-three result screen reached with both new portraits and Continue/Reselect/Title controls visibly drawn"
+  ],
+  "automatedCombatAndFlowReport": "report.json",
+  "physicalIPhoneTested": false,
+  "physicalIPhoneFPSMeasured": false
+}

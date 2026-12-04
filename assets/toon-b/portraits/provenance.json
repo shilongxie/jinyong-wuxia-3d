@@ -1,0 +1,189 @@
+{
+  "version": "20261203-toon-game1",
+  "technique": "Blender native-model idle frame, three_quarter orthographic, transparent crop",
+  "independentAIGeneration": false,
+  "characters": {
+    "qiaofeng": {
+      "sourceFrame": "assets/models/source/toon-b/qiaofeng/game-portrait-review/idle/0000.png",
+      "sourceFrameSHA256": "4757805ed57ac224c89e49af89313b0eb49e7c54eafce31eff4b2f515e2d7a2c",
+      "sourceBlend": "assets/models/source/toon-b/qiaofeng/native-obj-v2-four-actions.blend",
+      "sourceBlendSHA256": "02c4074c074dea926edf98fb5370b00747e9a536f531e327ecd3f7a7f0e37ad9",
+      "sourceAction": "idle",
+      "outputFrameZeroBased": 0,
+      "sourceFrameOneBased": 1,
+      "view": "three_quarter",
+      "opaqueBounds": {
+        "left": 219,
+        "top": 133,
+        "width": 215,
+        "height": 459
+      },
+      "outputs": {
+        "full": {
+          "file": "assets/toon-b/portraits/qiaofeng-full.webp",
+          "width": 480,
+          "height": 900,
+          "crop": {
+            "left": 215,
+            "top": 129,
+            "width": 223,
+            "height": 467
+          },
+          "bytes": 145428,
+          "sha256": "1b0d03b0f075f080a12819ab32472de285cfd56a309dfa6c62737910562afbfb",
+          "transparent": true,
+          "aspectRatioPreserved": true,
+          "framing": {
+            "alphaThreshold": 1,
+            "alphaBounds": {
+              "left": 43,
+              "top": 31,
+              "width": 394,
+              "height": 839
+            },
+            "maximumAlphaHeightPixels": 839,
+            "sourcePivotPixels": [
+              320,
+              590
+            ],
+            "fitResizedPixels": [
+              407,
+              852
+            ],
+            "fitOffsetPixels": [
+              36,
+              24
+            ],
+            "sourcePivotInOutputPixels": [
+              227.63677130044843,
+              865.0535331905782
+            ],
+            "footPivotPixels": [
+              227.63677130044843,
+              870
+            ],
+            "recommendedSprite": {
+              "targetVisibleHeightMetres": 1.75,
+              "scale": [
+                1.0011918951132301,
+                1.8772348033373063,
+                1
+              ],
+              "center": [
+                0.4742432735426009,
+                0.033333333333333326
+              ],
+              "note": "Three.Sprite center uses lower-left coordinates. Fixed visible-height normalization; no runtime pixel segmentation."
+            }
+          }
+        },
+        "bust": {
+          "file": "assets/toon-b/portraits/qiaofeng-bust.webp",
+          "width": 360,
+          "height": 450,
+          "crop": {
+            "left": 229,
+            "top": 129,
+            "width": 209,
+            "height": 275
+          },
+          "bytes": 73722,
+          "sha256": "c74388f82dd8a3beb30e760dc27237b7a306a55e110f5d5961f5e9d3a45d4eb1",
+          "transparent": true,
+          "aspectRatioPreserved": true
+        }
+      }
+    },
+    "duanyu": {
+      "sourceFrame": "assets/models/source/toon-b/duanyu/game-portrait-review/idle/0000.png",
+      "sourceFrameSHA256": "d84aa35c12325ad09077fc6e727cbde28fcc8361a6278c1e18cc0c004522a5ac",
+      "sourceBlend": "assets/models/source/toon-b/duanyu/native-obj-v2-reviewed-candidate.blend",
+      "sourceBlendSHA256": "fa0e1357bcca9c7b5343595184edee45f8c15ca6152003bd0a0afbd0e639fc44",
+      "sourceAction": "idle",
+      "outputFrameZeroBased": 0,
+      "sourceFrameOneBased": 1,
+      "view": "three_quarter",
+      "opaqueBounds": {
+        "left": 184,
+        "top": 176,
+        "width": 263,
+        "height": 416
+      },
+      "outputs": {
+        "full": {
+          "file": "assets/toon-b/portraits/duanyu-full.webp",
+          "width": 480,
+          "height": 900,
+          "crop": {
+            "left": 180,
+            "top": 172,
+            "width": 271,
+            "height": 424
+          },
+          "bytes": 134170,
+          "sha256": "e30b6f9c305b4b19f78948103ddf06ae59fc0313a27033b7889d6b728cb0f269",
+          "transparent": true,
+          "aspectRatioPreserved": true,
+          "framing": {
+            "alphaThreshold": 1,
+            "alphaBounds": {
+              "left": 31,
+              "top": 118,
+              "width": 420,
+              "height": 665
+            },
+            "maximumAlphaHeightPixels": 665,
+            "sourcePivotPixels": [
+              320,
+              590
+            ],
+            "fitResizedPixels": [
+              432,
+              676
+            ],
+            "fitOffsetPixels": [
+              24,
+              112
+            ],
+            "sourcePivotInOutputPixels": [
+              247.17343173431735,
+              778.433962264151
+            ],
+            "footPivotPixels": [
+              247.17343173431735,
+              783
+            ],
+            "recommendedSprite": {
+              "targetVisibleHeightMetres": 1.75,
+              "scale": [
+                1.263157894736842,
+                2.3684210526315788,
+                1
+              ],
+              "center": [
+                0.5149446494464944,
+                0.13
+              ],
+              "note": "Three.Sprite center uses lower-left coordinates. Fixed visible-height normalization; no runtime pixel segmentation."
+            }
+          }
+        },
+        "bust": {
+          "file": "assets/toon-b/portraits/duanyu-bust.webp",
+          "width": 360,
+          "height": 450,
+          "crop": {
+            "left": 257,
+            "top": 172,
+            "width": 177,
+            "height": 250
+          },
+          "bytes": 71098,
+          "sha256": "de886071f1ad292bc51b874493cf67d8a6203bf5a3cf1ac297cd7ae041972990",
+          "transparent": true,
+          "aspectRatioPreserved": true
+        }
+      }
+    }
+  }
+}

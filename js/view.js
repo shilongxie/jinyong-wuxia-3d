@@ -168,8 +168,8 @@ function nativeBones(root) {
 }
 function nativeAsset(d) {
   if(d.model?.spriteRig){
-    if(typeof AnimeFighter!=='function')return Promise.reject(assetError(d,new Error('动漫人物模块尚未加载，请刷新')));
-    return AnimeFighter.load(d).then(asset=>{EV.emit('assetProgress',{id:d.id,phase:'ready',done:true});return asset;}).catch(error=>{throw assetError(d,error);});
+    if(typeof ToonFighter!=='function')return Promise.reject(assetError(d,new Error('人物图集模块尚未加载，请刷新')));
+    return ToonFighter.load(d).then(asset=>{EV.emit('assetProgress',{id:d.id,phase:'ready',done:true});return asset;}).catch(error=>{throw assetError(d,error);});
   }
   if (!d.model?.native || !loader) return Promise.reject(assetError(d,new Error('人物尚未完成自身原生动作：'+d.name)));
   if(typeof THREE.cloneSkeleton!=='function'||typeof NativeCharacterAnimation!=='function')return Promise.reject(assetError(d,new Error('人物引擎尚未更新，请刷新页面后重试')));
@@ -292,16 +292,19 @@ function updateAnim(v,f,dt) {
 function attachModel(v,d) {
   v.ready=false;
   if(d.model?.spriteRig){
-    nativeAsset(d).then(()=>{
+    nativeAsset(d).then(async()=>{
       if(v.disposed)return;
-    const actor=v.anime=new AnimeFighter(d);
+    const actor=v.anime=new ToonFighter(d);
+      actor.onError=error=>{if(!v.disposed){v.loadError=error;v.ready=false;assetError(d,error);}};
       v.rig.root.add(actor.root);
       const B=actor.bones;
       v.model={holder:actor.root,B,finger:B.handR,ok:true,anime:true};
       v.rig.base=B.handR;v.rig.tip=B.handR;v.rig.armF.hand=B.handR;
       B.handR.add(v.handGlow);v.handGlow.position.set(0,0,.015);
       const ghostMap=new THREE.TextureLoader().load(d.model.portraits.full);ghostMap.colorSpace=THREE.SRGBColorSpace;v.animeGhostMap=ghostMap;
-      v.animeGhosts=Array.from({length:3},()=>{const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:ghostMap,color:d.id==='duanyu'?'#9fe5ee':'#edd1a1',transparent:true,opacity:0,depthWrite:false,toneMapped:false}));sprite.scale.set(.84,1.75,1);sprite.visible=false;scene.add(sprite);return sprite;});
+      v.animeGhosts=Array.from({length:3},()=>{const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:ghostMap,color:d.id==='duanyu'?'#9fe5ee':'#edd1a1',transparent:true,opacity:0,depthWrite:false,toneMapped:false}));const frame=d.model.ghostFrame;sprite.scale.set(frame.scale[0],frame.scale[1],1);sprite.center.set(frame.center[0],frame.center[1]);sprite.visible=false;scene.add(sprite);return sprite;});
+      await actor.whenReady;
+      if(v.disposed)return;
       v.ready=true;
     }).catch(error=>{if(!v.disposed){v.loadError=error;assetError(d,error);}});
     return;
@@ -336,7 +339,7 @@ function attachModel(v,d) {
 
 /* ---------------- 角色视图：模型、残影、光环、冰冻、剑光拖尾 ---------------- */
 let views = []; window.__getViews = () => views;
-V.nativeStatus=()=>({cachedCharacters:nativeAssets.size,views:views.map(v=>({id:v.f.def.id,ready:!!v.ready,native:!!v.anim?.native,animation:v.anim?.key,secondaryBones:v.secondary?.nodes.length||0,secondaryStats:v.secondary?{...v.secondary.stats}:null,secondarySkipped:v.secondary?.skipped||[],error:v.loadError?.message||null}))});
+V.nativeStatus=()=>({cachedCharacters:nativeAssets.size,views:views.map(v=>({id:v.f.def.id,ready:!!v.ready,native:!!v.anim?.native,technique:v.anime?.technique||'native-glb',animation:v.anime?.currentClip||v.anim?.key,atlasFrame:v.anime?.frame??null,atlasCache:v.anime?.cacheStats||null,secondaryBones:v.secondary?.nodes.length||0,secondaryStats:v.secondary?{...v.secondary.stats}:null,secondarySkipped:v.secondary?.skipped||[],error:v.loadError?.message||null}))});
 V.fingertip = f => {
   const v=views.find(view=>view.f===f);
   if (!v) return T3(WX.hand(f));
@@ -373,7 +376,7 @@ function disposeModelTextures(root){
  textures.forEach(t=>{if(t.image?.close)images.add(t.image);t.dispose();});images.forEach(i=>i.close());skeletons.forEach(s=>s.dispose());
 }
 function disposeObj(o) { o.removeFromParent(); const geometries=new Set(),materials=new Set();o.traverse(x=>{if(x.isInstancedMesh)x.dispose();if(x.geometry&&!x.userData.nativeSharedGeometry)geometries.add(x.geometry);if(x.material)[].concat(x.material).forEach(m=>materials.add(m));});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose()); }
-function clearViews() { views.forEach(v=>{v.disposed=true;v.anime?.dispose();v.animeGhosts?.forEach(g=>disposeObj(g));v.animeGhostMap?.dispose();v.secondary?.dispose();v.contact.dispose();v.anim?.player?.dispose();if(v.imported)disposeModelTextures(v.imported);disposeObj(v.rig.root);v.ghosts.forEach(g=>{if(g.native)disposeModelTextures(g.model);disposeObj(g.root);});if(v.trail)disposeObj(v.trail.m);});views=[];WX.AnimeFX?.clear(); }
+function clearViews() { views.forEach(v=>{v.disposed=true;v.handGlow?.removeFromParent();v.handGlow?.material.dispose();v.anime?.dispose();v.animeGhosts?.forEach(g=>disposeObj(g));v.animeGhostMap?.dispose();v.secondary?.dispose();v.contact.dispose();v.anim?.player?.dispose();if(v.imported)disposeModelTextures(v.imported);disposeObj(v.rig.root);v.ghosts.forEach(g=>{if(g.native)disposeModelTextures(g.model);disposeObj(g.root);});if(v.trail)disposeObj(v.trail.m);});views=[];WX.AnimeFX?.clear(); }
 V.previewCharacter = index => {
   clearViews();const f=new WX.Fighter(WX.CHARS[index],0,WX.blank());f.p=WX.v3(0,0,0);f.opp=f;f.state='idle';f.inv=0;f.yaw=-Math.PI/2;
   V.previewActive=true;V.previewF=f;views=[makeView(f)];
@@ -395,7 +398,7 @@ function syncViews(dt) {
     const a = AURA.find(x => f.b(x[0])); v.aura.visible = !!a && !!G.cine; if (a) { v.aura.material.color.set(a[1]); const s = 1.5 + Math.sin(G.frame * 0.25) * 0.12; v.aura.scale.set(s * 0.8, s * 1.15, 1); }
     v.handGlow.visible = !!(f.glow && f.glow.t > 0); if (v.handGlow.visible) { v.handGlow.material.color.set(f.glow.c).multiplyScalar(2); v.handGlow.material.opacity = Math.min(.35, f.glow.t / 36); }
     v.ice.visible = !v.anime && f.b('freeze') > 0;
-    v.animeGhosts?.forEach((sprite,i)=>{const snap=f.ghosts[i];sprite.visible=!!snap;if(snap){sprite.position.set(snap.p.x,snap.p.y+.87,snap.p.z);sprite.material.opacity=Math.min(.33,snap.alpha*.6);}});
+    v.animeGhosts?.forEach((sprite,i)=>{const snap=f.ghosts[i];sprite.visible=!!snap;if(snap){sprite.position.set(snap.p.x,snap.p.y,snap.p.z);sprite.scale.x=Math.abs(sprite.scale.x)*(v.anime.facing||1);sprite.material.opacity=Math.min(.33,snap.alpha*.6);}});
     v.ghosts.forEach(g=>{const snapshot=f.ghosts.at(-1);g.root.visible=!!snapshot&&!!v.ready;if(!snapshot||!v.ready)return;
       if(g.snapshot!==snapshot){g.snapshot=snapshot;g.root.position.set(snapshot.p.x,snapshot.p.y,snapshot.p.z);g.root.rotation.y=snapshot.yaw||0;g.holder.position.y=v.model.holder.position.y;v.imported.traverse(o=>{if(!o.isBone)return;const b=g.bones.get(o.name);if(b){b.position.copy(o.position);b.quaternion.copy(o.quaternion);b.scale.copy(o.scale);}});}
       g.root.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))m.opacity=snapshot.alpha*.22;});

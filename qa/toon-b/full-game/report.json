@@ -1,0 +1,595 @@
+{
+  "url": "http://localhost:8766/?v=20261203-toon-game1",
+  "status": "passed",
+  "physicalIPhoneTested": false,
+  "checks": {
+    "opening-new-actors": [
+      {
+        "id": "qiaofeng",
+        "ready": true,
+        "technique": "native-3d-cel-atlas",
+        "currentClip": "idle",
+        "currentFrame": 56,
+        "facing": 1,
+        "expectedFacing": 1,
+        "cache": {
+          "maxPages": 2,
+          "maxAtlasSize": 2048,
+          "pages": 2,
+          "decodedPages": 2,
+          "loadingPages": 0,
+          "decodedBytes": 29860992,
+          "urls": [
+            "http://localhost:8766/assets/toon-b/qiaofeng/idle-6.webp?v=20261203-toon-game1",
+            "http://localhost:8766/assets/toon-b/qiaofeng/idle-7.webp?v=20261203-toon-game1"
+          ],
+          "gpuTextures": 2
+        },
+        "gpuTextureCount": 2,
+        "disposed": false,
+        "meshVisible": true,
+        "mapReady": true
+      },
+      {
+        "id": "duanyu",
+        "ready": true,
+        "technique": "native-3d-cel-atlas",
+        "currentClip": "idle",
+        "currentFrame": 56,
+        "facing": -1,
+        "expectedFacing": -1,
+        "cache": {
+          "maxPages": 2,
+          "maxAtlasSize": 2048,
+          "pages": 2,
+          "decodedPages": 2,
+          "loadingPages": 0,
+          "decodedBytes": 29860992,
+          "urls": [
+            "http://localhost:8766/assets/toon-b/duanyu/idle-6.webp?v=20261203-toon-game1",
+            "http://localhost:8766/assets/toon-b/duanyu/idle-7.webp?v=20261203-toon-game1"
+          ],
+          "gpuTextures": 2
+        },
+        "gpuTextureCount": 2,
+        "disposed": false,
+        "meshVisible": true,
+        "mapReady": true
+      }
+    ],
+    "mobile-opening-new-actors": [
+      {
+        "id": "qiaofeng",
+        "ready": true,
+        "technique": "native-3d-cel-atlas",
+        "currentClip": "idle",
+        "currentFrame": 43,
+        "facing": 1,
+        "expectedFacing": 1,
+        "cache": {
+          "maxPages": 2,
+          "maxAtlasSize": 2048,
+          "pages": 2,
+          "decodedPages": 2,
+          "loadingPages": 0,
+          "decodedBytes": 29860992,
+          "urls": [
+            "http://localhost:8766/assets/toon-b/qiaofeng/idle-4.webp?v=20261203-toon-game1",
+            "http://localhost:8766/assets/toon-b/qiaofeng/idle-5.webp?v=20261203-toon-game1"
+          ],
+          "gpuTextures": 2
+        },
+        "gpuTextureCount": 2,
+        "disposed": false,
+        "meshVisible": true,
+        "mapReady": true
+      },
+      {
+        "id": "duanyu",
+        "ready": true,
+        "technique": "native-3d-cel-atlas",
+        "currentClip": "idle",
+        "currentFrame": 43,
+        "facing": -1,
+        "expectedFacing": -1,
+        "cache": {
+          "maxPages": 2,
+          "maxAtlasSize": 2048,
+          "pages": 2,
+          "decodedPages": 2,
+          "loadingPages": 0,
+          "decodedBytes": 29860992,
+          "urls": [
+            "http://localhost:8766/assets/toon-b/duanyu/idle-4.webp?v=20261203-toon-game1",
+            "http://localhost:8766/assets/toon-b/duanyu/idle-5.webp?v=20261203-toon-game1"
+          ],
+          "gpuTextures": 2
+        },
+        "gpuTextureCount": 2,
+        "disposed": false,
+        "meshVisible": true,
+        "mapReady": true
+      }
+    ],
+    "mobileFiveButtons": true,
+    "qiaofeng-combat-actors": [
+      {
+        "id": "qiaofeng",
+        "ready": true,
+        "technique": "native-3d-cel-atlas",
+        "currentClip": "idle",
+        "currentFrame": 66,
+        "facing": 1,
+        "expectedFacing": 1,
+        "cache": {
+          "maxPages": 2,
+          "maxAtlasSize": 2048,
+          "pages": 2,
+          "decodedPages": 1,
+          "loadingPages": 1,
+          "decodedBytes": 14930496,
+          "urls": [
+            "http://localhost:8766/assets/toon-b/qiaofeng/idle-7.webp?v=20261203-toon-game1",
+            "http://localhost:8766/assets/toon-b/qiaofeng/idle-8.webp?v=20261203-toon-game1"
+          ],
+          "gpuTextures": 1
+        },
+        "gpuTextureCount": 1,
+        "disposed": false,
+        "meshVisible": true,
+        "mapReady": true
+      },
+      {
+        "id": "duanyu",
+        "ready": true,
+        "technique": "native-3d-cel-atlas",
+        "currentClip": "idle",
+        "currentFrame": 0,
+        "facing": -1,
+        "expectedFacing": -1,
+        "cache": {
+          "maxPages": 2,
+          "maxAtlasSize": 2048,
+          "pages": 2,
+          "decodedPages": 2,
+          "loadingPages": 0,
+          "decodedBytes": 29860992,
+          "urls": [
+            "http://localhost:8766/assets/toon-b/duanyu/idle-0.webp?v=20261203-toon-game1",
+            "http://localhost:8766/assets/toon-b/duanyu/idle-1.webp?v=20261203-toon-game1"
+          ],
+          "gpuTextures": 2
+        },
+        "gpuTextureCount": 2,
+        "disposed": false,
+        "meshVisible": true,
+        "mapReady": true
+      }
+    ],
+    "pauseMoveList": true,
+    "portraitOrientationHold": true,
+    "bestOfThreeAndActorDisposal": true,
+    "winAdvancesAutomatically": true,
+    "lossContinue": true,
+    "ending": true,
+    "duanyu-combat-actors": [
+      {
+        "id": "duanyu",
+        "ready": true,
+        "technique": "native-3d-cel-atlas",
+        "currentClip": "idle",
+        "currentFrame": 75,
+        "facing": 1,
+        "expectedFacing": 1,
+        "cache": {
+          "maxPages": 2,
+          "maxAtlasSize": 2048,
+          "pages": 2,
+          "decodedPages": 1,
+          "loadingPages": 1,
+          "decodedBytes": 14930496,
+          "urls": [
+            "http://localhost:8766/assets/toon-b/duanyu/idle-8.webp?v=20261203-toon-game1",
+            "http://localhost:8766/assets/toon-b/duanyu/idle-9.webp?v=20261203-toon-game1"
+          ],
+          "gpuTextures": 1
+        },
+        "gpuTextureCount": 1,
+        "disposed": false,
+        "meshVisible": true,
+        "mapReady": true
+      },
+      {
+        "id": "qiaofeng",
+        "ready": true,
+        "technique": "native-3d-cel-atlas",
+        "currentClip": "idle",
+        "currentFrame": 0,
+        "facing": -1,
+        "expectedFacing": -1,
+        "cache": {
+          "maxPages": 2,
+          "maxAtlasSize": 2048,
+          "pages": 2,
+          "decodedPages": 2,
+          "loadingPages": 0,
+          "decodedBytes": 29860992,
+          "urls": [
+            "http://localhost:8766/assets/toon-b/qiaofeng/idle-0.webp?v=20261203-toon-game1",
+            "http://localhost:8766/assets/toon-b/qiaofeng/idle-1.webp?v=20261203-toon-game1"
+          ],
+          "gpuTextures": 2
+        },
+        "gpuTextureCount": 2,
+        "disposed": false,
+        "meshVisible": true,
+        "mapReady": true
+      }
+    ],
+    "after-reselect-actors": [
+      {
+        "id": "duanyu",
+        "ready": true,
+        "technique": "native-3d-cel-atlas",
+        "currentClip": "idle",
+        "currentFrame": 79,
+        "facing": 1,
+        "expectedFacing": 1,
+        "cache": {
+          "maxPages": 2,
+          "maxAtlasSize": 2048,
+          "pages": 2,
+          "decodedPages": 2,
+          "loadingPages": 0,
+          "decodedBytes": 29860992,
+          "urls": [
+            "http://localhost:8766/assets/toon-b/duanyu/idle-8.webp?v=20261203-toon-game1",
+            "http://localhost:8766/assets/toon-b/duanyu/idle-9.webp?v=20261203-toon-game1"
+          ],
+          "gpuTextures": 2
+        },
+        "gpuTextureCount": 2,
+        "disposed": false,
+        "meshVisible": true,
+        "mapReady": true
+      },
+      {
+        "id": "qiaofeng",
+        "ready": true,
+        "technique": "native-3d-cel-atlas",
+        "currentClip": "idle",
+        "currentFrame": 0,
+        "facing": -1,
+        "expectedFacing": -1,
+        "cache": {
+          "maxPages": 2,
+          "maxAtlasSize": 2048,
+          "pages": 2,
+          "decodedPages": 2,
+          "loadingPages": 0,
+          "decodedBytes": 29860992,
+          "urls": [
+            "http://localhost:8766/assets/toon-b/qiaofeng/idle-0.webp?v=20261203-toon-game1",
+            "http://localhost:8766/assets/toon-b/qiaofeng/idle-1.webp?v=20261203-toon-game1"
+          ],
+          "gpuTextures": 2
+        },
+        "gpuTextureCount": 2,
+        "disposed": false,
+        "meshVisible": true,
+        "mapReady": true
+      }
+    ],
+    "bothPlayable": true,
+    "recorded-fight-actors": [
+      {
+        "id": "qiaofeng",
+        "ready": true,
+        "technique": "native-3d-cel-atlas",
+        "currentClip": "idle",
+        "currentFrame": 0,
+        "facing": 1,
+        "expectedFacing": 1,
+        "cache": {
+          "maxPages": 2,
+          "maxAtlasSize": 2048,
+          "pages": 2,
+          "decodedPages": 2,
+          "loadingPages": 0,
+          "decodedBytes": 29860992,
+          "urls": [
+            "http://localhost:8766/assets/toon-b/qiaofeng/idle-0.webp?v=20261203-toon-game1",
+            "http://localhost:8766/assets/toon-b/qiaofeng/idle-1.webp?v=20261203-toon-game1"
+          ],
+          "gpuTextures": 2
+        },
+        "gpuTextureCount": 2,
+        "disposed": false,
+        "meshVisible": true,
+        "mapReady": true
+      },
+      {
+        "id": "duanyu",
+        "ready": true,
+        "technique": "native-3d-cel-atlas",
+        "currentClip": "idle",
+        "currentFrame": 0,
+        "facing": -1,
+        "expectedFacing": -1,
+        "cache": {
+          "maxPages": 2,
+          "maxAtlasSize": 2048,
+          "pages": 2,
+          "decodedPages": 2,
+          "loadingPages": 0,
+          "decodedBytes": 29860992,
+          "urls": [
+            "http://localhost:8766/assets/toon-b/duanyu/idle-0.webp?v=20261203-toon-game1",
+            "http://localhost:8766/assets/toon-b/duanyu/idle-1.webp?v=20261203-toon-game1"
+          ],
+          "gpuTextures": 2
+        },
+        "gpuTextureCount": 2,
+        "disposed": false,
+        "meshVisible": true,
+        "mapReady": true
+      }
+    ]
+  },
+  "errors": [],
+  "badResponses": [],
+  "oldCutoutRequests": [],
+  "screenshots": [
+    "qa/toon-b/full-game/desktop-title.png",
+    "qa/toon-b/full-game/desktop-select.png",
+    "qa/toon-b/full-game/desktop-vs.png",
+    "qa/toon-b/full-game/desktop-fight.png",
+    "qa/toon-b/full-game/mobile-select.png",
+    "qa/toon-b/full-game/mobile-fight.png",
+    "qa/toon-b/full-game/qiaofeng-combo.png",
+    "qa/toon-b/full-game/qiaofeng-heavy.png",
+    "qa/toon-b/full-game/qiaofeng-special.png",
+    "qa/toon-b/full-game/qiaofeng-ultimate.png",
+    "qa/toon-b/full-game/mobile-pause-moves.png",
+    "qa/toon-b/full-game/portrait-hold.png",
+    "qa/toon-b/full-game/mobile-next-opponent.png",
+    "qa/toon-b/full-game/mobile-loss.png",
+    "qa/toon-b/full-game/mobile-ending.png",
+    "qa/toon-b/full-game/duanyu-combo.png",
+    "qa/toon-b/full-game/duanyu-heavy.png",
+    "qa/toon-b/full-game/duanyu-special.png",
+    "qa/toon-b/full-game/duanyu-ultimate.png",
+    "qa/toon-b/full-game/mobile-duanyu-fight.png",
+    "qa/toon-b/full-game/fight-20s-end.png"
+  ],
+  "combat": [
+    {
+      "character": "qiaofeng",
+      "check": "keyboard-movement",
+      "before": {
+        "x": -0.625,
+        "y": 0,
+        "z": 0
+      },
+      "after": {
+        "x": -0.6018052241991294,
+        "y": 0,
+        "z": -0.08596313055810882
+      }
+    },
+    {
+      "character": "qiaofeng",
+      "check": "three-hit-chain",
+      "moves": [
+        {
+          "id": "jab",
+          "frame": 758
+        },
+        {
+          "id": "hook",
+          "frame": 772
+        },
+        {
+          "id": "elbow",
+          "frame": 786
+        }
+      ],
+      "enemyHP": 921.9
+    },
+    {
+      "character": "qiaofeng",
+      "check": "heavy-launch",
+      "height": 0.312
+    },
+    {
+      "character": "qiaofeng",
+      "check": "special-damage",
+      "move": {
+        "id": "kanglong",
+        "frame": 862
+      },
+      "enemyHP": 868
+    },
+    {
+      "character": "qiaofeng",
+      "check": "blink",
+      "p": {
+        "x": 2.25,
+        "y": 0,
+        "z": 0
+      },
+      "qi": 92,
+      "ghosts": 4
+    },
+    {
+      "character": "qiaofeng",
+      "check": "back-direction-guard",
+      "key": "a"
+    },
+    {
+      "character": "qiaofeng",
+      "check": "jump",
+      "height": 0.15400000000000003
+    },
+    {
+      "character": "qiaofeng",
+      "check": "hit-reaction",
+      "lastReact": "hit_body"
+    },
+    {
+      "character": "qiaofeng",
+      "check": "ultimate-whiff-no-cinematic"
+    },
+    {
+      "character": "qiaofeng",
+      "check": "ultimate-hit-confirmed",
+      "name": "降龙十八掌"
+    },
+    {
+      "character": "duanyu",
+      "check": "keyboard-movement",
+      "before": {
+        "x": -0.625,
+        "y": 0,
+        "z": 0
+      },
+      "after": {
+        "x": -0.23215456520482314,
+        "y": 0,
+        "z": -0.34331625576170005
+      }
+    },
+    {
+      "character": "duanyu",
+      "check": "three-hit-chain",
+      "moves": [
+        {
+          "id": "fan_poke",
+          "frame": 324
+        },
+        {
+          "id": "fan_sweep",
+          "frame": 338
+        },
+        {
+          "id": "spin_kick",
+          "frame": 352
+        }
+      ],
+      "enemyHP": 937
+    },
+    {
+      "character": "duanyu",
+      "check": "heavy-launch",
+      "height": 0.312
+    },
+    {
+      "character": "duanyu",
+      "check": "special-damage",
+      "move": {
+        "id": "shaoshang",
+        "frame": 391
+      },
+      "enemyHP": 875
+    },
+    {
+      "character": "duanyu",
+      "check": "blink",
+      "p": {
+        "x": -4.5,
+        "y": 0,
+        "z": 0
+      },
+      "qi": 95,
+      "ghosts": 4
+    },
+    {
+      "character": "duanyu",
+      "check": "back-direction-guard",
+      "key": "a"
+    },
+    {
+      "character": "duanyu",
+      "check": "jump",
+      "height": 0.15400000000000003
+    },
+    {
+      "character": "duanyu",
+      "check": "hit-reaction",
+      "lastReact": "hit_body"
+    },
+    {
+      "character": "duanyu",
+      "check": "ultimate-whiff-no-cinematic"
+    },
+    {
+      "character": "duanyu",
+      "check": "ultimate-hit-confirmed",
+      "name": "六脉神剑"
+    }
+  ],
+  "fixtures": {
+    "resultCountdowns": true,
+    "description": "Only completed KO countdowns/win totals are shortened for ladder flow. Combat checks use controlled start positions and a stunned defender, with production inputs and hit logic."
+  },
+  "roster": {
+    "ids": [
+      "qiaofeng",
+      "duanyu"
+    ],
+    "retainedDefinitions": 24,
+    "maxHP": [
+      1000,
+      1000
+    ]
+  },
+  "initial": {
+    "stage": "bamboo",
+    "index": 0,
+    "total": 3,
+    "maxHP": [
+      1000,
+      1000
+    ]
+  },
+  "next": {
+    "stage": "huashan",
+    "index": 1,
+    "menuHidden": true
+  },
+  "recording": {
+    "file": "fight-20s.mp4",
+    "bytes": 9808593,
+    "mime": "video/mp4;codecs=avc1.42001f",
+    "seconds": 20,
+    "source": "Actual production Three.js canvas plus HUD; both fighters driven by existing AI during recording",
+    "phases": [
+      "fight"
+    ],
+    "observedClips": [
+      "qiaofeng:idle",
+      "duanyu:idle",
+      "qiaofeng:walk",
+      "duanyu:walk",
+      "qiaofeng:high_kick",
+      "duanyu:high_kick",
+      "qiaofeng:light_combo",
+      "duanyu:light_combo"
+    ],
+    "minimumHP": {
+      "qiaofeng": 279,
+      "duanyu": 781.1
+    }
+  },
+  "metrics": {
+    "fps": 60,
+    "calls": 18,
+    "triangles": 38451,
+    "quality": "medium",
+    "geometries": 29,
+    "textures": 21,
+    "programs": 14,
+    "notPhysicalIPhone": true
+  },
+  "finishedUTC": "2026-12-04T01:41:59.191Z"
+}

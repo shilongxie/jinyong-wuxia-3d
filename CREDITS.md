@@ -162,3 +162,9 @@ offline on the character asset; animation frames are not generated separately
 with AI. Only rendered review atlases and recordings ship. Raw models, FBXs,
 Blender files and failed candidates remain in `assets/models/source/toon-b/`.
 This review adds no music, audio samples or assets from another fighting game.
+
+The formal game subsequently integrates these same atlases in `js/toon-fighter.js`.
+Idle, walk, three punch segments and the high kick replace the cutout body.
+Existing combat rules, skills and effects remain; skills without a dedicated
+rendered clip reuse a matching punch or kick from the same character. These
+representative poses are not additional bespoke animations.
