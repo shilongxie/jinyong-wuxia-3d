@@ -20,11 +20,11 @@ const CHARS = {
       light2: { clip: 'light2', dmg: 37, reach: 160, stun: 16, kb: 4 },
       light3: { clip: 'light3', dmg: 42, reach: 175, stun: 24, kb: 12, knock: true },
       heavy:  { clip: 'heavy', dmg: 85, reach: 170, stun: 30, kb: 6, launch: 17, knock: true, shake: 8 },
-      kanglong: { name: '亢龙有悔', clip: 'kanglong', dmg: 125, reach: 230, dash: 150, stun: 30, kb: 22, knock: true, shake: 12, cd: 70, fx: 'dragonHead' },
-      qinlong:  { name: '擒龙功', clip: 'qinlong', grab: 520, dmg: 40, stun: 40, cd: 160 },
-      jianlong: { name: '见龙在田', clip: 'jianlong', dmg: 105, reach: 170, high: true, launch: 20, knock: true, stun: 30, cd: 140, fx: 'dragonPillar', shake: 10 },
+      kanglong: { name: '亢龙有悔', clip: 'kanglong', dmg: 125, reach: 230, dash: 150, stun: 30, kb: 22, knock: true, shake: 12, cd: 70, dragon: true },
+      qinlong:  { name: '擒龙功', clip: 'kanglong', dragon: true, grab: 520, dmg: 40, stun: 40, cd: 160 },
+      jianlong: { name: '见龙在田', clip: 'kanglong', dmg: 105, reach: 170, high: true, launch: 20, knock: true, stun: 30, cd: 140, dragon: true, shake: 10 },
       dash:     { name: '瞬身', clip: 'walk', dash: 260, cost: 50, inv: 14 },
-      ult: { name: '降龙十八掌', clip: 'ult', dmg: 330, beam: '#ffcf4a', cost: 300 }
+      ult: { name: '降龙十八掌', clip: 'kanglong', dragon: true, dmg: 330, beam: '#ffcf4a', cost: 300 }
     },
     specials: { neutral: 'kanglong', forward: 'qinlong', up: 'jianlong', down: 'kanglong' } },
   duanyu: { name: '段誉', title: '大理世子', color: '#cdb8ff', hp: 950, walk: 4.2, jump: 16,
@@ -78,56 +78,81 @@ async function loadStage() {
   for (const k of ['far', 'mid', 'near']) IMG['stage_' + k] = await loadImg(`data/stage/${k}.webp`);
 }
 
-const DRAGON_SHEETS = 30, DRAGON_FRAMES = DRAGON_SHEETS * 4;
-const dragonSources = new Map(), dragonImages = new Map();
-let dragonShot = null;
-
-function dragonSource(index) {
-  if (!dragonSources.has(index)) {
-    const path = 'data/fx/three-dragons/' + String(index).padStart(2, '0') + '.webp';
-    // Keep the compressed files across casts. Only the two visible/upcoming sheets need decoded pixels.
-    const url = fetch(path).then(async r => r.ok ? URL.createObjectURL(await r.blob()) : path).catch(() => path);
-    dragonSources.set(index, url);
-  }
-  return dragonSources.get(index);
-}
-function warmDragonSheet(index) {
-  if (!dragonImages.has(index)) {
-    const slot = { img: null, failed: false };
-    dragonImages.set(index, slot);
-    slot.ready = dragonSource(index).then(loadImg).then(img => { slot.img = img; slot.failed = !img; });
-  }
-  return dragonImages.get(index);
-}
-function prepareDragonSheets(index) {
-  for (const loaded of dragonImages.keys()) {
-    if (loaded < index || loaded > index + 1) dragonImages.delete(loaded);
-  }
-  if (index + 1 < DRAGON_SHEETS) warmDragonSheet(index + 1);
-  return warmDragonSheet(index);
-}
+// Every flight frame has its live-action snout registered at (600, 154).
+const flightSheets = [];
+let dragons = [], flightRig = [];
 async function loadSkillEffects() {
-  const first = prepareDragonSheets(0);
-  await first.ready;
-  let next = 2;
-  async function prefetch() {
-    while (next < DRAGON_SHEETS) await dragonSource(next++);
+  const poses = [0, 1, 2, 3].map(async i => {
+    flightSheets[i] = await loadImg('data/fx/palm-flight/flight-' + i + '.webp');
+  });
+  await Promise.all([...poses, fetch('data/fx/palm-flight/rig.json').then(r => r.json()).then(rig => { flightRig = rig; }).catch(() => {})]);
+}
+
+const ease = n => { const t = clamp(n, 0, 1); return t * t * (3 - 2 * t); };
+// Palm centres traced against the crouch, initial feint, and second thrust.
+// Units are world pixels relative to the planted foot, with positive height up.
+const palmTrack = [[45,252],[63,207],[29,175],[32,192],[35,184],[23,176],[9,162],
+  [0,154],[17,167],[38,195],[118,248],[112,248],[47,213],[151,246],[152,242],
+  [155,231],[154,231],[155,230],[145,229],[146,229],[148,228],[142,227]];
+function palmAt(f, ms = f.t) {
+  const time = clamp(ms * .03, 0, palmTrack.length - 1);
+  const i = Math.floor(time), a = palmTrack[i], b = palmTrack[Math.min(i + 1, palmTrack.length - 1)];
+  const k = time - i;
+  return { x: f.x + f.face * (a[0] + k * (b[0]-a[0])), y: GROUND - f.y - a[1] - k * (b[1]-a[1]) };
+}
+
+function launchDragon(f, move) {
+  const target = opp(f), origin = palmAt(f, 400), dir = f.face;
+  const reach = move.grab || (move.beam ? STAGE_W : move.high ? 530 : 820);
+  const aim = clamp(dir * (target.x - origin.x), 70, reach);
+  const handRise = Math.min(28, aim * .20);
+  const slope = clamp((GROUND - target.y - CHAR_PX * .64 - origin.y + handRise) / aim, -.68, .55);
+  dragons.push({ owner: f, target, move, origin, dir, age: 0, aim, slope, handRise,
+    reach: Math.max(40, reach - dir*(origin.x-f.x)), speed: move.beam ? 26 : move.grab ? 17 : 21,
+    x: origin.x, y: origin.y, previousTargetX: target.x, previousTargetY: target.y, touched: false, exit: null, fadeAt: null });
+}
+
+function dragonPoint(d, age, lane = 0) {
+  const t = Math.max(0, age);
+  const extend = ease(t / 5);
+  const distance = Math.min(96, d.aim * .58) * extend + Math.max(0, t - 5) * d.speed;
+  const travelled = clamp(distance / d.aim, 0, 1);
+  const arc = Math.sin(travelled * Math.PI);
+  const rise = d.move.high ? 125 * ease((distance-d.aim) / 270) : 0;
+  const side = lane * (38 + (lane > 0 ? 22 : 11)) * ease(t/13) * Math.sin(.38 + t*.043);
+  return { x: d.origin.x + d.dir * distance, y: d.origin.y + distance*d.slope -
+    d.handRise*extend - arc * (d.move.high ? 45 : 12) - rise + side, distance };
+}
+
+function updateDragons() {
+  for (const d of dragons) {
+    const p = dragonPoint(d, ++d.age), o = d.target;
+    // Sweep the nose through the moving torso in relative coordinates, including
+    // point-blank casts. A dodge above or past the jaw stays a genuine miss.
+    const before = d.dir * (d.x - d.previousTargetX), after = d.dir * (p.x-o.x);
+    if (!d.touched && d.fadeAt === null && before <= 14 && after >= -10 && after >= before && game.mode === 'fight') {
+      const u = clamp((-8-before)/Math.max(.001,after-before),0,1);
+      const noseY = d.y + (p.y-d.y)*u;
+      const targetY = d.previousTargetY*(1-u) + o.y*u;
+      if (Math.abs(noseY-(GROUND-targetY-CHAR_PX*.64)) < 55) {
+        d.touched = true;
+        if (o.inv <= 0 && o.state !== 'ko') {
+          const m = d.move;
+          const hit = { ...m, hitstop: m.beam ? 5 : 3 };
+          if (m.beam) Object.assign(hit, {kb: 26, launch: 16, knock: true, shake: 12});
+          applyHit(d.owner, o, hit, {unblockable: Boolean(m.grab || m.beam), contact: {x:d.x+(p.x-d.x)*u,y:noseY,dir:d.dir}});
+          if (m.grab && o.state === 'hit') o.pullTo = d.owner.x + d.dir*140;
+          d.exit = p.distance + (m.beam ? 520 : 390);
+        }
+      }
+    }
+    d.previousTargetX=o.x; d.previousTargetY=o.y;
+    d.x=p.x; d.y=p.y;
+    if (d.fadeAt === null && (p.distance >= (d.exit ?? d.reach) || p.x < -380 || p.x > STAGE_W+380)) d.fadeAt = d.age;
   }
-  for (let worker = 0; worker < 3; worker++) void prefetch();
+  dragons = dragons.filter(d => d.fadeAt === null || d.age-d.fadeAt < 15);
 }
-function startDragonShot(f, ticks) {
-  prepareDragonSheets(0);
-  dragonShot = { dir: f.face, tick: 0, ticks, waiting: 0, frame: 0 };
-}
-function advanceDragonShot() {
-  const shot = dragonShot;
-  const frame = Math.min(DRAGON_FRAMES - 1, Math.floor(shot.tick / shot.ticks * DRAGON_FRAMES));
-  const slot = prepareDragonSheets(Math.floor(frame / 4));
-  if (slot.failed || ++shot.waiting > 120 || shot.tick >= shot.ticks) {
-    dragonShot = null; prepareDragonSheets(0); return;
-  }
-  if (slot.img) { shot.img = slot.img; shot.frame = frame; shot.tick++; shot.waiting = 0; }
-}
+
 /* ---------------- 输入 ---------------- */
 const keys = {}, pressed = {};
 const KEYMAP = { KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down',
@@ -189,9 +214,13 @@ function startMove(f, key) {
   if (m.cost) f.qi -= m.cost;
   if (m.cd) f.cd[key] = m.cd;
   f.act = { key, m, impactAt: impactMs(f, m.clip), len: clipLen(f, m.clip), fired: false, dashLeft: m.dash || 0 };
+  if (m.dragon) {
+    f.act.impactAt = 12 / 30 * 1000;
+    f.act.dashLeft = Math.min(m.dash || 0, Math.max(0, (opp(f).x-f.x)*f.face-345));
+  }
   setClip(f, m.clip, 'attack'); f.hitDone = false;
   if (m.name) callout(f, m.name);
-  if (key === 'ult') startCutin(f);
+  if (key === 'ult' && !m.dragon) startCutin(f);
   if (key === 'dash') { const dir = (keysFor(f).left ? -1 : keysFor(f).right ? 1 : f.face); f.act.dir = dir; f.inv = m.inv; }
   return true;
 }
@@ -200,6 +229,7 @@ function keysFor(f) { return f.cpu ? f.ai.keys || {} : keys; }
 /* ---------------- 判定与受击 ---------------- */
 function applyHit(att, def, m, opts = {}) {
   if (def.inv > 0 || def.state === 'ko') return;
+  def.pullTo = null;
   // 北冥神功：架势中被近身攻击，自动反击并吸能量
   if (def.act && def.act.key === 'beiming' && def.t < 520 && !opts.proj) {
     def.act.countered = true; spawnSpark(def, '#b9a6ff', 26); callout(def, '北冥神功·吸');
@@ -211,7 +241,7 @@ function applyHit(att, def, m, opts = {}) {
     ((def.face > 0 && keysFor(def).left) || (def.face < 0 && keysFor(def).right));
   if (blocking && !opts.unblockable) {
     def.hp -= Math.round(m.dmg * 0.1); setClip(def, 'block', 'block'); def.stun = 14; def.vx = -def.face * 5;
-    spawnSpark(def, '#ffffff', 8, true); game.hitstop = 4; att.qi = Math.min(300, att.qi + 4); return;
+    spawnSpark(def, '#ffffff', 8, true, opts.contact); game.hitstop = 4; att.qi = Math.min(300, att.qi + 4); return;
   }
   def.hp -= m.dmg; def.white = 5; def.qi = Math.min(300, def.qi + 6); att.qi = Math.min(300, att.qi + 10);
   const dir = Math.sign(def.x - att.x) || att.face;
@@ -224,7 +254,7 @@ function applyHit(att, def, m, opts = {}) {
   if (att.comboCount >= 2) game.msg = { t: 50, text: att.comboCount + ' 连击', side: att.side };
   game.hitstop = m.hitstop || (m.dmg > 200 ? 16 : m.dmg > 90 ? 9 : 5);
   game.shake = Math.max(game.shake, m.shake || (m.dmg > 60 ? 6 : 2));
-  spawnSpark(def, att.d.color, m.dmg > 60 ? 24 : 12);
+  spawnSpark(def, att.d.color, m.dmg > 60 ? 24 : 12, false, opts.contact);
   texts.push({ x: def.x, y: GROUND - CHAR_PX * 0.9, text: String(m.dmg), t: 40, c: '#fff' });
   if (def.hp <= 0) { def.hp = 0; ko(att, def); }
 }
@@ -237,11 +267,20 @@ function meleeCheck(f, m) {
 }
 
 /* ---------------- 特效 ---------------- */
-function spawnSpark(f, color, n, small) {
-  const y = GROUND - f.y - CHAR_PX * 0.6;
+function spawnSpark(f, color, n, small, contact) {
+  const x = contact?.x ?? f.x, y = contact?.y ?? (GROUND - f.y - CHAR_PX * 0.6);
+  if (contact) {
+    parts.push({ x, y, glint: true, t: 11, dir: contact.dir, c: color });
+    for (let i = 0; i < n; i++) {
+      const angle = rnd(-1.15,1.15), speed = rnd(3,17);
+      parts.push({x,y, vx:contact.dir*Math.cos(angle)*speed, vy:Math.sin(angle)*speed,
+        t:rnd(10,20), c:i%3 ? '#ffbf62' : '#fff1bd', w:rnd(1,2.8), line:true});
+    }
+    return;
+  }
   for (let i = 0; i < n; i++) { const a = rnd(0, Math.PI * 2), s = rnd(4, small ? 7 : 14);
-    parts.push({ x: f.x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: rnd(14, 26), c: color, w: rnd(2, 5), line: true }); }
-  parts.push({ x: f.x, y, r: 10, grow: small ? 6 : 12, t: 12, ring: true, c: color });
+    parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: rnd(14, 26), c: color, w: rnd(2, 5), line: true }); }
+  parts.push({ x, y, r: 10, grow: small ? 6 : 12, t: 12, ring: true, c: color });
 }
 function callout(f, text) { texts.push({ x: f.x, y: GROUND - CHAR_PX * 1.15, text: '「' + text + '」', t: 60, c: f.d.color, big: true }); }
 
@@ -254,11 +293,7 @@ function fireProj(f, m) {
 function fireBeam(f, m) {
   // 大招：全屏光波，正前方无视距离命中
   const o = opp(f); const inFront = (o.x - f.x) * f.face > 0;
-  if (f.id === 'qiaofeng') {
-    startDragonShot(f, 274);
-  } else {
-    parts.push({ beam: true, x: f.x + f.face * 90, y: GROUND - CHAR_PX * 0.6, dir: f.face, t: 40, max: 40, c: m.beam, six: m.six });
-  }
+  parts.push({ beam: true, x: f.x + f.face * 90, y: GROUND - CHAR_PX * 0.6, dir: f.face, t: 40, max: 40, c: m.beam, six: m.six });
   game.shake = 22; game.flash = 6;
   if (inFront) { o.inv = 0; applyHit(f, o, { dmg: m.dmg, kb: 26, launch: 16, knock: true, shake: 20, hitstop: 20 }, { unblockable: true }); }
 }
@@ -273,6 +308,12 @@ function updateFighter(f, dt) {
   if (f.state !== 'ko' && !f.act && grounded && f.state !== 'knock') f.face = o.x > f.x ? 1 : -1;
 
   // 物理
+  if (f.pullTo != null) {
+    const dx = f.pullTo-f.x;
+    if (f.state !== 'hit') f.pullTo = null;
+    else if (Math.abs(dx)<4) { f.pullTo = null; f.vx = 0; }
+    else f.vx = clamp(dx*.21,-32,32);
+  }
   f.vy -= 0.9; f.y += f.vy; f.x += f.vx;
   if (f.y <= 0) { f.y = 0; f.vy = 0; f.vx *= grounded ? 0.75 : 0.9; }
   f.x = clamp(f.x, 120, STAGE_W - 120);
@@ -291,23 +332,14 @@ function updateFighter(f, dt) {
   // 正在出招
   if (f.act) {
     const a = f.act, m = a.m;
-    if (a.dashLeft > 0) { const step = Math.min(a.dashLeft, (a.key === 'dash' ? 28 : 18)); f.x += step * (a.dir || f.face); a.dashLeft -= step;
+    if (a.dashLeft > 0 && (!m.dragon || (f.t >= 210 && !a.fired))) { const step = Math.min(a.dashLeft, (a.key === 'dash' ? 28 : 18)); f.x += step * (a.dir || f.face); a.dashLeft -= step;
       if (m.ghosts || a.key === 'dash') ghosts.push({ f, x: f.x, y: f.y, clip: f.clip, t: f.t, face: f.face, life: 14 }); }
     if (!a.fired && f.t >= a.impactAt && !game.cutin) {
       a.fired = true;
-      if (m.proj) fireProj(f, m);
+      if (m.dragon) launchDragon(f, m);
+      else if (m.proj) fireProj(f, m);
       else if (m.beam) fireBeam(f, m);
-      else if (m.grab) {
-        const dx = (o.x - f.x) * f.face;
-        startDragonShot(f, 160);
-        if (dx > 0 && dx < m.grab && o.y < 60 && o.inv <= 0) {
-          o.x = f.x + f.face * 140; applyHit(f, o, m, { unblockable: true }); spawnSpark(o, f.d.color, 18);
-        }
-      }
-      else if (m.reach) {
-        meleeCheck(f, m);
-        if (m.fx) startDragonShot(f, m.fx === 'dragonHead' ? 222 : 176);
-      }
+      else if (m.reach) meleeCheck(f, m);
     }
     // 连招：轻攻命中帧之后再按轻攻，接下一段
     if (pr.light && /^light[12]$/.test(a.key) && f.t > a.impactAt) f.buffer = 'light' + (+a.key[5] + 1);
@@ -378,7 +410,7 @@ function endRound(winner) {
 function startRound() {
   const ids = F.map(f => f.id); const cpu = F.map(f => f.cpu);
   F = [makeFighter(ids[0], 0, cpu[0]), makeFighter(ids[1], 1, cpu[1])];
-  projs = []; parts = []; texts = []; ghosts = []; dragonShot = null; game.koTicks = 0;
+  projs = []; parts = []; texts = []; ghosts = []; dragons = []; game.koTicks = 0;
   game.timer = 99 * 60; game.mode = 'intro'; game.msg = { t: 90, text: '第 ' + game.round + ' 回合', big: true };
   setTimeout(() => { game.mode = 'fight'; game.msg = { t: 50, text: '开 战', big: true }; }, 1500);
 }
@@ -396,11 +428,6 @@ function tick(now) {
   draw(); requestAnimationFrame(tick);
 }
 function step() {
-  if (dragonShot) {
-    advanceDragonShot();
-    for (const k in pressed) delete pressed[k];
-    return;
-  }
   if (game.koTicks > 0 && --game.koTicks === 0) endRound(game.winner);
   if (game.mode === 'select') {
     if (pressed.left || pressed.right) game.pick ^= 1;
@@ -413,6 +440,7 @@ function step() {
   let dt = 1000 / 60; if (game.slow > 0) { game.slow--; dt *= 0.3; }
   for (const f of F) if (f.cpu && game.mode === 'fight') { updateAI(f); aiCombo(f); }
   for (const f of F) updateFighter(f, dt);
+  updateDragons();
   for (const f of F) if (f.cpu) f.ai.pressed = {};
   for (const k in pressed) delete pressed[k];
   if (game.mode === 'fight' && --game.timer <= 0) { const w = F[0].hp >= F[1].hp ? F[0] : F[1]; game.mode = 'ko'; ko(w, opp(w)); }
@@ -521,44 +549,86 @@ function drawFighter(f) {
   if (DEBUG && f.act && f.act.m.reach) { ctx.strokeStyle = 'red'; ctx.strokeRect(W2S(f.x), Y2S(GROUND - f.y) - 200, f.act.m.reach * f.face * camera.zoom, 150); }
 }
 
-function drawDragonShot() {
-  if (!dragonShot) return;
-  const { dir, frame, tick, ticks } = dragonShot;
-  const img = dragonShot.img;
-  if (!img) return;
-  const u = tick / ticks;
-  const fade = clamp(Math.min(u / 0.085, (1 - u) / 0.14), 0, 1);
-  const mix = fade * fade * (3 - 2 * fade);
-  ctx.save(); ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
-  ctx.globalAlpha = mix; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, innerWidth, innerHeight);
-  ctx.globalCompositeOperation = 'screen';
-  // Full-bleed on a landscape display. The screen itself is the only crop boundary.
-  const fit = innerWidth >= innerHeight ? Math.max : Math.min;
-  const scale = fit(innerWidth / 1920, innerHeight / 1080);
-  const width = 1920 * scale, height = 1080 * scale;
-  ctx.translate(innerWidth / 2, innerHeight / 2); ctx.scale(dir, 1);
-  ctx.drawImage(img, frame % 2 * 1920, Math.floor(frame % 4 / 2) * 1080, 1920, 1080,
-    -width / 2, -height / 2, width, height);
+function flightAlpha(d) {
+  return d.fadeAt === null ? 1 : 1 - ease((d.age - d.fadeAt) / 15);
+}
+function drawFlightFrame(img, frame, palm, tether) {
+  const srcX=frame%4*640, srcY=Math.floor(frame%12/4)*320;
+  const rig=flightRig[frame];
+  if (!rig || !tether) {
+    ctx.drawImage(img,srcX,srcY,640,320,-600,-154,640,320); return;
+  }
+  const [rootX,rootY,neckX]=rig, joint=Math.max(rootX+22,Math.round(neckX));
+  const span=joint-rootX;
+  const dx=Math.min(span*.86,palm.x-(rootX-600))*tether, dy=(palm.y-(rootY-154))*tether;
+  // Map tail sections continuously from wrist to nape; the face stays rigid.
+  const bend=x=>clamp((joint-x)/span,0,1);
+  for (let x=0;x<joint;) {
+    const end=Math.min(joint,x+32), a=bend(x), b=bend(end);
+    const ya=ease(a)*dy, yb=ease(b)*dy, stretch=1+(b-a)*dx/(end-x);
+    ctx.save();
+    ctx.translate(x-600+a*dx,ya-154);ctx.transform(stretch,(yb-ya)/(end-x),0,1,0,0);
+    ctx.drawImage(img,srcX+x,srcY,end-x,320,0,0,end-x+.4,320);ctx.restore();
+    x=end;
+  }
+  ctx.drawImage(img,srcX+joint,srcY,640-joint,320,joint-600,-154,640-joint,320);
+}
+function drawDragon(d, lane) {
+  // The two afterimages have independent positions, scale and animation phases.
+  const lag = lane > 0 ? 6 : lane < 0 ? 10 : 0, t = d.age - lag;
+  if (t <= 0) return;
+  const p = dragonPoint(d,t,lane), previous = dragonPoint(d,t-1,lane);
+  const angle = Math.atan2(p.y-previous.y, Math.max(1, (p.x-previous.x)*d.dir));
+  const depth = lane > 0 ? .65 : lane < 0 ? .48 : 1;
+  const size = (.105 + .85*ease(t/18)) * depth * (d.move.beam ? 1.28 : d.move.grab ? .83 : 1);
+  const fade = flightAlpha(d)*ease(t/6);
+  const elapsedFrames = Math.floor(t*.9);
+  const frame = elapsedFrames <= 47 ? elapsedFrames : 47 - Math.abs((elapsedFrames-32)%30-15);
+  const texture = flightSheets[Math.floor(frame/12)];
+  ctx.save();
+  ctx.translate(W2S(p.x),Y2S(p.y)); ctx.scale(d.dir*camera.zoom,camera.zoom);
+  const yaw=clamp(angle,-.66,.65);
+  ctx.rotate(yaw); ctx.scale(size,size);
+  ctx.globalAlpha=fade*(lane ? (lane>0 ? .54 : .34) : .97);
+  if (texture) {
+    const tether = ease((t-3)/6) * (1-ease((d.age-21)/16));
+    const wrist = d.owner.act?.m === d.move ? palmAt(d.owner) : d.origin;
+    const dx=(wrist.x-p.x)*d.dir, dy=wrist.y-p.y;
+    const palm={x:(dx*Math.cos(yaw)+dy*Math.sin(yaw))/size,y:(dy*Math.cos(yaw)-dx*Math.sin(yaw))/size};
+    drawFlightFrame(texture,frame,palm,tether);
+  } else {
+    const light=ctx.createRadialGradient(-16,0,0,-16,0,45);
+    light.addColorStop(0,'#ffe9a5');light.addColorStop(1,'rgba(243,148,32,0)');
+    ctx.fillStyle=light;ctx.fillRect(-61,-45,90,90);
+  }
   ctx.restore();
+}
+function drawDragonLight(d) {
+  const strength = flightAlpha(d) * ease(d.age/12);
+  const radius = (140 + 50 * ease(d.age/22)) * camera.zoom;
+  ctx.save(); ctx.globalCompositeOperation='screen';
+  ctx.translate(W2S(d.x - d.dir*54), Y2S(GROUND) + 5); ctx.scale(1,.14);
+  const g=ctx.createRadialGradient(0,0,0,0,0,radius);
+  g.addColorStop(0,'rgba(255,170,58,' + (.31*strength) + ')');g.addColorStop(1,'rgba(255,155,55,0)');
+  ctx.fillStyle=g;ctx.fillRect(-radius,-radius,2*radius,2*radius);ctx.restore();
 }
 function drawPalmCharge(f) {
   const a = f.act;
-  if (a?.key !== 'kanglong' || a.fired) return;
+  if (!a?.m.dragon) return;
   const u = clamp(f.t / a.impactAt, 0, 1);
-  const gather = Math.min(1, u / 0.65), thrust = clamp((u - 0.65) / 0.35, 0, 1);
-  const palm = 22 - 50 * gather + 175 * thrust;
-  const height = 228 - 62 * gather + 82 * thrust;
-  ctx.save(); ctx.translate(W2S(f.x), Y2S(GROUND - f.y)); ctx.scale(f.face * camera.zoom, camera.zoom);
-  ctx.translate(palm, -height);
+  const fade = 1 - ease((f.t - a.impactAt) / 180);
+  if (fade <= 0) return;
+  const palm = palmAt(f);
+  ctx.save(); ctx.translate(W2S(palm.x),Y2S(palm.y)); ctx.scale(f.face * camera.zoom,camera.zoom);
   const radius = 17 + 31 * u;
   const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
   glow.addColorStop(0, 'rgba(255,253,196,0.92)'); glow.addColorStop(0.28, 'rgba(255,181,45,0.48)'); glow.addColorStop(1, 'rgba(251,127,26,0)');
-  ctx.globalAlpha = Math.min(1, u * 4); ctx.fillStyle = glow; ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+  ctx.globalAlpha = fade * Math.min(1, u * 4); ctx.fillStyle = glow; ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
   for (let i = 0; i < 11; i++) {
     const angle = 5.5 * u + i * 2.4;
     const r = (1 - u) * 53 + 8 + i % 3 * 5;
     const z = (1 + Math.sin(angle)) * 0.5;
-    ctx.globalAlpha = u * (0.28 + z * 0.72); ctx.fillStyle = z > 0.5 ? '#fff3b2' : '#e9953d';
+    ctx.globalAlpha = fade * u * (0.28 + z * 0.72); ctx.fillStyle = z > 0.5 ? '#fff3b2' : '#e9953d';
     ctx.beginPath(); ctx.ellipse(Math.cos(angle) * r, Math.sin(angle) * r * 0.47, 1.8 + z * 2, 1 + z, angle, 0, 7); ctx.fill();
   }
   ctx.restore();
@@ -574,6 +644,14 @@ function drawFX() {
     ctx.restore(); }
   for (const p of parts) {
     const a = p.t / (p.max || 20);
+    if (p.glint) {
+      const strength = p.t/11, radius = (23 + 23*(1-strength))*camera.zoom;
+      ctx.save(); ctx.translate(W2S(p.x),Y2S(p.y)); ctx.scale(1.32,.67);
+      const g=ctx.createRadialGradient(0,0,0,0,0,radius);
+      g.addColorStop(0,'rgba(255,248,195,'+(.84*strength)+')');
+      g.addColorStop(.38,'rgba(255,177,61,'+(.48*strength)+')');g.addColorStop(1,'rgba(255,127,35,0)');
+      ctx.globalAlpha=1;ctx.fillStyle=g;ctx.fillRect(-radius,-radius,radius*2,radius*2);ctx.restore();
+    }
     if (p.line) { ctx.strokeStyle = p.c; ctx.globalAlpha = Math.min(1, p.t / 10); ctx.lineWidth = p.w; ctx.beginPath(); ctx.moveTo(W2S(p.x), Y2S(p.y)); ctx.lineTo(W2S(p.x - p.vx * 3), Y2S(p.y - p.vy * 3)); ctx.stroke(); }
     if (p.ring) { ctx.strokeStyle = p.c; ctx.globalAlpha = p.t / 12; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(W2S(p.x), Y2S(p.y), p.r * camera.zoom, 0, 7); ctx.stroke(); }
     if (p.beam) { const x = W2S(p.x), y = Y2S(p.y), len = 2600 * p.dir, e = Math.sin(Math.min(1, (p.max - p.t) / 6) * Math.PI / 2) * a;
@@ -657,12 +735,18 @@ function draw() {
   if (game.mode === 'select') { drawSelect(); ctx.restore(); return; }
   ctx.save(); if (game.shake) ctx.translate(rnd(-1, 1) * game.shake, rnd(-1, 1) * game.shake);
   drawStage();
-  const order = [...F].sort((a, b) => (a.act ? 1 : 0) - (b.act ? 1 : 0));
+  const order = dragons.length ? [dragons[0].owner, dragons[0].target] : [...F].sort((a, b) => Number(!!a.act) - Number(!!b.act));
   for (const f of order) drawSprite(f, f.clip, f.t, f.x, f.y, f.face, 1, false, true);
-  for (const f of order) drawFighter(f);
+  for (const d of dragons) { drawDragonLight(d); drawDragon(d,-1); drawDragon(d,1); }
+  // The jaw emerges from the palm in front of the caster and passes behind
+  // the struck silhouette. It becomes visible on the far side of the body.
+  for (const f of order) {
+    for (const d of dragons) if (d.target === f) drawDragon(d,0);
+    drawFighter(f);
+  }
   drawFX(); drawMsg(); ctx.restore();
   if (game.flash) { ctx.fillStyle = `rgba(255,255,255,${game.flash / 8})`; ctx.fillRect(0, 0, VW, VH); }
-  drawHUD(); drawCutin(); ctx.restore(); drawDragonShot();
+  drawHUD(); drawCutin(); ctx.restore();
 }
 
 /* ---------------- 启动 ---------------- */
