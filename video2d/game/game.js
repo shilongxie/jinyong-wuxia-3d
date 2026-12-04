@@ -59,7 +59,7 @@ function shadowAtlas(img) {
 async function loadChar(id) {
   SPR[id] = {};
   let list = [];
-  try { list = await (await fetch(`data/sprites/${id}/index.json?v=5`)).json(); } catch (e) { }
+  try { list = await (await fetch(`data/sprites/${id}/index.json?v=duan-swords-1`)).json(); } catch (e) { }
   await Promise.all(list.map(async clip => {
     try {
       const meta = await (await fetch(`data/sprites/${id}/${clip}.json`)).json();
@@ -85,6 +85,8 @@ async function loadSkillEffects() {
   const poses = [0, 1, 2, 3].map(async i => {
     flightSheets[i] = await loadImg('data/fx/palm-flight/flight-' + i + '.webp');
   });
+  poses.push(loadImg('data/fx/sword-accents.webp').then(img=>{ IMG.swordAccents=img; }));
+  poses.push(loadImg('data/fx/six-swords.webp').then(img=>{ IMG.swords=img; }));
   await Promise.all([...poses, fetch('data/fx/palm-flight/rig.json').then(r => r.json()).then(rig => { flightRig = rig; }).catch(() => {})]);
 }
 
@@ -191,7 +193,8 @@ cv.addEventListener('mousedown', e => { if (game.mode === 'select') { const r = 
 
 /* ---------------- 战斗对象 ---------------- */
 let F = [], projs = [], parts = [], texts = [], ghosts = [];
-let game = { mode: 'select', pick: 0, round: 1, wins: [0, 0], timer: 99 * 60, hitstop: 0, shake: 0, slow: 0, cutin: null, msg: null, flash: 0, diff: 1 };
+let previewSixSwords=/(?:^|[?&])preview=liumai(?:&|$)/.test(location.search);
+let game = { mode: 'select', pick: previewSixSwords ? 1 : 0, round: 1, wins: [0, 0], timer: 99 * 60, hitstop: 0, shake: 0, slow: 0, cutin: null, msg: null, flash: 0, diff: 1 };
 const camera = { x: STAGE_W / 2, zoom: 1 };
 
 function makeFighter(id, side, cpu) {
@@ -218,9 +221,16 @@ function startMove(f, key) {
     f.act.impactAt = 12 / 30 * 1000;
     f.act.dashLeft = Math.min(m.dash || 0, Math.max(0, (opp(f).x-f.x)*f.face-345));
   }
-  setClip(f, m.clip, 'attack'); f.hitDone = false;
+  let pose=m.clip;
+  if (f.id==='duanyu' && !spr(f,pose)) {
+    if (m.proj) pose='ult';
+    else if (key==='light2') pose='light1';
+    else if (key==='light3') pose='heavy';
+    else if (key==='dash') pose='walk';
+  }
+  setClip(f,pose,'attack'); f.hitDone = false;
   if (m.name) callout(f, m.name);
-  if (key === 'ult' && !m.dragon) startCutin(f);
+  if (key === 'ult' && !m.dragon && !m.six) startCutin(f);
   if (key === 'dash') { const dir = (keysFor(f).left ? -1 : keysFor(f).right ? 1 : f.face); f.act.dir = dir; f.inv = m.inv; }
   return true;
 }
@@ -285,12 +295,62 @@ function spawnSpark(f, color, n, small, contact) {
 function callout(f, text) { texts.push({ x: f.x, y: GROUND - CHAR_PX * 1.15, text: '「' + text + '」', t: 60, c: f.d.color, big: true }); }
 
 function startCutin(f) { game.cutin = { f, t: 0, len: 48 }; game.flash = 0; }
+function swordHand(f) {
+  const s=spr(f,'ult');
+  if (!s?.finger) return {x:f.x+f.face*105,y:GROUND-f.y-CHAR_PX*.65};
+  const i=poseIndex(f,s,f.t);
+  const [u,v]=s.finger[i];
+  return {x:f.x+(u-s.anchor[0])*CHAR_PX/s.charH*f.face,y:GROUND-f.y+(v-s.anchor[1])*CHAR_PX/s.charH};
+}
+function fireSixSwords(f,m) {
+  const hand=swordHand(f), group={hit:false};
+  const hit={dmg:m.dmg,kb:26,launch:16,knock:true,shake:12,hitstop:8};
+  // Lanes open progressively from one fingertip; each blade stays in the side view.
+  const offsets=[-10,13,-34,35,-58,58];
+  for(const [i,lane] of offsets.entries()) {
+    projs.push({owner:f,group,sword:true,dir:f.face,x:hand.x,y:hand.y,origin:hand,age:0,
+      lane,delay:i*2,vx:(33-i*.6)*f.face,vy:0,w:18,h:12,life:78,m:hit,index:i});
+  }
+  game.shake=Math.max(game.shake,3);
+}
+function drawSwordAccent(frame,x,y,size,dir,opacity=1) {
+  const atlas=IMG.swordAccents;
+  if (!atlas) return;
+  ctx.save();ctx.translate(W2S(x),Y2S(y));ctx.scale(dir*camera.zoom,camera.zoom);
+  ctx.globalCompositeOperation='screen';ctx.globalAlpha=opacity;
+  ctx.drawImage(atlas,frame%6*160,Math.floor(frame/6)*160,160,160,-size/2,-size/2,size,size);
+  ctx.restore();
+}
+function drawSwordCharge(f) {
+  if (f.id!=='duanyu' || !f.act || !(f.act.m.six || f.act.m.proj) || f.act.fired) return;
+  const t=clamp((f.t/f.act.impactAt-.55)/.45,0,1);
+  if (t<=0) return;
+  const hand=swordHand(f);
+  drawSwordAccent(Math.min(7,Math.floor(t*8)),hand.x,hand.y,f.act.m.six?94:65,f.face,t);
+}
+function drawSword(p) {
+  const atlas=IMG.swords;
+  if (!atlas) return false;
+  const age=p.age||0, idx=p.index||0;
+  const frame=(Math.floor(age*.73)+idx*3)%24;
+  const scale=camera.zoom;
+  const length=(p.group ? 200+idx%3*18 : p.w>70 ? 208 : 153)*scale;
+  const height=(p.group ? 38 : p.w>70 ? 49 : 38)*scale;
+  const growth=ease((age+1)/7);
+  const reach=Math.min(length*(.34+.66*growth),Math.max(2,Math.hypot(p.x-p.origin.x,p.y-p.origin.y)*scale+3));
+  ctx.save();ctx.translate(W2S(p.x),Y2S(p.y));ctx.scale(Math.sign(p.vx),1);
+  ctx.rotate(Math.atan2(p.vy,Math.abs(p.vx)));
+  ctx.globalCompositeOperation='screen';ctx.globalAlpha=p.group ? .84+.16*(idx%2) : .97;
+  ctx.drawImage(atlas,frame%6*384,Math.floor(frame/6)*96,384,96,-reach,-height*.5,reach,height);
+  ctx.restore();return true;
+}
 function fireProj(f, m) {
-  const p = m.proj, n = p.count || 1;
-  for (let i = 0; i < n; i++) projs.push({ owner: f, x: f.x + f.face * 110, y: GROUND - CHAR_PX * 0.62, vx: Math.cos(p.angle || 0) * p.speed * f.face,
+  const p = m.proj, n = p.count || 1, hand=swordHand(f);
+  for (let i = 0; i < n; i++) projs.push({ owner: f, sword:true, origin:hand, age:0, x:hand.x, y:hand.y, vx: Math.cos(p.angle || 0) * p.speed * f.face,
     vy: Math.sin(p.angle || 0) * p.speed, w: p.w, h: p.h, color: p.color, delay: i * (p.gap || 0), life: 90, m: { dmg: p.dmg, kb: 6, stun: 22, launch: p.launch, knock: !!p.launch } });
 }
 function fireBeam(f, m) {
+  if (m.six) { fireSixSwords(f,m); return; }
   // 大招：全屏光波，正前方无视距离命中
   const o = opp(f); const inFront = (o.x - f.x) * f.face > 0;
   parts.push({ beam: true, x: f.x + f.face * 90, y: GROUND - CHAR_PX * 0.6, dir: f.face, t: 40, max: 40, c: m.beam, six: m.six });
@@ -418,6 +478,10 @@ function startMatch(pickId) {
   const other = pickId === 'qiaofeng' ? 'duanyu' : 'qiaofeng';
   F = [makeFighter(pickId, 0, false), makeFighter(other, 1, true)];
   game.round = 1; game.wins = [0, 0]; startRound();
+  if (previewSixSwords && pickId==='duanyu') {
+    F[0].qi=300;
+    previewSixSwords=false;
+  }
 }
 
 /* ---------------- 主循环 ---------------- */
@@ -447,9 +511,18 @@ function step() {
   // 飞行道具
   for (const p of projs) {
     if (p.delay > 0) { p.delay--; continue; }
-    p.x += p.vx; p.y += p.vy; p.life--;
+    const previousX=p.age===0 && p.sword ? p.owner.x : p.x;
+    p.x += p.vx; p.y += p.vy; p.life--;p.age++;
+    if (p.group) p.y=p.origin.y+p.lane*ease(Math.abs(p.x-p.origin.x)/220);
     const o = opp(p.owner); const oy = GROUND - o.y - CHAR_PX * 0.55;
-    if (Math.abs(p.x - o.x) < p.w * 0.5 + 40 && Math.abs(p.y - oy) < CHAR_PX * 0.5 && o.state !== 'ko') { applyHit(p.owner, o, p.m, { proj: true }); p.life = 0; }
+    const nearX=o.x>=Math.min(previousX,p.x)-28 && o.x<=Math.max(previousX,p.x)+28;
+    if (nearX && Math.abs(p.y-oy)<CHAR_PX*.5 && o.state!=='ko' && o.inv<=0 && !p.group?.hit) {
+      applyHit(p.owner,o,p.m,{proj:true,unblockable:!!p.group});
+      if (p.sword) parts.push({swordBurst:true,x:o.x,y:clamp(p.y,GROUND-o.y-CHAR_PX,GROUND-o.y-18),
+        dir:Math.sign(p.vx),size:p.group?210:130,t:16,max:16});
+      if (p.group) p.group.hit=true;
+      else p.life=0;
+    }
   }
   projs = projs.filter(p => p.life > 0 && p.x > 0 && p.x < STAGE_W);
   for (const p of parts) { if (p.delay > 0) { p.delay--; continue; } p.t--; if (p.line) { p.x += p.vx; p.y += p.vy; p.vx *= 0.9; p.vy *= 0.9; } if (p.ring) p.r += p.grow; }
@@ -496,6 +569,15 @@ function mountains(par, base, color, seed) {
 }
 function poseIndex(f, s, t) {
   let i = Math.floor(t / 1000 * s.fps); i = s.loop ? i % s.frames : Math.min(i, s.frames - 1);
+  if (f.act && s.id===f.clip && f.clip!==f.act.m.clip && s.impact!=null) {
+    const release=f.act.impactAt;
+    i=t<release ? Math.floor(s.impact*t/release) :
+      s.impact+Math.floor((s.frames-1-s.impact)*clamp((t-release)/(f.act.len-release),0,1));
+  }
+  if (s.id==='walk' && f.id==='duanyu' && f.state==='walk') {
+    const k=keysFor(f);
+    if (f.face>0 ? k.left : k.right) i=s.frames-1-i;
+  }
   if (s.id === 'jump' && s.phases) {
     const [lift, apex, land] = s.phases;
     if (f.state === 'jumpPrep') i = Math.round(lift * clamp(t / 100, 0, 1));
@@ -636,13 +718,17 @@ function drawPalmCharge(f) {
 function drawFX() {
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   for (const g of ghosts) drawSprite(g.f, g.clip, g.t, g.x, g.y, g.face, g.life / 14 * 0.5, false);
-  for (const f of F) drawPalmCharge(f);
-  for (const p of projs) { if (p.delay > 0) continue; const x = W2S(p.x), y = Y2S(p.y) ;
+  for (const f of F) { drawPalmCharge(f);drawSwordCharge(f); }
+  for (const p of projs) { if (p.delay > 0) continue; if (p.sword && drawSword(p)) continue; const x = W2S(p.x), y = Y2S(p.y) ;
     const ang = Math.atan2(p.vy, p.vx); ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
     for (let i = 3; i >= 0; i--) { ctx.globalAlpha = 0.25 + (3 - i) * 0.2; ctx.fillStyle = i ? p.color : '#fff';
       const w = p.w * (1 + i * 0.35) * camera.zoom, h = p.h * (1 + i * 0.6) * camera.zoom; ctx.beginPath(); ctx.ellipse(-w * 0.3, 0, w, h / 2, 0, 0, 7); ctx.fill(); }
     ctx.restore(); }
   for (const p of parts) {
+    if (p.swordBurst) {
+      drawSwordAccent(8+Math.min(15,p.max-p.t),p.x,p.y,p.size,p.dir);
+      continue;
+    }
     const a = p.t / (p.max || 20);
     if (p.glint) {
       const strength = p.t/11, radius = (23 + 23*(1-strength))*camera.zoom;
@@ -755,7 +841,8 @@ function draw() {
   await Promise.all([loadChar('qiaofeng'), loadChar('duanyu'), loadStage(), loadSkillEffects()]);
   // 选人界面左右滑动
   let sx = null; cv.addEventListener('touchstart', e => { if (game.mode === 'select') sx = e.touches[0].clientX; });
-  cv.addEventListener('touchend', e => { if (game.mode === 'select' && sx != null) { const dx = (e.changedTouches[0].clientX - sx); if (Math.abs(dx) > 40) game.pick ^= 1; else pressed.start = true; sx = null; } });
+  cv.addEventListener('touchend', e => { if (game.mode === 'select' && sx != null) { const dx = (e.changedTouches[0].clientX - sx); if (Math.abs(dx) > 40) game.pick ^= 1;
+      else {const p=toView(e.changedTouches[0]);if(p.y>=170 && p.y<=570 && Math.abs(p.x-VW/2)>60) game.pick=p.x>VW/2?1:0;pressed.start=true;} sx = null; } });
   requestAnimationFrame(tick);
 })();
 })();
