@@ -1,0 +1,308 @@
+{
+  "url": "http://localhost:8766/?v=20261203-toon-game2",
+  "status": "passed",
+  "networkFixture": {
+    "atlasDelayMs": 750,
+    "stageDelayMs": 2500,
+    "source": "Unchanged local production bytes delayed at HTTP response; no model/scene quality substitution"
+  },
+  "physicalIPhoneTested": false,
+  "errors": [],
+  "failedRequests": [
+    {
+      "url": "http://localhost:8766/assets/stages/huashan/bg-4k.jpg?v=20261129-v3a",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://localhost:8766/assets/stages/huashan/env.hdr?v=20261129-v3a",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://localhost:8766/assets/stages/scans/rock_moss_set_01.glb?v=20261129-v3a",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://localhost:8766/assets/toon-b/qiaofeng/idle-6.webp?v=20261203-toon-b1",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://localhost:8766/assets/toon-b/qiaofeng/idle-1.webp?v=20261203-toon-b1",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://localhost:8766/assets/toon-b/qiaofeng/idle-2.webp?v=20261203-toon-b1",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://localhost:8766/assets/toon-b/duanyu/idle-2.webp?v=20261203-toon-b1",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "checks": {
+    "titleDownloadActuallyAborted": {
+      "before": [
+        "huashan",
+        "huashan"
+      ],
+      "remaining": 0,
+      "failedHuashanRequests": 2
+    },
+    "slowActorAdvances": {
+      "pages": [
+        "qiaofeng/idle-0.webp",
+        "qiaofeng/idle-1.webp",
+        "qiaofeng/idle-2.webp"
+      ],
+      "samples": [
+        {
+          "frame": 3,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 4,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 5,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 7,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 8,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 8,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 8,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 8,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 8,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 8,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 8,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 10,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 11,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 13,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 14,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 15,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 17,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 17,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 17,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 17,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 17,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 17,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 17,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 17,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        },
+        {
+          "frame": 19,
+          "cpu": 1,
+          "bytes": 14930496,
+          "gpu": 1
+        }
+      ]
+    },
+    "scanDownloadActuallyAborted": {
+      "before": [
+        "scan:rock_moss_set_01"
+      ],
+      "failedScanRequests": 1
+    },
+    "retryStartsFullMatch": {
+      "stage": "bamboo",
+      "actors": [
+        {
+          "id": "qiaofeng",
+          "ready": true,
+          "technique": "native-3d-cel-atlas",
+          "cache": {
+            "maxPages": 2,
+            "maxAtlasSize": 2048,
+            "pages": 2,
+            "decodedPages": 1,
+            "loadingPages": 1,
+            "decodedBytes": 14930496,
+            "urls": [
+              "http://localhost:8766/assets/toon-b/qiaofeng/idle-1.webp?v=20261203-toon-b1",
+              "http://localhost:8766/assets/toon-b/qiaofeng/idle-2.webp?v=20261203-toon-b1"
+            ],
+            "gpuTextures": 1,
+            "buffering": false,
+            "pendingURL": null
+          },
+          "gpu": 1
+        },
+        {
+          "id": "duanyu",
+          "ready": true,
+          "technique": "native-3d-cel-atlas",
+          "cache": {
+            "maxPages": 2,
+            "maxAtlasSize": 2048,
+            "pages": 2,
+            "decodedPages": 1,
+            "loadingPages": 1,
+            "decodedBytes": 14930496,
+            "urls": [
+              "http://localhost:8766/assets/toon-b/duanyu/idle-1.webp?v=20261203-toon-b1",
+              "http://localhost:8766/assets/toon-b/duanyu/idle-2.webp?v=20261203-toon-b1"
+            ],
+            "gpuTextures": 1,
+            "buffering": false,
+            "pendingURL": null
+          },
+          "gpu": 1
+        }
+      ]
+    },
+    "roundActorsDisposed": {
+      "disposed": true,
+      "newActors": [
+        {
+          "id": "qiaofeng",
+          "ready": true,
+          "cpu": 1,
+          "gpu": 1
+        },
+        {
+          "id": "duanyu",
+          "ready": true,
+          "cpu": 1,
+          "gpu": 1
+        }
+      ]
+    }
+  },
+  "assetRequestAttempts": {
+    "assets/toon-b/portraits/qiaofeng-bust.webp": 1,
+    "assets/toon-b/portraits/duanyu-bust.webp": 1,
+    "assets/toon-b/portraits/qiaofeng-full.webp": 4,
+    "assets/toon-b/qiaofeng/idle-0.webp": 7,
+    "assets/toon-b/duanyu/idle-0.webp": 3,
+    "assets/stages/huashan/bg-4k.jpg": 1,
+    "assets/stages/huashan/env.hdr": 1,
+    "assets/toon-b/qiaofeng/idle-1.webp": 6,
+    "assets/toon-b/qiaofeng/idle-2.webp": 4,
+    "assets/toon-b/qiaofeng/idle-3.webp": 3,
+    "assets/toon-b/qiaofeng/idle-4.webp": 3,
+    "assets/toon-b/qiaofeng/idle-5.webp": 3,
+    "assets/toon-b/qiaofeng/idle-6.webp": 3,
+    "assets/toon-b/qiaofeng/idle-7.webp": 2,
+    "assets/toon-b/qiaofeng/idle-8.webp": 2,
+    "assets/stages/bamboo/bg-4k.jpg": 1,
+    "assets/stages/bamboo/env.hdr": 1,
+    "assets/stages/bamboo/ground_diff.webp": 1,
+    "assets/stages/bamboo/ground_nor.webp": 1,
+    "assets/stages/bamboo/ground_rough.webp": 1,
+    "assets/stages/scans/rock_moss_set_01.glb": 2,
+    "assets/toon-b/portraits/duanyu-full.webp": 2,
+    "assets/stages/scans/dead_tree_trunk.glb": 1,
+    "assets/toon-b/duanyu/idle-1.webp": 2,
+    "assets/toon-b/duanyu/idle-2.webp": 1
+  },
+  "finishedUTC": "2026-12-04T01:55:41.483Z"
+}

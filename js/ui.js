@@ -83,6 +83,7 @@ function showDetail(i) {
   }
 }
 $('enterBtn').onclick = () => {
+  WX.V.stages.cancelPending();
   $('launch').hidden = true;
   $('menu').classList.remove('hide');
   if(sel[0]===null)sel[0]=0;showDetail(sel[0]);refresh();

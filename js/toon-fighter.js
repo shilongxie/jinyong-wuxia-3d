@@ -2,7 +2,7 @@
  * Gameplay remains in core/anime-combat; no runtime retarget or cutout limbs. */
 (function (scope) {
  'use strict';
- const VERSION='20261203-toon-game1',BASE=new URL('assets/toon-b/',document.baseURI),CLIPS=['idle','walk','light_combo','high_kick'];
+ const VERSION='20261203-toon-game2',ASSET_VERSION='20261203-toon-b1',BASE=new URL('assets/toon-b/',document.baseURI),CLIPS=['idle','walk','light_combo','high_kick'];
  const ready=new Map(),pending=new Map();let manifestPromise;
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t;
  const aborted=()=>Object.assign(new Error('人物图集读取已取消'),{name:'AbortError'});
@@ -26,7 +26,7 @@
   finally{clearTimeout(timer);parentSignal.removeEventListener('abort',forwardAbort);}
  }
  const newCache=()=>new ToonAtlasCache({loader:imageLoader,maxAtlasSize:2048});
- function pageURL(frame){const u=new URL(frame.atlas,BASE);u.searchParams.set('v',VERSION);return u.href;}
+ function pageURL(frame){const u=new URL(frame.atlas,BASE);u.searchParams.set('v',ASSET_VERSION);return u.href;}
  function validate(entry,id){
   if(!entry||entry.technicalTestOnly||/failed|pending|missing|technical/i.test(entry.status||''))throw Error('人物图集未就绪：'+id);
   for(const name of CLIPS){const c=entry.clips?.[name];if(!c||c.fps!==24||!Array.isArray(c.frames)||c.frames.length<2||c.frameCount!==c.frames.length)throw Error('人物缺少完整动作：'+id+' / '+name);
@@ -67,18 +67,18 @@
   static async load(def){
    if(ready.has(def.id))return ready.get(def.id);if(pending.has(def.id))return pending.get(def.id);
    const work=(async()=>{
-    if(!manifestPromise){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);manifestPromise=fetch(new URL('manifest.json?v='+VERSION,BASE),{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('人物动作清单 HTTP '+r.status);return r.json();}).catch(e=>{manifestPromise=null;throw e.name==='AbortError'?Error('人物动作清单下载超时，请重试'):e;}).finally(()=>clearTimeout(timer));}
+    if(!manifestPromise){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);manifestPromise=fetch(new URL('manifest.json?v='+ASSET_VERSION,BASE),{signal:controller.signal,cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('人物动作清单 HTTP '+r.status);return r.json();}).catch(e=>{manifestPromise=null;throw e.name==='AbortError'?Error('人物动作清单下载超时，请重试'):e;}).finally(()=>clearTimeout(timer));}
     const manifest=await manifestPromise,entry=manifest.characters?.[def.id];validate(entry,def.id);
-    // Preflight each first page, one decoded image at a time; preserve HTTP cache
-    // bytes, never keep a global decoded page or a hidden global GPU texture.
-    const cache=newCache();try{for(const clip of CLIPS){const url=pageURL(entry.clips[clip].frames[0]);cache.retain([url]);await cache.load(url);}}finally{cache.clear();}
+    // Validate all clip metadata, but only fetch the immediately visible idle.
+    // Other motions stream on demand; script releases reuse the same asset URL.
+    const cache=newCache();try{const url=pageURL(entry.clips.idle.frames[0]);cache.retain([url]);await cache.load(url);}finally{cache.clear();}
     const asset={entry,version:manifest.version};ready.set(def.id,asset);return asset;
    })();pending.set(def.id,work);try{return await work;}finally{pending.delete(def.id);}
   }
   constructor(def){
    const asset=ready.get(def.id);if(!asset)throw Error('人物未预载：'+def.id);
    this.def=def;this.asset=asset;this.height=asset.entry.height||1.75;this.technique='native-3d-cel-atlas';this.time=0;this.disposed=false;this.error=null;this.onError=null;
-   this.cache=newCache();this.textures=new Map();this.inflight=new Map();this.currentClip=null;this.frame=-1;this.currentFrame=-1;this.displayURL=null;this.desired=null;this.serial=0;this.facing=1;
+   this.cache=newCache();this.textures=new Map();this.inflight=new Map();this.currentClip=null;this.frame=-1;this.currentFrame=-1;this.displayURL=null;this.desired=null;this.pendingPage=null;this.pageTask=null;this.buffering=false;this.facing=1;
    this.root=new THREE.Group();this.root.name='toon-'+def.id;this.visual=new THREE.Group();this.body=this.visual;this.root.add(this.visual);
    this.poseRoot=new THREE.Group();this.visual.add(this.poseRoot);this.flash={value:0};
    this.geometry=new THREE.PlaneGeometry(1,1);
@@ -108,9 +108,14 @@
    for(let i=index+1;i<c.frames.length;i++){const u=pageURL(c.frames[i]);if(u!==url)return u;}
    return c.loop?pageURL(c.frames[0]):url;
   }
+  _loadPage(url){
+   const cached=this.cache.get(url);if(cached)return Promise.resolve(cached);
+   if(this.inflight.has(url))return this.inflight.get(url);
+   const task=this.cache.load(url).then(image=>{if(!this.disposed&&this.cache.retained.has(url))this._texture(url,image);return image;}).catch(e=>{if(e.name!=='AbortError')this._fail(e);throw e;}).finally(()=>{if(this.inflight.get(url)===task)this.inflight.delete(url);});this.inflight.set(url,task);return task;
+  }
   _prefetch(url){
    if(this.error||!url||this.cache.get(url)||this.inflight.has(url))return;
-   const task=this.cache.load(url).then(image=>{if(!this.disposed&&this.cache.retained.has(url))this._texture(url,image);}).catch(e=>{if(e.name!=='AbortError')this._fail(e);}).finally(()=>{if(this.inflight.get(url)===task)this.inflight.delete(url);});this.inflight.set(url,task);
+   this._loadPage(url).catch(()=>{});
   }
   _fail(error){if(this.disposed||this.error||error.name==='AbortError')return;this.error=error;this.onError?.(error);}
   _apply(clip,index,url,image){
@@ -125,23 +130,35 @@
   _request(clip,index){
    if(this.disposed||this.error)return Promise.resolve(false);const c=this.asset.entry.clips[clip];index=clamp(Math.round(index),0,c.frames.length-1);
    const url=pageURL(c.frames[index]);this.desired={clip,index,url};
+   // Once a foreground page starts, let it finish. In particular, never cancel
+   // the initial idle by chasing a later frame while the first image decodes.
+   if(this.pendingPage)return this.pageTask;
    const image=this.cache.get(url);
    if(image){this._apply(clip,index,url,image);const next=this._nextPage(clip,index);this._retain([url,next]);this._prefetch(next);return Promise.resolve(true);}
    // Keep the last complete character while the replacement page decodes.
    // This avoids a blank body or displaying an unrelated old cutout.
    this._retain(this.displayURL?[this.displayURL,url]:[url]);
-   if(this.inflight.has(url))return this.inflight.get(url).then(()=>{if(this.disposed||this.desired?.url!==url||!this.cache.get(url))return false;const wanted=this.desired;return this._request(wanted.clip,wanted.index);});
-   const task=this.cache.load(url).then(loaded=>{
-    if(this.disposed||this.desired?.url!==url)return false;
-    const wanted=this.desired;this._apply(wanted.clip,wanted.index,url,loaded);const next=this._nextPage(wanted.clip,wanted.index);this._retain([url,next]);this._prefetch(next);return true;
-   }).catch(e=>{if(e.name!=='AbortError')this._fail(e);return false;}).finally(()=>{if(this.inflight.get(url)===task)this.inflight.delete(url);});this.inflight.set(url,task);return task;
+   const target=this.pendingPage={clip,index,url};this.buffering=true;
+   const task=this._loadPage(url).then(loaded=>{
+    if(this.disposed)return false;
+    const latest=this.desired;
+    // Combat time may continue during a download. Use its newest same-page
+    // frame; if another action has already begun, keep a complete loaded body
+    // and request that action on the next update instead of aborting this page.
+    const wanted=latest?.url===url?latest:latest&&this.cache.get(latest.url)?latest:target;
+    const selected=wanted.url===url?loaded:this.cache.get(wanted.url);
+    this._apply(wanted.clip,wanted.index,wanted.url,selected);
+    if(this.pendingPage===target){this.pendingPage=null;this.buffering=false;}
+    const next=this._nextPage(wanted.clip,wanted.index);this._retain([wanted.url,next]);this._prefetch(next);return true;
+   }).catch(e=>{if(e.name!=='AbortError')this._fail(e);return false;}).finally(()=>{if(this.pendingPage===target){this.pendingPage=null;this.buffering=false;}if(this.pageTask===task)this.pageTask=null;});this.pageTask=task;return task;
   }
   update(f,dt,camera){
    if(this.disposed)return;this.root.position.set(f.p.x,f.p.y,f.p.z);
    if(camera){this.root.rotation.y=Math.atan2(camera.position.x-f.p.x,camera.position.z-f.p.z);const e=camera.matrixWorld.elements,other=f.opp?.p||{x:f.p.x+1,z:f.p.z};const sign=(other.x-f.p.x)*e[0]+(other.z-f.p.z)*e[2];if(Math.abs(sign)>.03)this.facing=sign>=0?1:-1;}
    this.visual.scale.x=this.facing;
-   if(!(dt>0)&&this.frame>=0){this.root.updateMatrixWorld(true);return;}
-   this.time+=Math.max(0,dt||0);const s=sample(f,this.time),c=this.asset.entry.clips[s.clip];if(s.loop)s.index=((s.index%c.frames.length)+c.frames.length)%c.frames.length;
+   if(this.frame<0||!(dt>0)){this.root.updateMatrixWorld(true);return;}
+   if(!this.buffering)this.time+=Math.max(0,dt||0);
+   const s=sample(f,this.time),c=this.asset.entry.clips[s.clip];if(s.loop)s.index=((s.index%c.frames.length)+c.frames.length)%c.frames.length;
    this.mode=s.mode;this._request(s.clip,s.index);
    this.poseRoot.rotation.z=0;this.poseRoot.position.set(0,0,0);
    if(s.mode==='hit'){const q=clamp((f.reactT||0)/Math.max(1,f.reactDuration||24),0,1);this.poseRoot.rotation.z=Math.sin(q*Math.PI)*.12;this.poseRoot.position.x=-Math.sin(q*Math.PI)*.045;}
@@ -155,9 +172,9 @@
   setFlash(value){this.flash.value=value?1:0;}
   bone(name){return this.bones[name]||this.bones[name.replace(/^mixamorig:?/,'').replace(/^./,s=>s.toLowerCase())]||null;}
   getBone(name){return this.bone(name);}
-  get cacheStats(){return{...this.cache.stats,gpuTextures:this.textures.size};}
+  get cacheStats(){return{...this.cache.stats,gpuTextures:this.textures.size,buffering:this.buffering,pendingURL:this.pendingPage?.url||null};}
   get gpuTextureCount(){return this.textures.size;}
-  dispose(){if(this.disposed)return;this.disposed=true;this.root.removeFromParent();for(const t of this.textures.values())t.dispose();this.textures.clear();this.cache.clear();this.inflight.clear();this.geometry.dispose();this.material.dispose();this.meshes.length=0;this.materials.length=0;this.geometries.length=0;}
+  dispose(){if(this.disposed)return;this.disposed=true;this.root.removeFromParent();for(const t of this.textures.values())t.dispose();this.textures.clear();this.cache.clear();this.inflight.clear();this.pendingPage=null;this.pageTask=null;this.buffering=false;this.geometry.dispose();this.material.dispose();this.meshes.length=0;this.materials.length=0;this.geometries.length=0;}
  }
- ToonFighter.ready=ready;ToonFighter.VERSION=VERSION;ToonFighter.sample=sample;scope.ToonFighter=ToonFighter;
+ ToonFighter.ready=ready;ToonFighter.VERSION=VERSION;ToonFighter.ASSET_VERSION=ASSET_VERSION;ToonFighter.sample=sample;scope.ToonFighter=ToonFighter;
 })(globalThis);

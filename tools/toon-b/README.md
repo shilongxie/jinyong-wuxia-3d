@@ -6,6 +6,14 @@ into the formal game. `js/toon-fighter.js` plays these same frames in the
 existing Three.js arena; other skills retain their combat rules and use
 representative native punch/kick poses until dedicated clips are made.
 
+The game preloads only each character's first idle page. During a slow page
+download it keeps the last complete body and pauses the visual clock, allowing
+the pending page to finish instead of canceling it every nine animation frames.
+Gameplay time stays in the existing combat core. Atlas URLs use their own asset
+version so a game-code update does not invalidate unchanged artwork. Entering
+selection cancels unfinished title-scene downloads; scene scans also have
+timeouts and participate in cancellation.
+
 All raw GLBs, FBXs, Blender files, PNG sequences and technical renders belong in
 the gitignored `assets/models/source/toon-b/` directory. Never publish the old
 blue-costume Qiao Feng technical test as the approved new character.

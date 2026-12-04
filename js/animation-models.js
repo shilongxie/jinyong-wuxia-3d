@@ -1,7 +1,7 @@
 /* Playable anime roster: each character uses its own Blender-rendered atlas.
  * Keep every original fighter/skill definition for later model completion. */
 (function () {
- const version='20261203-toon-game1';
+ const version='20261203-toon-game2';
  const originals=WX.CHARS.slice();
  WX.ALL_CHARS=originals;
  const native={

@@ -1,0 +1,111 @@
+{
+  "preflightMs": 526.5,
+  "samples": [
+    {
+      "id": "qiaofeng",
+      "maxPages": 2,
+      "maxGPU": 1,
+      "maxFrame": 79,
+      "blankAfterReady": 0,
+      "visitedURLs": [
+        "http://localhost:8766/assets/toon-b/qiaofeng/idle-0.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/qiaofeng/idle-1.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/qiaofeng/idle-2.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/qiaofeng/idle-3.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/qiaofeng/idle-4.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/qiaofeng/idle-5.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/qiaofeng/idle-6.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/qiaofeng/idle-7.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/qiaofeng/idle-8.webp?v=20261203-toon-b1"
+      ],
+      "error": null,
+      "readyMs": 1071.8999998569489
+    },
+    {
+      "id": "duanyu",
+      "maxPages": 2,
+      "maxGPU": 1,
+      "maxFrame": 119,
+      "blankAfterReady": 0,
+      "visitedURLs": [
+        "http://localhost:8766/assets/toon-b/duanyu/idle-0.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/duanyu/idle-1.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/duanyu/idle-2.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/duanyu/idle-3.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/duanyu/idle-4.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/duanyu/idle-5.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/duanyu/idle-6.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/duanyu/idle-7.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/duanyu/idle-8.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/duanyu/idle-9.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/duanyu/idle-10.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/duanyu/idle-11.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/duanyu/idle-12.webp?v=20261203-toon-b1",
+        "http://localhost:8766/assets/toon-b/duanyu/idle-13.webp?v=20261203-toon-b1"
+      ],
+      "error": null,
+      "readyMs": 1071.5
+    }
+  ],
+  "beforeDispose": [
+    {
+      "id": "qiaofeng",
+      "frame": 43,
+      "time": 5.166600000000003,
+      "buffering": false,
+      "cache": {
+        "maxPages": 2,
+        "maxAtlasSize": 2048,
+        "pages": 2,
+        "decodedPages": 1,
+        "loadingPages": 1,
+        "decodedBytes": 14930496,
+        "urls": [
+          "http://localhost:8766/assets/toon-b/qiaofeng/idle-4.webp?v=20261203-toon-b1",
+          "http://localhost:8766/assets/toon-b/qiaofeng/idle-5.webp?v=20261203-toon-b1"
+        ],
+        "gpuTextures": 1,
+        "buffering": false,
+        "pendingURL": null
+      }
+    },
+    {
+      "id": "duanyu",
+      "frame": 119,
+      "time": 5.000100000000002,
+      "buffering": true,
+      "cache": {
+        "maxPages": 2,
+        "maxAtlasSize": 2048,
+        "pages": 2,
+        "decodedPages": 1,
+        "loadingPages": 1,
+        "decodedBytes": 4976832,
+        "urls": [
+          "http://localhost:8766/assets/toon-b/duanyu/idle-13.webp?v=20261203-toon-b1",
+          "http://localhost:8766/assets/toon-b/duanyu/idle-0.webp?v=20261203-toon-b1"
+        ],
+        "gpuTextures": 1,
+        "buffering": true,
+        "pendingURL": "http://localhost:8766/assets/toon-b/duanyu/idle-0.webp?v=20261203-toon-b1"
+      }
+    }
+  ],
+  "gameVersion": "20261203-toon-game2",
+  "assetVersion": "20261203-toon-b1",
+  "requests": 32,
+  "failed": [],
+  "disposed": [
+    {
+      "disposed": true,
+      "pages": 0,
+      "gpu": 0
+    },
+    {
+      "disposed": true,
+      "pages": 0,
+      "gpu": 0
+    }
+  ],
+  "passed": true
+}

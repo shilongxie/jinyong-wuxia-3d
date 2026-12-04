@@ -13,27 +13,38 @@ function foregroundFade(material){
 class StageManager {
  constructor(renderer,scene,sun,lights,legacy){
   Object.assign(this,{renderer,scene,sun,lights,legacy});this.group=new THREE.Group();this.group.name='active-arena';scene.add(this.group);
-  this.pmrem=new THREE.PMREMGenerator(renderer);this.pmrem.compileEquirectangularShader();this.cache=new Map();this.generation=0;this.current=null;this.requested='huashan';this.weather=null;
+  this.pmrem=new THREE.PMREMGenerator(renderer);this.pmrem.compileEquirectangularShader();this.cache=new Map();this.downloads=new Set();this.generation=0;this.current=null;this.requested='huashan';this.weather=null;
  }
  def(id){return WX.STAGES.find(d=>d.id===id)||WX.STAGES[0];}
  homeStageOf(id){return WX.STAGES.find(d=>d.home?.includes(id))?.id || (WX.G.sel[1]%2?'bamboo':'huashan');}
+ async download(url,cacheKey){
+  const controller=new AbortController(),request={controller,cacheKey};let timedOut=false;this.downloads.add(request);
+  const timeout=setTimeout(()=>{timedOut=true;controller.abort();},60000);
+  try{const r=await fetch(url,{signal:controller.signal});if(!r.ok)throw Error(url+' HTTP '+r.status);return await r.arrayBuffer();}
+  catch(error){if(timedOut)throw Error('场景资源下载超时，请重试：'+url);throw error;}
+  finally{clearTimeout(timeout);this.downloads.delete(request);}
+ }
+ abortDownloads(cacheKey){
+  for(const request of this.downloads)if(cacheKey===undefined||request.cacheKey===cacheKey){request.controller.abort();this.cache.delete(request.cacheKey);}
+ }
  preload(id){
   if(id==='legacy')id='huashan';
   if(this.cache.has(id))return this.cache.get(id);
   const d=this.def(id),bg=d.v3?(WX.LOW?'bg-4k.jpg':'bg-8k.jpg'):'bg.jpg',files=[bg,'env.hdr',...(d.decal?['ground_diff.webp','ground_nor.webp','ground_rough.webp']:[])];
-  const pending=Promise.all(files.map(async file=>{const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000);try{const r=await fetch('assets/stages/'+d.id+'/'+file+'?v=20261129-v3a',{signal:controller.signal});if(!r.ok)throw Error(file+' HTTP '+r.status);return [file,await r.arrayBuffer()];}finally{clearTimeout(timeout);}})).then(a=>Object.fromEntries(a));
-  this.cache.set(id,pending);pending.catch(()=>{if(this.cache.get(id)===pending)this.cache.delete(id);});return pending;
+  const pending=Promise.all(files.map(async file=>[file,await this.download('assets/stages/'+d.id+'/'+file+'?v=20261129-v3a',id)])).then(a=>Object.fromEntries(a));
+  this.cache.set(id,pending);pending.catch(()=>{if(this.cache.get(id)===pending){this.cache.delete(id);this.abortDownloads(id);}});return pending;
  }
  async texture(bytes,type='image/jpeg'){
   const blob=new Blob([bytes],{type});const img=await createImageBitmap(blob,{imageOrientation:'flipY',});
   const t=new THREE.Texture(img);t.flipY=false;t.needsUpdate=true;return t;
  }
- async prepare(d,bytes){
+ async prepare(d,bytes,ticket=this.generation){
   const group=new THREE.Group(),owned=[];let env=null;
+  const current=()=>{if(ticket!==this.generation)throw Object.assign(Error('场景切换已取消'),{name:'AbortError'});};
   try{
    const names=Object.keys(bytes).filter(k=>k!=='env.hdr'),textures={};
    // Sequential ownership registration ensures a decode failure closes every bitmap.
-   for(const name of names){const t=await this.texture(bytes[name],name.endsWith('webp')?'image/webp':'image/jpeg');owned.push(t);textures[name]=t;}
+   for(const name of names){current();const t=await this.texture(bytes[name],name.endsWith('webp')?'image/webp':'image/jpeg');owned.push(t);textures[name]=t;current();}
    const data=new THREE.RGBELoader().parse(bytes['env.hdr']);
    const hdr=new THREE.DataTexture(data.data,data.width,data.height,THREE.RGBAFormat,data.type);hdr.colorSpace=THREE.LinearSRGBColorSpace;hdr.minFilter=hdr.magFilter=THREE.LinearFilter;hdr.generateMipmaps=false;hdr.flipY=true;hdr.needsUpdate=true;
    try{env=this.pmrem.fromEquirectangular(hdr);}finally{hdr.dispose();}
@@ -47,8 +58,8 @@ class StageManager {
     const disk=new THREE.Mesh(new THREE.CircleGeometry(8,64),mat);disk.rotation.x=-Math.PI/2;disk.position.y=.008;disk.receiveShadow=true;group.add(disk);
    }
    if(d.scans){const scans={};for(const id of ['rock_moss_set_01','dead_tree_trunk']){
-    const key='scan:'+id;let data=this.cache.get(key);if(!data){data=fetch('assets/stages/scans/'+id+'.glb?v=20261129-v3a').then(r=>{if(!r.ok)throw Error(id);return r.arrayBuffer();});this.cache.set(key,data);data.catch(()=>this.cache.delete(key));}
-    const binary=await data,gl=await new Promise((resolve,reject)=>new THREE.GLTFLoader().parse(binary,'',resolve,reject));scans[id]=gl.scene;gl.scene.visible=false;group.add(gl.scene);}WX.placeScans(group,scans,d.id);
+    current();const key='scan:'+id;let data=this.cache.get(key);if(!data){data=this.download('assets/stages/scans/'+id+'.glb?v=20261129-v3a',key);this.cache.set(key,data);data.catch(()=>{if(this.cache.get(key)===data)this.cache.delete(key);});}
+    const binary=await data;current();const gl=await new Promise((resolve,reject)=>new THREE.GLTFLoader().parse(binary,'',resolve,reject));scans[id]=gl.scene;gl.scene.visible=false;group.add(gl.scene);current();}WX.placeScans(group,scans,d.id);
    }
    const weather=new WX.StageWeather(d.particles);group.add(weather.points);
    return {group,env,bg,weather,owned};
@@ -59,11 +70,11 @@ class StageManager {
   if(this.active){this.active.group.removeFromParent();disposeGroup(this.active.group,this.active.owned);this.active.env.dispose();this.active=null;}
  }
  async load(id){
-  const d=this.def(id),ticket=++this.generation;this.requested=d.id;let result;
+  const d=this.def(id);if(this.requested!==d.id)this.cancelPending();const ticket=++this.generation;this.requested=d.id;let result;
   if(this.current?.id===d.id){return d;}
   try{
    const bytes=await this.preload(d.id);if(ticket!==this.generation)return null;
-   if(d.mode!=='legacy')result=await this.prepare(d,bytes);
+   if(d.mode!=='legacy')result=await this.prepare(d,bytes,ticket);
    if(ticket!==this.generation){if(result){disposeGroup(result.group,result.owned);result.env.dispose();}return null;}
    this.release();this.legacy.visible=d.mode==='legacy';
    if(result){this.active=result;this.group.add(result.group);this.scene.environment=result.env.texture;this.scene.background=null;this.weather=result.weather;}
@@ -71,11 +82,11 @@ class StageManager {
    this.lights.hemi.color.setHex(d.mode==='legacy'?0xc4d4ea:d.id==='bamboo'?0xc8dfc3:0xcbdcf1);this.lights.hemi.intensity=.65;
    this.lights.sun.color.setHex(d.sun||0xffd2a0);this.lights.sun.intensity=Math.min(1.7,d.intensity||1.7);this.sun.setDirection(d.dir||[-6,12,5]);this.lights.fill.intensity=d.mode==='legacy'?1.1:.45;
    this.current=d;WX.EV.emit('stageLoaded',d);return d;
-  }catch(error){if(ticket===this.generation){this.requested=this.current?.id||'legacy';WX.EV.emit('stageError',{id:d.id,error});}console.warn('场景加载失败，保留当前场景',error);return null;}
+  }catch(error){if(ticket!==this.generation)return null;if(ticket===this.generation){this.requested=this.current?.id||'legacy';WX.EV.emit('stageError',{id:d.id,error});}console.warn('场景加载失败，保留当前场景',error);return null;}
  }
- cancelPending(){++this.generation;}
+ cancelPending(){++this.generation;this.abortDownloads();}
  update(dt){this.weather?.update(dt);}
- dispose(){++this.generation;this.release();this.group.removeFromParent();this.cache.clear();this.pmrem.dispose();}
+ dispose(){this.cancelPending();this.release();this.group.removeFromParent();this.cache.clear();this.pmrem.dispose();}
 }
 WX.StageManager=StageManager;
 })();
