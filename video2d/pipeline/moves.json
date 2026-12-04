@@ -1,0 +1,52 @@
+{
+  "_说明": "每个角色的动作片段。所有视频都用同一张站姿图做首帧和尾帧，角色面朝右，纯绿背景，固定机位。pre_ms=起手到命中帧的时长，post_ms=命中帧到收势的时长，hold=命中帧额外停留帧数（打击感），impact=命中帧检测方式：reach_right(最向右伸展)/reach_up(最高)/lowest(最低)/none。loop=循环动作。",
+  "style_prompt": "二维日本动漫赛璐璐风格，粗黑描边，平涂上色，二到三层硬边阴影。与首帧图片完全相同的角色、脸、发型、服装、配色和画风，全程保持一致。正侧面全身，角色面朝画面右侧，角色全身始终完整在画面内。固定机位，镜头完全不动，不推拉、不摇移、不切镜。纯绿色背景(#00FF00)，没有地面、没有阴影、没有文字、没有光效特效、没有烟尘、没有其他人物。",
+  "action_suffix": "动作要有力度和重心：先有明显的蓄力预备，再快速有力地出招，出招后短暂停顿，最后收势，回到与首帧完全相同的格斗站姿并保持静止到结束。整套动作在前三秒内完成。",
+  "loop_suffix": "动作循环自然，结尾与开头的姿势完全相同。",
+  "characters": {
+    "qiaofeng": {
+      "name": "乔峰",
+      "ref_prompt": "乔峰，高大魁梧的中国武侠豪杰，肩宽体壮，头身比约1比7，浓眉，短胡须，头发在头顶束成发髻，额前几缕碎发。深褐色粗布短打上衣，土黄色宽腰带和衣边，深褐色长裤，土黄色绑腿，黑色布鞋，赤手空拳。正侧面全身，面朝画面右侧，双脚前后分开、膝盖微弯的格斗架势，双拳握紧放在胸前，前手略高。",
+      "clips": [
+        {"id": "idle",     "loop": true,  "target_ms": 1200, "action": "原地格斗架势的呼吸起伏，身体随呼吸轻微上下，双拳在胸前微微晃动，双脚不移动。"},
+        {"id": "walk",     "loop": true,  "target_ms": 900,  "action": "保持格斗架势原地向前踏步滑步，像在跑步机上一样，身体不离开画面中央，步伐沉稳有力。"},
+        {"id": "jump",     "loop": false, "target_ms": 700,  "pre_ms": 300, "post_ms": 400, "impact": "reach_up", "action": "屈膝下蹲蓄力，然后原地向上高高跳起，在空中收腿团身，再落地屈膝缓冲。"},
+        {"id": "block",    "loop": false, "target_ms": 400,  "pre_ms": 120, "post_ms": 280, "impact": "none", "hold": 0, "action": "双臂交叉护在头和胸前格挡，身体微微后缩压低重心。"},
+        {"id": "hit",      "loop": false, "target_ms": 450,  "pre_ms": 80,  "post_ms": 370, "impact": "none", "action": "被一拳打中胸口，头和上身猛地向后仰，后退半步，表情痛苦，然后重新站稳。"},
+        {"id": "knockdown","loop": false, "target_ms": 1100, "pre_ms": 400, "post_ms": 700, "impact": "lowest", "action": "被重击打飞，身体向后仰倒摔在地上，躺在地上停顿，然后双手撑地翻身站起来恢复格斗架势。"},
+        {"id": "win",      "loop": false, "target_ms": 1500, "pre_ms": 700, "post_ms": 800, "impact": "none", "action": "收势站直，双手抱拳行礼，然后豪迈地仰头大笑。"},
+        {"id": "light1",   "loop": false, "target_ms": 300,  "pre_ms": 90,  "post_ms": 210, "impact": "reach_right", "hold": 1, "action": "前手快速向右打出一记刺拳，肩膀前送，打完迅速收回。"},
+        {"id": "light2",   "loop": false, "target_ms": 360,  "pre_ms": 120, "post_ms": 240, "impact": "reach_right", "hold": 1, "action": "后手向右挥出一记有力的摆拳，腰胯转动发力，后脚跟抬起。"},
+        {"id": "light3",   "loop": false, "target_ms": 480,  "pre_ms": 170, "post_ms": 310, "impact": "reach_right", "hold": 2, "action": "向前踏一步，用手肘向右猛撞，身体前压，力量十足。"},
+        {"id": "heavy",    "loop": false, "target_ms": 700,  "pre_ms": 300, "post_ms": 400, "impact": "reach_up", "hold": 3, "action": "压低身体蓄力，然后单掌由下向右上方猛力推出，整个身体向上舒展，把对手打上天。"},
+        {"id": "qinlong",  "loop": false, "target_ms": 700,  "pre_ms": 250, "post_ms": 450, "impact": "reach_right", "hold": 2, "action": "单手五指张开向右前方隔空一抓，然后用力把手拉回胸前，像把远处的东西吸过来。"},
+        {"id": "jianlong", "loop": false, "target_ms": 750,  "pre_ms": 300, "post_ms": 450, "impact": "reach_up", "hold": 3, "action": "半蹲蓄力，然后双掌向右上方托起猛推，身体随之伸展，气势磅礴。"},
+        {"id": "kanglong", "lock_ground": true, "loop": false, "target_ms": 900,  "pre_ms": 450, "post_ms": 450, "impact": "reach_right", "hold": 4, "action": "双掌收在腰侧深深蓄力，然后向右跨出一大步，单掌全力向右推出，手臂完全伸直，身体前倾，力道千钧。"},
+        {"id": "ult",      "loop": false, "target_ms": 1600, "pre_ms": 1000,"post_ms": 600, "impact": "reach_right", "hold": 8, "action": "双脚扎马步，仰天怒吼运气，双臂缓缓画圆蓄力，然后双掌同时向右全力推出，手臂伸直，身体前压，衣服和头发向后飘。"}
+      ]
+    },
+    "duanyu": {
+      "name": "段誉",
+      "ref_prompt": "段誉，身形修长的中国武侠书生，清秀俊朗，头身比约1比7.5，头戴白色小发冠，黑色长发披在背后。浅青色长衫外袍，白色内衫，宽大的袖子，腰系青色腰带，黑色布鞋，右手握着一把合起的折扇。正侧面全身，面朝画面右侧，轻松灵巧的站姿，身体微侧，左手剑指放在胸前，右手折扇自然下垂。",
+      "clips": [
+        {"id": "idle",     "loop": true,  "target_ms": 1400, "action": "轻松站立，身体随呼吸轻轻起伏，衣袖和长衫下摆微微飘动，双脚不移动。"},
+        {"id": "walk",     "loop": true,  "target_ms": 900,  "action": "轻盈地原地向前踏步，像在跑步机上，身体不离开画面中央，长衫下摆随步伐摆动。"},
+        {"id": "jump",     "loop": false, "target_ms": 700,  "pre_ms": 250, "post_ms": 450, "impact": "reach_up", "action": "轻轻屈膝，然后原地飘逸地高高跃起，衣袂飘飘，再轻盈落地。"},
+        {"id": "block",    "loop": false, "target_ms": 400,  "pre_ms": 120, "post_ms": 280, "impact": "none", "hold": 0, "action": "张开折扇挡在身前，身体后仰闪避格挡。"},
+        {"id": "hit",      "loop": false, "target_ms": 450,  "pre_ms": 80,  "post_ms": 370, "impact": "none", "action": "被一掌打中，上身向后弯折，踉跄后退半步，表情痛苦，然后重新站稳。"},
+        {"id": "knockdown","loop": false, "target_ms": 1100, "pre_ms": 400, "post_ms": 700, "impact": "lowest", "action": "被重击打飞，向后摔倒在地上，长衫散开，停顿后单手撑地翻身站起恢复站姿。"},
+        {"id": "win",      "loop": false, "target_ms": 1500, "pre_ms": 700, "post_ms": 800, "impact": "none", "action": "潇洒地打开折扇轻摇，然后抱拳微笑行礼。"},
+        {"id": "light1",   "loop": false, "target_ms": 300,  "pre_ms": 90,  "post_ms": 210, "impact": "reach_right", "hold": 1, "action": "用合起的折扇向右快速点刺一下，手臂伸直，然后迅速收回。"},
+        {"id": "light2",   "loop": false, "target_ms": 360,  "pre_ms": 120, "post_ms": 240, "impact": "reach_right", "hold": 1, "action": "用折扇向右横扫一下，身体随之转动，衣袖飘起。"},
+        {"id": "light3",   "loop": false, "target_ms": 520,  "pre_ms": 200, "post_ms": 320, "impact": "reach_right", "hold": 2, "action": "身体旋转一圈，右腿向右高高侧踢，长衫下摆被腿带起飞扬。"},
+        {"id": "heavy",    "loop": false, "target_ms": 680,  "pre_ms": 280, "post_ms": 400, "impact": "reach_up", "hold": 3, "action": "下蹲蓄力，然后一记向右上方的上挑腿，身体舒展，把对手踢上天。"},
+        {"id": "shaoshang","loop": false, "target_ms": 650,  "pre_ms": 300, "post_ms": 350, "impact": "reach_right", "hold": 3, "action": "左手握拳只伸出大拇指，用力向右前方一指，手臂伸直，身体前倾，神情专注。"},
+        {"id": "shangyang","loop": false, "target_ms": 600,  "pre_ms": 150, "post_ms": 450, "impact": "reach_right", "hold": 1, "action": "左手食指向右前方快速连点三下，每点一下手臂都伸直再收回一半。"},
+        {"id": "shaoze",   "loop": false, "target_ms": 600,  "pre_ms": 250, "post_ms": 350, "impact": "reach_up", "hold": 2, "action": "左手伸出小拇指，向右上方斜指，手臂伸直，身体随之向上舒展。"},
+        {"id": "lingbo",   "loop": false, "target_ms": 450,  "pre_ms": 150, "post_ms": 300, "impact": "none", "action": "脚踩奇特的步法，身体快速向右滑步，衣袖飘起，然后停在原位恢复站姿。"},
+        {"id": "beiming",  "loop": false, "target_ms": 800,  "pre_ms": 300, "post_ms": 500, "impact": "reach_right", "hold": 2, "action": "双手掌心向右前方张开，身体后坐摆出吸纳的架势，然后双手向后收回胸前，像在吸取力量。"},
+        {"id": "ult",      "loop": false, "target_ms": 1700, "pre_ms": 1100,"post_ms": 600, "impact": "reach_right", "hold": 8, "action": "闭目凝神双手合十运气，长发和衣袖向上飘扬，然后睁眼，双手十指同时向右前方张开猛指，手臂伸直，身体前倾，气势惊人。"}
+      ]
+    }
+  }
+}
