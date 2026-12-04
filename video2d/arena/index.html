@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#142523"><title>断云峡 · 凌空对决</title><link rel="stylesheet" href="arena.css"></head>
+<body data-mode="select">
+<canvas id="arena" aria-label="断云峡空中战场，拖动画面转动视角"></canvas>
+<header id="top"><div id="location"><span class="seal">峡</span><div><b>断云峡</b><small>凌空对决</small></div></div>
+<div class="top-actions"><button id="guide" aria-label="操作说明">?</button><button id="pause" aria-label="暂停对决" hidden>Ⅱ</button></div></header>
+<section id="menu"><h1>凌空对决</h1><div class="picker" aria-label="选择角色">
+<button data-pick="qiaofeng" aria-pressed="true"><img src="../../assets/anime/portraits/qiaofeng-bust.webp" alt=""><span>乔峰</span></button>
+<button data-pick="duanyu" aria-pressed="false"><img src="../../assets/anime/portraits/duanyu-bust.webp" alt=""><span>段誉</span></button>
+</div><div class="enter-row"><button id="enter" disabled>正在载入峡谷…</button><a href="../game/">横版擂台 ↗</a></div></section>
+<section id="hud" hidden aria-label="对战状态">
+<div class="fighter" id="p1"><img alt=""><div class="stats"><div class="name"><b></b><small>玩家</small></div><div class="hp"><i></i></div><div class="qi"><i></i></div></div></div>
+<div class="fighter enemy" id="p2"><img alt=""><div class="stats"><div class="name"><b></b><small>对手</small></div><div class="hp"><i></i></div><div class="qi"><i></i></div></div></div>
+</section>
+<div id="lock" hidden aria-hidden="true"><i></i><span></span></div><output id="notice" aria-live="polite"></output>
+<section id="controls" hidden aria-label="战斗操作">
+<div id="stick" aria-label="摇杆，前后进退，左右绕敌"><i></i></div>
+<div id="alt"><button data-hold="rise" aria-label="上升">升</button><button data-hold="fall" aria-label="下降">降</button></div>
+<div id="actions"><button data-act="ult" aria-label="绝技，三格气">绝</button><button data-act="dodge">闪</button><button data-act="skill" aria-label="技能，一格气">技</button><button data-act="heavy">重</button><button data-act="punch">拳</button></div>
+<div id="keyhint">WASD 移动　空格 / C 升降　J 拳　K 重　L 技　I 绝　Shift 闪避</div>
+</section>
+<dialog id="panel"><h2></h2><div id="instructions" hidden><p>肩后镜头自动追踪对手。摇杆前后进退、左右绕敌。按住「升」或「降」调整高度，松手悬停。石峰可以挡住剑气和掌劲。拖动场景可环看和俯仰。</p><p>出拳命中可回气。「技」消耗一格气，「绝」消耗三格。看到来招时点「闪」，配合摇杆选择闪避方向。</p><p class="keys">键盘：WASD 移动，空格上升，C 下降。J 拳，K 重击，L 技能，I 绝技，Shift 闪避。Esc 暂停。</p></div>
+<button id="resume" class="primary">继续对决</button><button id="again" hidden>重新开局</button><button id="choose" hidden>重新选人</button></dialog>
+<script src="../../lib/three-r161.bundle.js"></script><script type="module" src="main.mjs"></script></body></html>
