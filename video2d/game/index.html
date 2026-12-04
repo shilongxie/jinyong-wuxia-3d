@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>华山论剑 · 动画版</title>
-<link rel="stylesheet" href="controls.css?v=flight-controls-1">
+<link rel="stylesheet" href="controls.css?v=808f192b">
 </head>
 <body>
 <canvas id="c" aria-label="华山论剑对战"></canvas>
 <button id="pause-button" aria-label="打开出招表" hidden><span aria-hidden="true"></span></button>
 <div id="battle-controls" role="group" aria-label="战斗操作" hidden>
-  <div id="fight-stick" aria-label="八方向摇杆"><i id="stick-thumb"></i></div>
+  <div id="fight-stick" aria-label="八方向摇杆"><canvas id="stick-ink" width="192" height="192" aria-hidden="true"></canvas><i id="stick-thumb"></i></div>
   <div id="fight-buttons">
-    <button data-button="dash" aria-label="闪避">闪</button><button data-button="jump" aria-label="跳跃或升空">跳</button><button data-button="ult" aria-label="绝招，三格气">绝</button>
-    <button data-button="punch" aria-label="拳">拳</button><button data-button="kick" aria-label="腿">腿</button><button data-button="qi" aria-label="气，点按发气，按住蓄气">气</button>
+    <button data-button="punch" aria-label="拳">拳</button>
+    <button data-button="kick" aria-label="脚">脚</button>
+    <button data-button="dash" aria-label="闪避">闪</button>
+    <button data-button="jump" aria-label="跳跃、升空或追击">跳</button>
   </div>
 </div>
 <output id="frame-meter" hidden aria-live="off"></output>
@@ -22,24 +24,29 @@
   <header><h1 id="menu-title">对决暂停</h1><button id="menu-back" hidden>返回菜单</button></header>
   <div id="menu-scroll">
     <section id="help-page">
-      <p>前后随角色朝向切换。方向配合拳、腿可出招，出招后半段可以预输入下一招。</p>
+      <p>轻点拳或脚近身攻击。朝对手按拳出前招，背向对手按拳出后招，点闪避开攻击。</p>
+      <p>三格气时，从后方向下绕半圈到前方，再按拳放大招。</p>
       <p>上＋跳或连按两次跳升空，摇杆八向飞行。将对手踢上天后按跳追击。</p>
       <button id="show-moves">查看出招表</button>
     </section>
     <section id="move-list" hidden>
       <nav aria-label="角色出招表"><button data-fighter="qiaofeng" aria-pressed="true">乔峰</button><button data-fighter="duanyu" aria-pressed="false">段誉</button></nav>
-      <p class="rule">前＝朝对手，后＝背对手。方向可提前 0.15 秒输入。「后→前」须在 0.4 秒内完成。</p>
+      <div class="motion-help"><div><strong>半圆＋拳</strong><small>三格气 · 大招</small></div>
+        <b id="motion-example" aria-label="面朝右时，后、左下、下、右下、前，加拳">← ↙ ↓ ↘ → ＋ 拳</b>
+      </div>
+      <p class="rule">从背向对手的一侧沿下方绕半圈，在朝向对手的一端按拳。用键盘可依次按后、下、前，再按 J。角色转身后，前后随之对调。</p>
       <table><thead><tr><th>输入</th><th>招式</th><th>效果</th></tr></thead><tbody id="move-rows"></tbody></table>
       <h2>通用操作</h2>
-      <p>气：点按发气功，按住蓄气。绝：消耗三格气。闪：地面冲刺或空中闪身。</p>
+      <p>停稳可以回气，命中也能攒气。满三格后，用半圆加拳放大招。</p>
       <p>上＋跳或双按跳升空，在空中摇杆八向飞行。悬浮消耗气，气尽后自动下降。浮空追击后，空中下＋拳可把对手砸回地面。</p>
       <p>拳拳后接前＋拳可接必杀。出招后半段预输入的下一招会在收招后接上。</p>
-      <p class="key-map">电脑用 WASD 或方向键，J 拳、K 腿、L 气、空格跳、U 闪、I 绝、Esc 暂停。</p>
+      <p class="key-map">键盘：WASD 或方向键移动，J 拳，K 脚，U 闪，空格跳，Esc 暂停。</p>
+      <p class="key-map">标准手柄：左摇杆或十字键移动。左面键 X 拳，下面键 A 脚，右面键 B 闪，上面键 Y 或 RB 跳，Start 暂停。</p>
     </section>
   </div>
   <footer><button id="return-fight">继续对决</button></footer>
 </dialog>
-<script src="input-panel.js?v=flight-controls-1"></script>
-<script src="flight-scene.js?v=air-combat-1"></script>
-<script src="game.js?v=air-combos-1"></script>
+<script src="input-panel.js?v=7716ad72"></script>
+<script src="flight-scene.js?v=9bd5de12"></script>
+<script src="game.js?v=ebaca11a"></script>
 </body></html>

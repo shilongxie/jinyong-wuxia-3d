@@ -33,7 +33,7 @@ vm.runInContext(game+`
       F[0].x=1100-face*gap/2;F[1].x=1100+face*gap/2;F[0].face=face;F[1].face=-face;
     },
     get actors(){return F},get missiles(){return projs},get volley(){return fiveDragons},
-    get camera(){return camera},step,takeOff,applyHit,executeCommand
+    get camera(){return camera},get messages(){return texts},step,takeOff,applyHit,executeCommand,setStick
   };
 })();`,box);
 const key=(code,on)=>handlers[on?'keydown':'keyup']({code,preventDefault(){}});
@@ -105,7 +105,7 @@ function regress(){
     for(const face of [-1,1]){
       const [f]=setup(id,300,face),forward=face>0?'KeyD':'KeyA',back=face>0?'KeyA':'KeyD';
       key(back,true);wait(4);key(back,false);wait(2);key(forward,true);tap('KeyJ');key(forward,false);step();
-      assert.equal(f.act?.key,ground[0]+'EX');assert.equal(f.qi,0);
+      assert.equal(f.act?.key,ground[0]+'EX');assert.equal(f.qi,200);
     }
     const [f]=setup(id);f.qi=0;push('up','j');wait(10);assert(f.y>0||f.vy>0);assert(!f.flying);
     setup(id);tap('Space');wait(4);tap('Space');wait(39);assert(q.actors[0].flying&&q.actors[0].y>340);
@@ -128,7 +128,7 @@ function regress(){
   }
   const [f,o]=setup('duanyu',215);const before=o.hp;push('forward','p');wait(17);
   o.inv=40;wait(85);assert.equal(o.hp,before);
-  const [counter,att]=setup('duanyu');counter.qi=0;push('back','p');step();const h=counter.hp;q.applyHit(att,counter,{dmg:80});assert.equal(counter.hp,h);assert(att.qi<10&&counter.qi>=100);
+  const [counter,att]=setup('duanyu');counter.qi=0;push('back','p');step();const h=counter.hp;q.applyHit(att,counter,{dmg:80});assert.equal(counter.hp,h);assert.equal(att.qi,206);assert(counter.qi>=100);
   for(const facing of [-1,1]){
     const forward=facing>0?'KeyD':'KeyA',back=facing>0?'KeyA':'KeyD';
     for(const ex of [false,true]){
@@ -173,6 +173,63 @@ function regress(){
   }
   console.log('moves, facing, EX, charge, minimum energy, ultimate damage, combo buffer, flight and dodge OK');
 }
+function halfInput(face){
+  const back=face>0?'KeyA':'KeyD',forward=face>0?'KeyD':'KeyA';
+  key(back,true);wait(2);key('KeyS',true);wait(2);key(back,false);wait(2);
+  key(forward,true);wait(2);key('KeyS',false);wait(2);tap('KeyJ');key(forward,false);step();
+}
+function responsiveness(){
+  const q=window.qa;
+  {
+    const [a,b]=setup('qiaofeng',135);for(let n=0;n<3;n++)tap('KeyJ');
+    wait(90);assert.equal(b.d.hp-b.hp,34+37+42,'three fast key down/up pairs retain each stage');
+    assert.equal(a.buffer.length,0);
+  }
+  {
+    const [a]=setup('qiaofeng',500);tap('KeyJ');step();tap('KeyU');wait(4);
+    assert.equal(a.act.key,'light1');assert.equal(a.inv,0);
+    wait(4);assert.equal(a.act.key,'dash');assert(a.inv>0);
+  }
+  {
+    const [a,b]=setup('qiaofeng',120);b.depth=165;b.depthHold=120;
+    tap('KeyJ');wait(26);assert.equal(b.d.hp,b.hp,'punch on separate depth misses');
+    b.depth=a.depth;tap('KeyK');wait(11);assert(b.fall&&a.chaseTicks>0);
+  }
+  {
+    const [a,b]=setup('duanyu',608);push('forward','p');wait(23);
+    assert(q.missiles.length);b.depth=155;b.depthHold=120;wait(78);
+    assert.equal(b.hp,b.d.hp,'shot can pass on a separate lane without invincibility');
+    push('forward','p');wait(65);assert.equal(b.d.hp-b.hp,110,'next shot aims at the new lane');
+  }
+  {
+    const [a]=setup('qiaofeng');a.qi=100;wait(42);assert.equal(a.qi,100);
+    wait(1);assert(a.qi>100);const before=a.qi;key('KeyD',true);wait(50);key('KeyD',false);
+    assert.equal(a.qi,before,'walking cancels passive recovery');
+    tap('KeyJ');wait(15);assert.equal(a.idleTicks,0);
+  }
+  {
+    const [a]=setup('qiaofeng',540);a.qi=109;const at=a.x;
+    q.setStick(.24,0);wait(80);q.setStick(0,0);
+    assert(Math.abs(a.x-at-80*.24*a.d.walk)<.01,'quarter throw moves continuously');
+    assert.equal(a.qi,109,'a moving thumb does not regenerate qi');
+    const before=a.x;q.setStick(-.25,0);wait(8);q.setStick(0,0);
+    assert(Math.abs(before-a.x-8*.25*.75*a.d.walk)<.01,'micro-retreat uses the backward speed');
+  }
+  for(const face of [-1,1]){
+    const [a,b]=setup('qiaofeng',400,face);
+    assert.equal(a.qi,300);assert.equal(b.qi,300);
+    halfInput(face);assert.equal(a.act.key,'ult');assert.equal(a.qi,0);
+    const [low]=setup('qiaofeng',400,face);low.qi=155;halfInput(face);
+    assert.equal(low.act,null);assert(q.messages.some(m=>m.text.includes('三格')));
+  }
+  {
+    const [a]=setup('qiaofeng',450);tap('Space');wait(15);assert(a.y>20);
+    halfInput(1);assert(a.act?.airCast&&a.qi===0);const height=a.y;
+    wait(14);assert.equal(a.y,height,'airborne ultimate holds its casting point');
+  }
+  console.log('fast press/release buffer, recovery cancel, depth dodge and reacquisition, passive energy and mirrored half circles OK');
+}
+responsiveness();
 regress();
 combo();
 duel();

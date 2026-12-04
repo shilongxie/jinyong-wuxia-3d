@@ -1,138 +1,256 @@
-/* The fight uses world-space foot anchors. Portrait and landscape share the
- * same physics; only the visible camera aperture differs. */
+/* Perspective stage for the filmed, side-facing fighters. X crosses the arena,
+ * Y points down and positive Z comes towards the near edge of the terrace. */
 (function (scope) {
 'use strict';
-const limit = (x,low,high) => Math.max(low,Math.min(high,x));
-const mix = (a,b,t) => a+(b-a)*t;
-const ease = x => {x=limit(x,0,1);return x*x*(3-2*x);};
-const tau = Math.PI*2;
-
-function makeCamera(stageWidth,ground) {
-  return {x:stageWidth/2, altitude:0, zoom:1, ground, middle:stageWidth/2,
-    fx:newAxis(640-stageWidth/2), fy:newAxis(0)};
+const limit=(n,a,b)=>Math.max(a,Math.min(b,n));
+const mix=(a,b,t)=>a+(b-a)*t;
+const ease=x=>{x=limit(x,0,1);return x*x*(3-2*x);};
+const tau=Math.PI*2;
+const axis=offset=>({a:0,b:0,removed:0,offset});
+function makeCamera(stageWidth,ground){
+  return {ground,middle:stageWidth/2,x:stageWidth/2,cy:ground-200,cz:0,
+    altitude:0,yaw:-.14,pitch:.11,side:1,flight:0,focus:1680,zoom:1,
+    sy:Math.sin(-.14),cyaw:Math.cos(-.14),sp:Math.sin(.11),cp:Math.cos(.11),
+    fx:axis(640-stageWidth/2),fy:axis(0)};
 }
-function newAxis(offset) { return {a:0,b:0,removed:0,offset}; }
-function compress(n,axis) {
-  if (!axis.removed || n<=axis.a) return n;
-  if (n>=axis.b) return n-axis.removed;
-  return n-axis.removed*(n-axis.a)/(axis.b-axis.a);
+function compress(n,a){
+  if (!a.removed || n<=a.a)return n;
+  if(n>=a.b)return n-a.removed;
+  return n-a.removed*(n-a.a)/(a.b-a.a);
 }
-function project(n,axis,zoom) { return compress(n,axis)*zoom+axis.offset; }
-
-function frameAxis(axis,a0,a1,b0,b1,min,max,zoom,anchor,smooth) {
-  const low=Math.min(a0,b0), high=Math.max(a1,b1);
-  // A literal three-screen separation exceeds the available view at 0.65x.
-  // Compress the empty interval only: fingers, hurtboxes and effects retain
-  // the ordinary projection throughout either fighter's occupied region.
-  axis.a=a0<b0?a1:b1;
-  axis.b=a0<b0?b0:a0;
-  axis.removed=limit(high-low-(max-min)/zoom,0,Math.max(0,axis.b-axis.a)*.995);
-  const lo=min-compress(low,axis)*zoom, hi=max-compress(high,axis)*zoom;
-  const preferred=anchor===null?(lo+hi)/2:anchor-compress(high,axis)*zoom;
-  axis.offset=lo<=hi?limit(mix(axis.offset,preferred,smooth),lo,hi):(lo+hi)/2;
+function project(n,a,zoom){return compress(n,a)*zoom+a.offset;}
+function lens(cam,x,y,z=0){
+  const dx=x-cam.x,dy=y-cam.cy,dz=z-cam.cz;
+  const right=dx*cam.cyaw-dz*cam.sy,forward=dx*cam.sy+dz*cam.cyaw;
+  const down=dy*cam.cp+forward*cam.sp;
+  const distance=cam.focus-forward*cam.cp+dy*cam.sp;
+  const k=cam.focus/Math.max(cam.focus*.17,distance);
+  return {x:cam.x+right*k,y:cam.cy+down*k,scale:k,distance};
 }
-function fit(camera,world,one,two) {
-  const snap=camera.subject!==one.who || world.width!==camera.width || world.height!==camera.height;
-  camera.subject=one.who;camera.width=world.width;camera.height=world.height;
-  const top=world.portrait?world.height*.116:72;
-  const bottom=world.portrait?world.height*.795:world.height-48;
-  const side=world.portrait?20:32;
-  const gap=Math.abs(one.footX-two.footX),altGap=Math.abs(one.lift-two.lift);
-  const gapZoom=1.25-(gap-250)/1700-altGap/5300;
-  const wanted=limit(Math.min(gapZoom,(world.width-2*side)/(Math.max(one.r,two.r)-Math.min(one.l,two.l)),
-    (bottom-top)/(Math.max(one.b,two.b)-Math.min(one.t,two.t))),.65,1.25);
-  // Pull out immediately enough to avoid clipping during a teleport; returning
-  // toward close range is intentionally slower.
-  camera.zoom=snap||wanted<camera.zoom?wanted:mix(camera.zoom,wanted,.072);
-  camera.x=mix(camera.x,(one.footX+two.footX)/2,snap?1:.16);
-  camera.altitude=mix(camera.altitude,(one.lift+two.lift)/2,snap?1:.10);
-  const groundLine=world.portrait?world.height*.65:world.height*.889;
-  const footLine=groundLine-(world.portrait?world.height*.065:43)*ease(Math.min(one.lift,two.lift)/430);
-  frameAxis(camera.fx,one.l,one.r,two.l,two.r,side,world.width-side,camera.zoom,null,snap?1:.14);
-  frameAxis(camera.fy,one.t,one.b,two.t,two.b,top,bottom,camera.zoom,footLine,snap?1:.13);
+function screen(cam,p){
+  return {x:project(p.x,cam.fx,cam.zoom),y:project(p.y,cam.fy,cam.zoom),
+    scale:p.scale*cam.zoom,distance:p.distance};
 }
-function color(a,b,t){
-  return 'rgb('+Math.round(mix(a[0],b[0],t))+','+Math.round(mix(a[1],b[1],t))+','+Math.round(mix(a[2],b[2],t))+')';
+function point(cam,x,y,z=0){return screen(cam,lens(cam,x,y,z));}
+function bodyBasis(cam,x,foot,z){
+  // A tangent plane through the chest keeps a film cel intact when seen at
+  // three quarters. Its right/up axes follow the real view and perspective.
+  const height=210,cy=foot-height,c=lens(cam,x,cy,z);
+  const right=lens(cam,x+1,cy,z),feet=lens(cam,x,foot,z);
+  return {x,y:cy,c,xx:right.x-c.x,xy:right.y-c.y,yx:(feet.x-c.x)/height,yy:(feet.y-c.y)/height};
 }
-function band(ctx,img,width,y,h,shift,opacity=1,fillBottom=null,screenH=0) {
-  if(!img||opacity<=.002||y>=screenH)return;
-  const w=h*img.width/img.height;
-  const start=-((shift%w+w)%w);
-  ctx.save();ctx.globalAlpha=opacity;
-  for(let x=start;x<width;x+=w)ctx.drawImage(img,x,y,w+.5,h);
-  if(fillBottom&&y+h<screenH){ctx.fillStyle=fillBottom;ctx.fillRect(0,y+h-.6,width,screenH-y-h+1);}
-  ctx.restore();
+function bodyPoint(cam,b,x,y){
+  const dx=x-b.x,dy=y-b.y;
+  return screen(cam,{x:b.c.x+b.xx*dx+b.yx*dy,y:b.c.y+b.xy*dx+b.yy*dy,
+    scale:b.c.scale,distance:b.c.distance});
 }
-// Warm sunset at foot level, a pearl-grey cloud belt, then blue upper air.
-function backdrop(ctx,world,cam,layers,time) {
-  const w=world.width,h=world.height,alt=cam.altitude,scroll=cam.x-cam.middle;
-  const air=ease((alt-50)/1350);
-  const sky=ctx.createLinearGradient(0,0,0,h);
-  sky.addColorStop(0,color([44,62,95],[33,62,103],air));
-  sky.addColorStop(.49,color([173,151,150],[108,150,181],air));
-  sky.addColorStop(.77,color([235,186,143],[195,210,215],air));
-  sky.addColorStop(1,color([170,146,153],[216,206,199],air));
-  ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
-  const sunX=w*.73-scroll*.028,sunY=h*.29+alt*.046;
-  const sunR=Math.min(w,h)*(.084-.018*air);
-  const glow=ctx.createRadialGradient(sunX,sunY,sunR*.6,sunX,sunY,sunR*2.1);
-  glow.addColorStop(0,'rgba(255,231,181,.24)');glow.addColorStop(1,'rgba(255,226,184,0)');
-  ctx.fillStyle=glow;ctx.fillRect(sunX-sunR*2.1,sunY-sunR*2.1,sunR*4.2,sunR*4.2);
-  ctx.fillStyle=color([255,234,198],[235,241,227],air);ctx.beginPath();ctx.arc(sunX,sunY,sunR,0,tau);ctx.fill();
-
-  // Each belt has its own horizontal AND altitude response; the cloud sea
-  // briefly passes in front of the nearest ridge, then settles below the duel.
-  const size=Math.min(1.32,Math.max(.9,w/1280));
-  band(ctx,layers.far,w,h*.41+alt*.32,376*size,scroll*.14+86,1,'#827e90',h);
-  band(ctx,layers.cloud,w,h*.53+alt*.22,146*size,scroll*.20+time*1.75+412,.29*(1-air),null,h);
-  band(ctx,layers.mid,w,h*.54+alt*.48,376*size,scroll*.34+333,1,'#576278',h);
-  const sea=ease((alt-96)/510);
-  band(ctx,layers.cloud,w,h*(.79-air*.18),211*size,scroll*.25+time*2.4+655,sea,'#a1adc1',h);
-  band(ctx,layers.cloud,w,h*(.92-air*.16),246*size,scroll*.44-time*3.1+337,sea*.83,'#a2acbf',h);
-
-  const floor=project(cam.ground,cam.fy,cam.zoom);
-  if(floor<h+12)drawFloor(ctx,w,h,floor,scroll,cam.zoom);
+function bodyBounds(cam,f){
+  const b=bodyBasis(cam,f.footX,cam.ground-f.lift,f.depth||0);
+  let l=Infinity,r=-Infinity,t=Infinity,bottom=-Infinity;
+  for(const x of [f.l,f.r])for(const y of [f.t,f.b]){
+    const dx=x-b.x,dy=y-b.y,px=b.c.x+b.xx*dx+b.yx*dy,py=b.c.y+b.xy*dx+b.yy*dy;
+    l=Math.min(l,px);r=Math.max(r,px);t=Math.min(t,py);bottom=Math.max(bottom,py);
+  }
+  return {l,r,t,b:bottom,basis:b};
 }
-function drawFloor(ctx,w,h,y,scroll,zoom) {
-  const depth=Math.max(1,h-y),slab=ctx.createLinearGradient(0,y,0,h);
-  slab.addColorStop(0,'#83736a');slab.addColorStop(.20,'#a18b78');slab.addColorStop(1,'#6a554c');
-  ctx.fillStyle=slab;ctx.fillRect(0,y,w,depth+1);
-  ctx.fillStyle='#c2a187';ctx.fillRect(0,y-2,w,3.5);
-  // Offset seams in successive masonry courses; the diverging columns form
-  // trapezoids whose near edge grows as the camera approaches the floor.
-  const ceiling=y+depth+1,unit=230*zoom;
-  const scale=t=>.43+.64*t;
-  for(let row=0;row<5;row++){
-    const near=(row+1)/5,far=row/5;
-    const yn=y+depth*near**1.70,yf=y+depth*far**1.70;
-    const phase=(row%2)*.5-scroll/unit*.68;
-    const max=Math.ceil(w/(unit*.43))+4,center=Math.floor(-phase);
-    for(let col=center-max;col<center+max;col++){
-      const off=(col+phase)*unit, x0=w/2+off*scale(far), x1=w/2+off*scale(near);
-      const next0=x0+unit*scale(far),next1=x1+unit*scale(near);
-      if(Math.max(next0,next1)<0 || Math.min(x0,x1)>w)continue;
-      ctx.fillStyle=(col+row)%3===0?'rgba(231,204,165,.068)':'rgba(31,32,40,.047)';
-      ctx.beginPath();ctx.moveTo(x0,yf);ctx.lineTo(next0,yf);ctx.lineTo(next1,yn);ctx.lineTo(x1,yn);ctx.closePath();ctx.fill();
-      ctx.strokeStyle='rgba(48,43,45,.39)';ctx.lineWidth=.7+near;ctx.beginPath();ctx.moveTo(x0,yf);ctx.lineTo(x1,yn);ctx.stroke();
-    }
-    ctx.fillStyle='rgba(56,48,48,.47)';ctx.fillRect(0,Math.min(ceiling,yf),w,.7+far*.85);
+function track(cam,one,two,snap){
+  const active=one.who||{}, airborne=Math.max(one.lift,two.lift);
+  if(snap || (airborne<28 && !cam.flight))cam.side=(active.face||Math.sign(two.footX-one.footX)||1);
+  const launch=active.state==='flyUp',dash=active.state==='chase'||active.airPose==='air_dash';
+  cam.flight=mix(cam.flight,ease((airborne-15)/325),snap?1:.085);
+  cam.x=mix(cam.x,(one.footX+two.footX)/2,snap?1:.14);
+  cam.altitude=mix(cam.altitude,(one.lift+two.lift)/2,snap?1:.12);
+  cam.cy=cam.ground-cam.altitude-185;
+  cam.cz=mix(cam.cz,((one.depth||0)+(two.depth||0))*.23,snap?1:.10);
+  // Dip to the foot of the launching fighter, then arc around their shoulder.
+  const spread=Math.abs(one.footX-two.footX);
+  // Pull the physical camera back with a longer lens for extreme splits so
+  // the nearer fighter does not balloon across the other's available space.
+  const tall=Math.abs(one.lift-two.lift);
+  cam.focus=1680+4900*ease((spread-580)/1350)+5900*ease((tall-460)/960);
+  const angle=(.145+cam.flight*.47+(dash?.15:0))*mix(1,.62,ease((spread-940)/1030));
+  cam.yaw=mix(cam.yaw,-cam.side*angle,snap?1:dash?.09:.060);
+  cam.pitch=mix(cam.pitch,launch?.027:mix(.118,.282,cam.flight)+(dash?.045:0),snap?1:launch?.16:.073);
+  cam.sy=Math.sin(cam.yaw);cam.cyaw=Math.cos(cam.yaw);
+  cam.sp=Math.sin(cam.pitch);cam.cp=Math.cos(cam.pitch);
+}
+function frameAxis(a,a0,a1,b0,b1,min,max,z,anchor,smoothing){
+  const low=Math.min(a0,b0),high=Math.max(a1,b1);
+  a.a=a0<b0?a1:b1;a.b=a0<b0?b0:a0;
+  a.removed=limit(high-low-(max-min)/z,0,Math.max(0,a.b-a.a)*.998);
+  const lo=min-compress(low,a)*z,hi=max-compress(high,a)*z;
+  const preferred=anchor===null?(lo+hi)/2:anchor-compress(high,a)*z;
+  a.offset=lo<=hi?limit(mix(a.offset,preferred,smoothing),lo,hi):(lo+hi)/2;
+}
+function fit(cam,world,one,two){
+  const snap=cam.subject!==one.who||cam.width!==world.width||cam.height!==world.height;
+  cam.subject=one.who;cam.width=world.width;cam.height=world.height;
+  track(cam,one,two,snap);
+  const p=bodyBounds(cam,one),q=bodyBounds(cam,two);
+  const top=world.portrait?world.height*.12:75, bottom=world.portrait?world.height*.79:world.height-46;
+  const side=world.portrait?25:35;
+  const spread=Math.abs(one.footX-two.footX),dy=Math.abs(one.lift-two.lift);
+  const want=limit(Math.min(1.28-(spread-245)/1730-dy/5500,
+    (world.width-side*2)/(Math.max(p.r,q.r)-Math.min(p.l,q.l)),
+    (bottom-top)/(Math.max(p.b,q.b)-Math.min(p.t,q.t))),.65,1.25);
+  cam.zoom=snap||want<cam.zoom?want:mix(cam.zoom,want,.073);
+  frameAxis(cam.fx,p.l,p.r,q.l,q.r,side,world.width-side,cam.zoom,null,snap?1:.14);
+  const feet=world.height*(world.portrait?.65:.835)-(world.portrait?85:65)*ease(Math.min(one.lift,two.lift)/460);
+  frameAxis(cam.fy,p.t,p.b,q.t,q.b,top,bottom,cam.zoom,feet,snap?1:.13);
+}
+function tint(a,b,t){return 'rgb('+a.map((v,i)=>Math.round(mix(v,b[i],t))).join(',')+')';}
+function panoramaFrame(w,h,cam){
+  const height=Math.max(h*.98,w*.59),width=height*2;
+  return {height,width,y:h*.08+cam.altitude*.28-(cam.pitch-.118)*h*.75,
+    cx:w*.5-(cam.x-cam.middle)*.12+Math.sin(cam.yaw)*width*.26};
+}
+// Heights of the painted mountain skyline at evenly spaced panorama U values.
+// Fade a detached mid-distance crag when its foot would rise above this ridge.
+const skyline=[.29,.29,.245,.196,.283,.253,.244,.277,.291,.227,.280,.298,
+  .308,.307,.326,.317,.338,.331,.311,.317,.291,.308,.302,.276,.242,.284];
+function paintedHorizon(frame,x){
+  const u=(x-frame.cx)/frame.width+.5,tile=Math.floor(u);
+  const frac=(tile%2?1-(u-tile):u-tile)*(skyline.length-1);
+  const i=Math.floor(frac),j=Math.min(i+1,skyline.length-1);
+  return frame.y+frame.height*mix(skyline[i],skyline[j],frac-i);
+}
+function panorama(ctx,img,w,h,cam){
+  if(!img)return;
+  const {height,width,y,cx}=panoramaFrame(w,h,cam);
+  if(y>=h)return;
+  // Mirror the extensions to avoid a seam if the lens is looking sideways.
+  const start=Math.floor((-cx-width/2)/width);
+  for(let i=start;i<=start+3;i++){
+    const x=cx+(i-.5)*width;if(x+width<0||x>w)continue;
+    ctx.save();ctx.translate(i%2?x+width:x,y);ctx.scale(i%2?-1:1,1);
+    ctx.drawImage(img,0,0,width,height);ctx.restore();
+  }
+  if(y+height<h){ctx.fillStyle='#55776f';ctx.fillRect(0,y+height-1,w,h-y-height+1);}
+}
+function sky(ctx,w,h,cam,layers){
+  const air=ease(cam.altitude/1190),g=ctx.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,tint([78,129,139],[43,80,120],air));g.addColorStop(.49,tint([171,203,187],[125,168,188],air));
+  g.addColorStop(1,tint([243,202,158],[236,209,177],air));ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  panorama(ctx,layers.valley,w,h,cam);
+  if(air>.12 && layers.cloud){
+    const baseline=h*(.81-air*.18),height=230,tw=height*layers.cloud.width/layers.cloud.height;
+    const phase=(cam.x*.28-cam.yaw*590)%tw;
+    ctx.save();ctx.globalAlpha=air*.60;
+    for(let x=-tw-phase;x<w;x+=tw)ctx.drawImage(layers.cloud,x,baseline,tw+1,height);
+    if(baseline+height<h){ctx.fillStyle='#b6c3c5';ctx.fillRect(0,baseline+height-1,w,h);}
+    ctx.restore();
   }
 }
-function foreground(ctx,world,cam,time) {
-  const w=world.width,h=world.height,shift=cam.x-cam.middle,air=ease(cam.altitude/650);
-  // Drifting leaves turn edge-on close to the lens as the camera climbs.
+function path(ctx,points){ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);for(let i=1;i<points.length;i++)ctx.lineTo(points[i].x,points[i].y);ctx.closePath();}
+function visible(w,h,p){return !(p.every(a=>a.x< -2)||p.every(a=>a.x>w+2)||p.every(a=>a.y< -2)||p.every(a=>a.y>h+2)||p.every(a=>a.distance<70));}
+function tileHalf(ctx,img,a,b,c,u,v,sw,sh,reverse){
+  if(sh<=0||sw<=0)return;
   ctx.save();
-  for(let i=0;i<11;i++){
-    const cycle=(n,p)=>(n%p+p)%p;
-    const x=cycle(i*341.23+Math.sin(i*19.4+time*.42)*21+time*(12+i%4*5)-shift*(.62+i%3*.11),w+88)-44;
-    const y=cycle(i*164.3+time*(7+i%3*3)+cam.altitude*(.48+i%4*.12),h+84)-42;
-    const r=(3.4+i%4)*(.91+.16*air);
-    ctx.save();ctx.translate(x,y);ctx.rotate(.3+Math.sin(time*.69+i)*.71);
-    ctx.scale(1,.30+Math.abs(Math.sin(time*1.2+i))*.42);
-    ctx.fillStyle=i%3?'rgba(250,222,189,.49)':'rgba(199,151,130,.65)';
-    ctx.beginPath();ctx.moveTo(-r,0);ctx.quadraticCurveTo(0,-r*.93,r*1.2,0);ctx.quadraticCurveTo(0,r*.8,-r,0);ctx.fill();ctx.restore();
+  const cx=(a.x+b.x+c.x)/3,cy=(a.y+b.y+c.y)/3;
+  ctx.beginPath();
+  for(const [i,p] of [a,b,c].entries()){
+    const len=Math.hypot(p.x-cx,p.y-cy)||1;
+    const x=p.x+(p.x-cx)*.50/len,y=p.y+(p.y-cy)*.50/len;
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
   }
-  ctx.restore();
+  ctx.closePath();ctx.clip();
+  if(reverse){
+    ctx.transform((a.x-b.x)/sw,(a.y-b.y)/sw,(a.x-c.x)/sh,(a.y-c.y)/sh,b.x+c.x-a.x,b.y+c.y-a.y);
+  }else ctx.transform((b.x-a.x)/sw,(b.y-a.y)/sw,(c.x-a.x)/sh,(c.y-a.y)/sh,a.x,a.y);
+  ctx.drawImage(img,u,v,sw,sh,-.45,-.45,sw+.9,sh+.9);ctx.restore();
 }
-scope.WuxiaSky={makeCamera,fit,project,backdrop,foreground};
+const floorX=[-520,-60,400,860,1320,1780,2240,2700];
+const floorZ=[-530,-260,10,280,550];
+function terrace(ctx,w,h,cam,layers){
+  const rows=floorZ.map(z=>floorX.map(x=>point(cam,x,cam.ground,z)));
+  if(!visible(w,h,rows.flat()))return;
+  const tex=layers.floor,sx=tex?tex.width/(floorX.length-1):1,sy=tex?tex.height/(floorZ.length-1):1;
+  // The training terrace has actual thickness. Its ochre lip and fractured
+  // stone descend below the tiled top when it passes through the airborne view.
+  const rim=[];
+  for(let col=0;col<floorX.length-1;col++)rim.push([floorX[col],550,floorX[col+1],550]);
+  const ledge=cam.sy<0?floorX[0]:floorX[floorX.length-1];
+  for(let row=0;row<floorZ.length-1;row++)rim.push([ledge,floorZ[row],ledge,floorZ[row+1]]);
+  for(let i=0;i<rim.length;i++){
+    const [x,z,xx,zz]=rim[i],a=point(cam,x,cam.ground,z),b=point(cam,xx,cam.ground,zz);
+    const c=point(cam,mix(x,cam.middle,.07),cam.ground+520,z*.91);
+    const d=point(cam,mix(xx,cam.middle,.07),cam.ground+520,zz*.91);
+    if(!visible(w,h,[a,b,c,d]))continue;
+    if(layers.wall){
+      const sw=layers.wall.width/4,sh=layers.wall.height,u=(i%4)*sw;
+      tileHalf(ctx,layers.wall,a,b,c,u,0,sw,sh,false);tileHalf(ctx,layers.wall,d,c,b,u,0,sw,sh,true);
+    }
+    path(ctx,[a,b,d,c]);ctx.fillStyle=layers.wall?'rgba(37,48,46,.23)':'#637275';ctx.fill();
+    const lowA=point(cam,x,cam.ground+13,z),lowB=point(cam,xx,cam.ground+13,zz);
+    path(ctx,[a,b,lowB,lowA]);ctx.fillStyle='#766f62';ctx.fill();
+  }
+  for(let row=0;row<rows.length-1;row++)for(let col=0;col<floorX.length-1;col++){
+    const a=rows[row][col],b=rows[row][col+1],c=rows[row+1][col],d=rows[row+1][col+1];
+    if(!visible(w,h,[a,b,c,d]))continue;
+    if(tex){tileHalf(ctx,tex,a,b,c,col*sx,row*sy,sx,sy,false);tileHalf(ctx,tex,d,c,b,col*sx,row*sy,sx,sy,true);}
+    else{path(ctx,[a,b,d,c]);ctx.fillStyle=(row+col)%2?'#898274':'#8f8878';ctx.fill();}
+  }
+  const back=rows[0];ctx.strokeStyle='#a99f86';ctx.lineWidth=3;ctx.beginPath();
+  back.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
+}
+// Detached silhouettes are sampled from the same painted valley. Their roots
+// sit at distinct world depths. The open centre keeps the aerial duel legible.
+const ridges=[
+  {art:'needle',x:-170,z:-1680,top:232,width:690}, {art:'spur',x:1420,z:-2420,top:377,width:720},
+  {art:'needle',x:2710,z:-1390,top:185,width:529}, {art:'crag',x:-450,z:-650,top:288,width:570},
+  {art:'crag',x:2890,z:-490,top:310,width:505,flip:true}
+];
+function ridgeCard(ctx,w,h,cam,layers,r){
+  const img=layers[r.art];
+  if(!img)return;
+  const p=point(cam,r.x,r.top,r.z),width=r.width*p.scale,height=width*img.height/img.width;
+  if(p.distance<180 || p.y>h || p.y+height<0 || p.x+width/2<0 || p.x-width/2>w)return;
+  const frame=panoramaFrame(w,h,cam);
+  const horizon=Math.max(paintedHorizon(frame,p.x-width*.25),paintedHorizon(frame,p.x),paintedHorizon(frame,p.x+width*.25));
+  const join=ease((p.y+height*.62-horizon)/(height*.25));
+  if(join<.012)return;
+  ctx.save();ctx.globalAlpha=join*mix(.84,.45,ease((cam.altitude-450)/800));
+  ctx.translate(p.x,p.y);ctx.scale(r.flip?-1:1,1);
+  ctx.drawImage(img,-width/2,0,width,height);ctx.restore();
+}
+function backdrop(ctx,world,cam,layers){
+  sky(ctx,world.width,world.height,cam,layers);
+  for(const r of ridges)ridgeCard(ctx,world.width,world.height,cam,layers,r);
+  terrace(ctx,world.width,world.height,cam,layers);
+}
+const clouds=[];
+for(let row=0;row<6;row++)for(let c=0;c<5;c++){
+  clouds.push({x:-770+c*1030+(row%2)*370,
+    y:510-row*265+Math.sin(c*3.7+row)*62,z:-670+((c*349+row*493)%1190),
+    width:490+(row*189+c*139)%555,phase:row*5+c});
+}
+function mistCards(world,cam,layers,time){
+  if(!layers.mist)return [];
+  const cards=[],w=world.width,h=world.height;
+  for(const c of clouds){
+    const x=c.x+Math.sin(time*.095+c.phase)*105+Math.sin(time*.018+c.phase)*130;
+    const p=point(cam,x,c.y+Math.sin(time*.16+c.phase)*13,c.z);
+    const width=c.width*p.scale,height=width*layers.mist.height/layers.mist.width;
+    if(p.distance<210||p.x+width/2<0||p.x-width/2>w||p.y+height/2<0||p.y-height/2>h)continue;
+    const alpha=mix(.65,.34,ease((c.z+115)/600));
+    cards.push({distance:p.distance,draw(ctx){
+      ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(layers.mist,p.x-width/2,p.y-height/2,width,height);ctx.restore();
+    }});
+  }
+  return cards;
+}
+function foreground(ctx,world,cam,time){
+  ctx.save();const w=world.width,h=world.height;
+  for(let i=0;i<13;i++){
+    const z=270+(i%4)*69,period=3500;
+    const x=(i*628+time*(26+i%4*5))%period-550;
+    const y=cam.ground-(i*287+time*13)%1690;
+    const p=point(cam,x,y,z),r=(3.5+i%4)*p.scale;
+    if(p.x<0||p.x>w||p.y<0||p.y>h)continue;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(.4+Math.sin(time*.8+i)*.8);
+    ctx.fillStyle=i%3?'rgba(248,230,196,.65)':'rgba(181,132,109,.78)';
+    ctx.beginPath();ctx.ellipse(0,0,r,r*(.17+.20*Math.abs(Math.sin(i+time))),0,0,tau);ctx.fill();ctx.restore();
+  }ctx.restore();
+}
+scope.WuxiaSky={makeCamera,fit,project,point,lens,screen,bodyBasis,bodyPoint,bodyBounds,backdrop,mistCards,foreground};
 })(globalThis);
