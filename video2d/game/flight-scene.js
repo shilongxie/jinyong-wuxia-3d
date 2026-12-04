@@ -88,11 +88,19 @@ function fit(cam,world,one,two){
   track(cam,one,two,snap);
   const p=bodyBounds(cam,one),q=bodyBounds(cam,two);
   const top=world.portrait?world.height*.12:75, bottom=world.portrait?world.height*.79:world.height-46;
-  const side=world.portrait?25:35;
+  const portrait=world.portrait&&world.touch, ultrawide=world.touch&&!world.portrait?
+    ease((world.width/world.height-1.78)/.57):0;
+  const side=world.portrait?25:35+16*ultrawide;
   const spread=Math.abs(one.footX-two.footX),dy=Math.abs(one.lift-two.lift);
-  const want=limit(Math.min(1.28-(spread-245)/1730-dy/5500,
-    (world.width-side*2)/(Math.max(p.r,q.r)-Math.min(p.l,q.l)),
-    (bottom-top)/(Math.max(p.b,q.b)-Math.min(p.t,q.t))),.65,1.25);
+  const openGap=Math.max(0,Math.max(p.l,q.l)-Math.min(p.r,q.r));
+  const occupied=Math.max(p.r,q.r)-Math.min(p.l,q.l);
+  // In portrait the visible idle gap can consume an entire character width.
+  // Spend the available screen on the fighters, preserving both silhouettes.
+  const widthToFit=occupied-(portrait?.76:0)*openGap;
+  const ceiling=portrait?1.76:1.25+.20*ultrawide;
+  const desired=(portrait?1.80:1.28+.20*ultrawide)-(spread-245)/1730-dy/5500;
+  const want=limit(Math.min(desired,(world.width-side*2)/widthToFit,
+    (bottom-top)/(Math.max(p.b,q.b)-Math.min(p.t,q.t))),.65,ceiling);
   cam.zoom=snap||want<cam.zoom?want:mix(cam.zoom,want,.073);
   frameAxis(cam.fx,p.l,p.r,q.l,q.r,side,world.width-side,cam.zoom,null,snap?1:.14);
   const feet=world.height*(world.portrait?.65:.835)-(world.portrait?85:65)*ease(Math.min(one.lift,two.lift)/460);
@@ -224,7 +232,7 @@ for(let row=0;row<6;row++)for(let c=0;c<5;c++){
     y:510-row*265+Math.sin(c*3.7+row)*62,z:-670+((c*349+row*493)%1190),
     width:490+(row*189+c*139)%555,phase:row*5+c});
 }
-function mistCards(world,cam,layers,time){
+function mistCards(world,cam,layers,time,faces=[]){
   if(!layers.mist)return [];
   const cards=[],w=world.width,h=world.height;
   for(const c of clouds){
@@ -232,7 +240,13 @@ function mistCards(world,cam,layers,time){
     const p=point(cam,x,c.y+Math.sin(time*.16+c.phase)*13,c.z);
     const width=c.width*p.scale,height=width*layers.mist.height/layers.mist.width;
     if(p.distance<210||p.x+width/2<0||p.x-width/2>w||p.y+height/2<0||p.y-height/2>h)continue;
-    const alpha=mix(.65,.34,ease((c.z+115)/600));
+    let alpha=mix(.65,.34,ease((c.z+115)/600));
+    for(const face of faces){
+      if(p.distance>=face.distance)continue;
+      const x=ease((width*.55-Math.abs(face.x-p.x))/(width*.24));
+      const y=ease((height*.54-Math.abs(face.y-p.y))/(height*.30));
+      alpha*=1-.74*x*y;
+    }
     cards.push({distance:p.distance,draw(ctx){
       ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(layers.mist,p.x-width/2,p.y-height/2,width,height);ctx.restore();
     }});

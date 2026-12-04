@@ -93,7 +93,13 @@ function motionCentres(img, meta) {
   const thumb=document.createElement('canvas');
   thumb.width=w*meta.cols; thumb.height=h*Math.ceil(meta.frames/meta.cols);
   const paint=thumb.getContext('2d',{willReadFrequently:true});
-  paint.drawImage(img,0,0,thumb.width,thumb.height);
+  if (meta.mobileLayout) {
+    const layout=meta.mobileLayout;
+    layout.cells.forEach(([x,y,sw,sh,ox,oy],i)=>{
+      const cellX=i%meta.cols*w,cellY=Math.floor(i/meta.cols)*h;
+      paint.drawImage(img,x,y,sw,sh,cellX+ox*w/layout.fw,cellY+oy*h/layout.fh,sw*w/layout.fw,sh*h/layout.fh);
+    });
+  } else paint.drawImage(img,0,0,thumb.width,thumb.height);
   const rgba=paint.getImageData(0,0,thumb.width,thumb.height).data;
   const centres=[], unit=CHAR_PX/meta.charH;
   for (let frame=0;frame<meta.frames;frame++) {
@@ -112,21 +118,27 @@ function motionCentres(img, meta) {
 // Mobile only needs as many decoded pixels as the tallest visible fighter.
 // Keep the original files for desktop and decode at most one sheet per fighter
 // at a time so transient uploads cannot accumulate during first entry.
-async function loadSpriteSheet(url, meta) {
-  if (!isTouch) return {img:await loadImg(url),meta};
+async function loadSpriteSheet(url, meta, mobileLayout) {
+  const sourceUrl=mobileLayout?.source?url+'?v='+mobileLayout.source:url;
+  if (!isTouch) return {img:await loadImg(sourceUrl),meta};
+  if (mobileLayout?.image && mobileLayout.cells?.length===meta.frames) {
+    const packed=await loadImg(url.slice(0,url.lastIndexOf('/')+1)+'phone/'+mobileLayout.image);
+    if (packed) return {img:packed,meta:{...meta,mobileLayout}};
+  }
+  // Newly added clips can appear before their compact mobile atlases are built.
   const scale = Math.min(1,320/meta.charH);
   const fw = Math.max(1,Math.round(meta.fw*scale)), fh = Math.max(1,Math.round(meta.fh*scale));
   const width = fw*meta.cols, height = fh*Math.ceil(meta.frames/meta.cols);
   let source;
   if (typeof createImageBitmap === 'function' && scale < 1) {
     try {
-      const response = await fetch(url);
+      const response = await fetch(sourceUrl);
       if (response.ok) source = await createImageBitmap(await response.blob(),{
         resizeWidth:width, resizeHeight:height, resizeQuality:'high'
       });
     } catch { /* Older WebKit decodes with HTMLImageElement below. */ }
   }
-  if (!source) source = await loadImg(url);
+  if (!source) source = await loadImg(sourceUrl);
   if (!source) return {img:null,meta};
   let img = source;
   if (source.width !== width || source.height !== height) {
@@ -141,13 +153,13 @@ async function loadSpriteSheet(url, meta) {
 }
 async function loadChar(id) {
   SPR[id] = {};
-  let list = [];
-  try { list = await (await fetch('data/sprites/' + id + '/index.json?v=air-combat-1')).json(); } catch {}
+  let list=[];
+  try {list=await (await fetch('data/sprites/'+id+'/index.json?v=phone-hd-1')).json();} catch{}
   async function loadClip(clip) {
     try {
       const base = 'data/sprites/' + id + '/' + clip;
-      const meta = await (await fetch(base + '.json')).json();
-      const sheet = await loadSpriteSheet(base + '.webp',meta);
+      const meta=await (await fetch(base+'.json?v=phone-hd-1',{cache:'no-cache'})).json();
+      const sheet = await loadSpriteSheet(base+'.webp',meta,meta.phoneAtlas);
       if (sheet.img) SPR[id][clip] = {...sheet.meta, img:sheet.img, centres:motionCentres(sheet.img,sheet.meta), shadow:shadowAtlas(sheet.img),
         rim:shadowAtlas(sheet.img,id==='qiaofeng'?'#ffe5ad':'#d4ecff')};
     } catch {}
@@ -384,7 +396,9 @@ function trackHalfTurn(x,y,face,now) {
   halfTurn.rank=rank;
 }
 let direction = null, jumpAt = -Infinity, controls = null;
-let isTouch = matchMedia('(pointer:coarse)').matches;
+let isTouch = matchMedia('(any-pointer: coarse)').matches ||
+  globalThis.navigator?.maxTouchPoints > 0 ||
+  /(?:^|[?&])controls=touch(?:&|$)/.test(globalThis.location?.search || '');
 const inputFace = () => F[0]?.face || 1;
 const relativeDirection = (axis,face) => axis==='left' ? (face<0?'forward':'back') : axis==='right' ? (face>0?'forward':'back') : axis || 'neutral';
 
@@ -597,7 +611,7 @@ const camera = WuxiaSky.makeCamera(STAGE_W, GROUND);
 
 function makeFighter(id, side, cpu) {
   const d = CHARS[id];
-  return { id, d, cpu, side, x: STAGE_W / 2 + (side ? 260 : -260), y: 0, depth:0, depthHold:0, dashSide:side?-1:1, idleTicks:0, hoverTicks:0, vx: 0, vy: 0, face: side ? -1 : 1,
+  return { id, d, cpu, side, x: STAGE_W / 2 + (side ? 260 : -260), y: 0, depth:0, depthHold:0, flankTicks:0, dashSide:side?-1:1, idleTicks:0, hoverTicks:0, vx: 0, vy: 0, face: side ? -1 : 1,
     hp: d.hp, qi: 100, flying:false, airPose:null, fall:null, chaseTicks:0, chain:0, chainTicks:0, chargeTime:0, state: 'idle', clip: 'idle', t: 0, act: null, hitDone: false, stun: 0, inv: 0, white: 0,
     combo: 0, cd: {}, buffer: [], ai: { t: 0, plan: null }, comboCount: 0, comboTimer: 0 };
 }
@@ -609,8 +623,8 @@ function impactMs(f, clip) { const s = spr(f, clip); if (!s) return 150; const i
 function setClip(f, clip, state) { f.clip = clip; f.t = 0; if (state) f.state = state; }
 
 const alternateClips={
-  light2:['light1'],light3:['heavy','light1'],kick:['heavy','jump'],knee:['heavy','jump'],
-  launcher:['heavy','jump'],sweep:['heavy','jump'],air_kick:['heavy','jump'],dash:['walk'],
+  light2:['light1'],light3:['heavy','light1'],kick:['jump'],knee:['jump'],
+  launcher:['jump'],sweep:['jump'],air_kick:['jump'],dash:['air_dash','walk'],
   ult:['kanglong'],quake:['kanglong'],qinlong:['kanglong'],jianlong:['kanglong'],
   shaoshang:['ult'],shangyang:['ult'],shaoze:['ult'],zhongchong:['ult'],lingbo:['dash','walk'],
   beiming:['idle']
@@ -618,6 +632,7 @@ const alternateClips={
 function actionClip(f,clip){
   if(spr(f,clip))return clip;
   if(clip==='cast')return f.id==='qiaofeng'?'kanglong':'ult';
+  if(clip==='dive' && f.id==='qiaofeng' && spr(f,'air_dash'))return 'air_dash';
   const choices=alternateClips[clip];
   if(choices)return choices.find(id=>spr(f,id)) || 'idle';
   const airFallback=AIR_CLIPS[clip];
@@ -634,6 +649,8 @@ function startMove(f, key, command={dir:'neutral'}) {
     if(!f.cpu&&key==='ult')callout(f,'绝招调息中');
     return false;
   }
+  const opponent=opp(f);
+  if(!f.act&&!f.chase)f.face=opponent.x>=f.x?1:-1;
   if(m.cost)f.qi-=m.cost;
   if(m.cd)f.cd[key]=m.cd;
   const airborne=f.flying||f.y>0;
@@ -642,6 +659,16 @@ function startMove(f, key, command={dir:'neutral'}) {
   const a=f.act={key,m,pose,impactAt:m.wind??impactMs(f,pose),len:m.len??clipLen(f,pose),
     fired:false,dashLeft:m.dash||0,dir:f.face};
   f.airPose=airborne?desired:null;
+  // A buffered counter after crossing sides turns to face the opponent. Its
+  // step back into range is committed to the lane visible at startup.
+  if(m.reach&&!m.dragon&&f.flankTicks>0&&Math.abs(opponent.x-f.x)<=m.reach+15){
+    a.flankFrom=f.depth;
+    a.flankEnd=f.depth+clamp(opponent.depth-f.depth,-128,128);
+  }
+  f.flankTicks=0;
+  // Missing dive footage uses an approved airborne pose followed by the
+  // original landing. Keep its playback separate from the contact timer.
+  if(m.dive && pose!=='dive')a.divePose={height:Math.max(1,f.y),age:0,landedAt:null};
   if(m.six || m.proj){
     const n=m.six?6:m.proj.count||1;
     const pool=SWORD_COLORS.filter(c=>n>1||c!==f.lastSingleColor);
@@ -667,6 +694,7 @@ function startMove(f, key, command={dir:'neutral'}) {
       a.depthTo=f.depth+dz*a.dashLeft/Math.max(1,dist);
       a.arcDepth=68*a.dashSide;
     }else{
+      a.flank=true;
       const directed=command.dir==='back'||command.dir==='forward';
       a.depthTo=clamp(f.depth+a.dashSide*(directed?100:155),-DEPTH_LIMIT,DEPTH_LIMIT);
       a.arcDepth=0;
@@ -977,10 +1005,10 @@ function takeOff(f){
   f.qi-=TAKEOFF_COST;f.hoverTicks=0;f.flying=true;f.ascent=24;f.vy=f.vx=0;
   aerialPose(f,'fly_up','flyUp');return true;
 }
-function startChase(f){
+function startChase(f,buffered=false){
   const o=opp(f);
-  if(!f.chaseTicks||!o.fall||o.y<=0)return false;
-  f.chaseTicks=0;f.act=null;f.buffer.length=0;f.flying=true;f.vx=f.vy=0;
+  if(!f.chaseTicks||o.fall?.phase!=='air'||o.y<=0)return false;
+  f.chaseTicks=0;f.act=null;if(!buffered)f.buffer.length=0;f.flying=true;f.vx=f.vy=0;
   f.chase={age:0,x:f.x,y:f.y,depth:f.depth,side:f.dashSide};f.inv=12;f.ascent=0;
   aerialPose(f,'air_dash','chase');return true;
 }
@@ -1064,16 +1092,26 @@ function spawnWave(f,m,both=false,alreadyHit=false){
 }
 function advanceAction(f,dt){
   const a=f.act,m=a.m,o=opp(f);
+  if(a.divePose)a.divePose.age+=dt;
+  if(a.flankFrom!==undefined && !a.fired){
+    f.depth=depthBetween(a.flankFrom,a.flankEnd,ease(f.t/Math.max(1,a.impactAt)));
+  }
   if(a.key==='dash'){
     const t=clamp(f.t/(a.len*.72),0,1);
     f.depth=clamp(depthBetween(a.depthFrom,a.depthTo,ease(t))+a.arcDepth*Math.sin(Math.PI*t),-DEPTH_LIMIT,DEPTH_LIMIT);
     f.depthHold=9;
   }
-  if(a.dashLeft>0&&(!m.dragon||f.t>=200)){
+  // Clear the other fighter's lane before moving through their X position.
+  // Otherwise body separation pushes them along in front of a side-switch.
+  const laneClear=!a.flank||Math.abs(f.depth-a.depthFrom)>MELEE_DEPTH||f.t>=a.len*.57;
+  if(a.dashLeft>0&&laneClear&&(!m.dragon||f.t>=200)){
     const speed=a.key==='dash'?(f.id==='duanyu'?85:37):16;
     const d=Math.min(a.dashLeft,speed);f.x=clamp(f.x+d*(a.unitX??a.dir),120,STAGE_W-120);
     f.y=clamp(f.y+d*(a.unitY||0),0,AIR_CEILING);a.dashLeft-=d;
-    if(m.ghosts)ghosts.push({f,x:f.x,y:f.y,clip:f.clip,t:f.t,face:f.face,depth:f.depth,life:14});
+    if(m.ghosts){
+      const sprite=spr(f,f.clip), frame=sprite?poseIndex(f,sprite,f.t):undefined;
+      ghosts.push({f,x:f.x,y:f.y,clip:f.clip,t:f.t,frame,face:f.face,depth:f.depth,life:14});
+    }
   }
   if(m.dive && f.t>=a.impactAt && !a.fired){
     f.flying=false;f.vy=-31;const delta=o.x-f.x;
@@ -1082,6 +1120,10 @@ function advanceAction(f,dt){
       a.smashed=applyHit(f,o,{dmg:m.dmg,kb:1,slam:true,knock:true},{unblockable:true});
     }
     if(f.y>0){f.t=Math.min(f.t,a.impactAt+90);return;}
+    if(a.divePose){
+      a.divePose.landedAt=a.divePose.age;
+      if(spr(f,'jump'))f.clip='jump';
+    }
     a.fired=true;spawnWave(f,m,true,a.smashed);game.shake=12;
   }
   if(!a.fired&&f.t>=a.impactAt&&!game.cutin){
@@ -1091,9 +1133,13 @@ function advanceAction(f,dt){
     else if(m.six)fireSixSwords(f,m);
     else if(m.wave)spawnWave(f,m);
     else if(m.orb){const h={x:f.x+f.face*95,y:GROUND-f.y-CHAR_PX*.64};projs.push({owner:f,orb:true,x:h.x,y:h.y,depth:f.depth,vz:projectileVz(f,o,18),vx:f.face*18,vy:0,age:0,delay:0,life:78,w:33,h:20,color:f.d.color,m:{dmg:m.dmg,kb:4,stun:17}});}
-    else if(m.reach)meleeCheck(f,m);
+    else if(m.reach)a.connected=meleeCheck(f,m);
   }
   if(f.t<a.len)return;
+  // A deliberate CPU follow-up is already buffered. After a completed or
+  // missed string, allow its next neutral decision a normal reaction beat.
+  if(a.flank)f.flankTicks=25;
+  if(f.cpu&&!f.buffer.length)f.ai.t=Math.max(f.ai.t,[17,12,6][game.diff]);
   f.act=null;f.airPose=null;
   if(f.flying)aerialPose(f,'hover','hover');else setClip(f,f.y>0?'jump':'idle',f.y>0?'jump':'idle');
   if(f.buffer.length)executeCommand(f,f.buffer.shift());
@@ -1101,7 +1147,7 @@ function advanceAction(f,dt){
 function updateFighter(f,dt){
   const o=opp(f),k=keysFor(f);
   for(const c of Object.keys(f.cd))if(f.cd[c]>0)f.cd[c]--;
-  for(const key of ['inv','white','comboTimer','chainTicks','chaseTicks'])if(f[key]>0)f[key]--;
+  for(const key of ['inv','white','comboTimer','chainTicks','chaseTicks','flankTicks'])if(f[key]>0)f[key]--;
   f.t+=dt;
   const commands=f.cpu?(f.ai.commands||[]):readCombatCommands(f);
   const resting=game.mode==='fight' && f.state==='idle'&&!f.charging&&!f.flying&&!f.fall&&!f.act&&!f.stun&&f.y===0&&
@@ -1137,6 +1183,9 @@ function updateFighter(f,dt){
     }else if(c.button==='qi'&&c.kind==='release'&&f.t>=f.act.len*.5&&f.buffer.length<2)f.buffer.push(c);
   }
   if(f.chase)return;
+  if(f.act?.m.launcher&&f.chaseTicks&&f.buffer[0]?.button==='jump'&&opp(f).y>0){
+    f.buffer.shift();if(startChase(f,true))return;
+  }
   const a=f.act, next=f.buffer[0];
   if(a&&next?.button==='dash'&&basicMoves.has(a.key)&&a.fired&&f.t>=a.impactAt+45&&!f.cd.dash){
     f.buffer.shift();startMove(f,'dash',next);
@@ -1160,6 +1209,15 @@ function updateFighter(f,dt){
 }
 
 /* ---------------- 电脑 AI ---------------- */
+function incomingAttack(f,o,dist,dy){
+  if(o.act?.m.reach&&!o.act.fired&&dist<o.act.m.reach+20&&Math.abs(dy)<150)
+    return true;
+  const chestY=GROUND-f.y-CHAR_PX*.60;
+  return projs.some(p=>p.owner===o&&p.delay<=0&&!p.passed&&p.vx*(f.x-p.x)>0&&
+    Math.abs(f.x-p.x)<Math.abs(p.vx)*15&&Math.abs(chestY-p.y)<145&&Math.abs(f.depth-p.depth)<90) ||
+    dragons.some(d=>d.owner===o&&d.fadeAt===null&&!d.touched&&d.dir*(f.x-d.x)>0&&
+      Math.abs(f.x-d.x)<d.speed*16&&Math.abs(chestY-d.y)<140);
+}
 function updateAI(f){
   const a=f.ai,o=opp(f);a.commands=[];
   if(--a.t>0)return;
@@ -1167,27 +1225,59 @@ function updateAI(f){
   const k=a.keys={},dist=Math.abs(o.x-f.x),dy=o.y-f.y;
   const forward=o.x>f.x?'right':'left',back=forward==='right'?'left':'right';
   const press=(button,dir='neutral')=>a.commands.push({button,dir,kind:'press'});
-  if(f.chaseTicks&&o.fall&&o.y>0){press('jump');return;}
-  if((dy>145||o.flying&&!f.flying)&&!f.flying&&f.qi>=TAKEOFF_COST){press('jump','up');return;}
-  if(f.flying){
-    if(dy>55)k.up=true;else if(dy< -55)k.down=true;
-    if(dist>175)k[forward]=true;
-    if(dist>360&&Math.random()<.38)press('dash','forward');
-    else if(dist<205&&Math.abs(dy)<160)press(Math.random()<.55?'punch':'kick');
-    else if(f.id==='duanyu'&&dist<700)press('punch','forward');
+  if(f.fall||f.stun||f.chase)return;
+  if(f.chaseTicks&&o.fall?.phase==='air'&&o.y>0){press('jump');return;}
+  // One decision per opening. Neutral decisions during an attack used to
+  // enqueue unrelated punches or launchers throughout both fighters' recovery.
+  if(f.act)return;
+  if(o.fall?.phase==='ground'){
+    if(dist>245)k[forward]=true;
+    else if(dist<135)k[back]=true;
     return;
   }
-  if(f.qi>=300&&dist<760&&Math.random()<.48){press('ult');return;}
-  if(o.act&&dist<215&&Math.random()<.33){if(Math.random()<.4)press('dash','back');else k[back]=true;return;}
-  if(dist>200){k[forward]=true;if(dist<780&&Math.random()<.33)press('punch',dy>130?'up':'forward');return;}
+  if(!o.fall&&f.qi>=TAKEOFF_COST&&!f.flying&&(dy>145||o.flying)){press('jump','up');return;}
+  if(!f.cd.dash&&incomingAttack(f,o,dist,dy)&&Math.random()<[.17,.30,.44][game.diff]){
+    if(f.flying||dist>220||Math.random()<.45)press('dash',Math.random()<.5?'up':'down');
+    else k[back]=true;
+    return;
+  }
+  // Both players still open with three bars. Spend the CPU's meter on a
+  // confirmed string or an exposed long recovery instead of at the bell.
+  const punish=o.act?.fired && o.act.len-o.t>=220;
+  if(f.qi>=300&&dist<730&&Math.abs(dy)<170&&!o.fall&&
+     (f.comboCount>=2&&f.comboTimer>0||punish)&&Math.random()<.48){
+    press('ult');return;
+  }
+  if(f.flying){
+    if(dy>42)k.up=true;else if(dy< -42)k.down=true;
+    if(dist>160)k[forward]=true;
+    if(Math.hypot(dist,dy)>360&&!f.cd.dash&&Math.random()<.35)press('dash','forward');
+    else if(dist<201&&Math.abs(dy)<142)press(Math.random()<.56?'punch':'kick');
+    else if(f.id==='duanyu'&&dist<710&&Math.abs(dy)<110&&!f.cd.shaoshang)press('punch','forward');
+    return;
+  }
+  if(dist>195){
+    k[forward]=true;
+    // Against a closing fighter, keep approaching instead of repeatedly
+    // throwing wall palms. Zoning still makes sense against retreat or ranged pressure.
+    const victimKeys=keysFor(o),retreat=o.face>0?victimKeys.left:victimKeys.right;
+    const rangedChance=(retreat||o.act?.m.proj||o.act?.m.dragon) ? .32 : .12;
+    if(dist<760&&Math.random()<rangedChance){
+      const dir=dy>130?'up':f.id==='qiaofeng'&&dist>360&&Math.random()<.42?'back':'forward';
+      press('punch',dir);
+    }
+    return;
+  }
+  if(dist>f.d.moves.light1.reach&&!o.act){k[forward]=true;return;}
   const choice=Math.random();
-  if(choice<.23)press('kick','up');
-  else if(choice<.44)press('kick');
-  else{press('punch');a.chain=2;}
+  if(choice<.14)press('kick','up');
+  else if(choice<.27)press('kick');
+  else if(choice<.40)press('punch','back');
+  else{press('punch');a.chain=Math.random()<.55?2:1;}
 }
 function aiCombo(f){
   const a=f.ai;
-  if(a.chain>0&&f.act&&/^light[12]$/.test(f.act.key)&&f.t>=f.act.len*.54&&!f.buffer.length){
+  if(a.chain>0&&f.act?.connected&&/^light[12]$/.test(f.act.key)&&f.t>=f.act.len*.54&&!f.buffer.length){
     a.commands.push({button:'punch',dir:'neutral',kind:'press'});a.chain--;
   }
 }
@@ -1260,7 +1350,7 @@ function makeFrameMeter() {
 }
 const measureFrame = makeFrameMeter();
 function tick(now) {
-  pollGamepad(now);
+  monitorMobileFrame(now);pollGamepad(now);
   controls?.sync(game.mode,isTouch&&!gamepadActive());
   if (measureFrame) measureFrame(now, game.mode === 'fight' && !isGamePaused() && !document.hidden && !game.cutin?.video);
   if(isGamePaused()){last=now;acc=0;requestAnimationFrame(tick);return;}
@@ -1301,7 +1391,44 @@ function step() {
 
 /* ---------------- 绘制 ---------------- */
 const view = {s:1, ox:0, oy:0};
-const worldView = {width:VW, height:VH, scale:1, portrait:false};
+const worldView = {width:VW,height:VH,scale:1,portrait:false,touch:false};
+let mobileDrawBudget=1, slowFrames=0, frameSamples=0, lastFrameSample=0;
+let terrainCache=null;
+function monitorMobileFrame(now){
+  if(!isTouch||game.mode!=='fight'||isGamePaused()||document.hidden||game.cutin){
+    lastFrameSample=0;frameSamples=slowFrames=0;return;
+  }
+  const gap=lastFrameSample ? now-lastFrameSample : 0;
+  lastFrameSample=now;
+  if(gap<5||gap>95)return;
+  frameSamples++;if(gap>23)slowFrames++;
+  if(frameSamples<108)return;
+  if(slowFrames/frameSamples>.43 && mobileDrawBudget>.67){
+    mobileDrawBudget=Math.max(.67,mobileDrawBudget-.11);
+    resize();
+  }
+  frameSamples=slowFrames=0;
+}
+function drawTerrain(time){
+  if(!worldView.touch){WuxiaSky.backdrop(ctx,worldView,camera,stageLayers,time);return;}
+  // The static painted stage has a separate pixel budget. Fighters, effects
+  // and HUD always use the live canvas. Reuse terrain while its pose is still.
+  const ratio=Math.min(view.dpr,1.32,Math.sqrt(590000/(innerWidth*innerHeight)));
+  const w=Math.max(1,Math.round(innerWidth*ratio)),h=Math.max(1,Math.round(innerHeight*ratio));
+  if(!terrainCache){
+    const canvas=document.createElement('canvas');
+    terrainCache={canvas,context:canvas.getContext('2d'),pose:null};
+  }
+  const c=terrainCache;
+  if(c.canvas.width!==w||c.canvas.height!==h){c.canvas.width=w;c.canvas.height=h;c.pose=null;}
+  const state=[camera.x,camera.cy,camera.cz,camera.yaw*760,camera.pitch*760,camera.zoom*720,
+    camera.fx.offset,camera.fy.offset,camera.fx.removed,camera.fy.removed,camera.focus*.20];
+  if(!c.pose||state.some((n,i)=>Math.abs(n-c.pose[i])>.65/worldView.scale)){
+    c.context.setTransform(w/worldView.width,0,0,h/worldView.height,0,0);
+    WuxiaSky.backdrop(c.context,worldView,camera,stageLayers,time);c.pose=state;
+  }
+  ctx.drawImage(c.canvas,0,0,worldView.width,worldView.height);
+}
 function alignAirPose(f) {
   const sprite=SPR[f.id]?.[f.clip], centres=sprite?.centres;
   const centre=centres?.[poseIndex(f,sprite,f.t)];
@@ -1335,11 +1462,13 @@ function updateFightCamera() {
   WuxiaSky.fit(camera,worldView,frameBounds(F[0]),frameBounds(F[1]));
 }
 function resize() {
-  const dpr = Math.min(devicePixelRatio || 1, 1.5);
+  const device=devicePixelRatio||1,pixels=innerWidth*innerHeight;
+  const target=isTouch?Math.min(device,2.18,Math.sqrt(1340000/pixels)):Math.min(device,1.5);
+  const dpr=isTouch?Math.max(Math.min(device,1),target*mobileDrawBudget):target;
   cv.width = Math.round(innerWidth*dpr); cv.height = Math.round(innerHeight*dpr);
   view.s = Math.min(innerWidth/VW, innerHeight/VH); view.dpr = dpr;
   view.ox = (innerWidth - VW*view.s)/2; view.oy = (innerHeight - VH*view.s)/2;
-  worldView.portrait = innerHeight > innerWidth;
+  worldView.portrait = innerHeight > innerWidth;worldView.touch=isTouch;
   worldView.scale = worldView.portrait ? innerWidth/780 : view.s;
   worldView.width = innerWidth/worldView.scale; worldView.height = innerHeight/worldView.scale;
   updateFightCamera();
@@ -1354,6 +1483,41 @@ function filmedMark(f,x,y) {
 }
 function poseIndex(f, s, t) {
   if (s.id === 'fall' && f.fall) return clamp(Math.round(f.fall.frame),0,s.frames-1);
+  const action=f.act;
+  if(action?.key==='dash' && s.id==='air_dash' && !f.airPose && action.pose==='air_dash'){
+    const t01=clamp(t/action.len,0,1);
+    // The shot goes from tucked to fully extended and back. The ground
+    // burst reaches the lunge early; a backstep keeps the guarded silhouette.
+    if(action.dir!==f.face)return Math.round(2*Math.sin(t01*Math.PI));
+    return Math.min(s.frames-1,Math.round(t01<.4 ? 5*ease(t01/.4) : 5+4*ease((t01-.4)/.6)));
+  }
+  if(action?.divePose){
+    const p=action.divePose;
+    const wind=ease(p.age/action.impactAt);
+    const descent=clamp(1-f.y/p.height,0,1);
+    if(p.landedAt!==null && s.id==='jump'){
+      const land=s.phases?.[2]??Math.round(s.frames*.74);
+      return Math.round(land+(s.frames-1-land)*ease((p.age-p.landedAt)/180));
+    }
+    if(s.id==='air_dash')return Math.round(2*wind+6*descent);
+    if(s.id==='jump' && s.phases){
+      const [,apex,land]=s.phases;
+      return Math.round(apex-3+3*wind+(land-apex)*descent);
+    }
+  }
+  if(s.id==='jump' && s.phases && action?.pose==='jump' &&
+     ['kick','knee','launcher','sweep','airKick'].includes(action.key)){
+    // The filmed knee lift gives the interim leg moves a leg-led silhouette;
+    // a staff or fan attack should never appear when a player presses kick.
+    const [lift,apex,land]=s.phases,air=action.key==='airKick';
+    const start=air?apex:0;
+    const contact=f.id==='duanyu'?Math.max(apex,land-2):Math.max(lift,apex-3);
+    if(t<=action.impactAt)return Math.round(start+(contact-start)*ease(t/action.impactAt));
+    // Qiao's following frames tuck both knees; a grounded knee lift instead
+    // retracts to his planted first pose. Duan's film has a full landing.
+    const end=air ? land : f.id==='qiaofeng' ? 0 : s.frames-1;
+    return Math.round(contact+(end-contact)*ease((t-action.impactAt)/Math.max(1,action.len-action.impactAt)));
+  }
   let i = Math.floor(t / 1000 * s.fps); i = s.loop ? i % s.frames : Math.min(i, s.frames - 1);
   if (f.act?.pose === s.id && s.impact != null) {
     const release = f.act.impactAt, impact = s.impact;
@@ -1384,7 +1548,21 @@ function poseIndex(f, s, t) {
   }
   return i;
 }
-function drawSprite(f, clip, t, x, y, face, alpha, white, shadow = false, depth = f.depth || 0) {
+// Rotate the whole filmed cel about its own centre. The camera, planted
+// contact point and hitbox continue to use the unmodified world trajectory.
+function pitchDive(f,s,i){
+  const a=f.act,p=a?.divePose;
+  if(!p || p.landedAt!==null || (s.id!=='air_dash' && s.id!=='jump'))return;
+  const release=ease((p.age-35)/Math.max(80,a.impactAt));
+  const approach=ease(f.y/Math.min(180,p.height));
+  const maxPitch=s.id==='air_dash' ? .91 : .57;
+  const angle=maxPitch*release*approach;
+  if(!angle)return;
+  const centre=s.centres?.[i], px=(centre?.x||0)*s.charH/CHAR_PX;
+  const py=centre?centre.y*s.charH/CHAR_PX:-s.charH*.5;
+  ctx.translate(px,py);ctx.rotate(angle);ctx.translate(-px,-py);
+}
+function drawSprite(f, clip, t, x, y, face, alpha, white, shadow = false, depth = f.depth || 0, recordedFrame) {
   // 站姿只负责显示，让未制作的招式继续使用原有的命中和收招时间。
   const s = spr(f, clip) || (clip === 'knockdown' && spr(f, 'hit')) || SPR[f.id].idle || SPR[f.id].stance;
   const current = !shadow && x===f.x && y===f.y ? f.visualPose : null;
@@ -1397,18 +1575,24 @@ function drawSprite(f, clip, t, x, y, face, alpha, white, shadow = false, depth 
     ctx.fillRect(sx - h * 0.15, sy - h, h * 0.3, h); ctx.beginPath(); ctx.arc(sx, sy - h * 1.05, h * 0.09, 0, 7); ctx.fill();
     ctx.fillStyle = '#000'; ctx.font = '20px serif'; ctx.textAlign = 'center'; ctx.fillText(f.d.name + '·' + clip, sx, sy - h - 40); ctx.restore(); return;
   }
-  const i = poseIndex(f, s, t);
+  const i = recordedFrame ?? poseIndex(f,s,t);
   const k = CHAR_PX / s.charH * camera.zoom;
-  const cx = (i % s.cols) * s.fw, cy = Math.floor(i / s.cols) * s.fh;
+  const layout=s.mobileLayout, cell=layout?.cells[i];
+  const cx=cell?cell[0]:i%s.cols*s.fw, cy=cell?cell[1]:Math.floor(i/s.cols)*s.fh;
+  const sw=cell?cell[2]:s.fw, sh=cell?cell[3]:s.fh;
+  const xRatio=layout?s.fw/layout.fw:1, yRatio=layout?s.fh/layout.fh:1;
+  const dx=(cell?cell[4]*xRatio:0)-s.anchor[0],dy=(cell?cell[5]*yRatio:0)-s.anchor[1];
+  const dw=sw*xRatio,dh=sh*yRatio;
   if (shadow) {
     const groundPoint=projectPoint(x,GROUND,depth), ground=groundPoint.y, lift=clamp(y/470,0,1);
     if (lift >= 1 || ground > worldView.height + 15) return;
     ctx.save(); ctx.translate(groundPoint.x-y*.14*groundPoint.scale,ground+(3+y*.035)*groundPoint.scale);
     const sk=CHAR_PX/s.charH*groundPoint.scale;
     ctx.transform(face*sk*(1-.54*lift),0,.46*sk,-.135*sk,0,0);
+    pitchDive(f,s,i);
     const rx = s.shadow.width / s.img.width, ry = s.shadow.height / s.img.height;
     ctx.globalAlpha = 0.67 * (1 - lift) ** 1.45;
-    ctx.drawImage(s.shadow, cx * rx, cy * ry, s.fw * rx, s.fh * ry, -s.anchor[0], -s.anchor[1], s.fw, s.fh);
+    ctx.drawImage(s.shadow,cx*rx,cy*ry,sw*rx,sh*ry,dx,dy,dw,dh);
     ctx.restore();
     ctx.save(); ctx.translate(groundPoint.x,ground+3*groundPoint.scale); ctx.scale(1, 0.17);
     const radius = (88-56*lift)*groundPoint.scale;
@@ -1418,15 +1602,16 @@ function drawSprite(f, clip, t, x, y, face, alpha, white, shadow = false, depth 
     ctx.fillRect(-radius, -radius, 2 * radius, 2 * radius); ctx.restore(); return;
   }
   ctx.save(); ctx.globalAlpha = alpha; ctx.translate(sx,sy);ctx.transform(basis.xx,basis.xy,basis.yx,basis.yy,0,0);ctx.scale(face*k,k);
+  if(recordedFrame===undefined)pitchDive(f,s,i);
   if (s.rim && alpha > .85) {
     const rx=s.rim.width/s.img.width, ry=s.rim.height/s.img.height;
     ctx.globalAlpha=alpha*.49;
-    ctx.drawImage(s.rim,cx*rx,cy*ry,s.fw*rx,s.fh*ry,-s.anchor[0]+face*1.7*camera.zoom/k,
-      -s.anchor[1]-1.1*camera.zoom/k,s.fw,s.fh);
+    ctx.drawImage(s.rim,cx*rx,cy*ry,sw*rx,sh*ry,dx+face*1.7*camera.zoom/k,
+      dy-1.1*camera.zoom/k,dw,dh);
     ctx.globalAlpha=alpha;
   }
-  ctx.drawImage(s.img, cx, cy, s.fw, s.fh, -s.anchor[0], -s.anchor[1], s.fw, s.fh);
-  if (white) { ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.32; ctx.drawImage(s.img, cx, cy, s.fw, s.fh, -s.anchor[0], -s.anchor[1], s.fw, s.fh); }
+  ctx.drawImage(s.img,cx,cy,sw,sh,dx,dy,dw,dh);
+  if (white) { ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.32; ctx.drawImage(s.img,cx,cy,sw,sh,dx,dy,dw,dh); }
   ctx.restore();
 }
 function drawFighter(f) {
@@ -1801,12 +1986,13 @@ function draw() {
   const scale=view.dpr*worldView.scale;
   ctx.setTransform(scale,0,0,scale,0,0);
   const sceneTime=performance.now()/1000;
-  WuxiaSky.backdrop(ctx,worldView,camera,stageLayers,sceneTime);
+  drawTerrain(sceneTime);
   ctx.save(); if (game.shake) ctx.translate(rnd(-1,1)*game.shake,rnd(-1,1)*game.shake);
   for (const f of F) drawSprite(f,f.clip,f.t,f.x,f.y,f.face,1,false,true);
   for (const d of dragons) drawDragonLight(d);
   // Sort the filmed bodies, traces and local clouds by camera-space distance.
-  const scene=WuxiaSky.mistCards(worldView,camera,stageLayers,sceneTime);
+  const faces=F.map(f=>filmedMark(f,f.x,GROUND-f.y-CHAR_PX*.87));
+  const scene=WuxiaSky.mistCards(worldView,camera,stageLayers,sceneTime,faces);
   for (const f of F) {
     scene.push({distance:filmedMark(f,f.x,GROUND-f.y-210).distance,draw:()=>drawFighter(f)});
   }
@@ -1814,7 +2000,7 @@ function draw() {
     const depth=g.depth??g.f.depth??0, pos=projectPoint(g.x,GROUND-g.y-210,depth);
     scene.push({distance:pos.distance+.8,draw:()=>{
       ctx.save();ctx.globalCompositeOperation='screen';
-      drawSprite(g.f,g.clip,g.t,g.x,g.y,g.face,g.life/14*.48,false,false,depth);
+      drawSprite(g.f,g.clip,g.t,g.x,g.y,g.face,g.life/14*.48,false,false,depth,g.frame);
       ctx.restore();
     }});
   }

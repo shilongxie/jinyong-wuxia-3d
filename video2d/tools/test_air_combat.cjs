@@ -229,6 +229,28 @@ function responsiveness(){
   }
   console.log('fast press/release buffer, recovery cancel, depth dodge and reacquisition, passive energy and mirrored half circles OK');
 }
+function bufferedApproach(){
+  {
+    const [a,b]=setup('qiaofeng',90);
+    push('down','u');wait(12);tap('KeyJ');
+    wait(10);
+    assert(a.x>b.x&&a.face===-1,'counter turns after the side switch');
+    assert.equal(b.d.hp-b.hp,34,'explicit buffered punch steps back into its committed lane');
+  }
+  {
+    const [a,b]=setup('qiaofeng',125);
+    tap('KeyK');step();tap('Space');step();tap('KeyJ');
+    wait(13);assert(a.chase,'buffered jump starts immediately on launch confirmation');
+    wait(28);
+    assert(b.d.hp-b.hp>=55+36,'next buffered punch survives the chase');
+  }
+  {
+    const [a,b]=setup('qiaofeng',510);
+    tap('KeyK');step();tap('Space');wait(30);
+    assert(!a.chase&&!a.flying&&b.hp===b.d.hp,'whiffing the kick cannot start a super chase');
+  }
+}
+bufferedApproach();
 responsiveness();
 regress();
 combo();

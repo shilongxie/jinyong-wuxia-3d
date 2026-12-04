@@ -14,6 +14,10 @@ import argparse, json, math, pathlib, shutil, subprocess, tempfile
 import cv2
 import numpy as np
 from PIL import Image
+try:
+    from .mobile_atlases import build as build_mobile_atlas
+except ImportError:
+    from mobile_atlases import build as build_mobile_atlas
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MOVES = json.loads((ROOT / 'pipeline/moves.json').read_text(encoding='utf-8'))
@@ -218,6 +222,7 @@ def build(char, clip):
     if phases:
         meta['phases'] = phases
     (outdir / f'{clip["id"]}.json').write_text(json.dumps(meta), encoding='utf-8')
+    build_mobile_atlas(outdir, clip['id'])
 
     # 审片总览图：每帧缩略 + 命中帧红框
     rv = ROOT / f'review/{char}'; rv.mkdir(parents=True, exist_ok=True)

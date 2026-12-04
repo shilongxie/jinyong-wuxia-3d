@@ -48,7 +48,7 @@ const depths = [[0,0],[-200,200],[200,-200],[200,200]];
 let frames = 0;
 for (const [w,h] of devices) {
   const portrait = h>w, scale = portrait ? w/780 : Math.min(w/1280,h/720);
-  const world = {width:w/scale, height:h/scale, portrait};
+  const world = {width:w/scale, height:h/scale, portrait, touch:w!==1280};
   for (const a of poseA) for (const b of poseB) {
     for (const side of [-1,1]) for (const gap of [0,180,550,1960]) {
       for (const [y1,y2] of heights) for (const [z1,z2] of depths) {
@@ -56,7 +56,7 @@ for (const [w,h] of devices) {
         const p = fighter(a,1100-side*gap/2,y1,z1,side);
         const q = fighter(b,1100+side*gap/2,y2,z2,-side);
         sky.fit(camera,world,p,q);
-        assert(camera.zoom>=.65 && camera.zoom<=1.25);
+        assert(camera.zoom>=.65 && camera.zoom<=(world.touch ? portrait ? 1.76 : 1.45 : 1.25));
         assertFramed(camera,world,p);
         assertFramed(camera,world,q);
         frames++;

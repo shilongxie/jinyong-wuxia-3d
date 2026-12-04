@@ -87,7 +87,7 @@ globalThis.mountFightControls=function mountFightControls(game){
     }
     const stickTouch=current.get(stickPointer);
     if(stickTouch){stick.classList.add('active');setDirection(stickTouch);}
-    else if(stickPointer!==null){game.setStick(0,0);thumb.style.transform='';stick.classList.remove('active');stickPointer=null;}
+    else if(typeof stickPointer==='number'){game.setStick(0,0);thumb.style.transform='';stick.classList.remove('active');stickPointer=null;}
     for(const [id,action] of pointers){
       if(action==='stick'){if(!current.has(id))pointers.delete(id);continue;}
       const active=current.has(id);
@@ -101,6 +101,20 @@ globalThis.mountFightControls=function mountFightControls(game){
   }
   for(const type of ['touchstart','touchmove','touchend','touchcancel'])controls.addEventListener(type,touchEvent,{passive:false});
   // Mouse and switch controls can also activate the displayed layout.
+  stick.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch'||paused||game.mode()!=='fight'||stickPointer!==null)return;
+    e.preventDefault();
+    stickPointer='pointer'+e.pointerId;trail.length=0;
+    stick.setPointerCapture(e.pointerId);stick.classList.add('active');setDirection(e);
+  });
+  stick.addEventListener('pointermove',e=>{
+    if(stickPointer==='pointer'+e.pointerId)setDirection(e);
+  });
+  function releaseStick(e){
+    if(stickPointer!=='pointer'+e.pointerId)return;
+    stickPointer=null;game.setStick(0,0);thumb.style.transform='';stick.classList.remove('active');
+  }
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(type,releaseStick);
   for(const b of buttons){
     const name=b.dataset.button;
     b.addEventListener('pointerdown',e=>{
