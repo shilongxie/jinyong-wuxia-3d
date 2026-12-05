@@ -1,0 +1,13 @@
+window.__sleep=ms=>new Promise(r=>setTimeout(r,ms));
+window.__clickName=n=>{const s=[...document.querySelectorAll('span')].find(e=>e.textContent.trim()===n&&e.children.length===0); if(!s)return false; s.scrollIntoView({block:'center'}); const c=s.closest('[class*=cursor-pointer]')||s.parentElement; c.click(); return true};
+window.__tabTo=n=>{const b=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()===n);b&&b.click();return !!b};
+window.__busy=()=>document.body.innerText.includes('重定向');
+window.__applyList=async list=>{const done=[];for(const n of list){while(__busy())await __sleep(1000);await __sleep(600);if(__clickName(n))done.push(n);await __sleep(2500);}while(__busy())await __sleep(1000);return done};
+window.__setV=(el,v)=>{const pr=Object.getPrototypeOf(el);Object.getOwnPropertyDescriptor(pr,'value').set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));};
+window.__genBtn=()=>[...document.querySelectorAll('button')].find(e=>/生成/.test(e.textContent)&&e.getBoundingClientRect().x<400&&e.getBoundingClientRect().y<500);
+window.__aiList=async list=>{window.__aiLog=[];for(const [pr,sec] of list){ const ta=()=>document.querySelector('textarea'), rg=()=>document.querySelector('input[type=range]'); let t0=Date.now(), b;
+  while(true){ if(ta().value!==pr)__setV(ta(),pr); if(rg()&&rg().value!==String(sec))__setV(rg(),String(sec)); await __sleep(700); b=__genBtn(); if(b&&!b.disabled&&!__busy())break; if(Date.now()-t0>300000)break; await __sleep(1500);}
+  if(b&&!b.disabled){b.click(); __aiLog.push('started '+pr.slice(0,22));} else __aiLog.push('timeout '+pr.slice(0,22)); await __sleep(10000);} __aiLog.push('ALLSENT');};
+window.__PRESETS=['拳击_01','拳击_02','拳击_03','前踢_02','身体受击_01','头部受击','摔倒','行走','欢呼','待机'];
+window.__AIBASE=['Kung Fu Fighting Stance','Hovering and Bobbing','Flying Punch','Spinning Roundhouse Kick','Fast Side Kick','Double Palm Strike','Powering Up With Shout','Martial Arts Block','Being Knocked Backwards','Fall and Kip Up','Victory Kung Fu Salute','Rising Uppercut','Diving Stomp Kick','Quick Backstep Dodge','Dragon Claw Pull','Ground Smash','Suplex Throw','Elegant Palm Throw'];
+window.__runAll=(custom)=>{ window.__allDone=null; (async()=>{ const a=await __applyList(__PRESETS); __tabTo('AI 动画'); await __sleep(2500); const names=[...document.querySelectorAll('span')].filter(e=>e.children.length===0&&e.className.toString().includes('c-gray-100')).map(e=>e.textContent.trim()); const b=await __applyList(__AIBASE.filter(n=>names.includes(n))); window.__allDone=[a.length,b.length]; await __aiList(custom); })(); return 'started'; };
