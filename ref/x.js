@@ -20,7 +20,7 @@ window.__prepGLB=async (url)=>{
  o.setUint32(0,0x46546C67,true);o.setUint32(4,2,true);o.setUint32(8,total,true);o.setUint32(12,js2.length,true);o.setUint32(16,0x4E4F534A,true);out.set(js2,20);
  let p=20+js2.length; o.setUint32(p,pos,true);o.setUint32(p+4,0x004E4942,true);p+=8; for(const pt of parts){out.set(pt,p);p+=pt.length}
  const cs=new Blob([out]).stream().pipeThrough(new CompressionStream('gzip')); window.__gzb=new Uint8Array(await new Response(cs).arrayBuffer());
- return JSON.stringify([info, total, __gzb.length, Math.ceil(__gzb.length/180000), json.animations.length]);};
-window.__gzc=i=>{const s=__gzb.subarray(i*180000,(i+1)*180000);let b='';for(let k=0;k<s.length;k+=8192)b+=String.fromCharCode.apply(null,s.subarray(k,k+8192));return 'GZ'+i+':'+btoa(b)+'"'+'x'.repeat(Math.max(0,200000-s.length))};
+ return JSON.stringify([info, total, __gzb.length, Math.ceil(__gzb.length/(window.__CS||180000)), json.animations.length]);};
+window.__gzc=i=>{const s=__gzb.subarray(i*(window.__CS||180000),(i+1)*(window.__CS||180000));let b='';for(let k=0;k<s.length;k+=8192)b+=String.fromCharCode.apply(null,s.subarray(k,k+8192));return 'GZ'+i+':'+btoa(b)+'"'+'x'.repeat(Math.max(0,200000-s.length))};
 window.__exportReady=async()=>{ const d=window.__resp.filter(r=>/download_with_name/.test(r.u)).pop(); if(!d) return 'not yet '+((window.__resp.filter(r=>/progress/.test(r.u)).pop()||{t:''}).t.match(/"progress":\d+/)||[''])[0]; window.__mu=JSON.parse(d.t).data.model_url; return await __prepGLB(window.__mu); };
 'xok'
