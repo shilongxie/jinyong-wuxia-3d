@@ -4,10 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="天穹决">
+<link rel="manifest" href="manifest.webmanifest">
+
 <title>六脉神剑 3D · 天穹决</title>
 <style>
 
-html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:"PingFang SC","Noto Serif SC","Songti SC","Microsoft YaHei",serif;color:#fff}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;-webkit-touch-callout:none;-webkit-text-size-adjust:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;font-family:"PingFang SC","Noto Serif SC","Songti SC","Microsoft YaHei",serif;color:#fff}
 #c,#fx2d{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block}
 #fx2d{pointer-events:none;z-index:2}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:3;display:none}
@@ -64,6 +69,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 @keyframes inkin{0%{opacity:0}8%{opacity:1}75%{opacity:1}100%{opacity:0}}
 @keyframes inkimg{from{clip-path:inset(0 100% 0 0)}25%{clip-path:inset(0 0 0 0)}}
 @keyframes inkw{from{transform:scale(2.6);opacity:0}20%{transform:scale(1);opacity:1}}
+#fsBtn{position:fixed;right:60px;bottom:10px;z-index:12;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff;font-size:20px;padding:0;cursor:pointer;touch-action:manipulation}
+body.touchui #fsBtn{bottom:auto;top:calc(8px + min(41vw,560px) * .36 + 8px);right:54px;width:34px;height:34px;font-size:17px}
 #mute{position:fixed;right:12px;bottom:10px;z-index:12;font-size:22px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto}
 body.touchui #mute{bottom:auto;top:calc(8px + min(41vw,560px) * .36 + 8px);right:12px;width:34px;height:34px;font-size:18px}
 #help{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;color:#e8eef5;text-shadow:0 1px 3px #000;opacity:.85}
@@ -138,6 +145,34 @@ body.touchui.playing #touch{display:block}
   <div id="loading">素材加载中…</div>
   <div id="keys"><b>四个键</b>：J 拳 · K 脚 · L 闪 · 按住 I 运气 ｜ <b>移动</b> A/D 左右，W/空格 上升，S 下降，往后拉=防御<br><b>组合</b> 拳拳拳＝三连击 · 脚脚＝踢飞 · 拳拳脚 · 前+拳＝气弹 · 后前+拳＝突进冲拳 · 前+脚＝重踢击飞 · 上+脚＝上挑 · 空中下+脚＝砸地<br><b>绝招</b> 方向键转一圈再按拳（手机：在右半屏画个圈） · 前前＝冲刺 · 闪＋前＝瞬移到身后 · 挨打时闪＝脱身<br>连击 3 / 5 / 10 / 15 有不同特效 · 选人后按 <b>回车</b> 或点卡片开打</div>
 </div>
+<button id="fsBtn" aria-label="全屏">⛶</button>
+<script>
+(function(){
+  // 禁止双指缩放 / 双击放大（iOS Safari 不认 user-scalable=no）
+  const no=e=>e.preventDefault();
+  ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,no,{passive:false}));
+  document.addEventListener('touchmove',e=>{if(e.touches.length>1||e.scale&&e.scale!==1)e.preventDefault();},{passive:false});
+  let last=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-last<350)e.preventDefault();last=n;},{passive:false});
+  document.addEventListener('dblclick',no,{passive:false});
+  document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault();},{passive:false});
+  // 全屏
+  const d=document.documentElement,btn=document.getElementById('fsBtn');
+  const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+  const canFs=!!(d.requestFullscreen||d.webkitRequestFullscreen);
+  const standalone=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
+  function enter(){try{const r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{});}catch(e){}}
+  function exit(){(document.exitFullscreen||document.webkitExitFullscreen).call(document);}
+  function upd(){btn.style.display=(standalone||!canFs)?'none':'block';btn.textContent=isFs()?'✕':'⛶';setTimeout(()=>window.dispatchEvent(new Event('resize')),200);}
+  btn.addEventListener('click',e=>{e.stopPropagation();isFs()?exit():enter();});
+  ['fullscreenchange','webkitfullscreenchange'].forEach(t=>document.addEventListener(t,upd));
+  // 手机：第一次触摸自动进入全屏
+  if(canFs&&!standalone&&matchMedia('(pointer:coarse)').matches){document.addEventListener('touchend',function f(){document.removeEventListener('touchend',f);if(!isFs())enter();},{once:true});}
+  // iPhone 不支持网页全屏：提示“添加到主屏幕”
+  if(!canFs&&!standalone&&/iPhone|iPod/.test(navigator.userAgent)){const t=document.createElement('div');t.textContent='想要全屏：点 Safari 分享按钮 →「添加到主屏幕」，从主屏图标打开';t.style.cssText='position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;background:rgba(0,0,0,.7);color:#ffe7b0;font-size:13px;padding:8px 14px;border-radius:16px;white-space:nowrap;pointer-events:none';document.body.appendChild(t);setTimeout(()=>t.remove(),7000);}
+  window.addEventListener('orientationchange',()=>setTimeout(()=>window.dispatchEvent(new Event('resize')),300));
+  upd();
+})();
+</script>
 <script>window.__ASSET_ROOT="./";</script>
 <script src="game3d.js"></script>
 </body>
