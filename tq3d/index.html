@@ -145,11 +145,70 @@ body.touchui.playing #touch{display:block}
 #btns{position:absolute;right:3vw;bottom:4vh;width:200px;height:190px;pointer-events:none}
 #btns div{position:absolute;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(90,60,30,.6),rgba(20,10,4,.6));border:2px solid rgba(232,190,110,.75);display:flex;align-items:center;justify-content:center;font-family:Brush,serif;font-size:30px;color:#ffe9b8;pointer-events:auto;text-shadow:0 2px 2px #000}
 #btns div.on{background:rgba(255,200,80,.55)}
+#btns .bS{right:150px;bottom:166px;width:50px;height:50px;font-size:19px}
 #btns .bP{right:0;bottom:62px}#btns .bK{right:84px;bottom:0}#btns .bD{right:84px;bottom:110px;width:60px;height:60px;font-size:24px}#btns .bQ{right:0;bottom:150px;width:56px;height:56px;font-size:22px;border-color:#6ff}
 #rotate{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(10,8,6,.86);font-size:20px;text-align:center}
 #rotate .ph{width:64px;height:110px;border:4px solid #ffd36a;border-radius:12px;animation:rot 1.6s ease-in-out infinite}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
-@media (orientation:portrait) and (pointer:coarse){#rotate{display:flex}}
+/* ===== 竖屏（抖音等）：上面战场，下面手柄 ===== */
+body.portrait #c,body.portrait #fx2d{height:58vh;height:58dvh}
+body.portrait #hud{bottom:42vh}
+body.portrait .bar{width:46vw;top:6px}.bar.p1{left:4px}body.portrait .bar.p2{right:4px}
+body.portrait .bar.p1{left:4px}
+body.portrait #team1,body.portrait #team2{top:calc(46vw * .38 + 10px)}
+body.portrait .tm{min-width:96px;font-size:9px}
+body.portrait .combo{top:16vh;width:44vw}
+body.portrait #announce{bottom:42vh;font-size:15vw}
+body.portrait #drawpad{left:0;right:0;top:calc(46vw * .38 + 8px);bottom:42vh}
+body.portrait #drawhint{right:auto;left:50%;transform:translateX(-50%);top:auto;bottom:calc(42vh + 6px);white-space:nowrap}
+body.portrait #gp{display:block}
+body.portrait #stick{left:7vw;bottom:calc(42vh * .5 - 78px);width:156px;height:156px}
+body.portrait #btns{right:4vw;bottom:calc(42vh * .5 - 108px);width:210px;height:216px;transform:none}
+body.portrait #btns .bS{display:flex}
+body.portrait.playing #fsBtn,body.portrait.playing #mute,body.portrait.playing #movesBtn{top:auto;bottom:calc(42vh - 44px)}
+body.portrait:not(.playing) #fsBtn,body.portrait:not(.playing) #mute,body.portrait:not(.playing) #movesBtn{top:8px;bottom:auto}
+body.portrait #help{display:none}
+#gp{position:absolute;left:0;right:0;bottom:0;height:42vh;display:none;pointer-events:none;box-sizing:border-box}
+#gp .gpskin{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;pointer-events:auto;font-size:12px;padding:4px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.3);color:#fff;font-family:inherit}
+#gp .gpname{position:absolute;left:50%;transform:translateX(-50%);top:10px;font-size:13px;letter-spacing:.3em;opacity:.7;font-family:Brush,serif;white-space:nowrap}
+#btns .bS{display:none}
+/* 皮肤一：街机台 */
+body.gp-arcade #gp{background:linear-gradient(180deg,#2a0c08 0,#140604 100%);border-top:4px solid #c8952e;box-shadow:inset 0 10px 30px rgba(0,0,0,.8)}
+body.gp-arcade #gp::before{content:'';position:absolute;inset:14px 10px 40px;border-radius:22px;border:2px solid rgba(200,149,46,.45);background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px)}
+body.gp-arcade #gp .gpname{color:#f0c060}
+body.gp-arcade.portrait #stick{background:radial-gradient(circle,#111 0 30%,#2b2b2b 31% 60%,#090909 61%);border:3px solid #c8952e;box-shadow:0 6px 14px rgba(0,0,0,.8)}
+body.gp-arcade.portrait #stick i{width:70px;height:70px;margin:-35px;background:radial-gradient(circle at 35% 30%,#ff8a7a,#d01818 45%,#6a0606);box-shadow:0 10px 16px rgba(0,0,0,.7),inset 0 -4px 8px rgba(0,0,0,.4)}
+body.gp-arcade.portrait #btns div{border:3px solid #1a1a1a;box-shadow:0 7px 0 #000,0 10px 14px rgba(0,0,0,.6);color:#fff;font-size:26px}
+body.gp-arcade.portrait #btns .bP{background:radial-gradient(circle at 35% 30%,#ff7a6a,#c81414 60%,#6a0808)}
+body.gp-arcade.portrait #btns .bK{background:radial-gradient(circle at 35% 30%,#7ac0ff,#1460c8 60%,#08306a)}
+body.gp-arcade.portrait #btns .bD{background:radial-gradient(circle at 35% 30%,#fff07a,#d8a814 60%,#6a5008);color:#3a2000}
+body.gp-arcade.portrait #btns .bQ{background:radial-gradient(circle at 35% 30%,#8affb0,#18a050 60%,#085a28)}
+body.gp-arcade.portrait #btns .bS{background:radial-gradient(circle at 35% 30%,#e0a0ff,#8a30c8 60%,#40106a)}
+body.gp-arcade.portrait #btns div.on{transform:translateY(5px);box-shadow:0 2px 0 #000}
+/* 皮肤二：掌机 */
+body.gp-handheld #gp{background:linear-gradient(180deg,#d8d2c4,#bdb6a6);border-top:2px solid #f4efe4;border-radius:22px 22px 0 0;color:#3a3a50}
+body.gp-handheld #gp::after{content:'';position:absolute;right:16px;bottom:44px;width:60px;height:40px;background:repeating-linear-gradient(115deg,#8a8476 0 4px,transparent 4px 10px);opacity:.6}
+body.gp-handheld #gp .gpname{color:#2c2c7a;font-style:italic;font-family:inherit;letter-spacing:.15em;font-weight:700}
+body.gp-handheld #gp .gpskin{color:#333;border-color:#888;background:rgba(0,0,0,.08)}
+body.gp-handheld.portrait #stick{border-radius:0;background:none;border:0;
+  clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%);background:linear-gradient(145deg,#3a3a3a,#141414)}
+body.gp-handheld.portrait #stick i{width:40px;height:40px;margin:-20px;background:radial-gradient(circle,#555,#222);border-radius:50%;opacity:.9}
+body.gp-handheld.portrait #btns div{background:radial-gradient(circle at 35% 30%,#d64a8a,#9a1250 70%);border:2px solid #6a0a38;color:#fff;box-shadow:0 4px 0 #6a0a38;font-family:inherit;font-weight:700;font-size:22px}
+body.gp-handheld.portrait #btns .bD,body.gp-handheld.portrait #btns .bQ,body.gp-handheld.portrait #btns .bS{background:radial-gradient(circle at 35% 30%,#8a8aa0,#4a4a60 70%);border-color:#2a2a3a;box-shadow:0 4px 0 #2a2a3a}
+body.gp-handheld.portrait #btns div.on{transform:translateY(3px);box-shadow:0 1px 0 #2a2a3a}
+body.gp-handheld #drawhint{color:#fff}
+/* 皮肤三：水墨 */
+body.gp-ink #gp{background:radial-gradient(ellipse at 30% 20%,#f3ead4,#dccfb0 70%,#c9b88f);border-top:3px solid #3a2a1a}
+body.gp-ink #gp::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 40% 25% at 80% 85%,rgba(30,20,10,.18),transparent 70%),radial-gradient(ellipse 35% 30% at 15% 20%,rgba(30,20,10,.12),transparent 70%)}
+body.gp-ink #gp .gpname{color:#3a2414}
+body.gp-ink #gp .gpskin{color:#3a2414;border-color:#3a2414;background:rgba(255,255,255,.3)}
+body.gp-ink.portrait #stick{background:radial-gradient(circle,rgba(20,12,6,.0) 0 52%,rgba(20,12,6,.55) 58%,rgba(20,12,6,.15) 66%,transparent 70%);border:0}
+body.gp-ink.portrait #stick i{width:66px;height:66px;margin:-33px;background:radial-gradient(circle at 40% 35%,#4a3424,#120a04 70%);box-shadow:0 0 0 4px rgba(18,10,4,.25)}
+body.gp-ink.portrait #btns div{background:radial-gradient(circle at 45% 45%,#1e140a 0 55%,rgba(30,20,10,.6) 62%,transparent 72%);border:0;color:#f6ecd6;font-size:30px;text-shadow:none}
+body.gp-ink.portrait #btns .bP{background:radial-gradient(circle at 45% 45%,#b01818 0 55%,rgba(170,20,20,.55) 62%,transparent 72%)}
+body.gp-ink.portrait #btns div.on{transform:scale(.92);filter:brightness(1.4)}
+body.gp-ink #drawhint{color:#fff}
+@media (orientation:portrait) and (max-width:700px){#menu{justify-content:flex-start;overflow:auto;padding:16px 8px 24px;gap:10px}#menu h1{font-size:9vw}.cards{grid-template-columns:repeat(4,22vw);gap:2vw;max-height:none;overflow:visible}.card{width:22vw}.card img{height:22vw;object-fit:cover}.card div{font-size:14px;padding:2px}.card p{display:none}.modes{flex-wrap:wrap;justify-content:center;gap:6px}.mode{font-size:14px;padding:5px 10px}#keys{display:none}}
 @media (max-height:500px){#stick{width:120px;height:120px;bottom:4vh}#btns{transform:scale(.82);transform-origin:100% 100%}#menu{gap:8px}#menu h1{font-size:34px}.cards{grid-template-columns:repeat(8,92px);gap:6px;max-height:none}.card{width:92px}.card img{height:92px}.card div{font-size:15px;padding:3px}.card p{display:none}.modes{margin:0 0 4px}.mode{font-size:14px;padding:4px 10px}#keys{display:none}.combo{top:26vh}}
 </style>
 </head>
@@ -162,7 +221,7 @@ body.touchui.playing #touch{display:block}
   <div id="timer">99</div>
   <div class="combo" id="combo1"><img class="ink" alt=""><div class="num"></div><div class="unit"></div><div class="word"></div><div class="cdmg"></div></div>
   <div class="combo" id="combo2"><img class="ink" alt=""><div class="num"></div><div class="unit"></div><div class="word"></div><div class="cdmg"></div></div>
-  <div id="help">A/D 左右 · W/空格 上升 · S 下降 · <b>J 拳</b> · <b>K 脚</b> · <b>L 闪</b> · 按住 <b>I</b> 运气 ｜ 拳拳拳 三连 · 前+拳 气弹 · <b>下前+拳 暗器</b> · <b>下+拳 贴地</b> · <b>后+拳 吸</b> · <b>近身 拳+脚 抱摔</b> · 后前+拳 突进 · 前+脚 踢飞 · 上+脚 上挑 · 转一圈+拳 绝招 · 前前 冲刺 · M 静音</div>
+  <div id="help">A/D 左右 · W/空格 上升 · S 下降 · <b>J 拳</b> · <b>K 脚</b> · <b>L 闪</b> · 按住 <b>I</b> 运气 ｜ 拳拳拳 三连 · 前+拳 气弹 · <b>下前+拳 暗器</b> · <b>下+拳 贴地</b> · <b>后+拳 吸</b> · <b>近身 拳+脚 抱摔</b> · 后前+拳 突进 · 前+脚 踢飞 · 上+脚 上挑 · <b>画Z+拳 小绝招</b> · 转一圈+拳 绝招 · 后=防御，时机对=破招 · 闪耗气 · 前前 冲刺 · M 静音</div>
 </div>
 <div id="inkfx"><img alt=""><div class="w"></div></div>
 <div id="mute">🔊</div>
@@ -170,8 +229,8 @@ body.touchui.playing #touch{display:block}
 <div id="announce"></div>
 <div id="cutin"><img id="cutimg" alt=""><div class="t" id="cuttxt"></div></div>
 <div id="result"><h2 id="restxt"></h2><button class="big" id="again">再来一局</button><button class="big" id="tomenu">换人</button></div>
-<div id="touch"><div id="drawpad"></div><div id="drawhint">在这里画个圈 = 绝招</div><div id="stick"><i></i></div><div id="btns">
-  <div class="bP" data-k="KeyJ">拳</div><div class="bK" data-k="KeyK">脚</div><div class="bD" data-k="KeyL">闪</div><div class="bQ" data-k="CHARGE">气</div>
+<div id="touch"><div id="gp"><div class="gpname" id="gpName"></div><button class="gpskin" id="gpSkin">换手柄样式</button></div><div id="drawpad"></div><div id="drawhint">画个圈 = 绝招 · 画个 Z = 小绝招</div><div id="stick"><i></i></div><div id="btns">
+  <div class="bP" data-k="KeyJ">拳</div><div class="bK" data-k="KeyK">脚</div><div class="bD" data-k="KeyL">闪</div><div class="bQ" data-k="CHARGE">气</div><div class="bS" data-k="ShiftLeft">冲</div>
 </div></div>
 <div id="menu">
   <h1>六脉神剑 3D</h1>
@@ -182,11 +241,11 @@ body.touchui.playing #touch{display:block}
     <div class="card" data-c="qiaofeng"><img id="pc_qiaofeng" alt=""><div>乔峰</div><p>金色掌劲 · 绝招「降龙十八掌」</p></div>
   </div>
   <div id="loading">素材加载中…</div>
-  <div id="keys"><b>四个键</b>：J 拳 · K 脚 · L 闪 · 按住 I 运气 ｜ <b>移动</b> A/D 左右，W/空格 上升，S 下降，往后拉=防御<br><b>组合</b> 拳拳拳＝三连击 · 脚脚＝踢飞 · 拳拳脚 · 前+拳＝气弹 · 后前+拳＝突进冲拳 · 前+脚＝重踢击飞 · 上+脚＝上挑 · 空中下+脚＝砸地<br><b>绝招</b> 方向键转一圈再按拳（手机：在右半屏画个圈） · 前前＝冲刺 · 闪＋前＝瞬移到身后 · 挨打时闪＝脱身<br>连击 3 / 5 / 10 / 15 有不同特效 · 选人后按 <b>回车</b> 或点卡片开打</div>
+  <div id="keys"><b>四个键</b>：J 拳 · K 脚 · L 闪 · 按住 I 运气 ｜ <b>移动</b> A/D 左右，W/空格 上升，S 下降，往后拉=防御<br><b>组合</b> 拳拳拳＝三连击 · 脚脚＝踢飞 · 拳拳脚 · 前+拳＝气弹 · 后前+拳＝突进冲拳 · 前+脚＝重踢击飞 · 上+脚＝上挑 · 空中下+脚＝砸地<br><b>小绝招</b> 前→下→前下 再按拳（画 Z，一格气） · <b>绝招</b> 方向键转一圈再按拳（手机：在右半屏画个圈 / 画 Z）· 对手出招瞬间往后拉＝<b>破招</b> · 前前＝冲刺 · 闪＋前＝瞬移到身后 · 挨打时闪＝脱身<br>连击 3 / 5 / 10 / 15 有不同特效 · 选人后按 <b>回车</b> 或点卡片开打</div>
 </div>
 <button id="movesBtn" aria-label="招式表">招</button>
 <div id="moves"><div class="card"><h3>招式表</h3><table>
-<tr><td>拳 拳 拳</td><td>三连击，每一段打击效果不同，第四段起是人物招牌特效</td></tr>
+<tr><td>拳 拳 拳</td><td>三连击：<b>上一下打中了</b>才能接下一段，打空就断，还会露出破绽</td></tr>
 <tr><td>脚 脚</td><td>连踢，第二脚踢飞</td></tr>
 <tr><td>前 + 拳</td><td>气弹（乔峰 降龙掌气 / 段誉 六脉剑气）</td></tr>
 <tr><td>下前 + 拳</td><td>暗器：乔峰 <b>飞碗</b> 连掷三只酒碗 / 段誉 <b>少商剑</b> 三道剑针</td></tr>
@@ -196,8 +255,11 @@ body.touchui.playing #touch{display:block}
 <tr><td>后前 + 拳</td><td>突进冲拳</td></tr>
 <tr><td>前 + 脚 / 上 + 脚</td><td>踢飞 / 上挑</td></tr>
 <tr><td>空中 下 + 脚</td><td>砸地</td></tr>
-<tr><td>转一圈 + 拳</td><td>绝招（手机：右边画个圈）</td></tr>
-<tr><td>闪 / 前 + 闪</td><td>后撤闪避 / 瞬移到对手身后</td></tr>
+<tr><td>前 → 下 → 前下 + 拳（画 Z）</td><td><b>小绝招</b>，耗一格气，起手无敌能硬破对手的招（手机：右边画个 Z）</td></tr>
+<tr><td>转一圈 + 拳</td><td>大绝招，耗一格气（手机：右边画个圈）</td></tr>
+<tr><td>闪 / 前 + 闪</td><td>后撤闪避（耗 15 气）/ 瞬移到身后（耗 25 气）。<b>气不够只能原地防御</b></td></tr>
+<tr><td>后（对手出招前一瞬）</td><td><b>破招</b>：刚好挡住近身招，对手被震开，可以反打</td></tr>
+<tr><td>对手起手时打中他</td><td><b>反击</b>：伤害和硬直加重</td></tr>
 <tr><td>按住 气</td><td>运气</td></tr>
 </table><p style="margin:8px 0 0;color:#c8b48a;font-size:12px">手机：方向都用左边摇杆，前 = 朝着对手</p></div></div>
 <script>(function(){const b=document.getElementById('movesBtn'),m=document.getElementById('moves');b.addEventListener('click',e=>{e.stopPropagation();m.classList.toggle('on')});m.addEventListener('click',()=>m.classList.remove('on'));})();</script>
@@ -216,7 +278,7 @@ body.touchui.playing #touch{display:block}
   const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
   const canFs=!!(d.requestFullscreen||d.webkitRequestFullscreen);
   const standalone=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
-  function enter(){try{const r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{});}catch(e){}}
+  function enter(){try{const r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{try{if(innerWidth>innerHeight)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{});}catch(e){}}
   function exit(){(document.exitFullscreen||document.webkitExitFullscreen).call(document);}
   function upd(){btn.style.display=(standalone||!canFs)?'none':'block';btn.textContent=isFs()?'✕':'⛶';setTimeout(()=>window.dispatchEvent(new Event('resize')),200);}
   btn.addEventListener('click',e=>{e.stopPropagation();isFs()?exit():enter();});
