@@ -175,6 +175,16 @@ body.portrait #skills div.ready{opacity:1}
 body.portrait #stick{bottom:calc((42vh - 62px) * .5 - 78px + 30px)}
 body.portrait #btns{bottom:34px}
 body.portrait #gp .gpname{display:none}
+/* 气够一格：战场上出现黄色圆圈，沿着画一圈就放大招（只是提示，不挡触摸） */
+#ultRing{position:absolute;left:62vw;top:40vh;width:min(30vh,200px);height:min(30vh,200px);transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;filter:drop-shadow(0 0 8px #ffb000)}
+#ultRing svg{width:100%;height:100%;overflow:visible}
+#ultRing .rg{transform-origin:100px 100px;animation:ultspin 6s linear infinite}
+#ultRing .sp{transform-origin:100px 100px;animation:ultspin 1.6s linear infinite}
+#ultRing span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:Brush,serif;font-size:15px;color:#ffe98a;text-shadow:0 0 6px #a05a00,0 1px 2px #000;letter-spacing:.1em}
+body.ultready #ultRing{opacity:.75;transform:translate(-50%,-50%) scale(1);animation:ultpulse 1.2s ease-in-out infinite alternate}
+@keyframes ultspin{to{transform:rotate(360deg)}}
+@keyframes ultpulse{from{filter:drop-shadow(0 0 4px #ffb000)}to{filter:drop-shadow(0 0 14px #ffd84a)}}
+body.portrait #ultRing{left:50%;top:32vh;width:min(24vh,170px);height:min(24vh,170px)}
 /* ===== 竖屏（抖音等）：上面战场，下面手柄 ===== */
 body.portrait #c,body.portrait #fx2d{height:58vh;height:58dvh}
 body.portrait #hud{bottom:42vh}
@@ -255,7 +265,7 @@ body.gp-ink #drawhint{color:#fff}
 <div id="cutin"><img id="cutimg" alt=""><div class="t" id="cuttxt"></div></div>
 <div id="result"><h2 id="restxt"></h2><button class="big" id="again">再来一局</button><button class="big" id="tomenu">换人</button></div>
 <div id="skills"><div data-s="super" class="sk-super"><b>绝</b><i>1</i></div><div data-s="zsup" class="sk-zsup"><b>小</b><i>2</i></div><div data-s="hidden"><b>暗</b><i>3</i></div><div data-s="ground"><b>地</b><i>4</i></div><div data-s="pull"><b>吸</b><i>5</i></div><div data-s="throw"><b>摔</b><i>6</i></div><div data-s="dp"><b>突</b><i>7</i></div></div>
-<div id="touch"><div id="gp"><div class="gpname" id="gpName"></div><button class="gpskin" id="gpSkin">换手柄样式</button></div><div id="drawpad"></div><div id="drawhint">气够了「绝」「小」会亮 · 也可画圈 / 画 Z</div><div id="stick"><i></i></div><div id="btns">
+<div id="touch"><div id="gp"><div class="gpname" id="gpName"></div><button class="gpskin" id="gpSkin">换手柄样式</button></div><div id="drawpad"></div><div id="ultRing"><svg viewBox="0 0 200 200"><defs><radialGradient id="ug"><stop offset="70%" stop-color="#ffd84a" stop-opacity="0"/><stop offset="92%" stop-color="#ffcf30" stop-opacity=".35"/><stop offset="100%" stop-color="#ffcf30" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="url(#ug)"/><circle class="rg" cx="100" cy="100" r="78" fill="none" stroke="#ffd84a" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round"/><circle class="sp" cx="100" cy="22" r="7" fill="#fff6c0"/><path d="M168 74 l10 -12 l4 16 z" fill="#ffd84a"/></svg><span>画圈 放大招</span></div><div id="drawhint">气够了会出现黄圈：画圈放大招 · 画 Z 小绝招</div><div id="stick"><i></i></div><div id="btns">
   <div class="bP" data-k="KeyJ">拳</div><div class="bK" data-k="KeyK">脚</div><div class="bD" data-k="KeyL">闪</div><div class="bQ" data-k="CHARGE">气</div><div class="bS" data-k="ShiftLeft">冲</div>
 </div></div>
 <div id="menu">
