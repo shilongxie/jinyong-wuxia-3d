@@ -73,6 +73,15 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none
 body.touchui #fsBtn{bottom:auto;top:calc(8px + min(41vw,560px) * .36 + 8px);right:54px;width:34px;height:34px;font-size:17px}
 #mute{position:fixed;right:12px;bottom:10px;z-index:12;font-size:22px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto}
 body.touchui #mute{bottom:auto;top:calc(8px + min(41vw,560px) * .36 + 8px);right:12px;width:34px;height:34px;font-size:18px}
+.dmg.skill{font-family:brush,"STKaiti","KaiTi",serif;font-size:40px;font-weight:400;letter-spacing:4px;text-shadow:0 0 10px rgba(0,0,0,.9),0 0 22px rgba(255,180,60,.55),0 3px 0 #000}
+body.touchui .dmg.skill{font-size:30px}
+#movesBtn{position:fixed;right:108px;bottom:10px;z-index:12;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#ffe7b0;font-size:17px;padding:0;cursor:pointer;font-family:brush,serif;touch-action:manipulation}
+body.touchui #movesBtn{bottom:auto;top:calc(8px + min(41vw,560px) * .36 + 8px);right:96px;width:34px;height:34px;font-size:15px}
+#moves{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6)}
+#moves.on{display:flex}
+#moves .card{width:min(700px,90vw);box-sizing:border-box;background:rgba(24,16,8,.94);border:1px solid #a07a3c;border-radius:14px;padding:16px 22px;max-width:92vw;max-height:86vh;overflow:auto;color:#f3e6c8;font-size:14px;line-height:1.9}
+#moves h3{margin:0 0 6px;font-family:brush,serif;font-size:24px;color:#ffd890;font-weight:400}
+#moves table{border-collapse:collapse;width:100%}#moves td{padding:1px 12px 1px 0;vertical-align:top}#moves td:first-child{color:#ffd27a;white-space:nowrap}
 #help{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;color:#e8eef5;text-shadow:0 1px 3px #000;opacity:.85}
 #announce{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:5;pointer-events:none;font-size:min(14vw,120px);font-weight:900;letter-spacing:.1em;color:#fff4c4;text-shadow:0 0 30px #ff9a1f,0 6px 0 #8a3300;opacity:0;transform:scale(1.6);transition:opacity .25s,transform .25s}
 #announce.on{opacity:1;transform:scale(1)}
@@ -124,7 +133,7 @@ body.touchui.playing #touch{display:block}
   <div id="timer">99</div>
   <div class="combo" id="combo1"><img class="ink" alt=""><div class="num"></div><div class="unit"></div><div class="word"></div><div class="cdmg"></div></div>
   <div class="combo" id="combo2"><img class="ink" alt=""><div class="num"></div><div class="unit"></div><div class="word"></div><div class="cdmg"></div></div>
-  <div id="help">A/D 左右 · W/空格 上升 · S 下降 · <b>J 拳</b> · <b>K 脚</b> · <b>L 闪</b> · 按住 <b>I</b> 运气 ｜ 前+拳 气弹 · 后前+拳 突进冲拳 · 前+脚 踢飞 · 上+脚 上挑 · 空中下+脚 砸地 · 方向键转一圈+拳 绝招 · 前前 冲刺 · 往后=防御 · M 静音</div>
+  <div id="help">A/D 左右 · W/空格 上升 · S 下降 · <b>J 拳</b> · <b>K 脚</b> · <b>L 闪</b> · 按住 <b>I</b> 运气 ｜ 拳拳拳 三连 · 前+拳 气弹 · <b>下前+拳 暗器</b> · <b>下+拳 贴地</b> · <b>后+拳 吸</b> · <b>近身 拳+脚 抱摔</b> · 后前+拳 突进 · 前+脚 踢飞 · 上+脚 上挑 · 转一圈+拳 绝招 · 前前 冲刺 · M 静音</div>
 </div>
 <div id="inkfx"><img alt=""><div class="w"></div></div>
 <div id="mute">🔊</div>
@@ -145,6 +154,23 @@ body.touchui.playing #touch{display:block}
   <div id="loading">素材加载中…</div>
   <div id="keys"><b>四个键</b>：J 拳 · K 脚 · L 闪 · 按住 I 运气 ｜ <b>移动</b> A/D 左右，W/空格 上升，S 下降，往后拉=防御<br><b>组合</b> 拳拳拳＝三连击 · 脚脚＝踢飞 · 拳拳脚 · 前+拳＝气弹 · 后前+拳＝突进冲拳 · 前+脚＝重踢击飞 · 上+脚＝上挑 · 空中下+脚＝砸地<br><b>绝招</b> 方向键转一圈再按拳（手机：在右半屏画个圈） · 前前＝冲刺 · 闪＋前＝瞬移到身后 · 挨打时闪＝脱身<br>连击 3 / 5 / 10 / 15 有不同特效 · 选人后按 <b>回车</b> 或点卡片开打</div>
 </div>
+<button id="movesBtn" aria-label="招式表">招</button>
+<div id="moves"><div class="card"><h3>招式表</h3><table>
+<tr><td>拳 拳 拳</td><td>三连击，每一段打击效果不同，第四段起是人物招牌特效</td></tr>
+<tr><td>脚 脚</td><td>连踢，第二脚踢飞</td></tr>
+<tr><td>前 + 拳</td><td>气弹（乔峰 降龙掌气 / 段誉 六脉剑气）</td></tr>
+<tr><td>下前 + 拳</td><td>暗器：乔峰 <b>飞碗</b> 连掷三只酒碗 / 段誉 <b>少商剑</b> 三道剑针</td></tr>
+<tr><td>下 + 拳</td><td>贴地：乔峰 <b>震天裂地</b> 地面裂石冲击 / 段誉 <b>中冲剑·地走</b> 贴地剑气。站着挡不住，要飞起来躲</td></tr>
+<tr><td>后 + 拳</td><td>吸：乔峰 <b>擒龙功</b> 隔空擒来 / 段誉 <b>北冥神功</b> 吸过来并吸走内力。拉到身前可接抱摔</td></tr>
+<tr><td>近身 拳+脚 同按</td><td>抱摔（防御挡不住）：乔峰 <b>契丹摔</b> 过顶砸地 / 段誉 <b>凌波摔</b> 闪到背后一掌震飞</td></tr>
+<tr><td>后前 + 拳</td><td>突进冲拳</td></tr>
+<tr><td>前 + 脚 / 上 + 脚</td><td>踢飞 / 上挑</td></tr>
+<tr><td>空中 下 + 脚</td><td>砸地</td></tr>
+<tr><td>转一圈 + 拳</td><td>绝招（手机：右边画个圈）</td></tr>
+<tr><td>闪 / 前 + 闪</td><td>后撤闪避 / 瞬移到对手身后</td></tr>
+<tr><td>按住 气</td><td>运气</td></tr>
+</table><p style="margin:8px 0 0;color:#c8b48a;font-size:12px">手机：方向都用左边摇杆，前 = 朝着对手</p></div></div>
+<script>(function(){const b=document.getElementById('movesBtn'),m=document.getElementById('moves');b.addEventListener('click',e=>{e.stopPropagation();m.classList.toggle('on')});m.addEventListener('click',()=>m.classList.remove('on'));})();</script>
 <button id="fsBtn" aria-label="全屏">⛶</button>
 <script>
 (function(){
