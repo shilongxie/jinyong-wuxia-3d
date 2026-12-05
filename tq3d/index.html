@@ -146,7 +146,7 @@ body.touchui.playing #touch{display:block}
 #btns div{position:absolute;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(90,60,30,.6),rgba(20,10,4,.6));border:2px solid rgba(232,190,110,.75);display:flex;align-items:center;justify-content:center;font-family:Brush,serif;font-size:30px;color:#ffe9b8;pointer-events:auto;text-shadow:0 2px 2px #000}
 #btns div.on{background:rgba(255,200,80,.55)}
 #btns .bS{right:150px;bottom:166px;width:50px;height:50px;font-size:19px}
-#btns .bP{right:0;bottom:62px}#btns .bK{right:84px;bottom:0}#btns .bD{right:84px;bottom:110px;width:60px;height:60px;font-size:24px}#btns .bQ{right:0;bottom:150px;width:56px;height:56px;font-size:22px;border-color:#6ff}
+#btns .bP{right:2px;bottom:40px}#btns .bK{right:84px;bottom:0}#btns .bD{right:84px;bottom:110px;width:60px;height:60px;font-size:24px}#btns .bQ{right:0;bottom:150px;width:56px;height:56px;font-size:22px;border-color:#6ff}
 #rotate{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(10,8,6,.86);font-size:20px;text-align:center}
 #rotate .ph{width:64px;height:110px;border:4px solid #ffd36a;border-radius:12px;animation:rot 1.6s ease-in-out infinite}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
@@ -245,6 +245,14 @@ body.gp-ink.portrait #btns div.on{transform:scale(.92);filter:brightness(1.4)}
 body.gp-ink #drawhint{color:#fff}
 @media (orientation:portrait) and (max-width:700px){#menu{justify-content:flex-start;overflow:auto;padding:16px 8px 24px;gap:10px}#menu h1{font-size:9vw}.cards{grid-template-columns:repeat(4,22vw);gap:2vw;max-height:none;overflow:visible}.card{width:22vw}.card img{height:22vw;object-fit:cover}.card div{font-size:14px;padding:2px}.card p{display:none}.modes{flex-wrap:wrap;justify-content:center;gap:6px}.mode{font-size:14px;padding:5px 10px}#keys{display:none}}
 @media (max-height:500px){#stick{width:120px;height:120px;bottom:4vh}#btns{transform:scale(.82);transform-origin:100% 100%}#menu{gap:8px}#menu h1{font-size:34px}.cards{grid-template-columns:repeat(8,92px);gap:6px;max-height:none}.card{width:92px}.card img{height:92px}.card div{font-size:15px;padding:3px}.card p{display:none}.modes{margin:0 0 4px}.mode{font-size:14px;padding:4px 10px}#keys{display:none}.combo{top:26vh}}
+
+/* 一键横屏：不靠手机重力感应，直接把整个页面转 90° */
+#landBtn{position:fixed;z-index:12;display:none;height:34px;padding:0 12px;border-radius:17px;border:1px solid rgba(255,220,140,.6);background:rgba(60,30,8,.7);color:#ffe7b0;font-size:14px;font-family:inherit;touch-action:manipulation;cursor:pointer;right:138px;top:calc(8px + min(41vw,560px) * .36 + 8px)}
+body.rotland #landBtn{display:block}
+body.portrait #landBtn{display:block;right:auto;left:50%;transform:translateX(-50%);top:auto;bottom:calc(42vh + 8px);height:38px;font-size:16px;padding:0 18px;background:linear-gradient(#c8952e,#7a4a10);color:#fff;border-color:#ffe29a;box-shadow:0 0 12px rgba(255,190,80,.6)}
+body.portrait:not(.playing) #landBtn{top:auto;bottom:22px}
+body.rotland{position:fixed;left:0;top:0;width:var(--lw);height:var(--lh);transform-origin:0 0;transform:translateX(var(--lh)) rotate(90deg);overflow:hidden}
+body.rotland #c,body.rotland #fx2d{width:var(--lw);height:var(--lh)}
 </style>
 </head>
 <body>
@@ -277,11 +285,12 @@ body.gp-ink #drawhint{color:#fff}
     <div class="card" data-c="qiaofeng"><img id="pc_qiaofeng" alt=""><div>乔峰</div><p>金色掌劲 · 绝招「降龙十八掌」</p></div>
   </div>
   <div id="loading">素材加载中…</div>
-  <div id="keys"><b>四个键</b>：J 拳 · K 脚 · L 闪 · 按住 I 运气 ｜ <b>移动</b> A/D 左右，W/空格 上升，S 下降，往后拉=防御<br><b>组合</b> 拳拳拳＝三连击 · 脚脚＝踢飞 · 拳拳脚 · 前+拳＝气弹 · 后前+拳＝突进冲拳 · 前+脚＝重踢击飞 · 上+脚＝上挑 · 空中下+脚＝砸地<br><b>小绝招</b> 前→下→前下 再按拳（画 Z，一格气） · <b>绝招</b> 方向键转一圈再按拳（手机：在右半屏画个圈 / 画 Z）· 对手出招瞬间往后拉＝<b>破招</b> · 前前＝冲刺 · 闪＋前＝瞬移到身后 · 挨打时闪＝脱身<br>连击 3 / 5 / 10 / 15 有不同特效 · 选人后按 <b>回车</b> 或点卡片开打</div>
+  <div id="keys"><b>四个键</b>：J 拳 · K 脚 · L 闪 · 按住 I 运气 ｜ <b>移动</b> A/D 左右，W/空格 上升，S 下降，往后拉=防御<br><b>长按</b> 按住拳松开＝蓄力重拳 · 按住脚松开＝千斤坠 ｜ <b>组合</b> 拳拳拳＝三连击 · 脚脚＝踢飞 · 拳拳脚 · 前+拳＝气弹 · 后前+拳＝突进冲拳 · 前+脚＝重踢击飞 · 上+脚＝上挑 · 空中下+脚＝砸地<br><b>小绝招</b> 前→下→前下 再按拳（画 Z，一格气） · <b>绝招</b> 方向键转一圈再按拳（手机：在右半屏画个圈 / 画 Z）· 对手出招瞬间往后拉＝<b>破招</b> · 前前＝冲刺 · 闪＋前＝瞬移到身后 · 挨打时闪＝脱身<br>连击 3 / 5 / 10 / 15 有不同特效 · 选人后按 <b>回车</b> 或点卡片开打</div>
 </div>
 <button id="movesBtn" aria-label="招式表">招</button>
 <div id="moves"><div class="card"><h3>招式表</h3><table>
-<tr><td>拳 拳 拳</td><td>三连击：<b>上一下打中了</b>才能接下一段，打空就断，还会露出破绽</td></tr>
+<tr><td>拳 拳 拳</td><td>三连击</td></tr>
+<tr><td>按住 拳 松开</td><td>蓄力重拳：手上聚气，一拳打飞，带风压</td></tr><tr><td>按住 脚 松开</td><td>千斤坠：重脚踩下，地面震裂，把对手砸倒</td></tr>
 <tr><td>脚 脚</td><td>连踢，第二脚踢飞</td></tr>
 <tr><td>前 + 拳</td><td>气弹（乔峰 降龙掌气 / 段誉 六脉剑气）</td></tr>
 <tr><td>下前 + 拳</td><td>暗器：乔峰 <b>飞碗</b> 连掷三只酒碗 / 段誉 <b>少商剑</b> 三道剑针</td></tr>
@@ -300,7 +309,7 @@ body.gp-ink #drawhint{color:#fff}
 <tr><td>按住 气</td><td>运气</td></tr>
 </table><p style="margin:8px 0 0;color:#c8b48a;font-size:12px">手机：方向都用左边摇杆，前 = 朝着对手</p></div></div>
 <script>(function(){const b=document.getElementById('movesBtn'),m=document.getElementById('moves');b.addEventListener('click',e=>{e.stopPropagation();m.classList.toggle('on')});m.addEventListener('click',()=>m.classList.remove('on'));})();</script>
-<button id="fsBtn" aria-label="全屏">⛶</button>
+<button id="fsBtn" aria-label="全屏">⛶</button><button id="landBtn">⟳ 横屏</button>
 <script>
 (function(){
   // 禁止双指缩放 / 双击放大（iOS Safari 不认 user-scalable=no）
