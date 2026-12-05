@@ -150,6 +150,31 @@ body.touchui.playing #touch{display:block}
 #rotate{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(10,8,6,.86);font-size:20px;text-align:center}
 #rotate .ph{width:64px;height:110px;border:4px solid #ffd36a;border-radius:12px;animation:rot 1.6s ease-in-out infinite}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+/* ===== 招式按钮：小而透明，不挡画面；气够了会亮 ===== */
+#skills{position:fixed;z-index:7;display:none;gap:6px;pointer-events:none}
+body.playing #skills{display:flex}
+#skills div{position:relative;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.28);border:1.5px solid rgba(232,190,110,.35);display:flex;align-items:center;justify-content:center;pointer-events:auto;opacity:.5;transition:opacity .2s,transform .1s;cursor:pointer}
+#skills div b{font-family:Brush,serif;font-weight:400;font-size:19px;color:#ffe9b8;text-shadow:0 1px 2px #000}
+#skills div i{position:absolute;right:-2px;bottom:-3px;font-size:9px;font-style:normal;color:#fff;opacity:.6}
+body.touchui #skills div i{display:none}
+#skills div.ready{opacity:.85;border-color:rgba(255,215,120,.8)}
+#skills div.big{opacity:1;background:radial-gradient(circle,rgba(255,190,60,.55),rgba(120,40,0,.35));border-color:#ffd36a;box-shadow:0 0 12px #ffb020,0 0 4px #fff inset;animation:skglow .9s ease-in-out infinite alternate}
+#skills div.on{transform:scale(.88)}
+@keyframes skglow{from{box-shadow:0 0 6px #ffb020}to{box-shadow:0 0 18px #ffcf50,0 0 6px #fff inset}}
+/* 横屏触屏：排在拳脚键上方一行；电脑：右下角一行（键盘 1~7） */
+#skills{right:calc(3vw + 214px);bottom:3vh;display:none;flex-wrap:wrap-reverse;width:184px;justify-content:flex-end}
+body.touchui:not(.portrait) #drawhint{display:none}
+body.portrait #btns{transform:scale(.84);transform-origin:100% 100%}
+body.portrait #btns .bS{display:none!important}
+body.portrait #btns .bQ{bottom:132px;right:-6px}
+body:not(.touchui) #skills{right:14px;bottom:60px;width:auto;flex-wrap:nowrap}
+@media (max-height:500px){body.touchui #skills{right:calc(3vw + 176px);width:168px;bottom:2vh}body.touchui #skills div{width:36px;height:36px}body.touchui #skills div b{font-size:17px}}
+body.portrait #skills{left:0;right:0;width:auto;flex-wrap:nowrap;bottom:auto;top:calc(58vh + 10px);justify-content:center;gap:7px}
+body.portrait #skills div{width:42px;height:42px;opacity:.75;background:rgba(0,0,0,.35)}
+body.portrait #skills div.ready{opacity:1}
+body.portrait #stick{bottom:calc((42vh - 62px) * .5 - 78px + 30px)}
+body.portrait #btns{bottom:34px}
+body.portrait #gp .gpname{display:none}
 /* ===== 竖屏（抖音等）：上面战场，下面手柄 ===== */
 body.portrait #c,body.portrait #fx2d{height:58vh;height:58dvh}
 body.portrait #hud{bottom:42vh}
@@ -160,12 +185,12 @@ body.portrait .tm{min-width:96px;font-size:9px}
 body.portrait .combo{top:16vh;width:44vw}
 body.portrait #announce{bottom:42vh;font-size:15vw}
 body.portrait #drawpad{left:0;right:0;top:calc(46vw * .38 + 8px);bottom:42vh}
-body.portrait #drawhint{right:auto;left:50%;transform:translateX(-50%);top:auto;bottom:calc(42vh + 6px);white-space:nowrap}
+body.portrait #drawhint{right:auto;left:10px;transform:none;top:auto;bottom:calc(42vh + 6px);white-space:nowrap;font-size:11px}
 body.portrait #gp{display:block}
 body.portrait #stick{left:7vw;bottom:calc(42vh * .5 - 78px);width:156px;height:156px}
 body.portrait #btns{right:4vw;bottom:calc(42vh * .5 - 108px);width:210px;height:216px;transform:none}
 body.portrait #btns .bS{display:flex}
-body.portrait.playing #fsBtn,body.portrait.playing #mute,body.portrait.playing #movesBtn{top:auto;bottom:calc(42vh - 44px)}
+body.portrait.playing #fsBtn,body.portrait.playing #mute,body.portrait.playing #movesBtn{top:auto;bottom:calc(42vh + 8px)}
 body.portrait:not(.playing) #fsBtn,body.portrait:not(.playing) #mute,body.portrait:not(.playing) #movesBtn{top:8px;bottom:auto}
 body.portrait #help{display:none}
 #gp{position:absolute;left:0;right:0;bottom:0;height:42vh;display:none;pointer-events:none;box-sizing:border-box}
@@ -221,7 +246,7 @@ body.gp-ink #drawhint{color:#fff}
   <div id="timer">99</div>
   <div class="combo" id="combo1"><img class="ink" alt=""><div class="num"></div><div class="unit"></div><div class="word"></div><div class="cdmg"></div></div>
   <div class="combo" id="combo2"><img class="ink" alt=""><div class="num"></div><div class="unit"></div><div class="word"></div><div class="cdmg"></div></div>
-  <div id="help">A/D 左右 · W/空格 上升 · S 下降 · <b>J 拳</b> · <b>K 脚</b> · <b>L 闪</b> · 按住 <b>I</b> 运气 ｜ 拳拳拳 三连 · 前+拳 气弹 · <b>下前+拳 暗器</b> · <b>下+拳 贴地</b> · <b>后+拳 吸</b> · <b>近身 拳+脚 抱摔</b> · 后前+拳 突进 · 前+脚 踢飞 · 上+脚 上挑 · <b>画Z+拳 小绝招</b> · 转一圈+拳 绝招 · 后=防御，时机对=破招 · 闪耗气 · 前前 冲刺 · M 静音</div>
+  <div id="help">A/D 左右 · W/空格 上升 · S 下降 · <b>J 拳</b> · <b>K 脚</b> · <b>L 闪</b> · 按住 <b>I</b> 运气 ｜ 拳拳拳 三连 · 前+拳 气弹 · <b>下前+拳 暗器</b> · <b>下+拳 贴地</b> · <b>后+拳 吸</b> · <b>近身 拳+脚 抱摔</b> · 后前+拳 突进 · 前+脚 踢飞 · 上+脚 上挑 · <b>1 绝招 · 2 小绝招 · 3 暗器 · 4 贴地 · 5 吸 · 6 抱摔 · 7 突进</b> · 后=防御，时机对=破招 · 闪=瞬身(耗气) · 前前 冲刺 · M 静音</div>
 </div>
 <div id="inkfx"><img alt=""><div class="w"></div></div>
 <div id="mute">🔊</div>
@@ -229,7 +254,8 @@ body.gp-ink #drawhint{color:#fff}
 <div id="announce"></div>
 <div id="cutin"><img id="cutimg" alt=""><div class="t" id="cuttxt"></div></div>
 <div id="result"><h2 id="restxt"></h2><button class="big" id="again">再来一局</button><button class="big" id="tomenu">换人</button></div>
-<div id="touch"><div id="gp"><div class="gpname" id="gpName"></div><button class="gpskin" id="gpSkin">换手柄样式</button></div><div id="drawpad"></div><div id="drawhint">画个圈 = 绝招 · 画个 Z = 小绝招</div><div id="stick"><i></i></div><div id="btns">
+<div id="skills"><div data-s="super" class="sk-super"><b>绝</b><i>1</i></div><div data-s="zsup" class="sk-zsup"><b>小</b><i>2</i></div><div data-s="hidden"><b>暗</b><i>3</i></div><div data-s="ground"><b>地</b><i>4</i></div><div data-s="pull"><b>吸</b><i>5</i></div><div data-s="throw"><b>摔</b><i>6</i></div><div data-s="dp"><b>突</b><i>7</i></div></div>
+<div id="touch"><div id="gp"><div class="gpname" id="gpName"></div><button class="gpskin" id="gpSkin">换手柄样式</button></div><div id="drawpad"></div><div id="drawhint">气够了「绝」「小」会亮 · 也可画圈 / 画 Z</div><div id="stick"><i></i></div><div id="btns">
   <div class="bP" data-k="KeyJ">拳</div><div class="bK" data-k="KeyK">脚</div><div class="bD" data-k="KeyL">闪</div><div class="bQ" data-k="CHARGE">气</div><div class="bS" data-k="ShiftLeft">冲</div>
 </div></div>
 <div id="menu">
@@ -257,7 +283,8 @@ body.gp-ink #drawhint{color:#fff}
 <tr><td>空中 下 + 脚</td><td>砸地</td></tr>
 <tr><td>前 → 下 → 前下 + 拳（画 Z）</td><td><b>小绝招</b>，耗一格气，起手无敌能硬破对手的招（手机：右边画个 Z）</td></tr>
 <tr><td>转一圈 + 拳</td><td>大绝招，耗一格气（手机：右边画个圈）</td></tr>
-<tr><td>闪 / 前 + 闪</td><td>后撤闪避（耗 15 气）/ 瞬移到身后（耗 25 气）。<b>气不够只能原地防御</b></td></tr>
+<tr><td>招式按钮</td><td><b>绝</b> 大绝招 · <b>小</b> 小绝招（气够一格时按钮会亮） · <b>暗</b> 暗器 · <b>地</b> 贴地 · <b>吸</b> 吸过来 · <b>摔</b> 抱摔 · <b>突</b> 突进。电脑键盘 1~7</td></tr>
+<tr><td>闪</td><td>瞬身（耗 8 气），随机出现在对手身后、左右两侧或附近；前+闪 固定闪到身后。<b>气不够只能原地防御</b></td></tr>
 <tr><td>后（对手出招前一瞬）</td><td><b>破招</b>：刚好挡住近身招，对手被震开，可以反打</td></tr>
 <tr><td>对手起手时打中他</td><td><b>反击</b>：伤害和硬直加重</td></tr>
 <tr><td>按住 气</td><td>运气</td></tr>
