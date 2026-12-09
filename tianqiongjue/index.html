@@ -134,6 +134,7 @@ body.touchui .tm{min-width:118px;font-size:10px}body.touchui .tm .tf{width:18px;
 #keys b{color:#ffd36a}
 #loading{font-size:14px;opacity:.8}
 .stagerow{display:flex;align-items:center;gap:8px;margin:4px 0 8px;max-width:96vw}.stagerow>span{color:#ffe3a0;font-weight:700;white-space:nowrap}#stages{display:flex;gap:6px;overflow-x:auto;padding:2px}.stg{flex:0 0 auto;min-width:86px;height:42px;border:2px solid rgba(255,220,150,.35);border-radius:8px;color:#fff;font:600 13px/1 sans-serif;background:#2a2230 center/cover;cursor:pointer;text-shadow:0 1px 3px #000}.stg.sel{border-color:#ffcf5a;box-shadow:0 0 10px #ffb43a}
+#gauntPick{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,.55)}#gauntPick h3{color:#fff3c8;font-size:min(7vw,40px);margin:0;text-shadow:0 0 18px #ff9a1f}
 #relayHud{position:fixed;top:min(13vw,92px);left:50%;transform:translateX(-50%);z-index:5;display:none;gap:10px;align-items:center;pointer-events:none}#relayHud span{display:flex;gap:4px}#relayHud i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px sans-serif;color:#fff;background:#3a3040;border:2px solid #a08a60}#relayHud i.now{background:#c8422a;border-color:#ffd36a;box-shadow:0 0 8px #ff9a3a}#relayHud i.out{opacity:.35;text-decoration:line-through}#relayHud b{color:#ffe3a0;font:700 14px sans-serif;text-shadow:0 1px 3px #000}.card[data-order]:not([data-order=""])::after{content:attr(data-order);position:absolute;top:4px;left:6px;width:26px;height:26px;border-radius:50%;background:#c8422a;color:#fff;font:700 16px/26px sans-serif;text-align:center;box-shadow:0 0 6px #000}.card{position:relative}
 #result{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:rgba(0,0,0,.55)}
 #result h2{font-size:min(10vw,64px);margin:0;color:#fff3c8;text-shadow:0 0 24px #ff9a1f}
@@ -275,6 +276,7 @@ body.rotland #c,body.rotland #fx2d{width:var(--lw);height:var(--lh)}
 <div id="announce"></div>
 <div id="cutin"><img id="cutimg" alt=""><div class="t" id="cuttxt"></div></div>
 <div id="relayHud"></div>
+<div id="gauntPick"><h3>过关奖励 · 二选一</h3><button class="big" data-g="hp">回复 20% 生命</button><button class="big" data-g="ki">补一格技能能量</button></div>
 <div id="result"><h2 id="restxt"></h2><button class="big" id="again">原场再战</button><button class="big" id="again2">换场再战</button><button class="big" id="tomenu">换人</button></div>
 <div id="skills"><div data-s="super" class="sk-super"><b>绝</b><i>1</i></div><div data-s="zsup" class="sk-zsup"><b>小</b><i>2</i></div><div data-s="hidden"><b>暗</b><i>3</i></div><div data-s="ground"><b>地</b><i>4</i></div><div data-s="pull"><b>吸</b><i>5</i></div><div data-s="dp"><b>突</b><i>6</i></div></div>
 <div id="touch"><div id="gp"><div class="gpname" id="gpName"></div><button class="gpskin" id="gpSkin">换手柄样式</button></div><div id="drawpad"></div><div id="drawhint">画圈 = 大招 · 画 Z = 小绝招</div><div id="stick"><i></i></div><div id="btns">
@@ -283,7 +285,7 @@ body.rotland #c,body.rotland #fx2d{width:var(--lw);height:var(--lh)}
 <div id="menu">
   <h1>六脉神剑 3D</h1>
   <div class="sub">天穹决 · 可飞行的 3D 空战版</div>
-  <div class="modes"><button class="mode" data-m="relay3">三人接擂</button><button class="mode sel" data-m="1v1">单挑</button><button class="mode" data-m="1v2">1 对 2</button><button class="mode" data-m="1v3">1 对 3</button><button class="mode" data-m="3v2">3 对 2</button><button class="mode" data-m="3v3">3 对 3</button><button class="mode" data-m="3v4">3 对 4</button></div>
+  <div class="modes"><button class="mode" data-m="relay3">三人接擂</button><button class="mode" data-m="gauntlet5">五关巡擂</button><button class="mode sel" data-m="1v1">单挑</button><button class="mode" data-m="1v2">1 对 2</button><button class="mode" data-m="1v3">1 对 3</button><button class="mode" data-m="3v2">3 对 2</button><button class="mode" data-m="3v3">3 对 3</button><button class="mode" data-m="3v4">3 对 4</button></div>
   <div class="stagerow"><span>擂台</span><div id="stages"></div></div>
   <div class="cards">
     <div class="card sel" data-c="duanyu"><img id="pc_duanyu" alt=""><div>段誉</div><p>六色剑气 · 绝招「六脉神剑」</p></div>
