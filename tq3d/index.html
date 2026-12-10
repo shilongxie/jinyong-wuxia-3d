@@ -118,8 +118,6 @@ body.touchui .tm{min-width:118px;font-size:10px}body.touchui .tm .tf{width:18px;
 #cutin.on{opacity:1;transform:scaleY(1)}
 #cutin img{height:150%;margin-left:12vw;filter:drop-shadow(0 0 18px var(--glow,#5fe0ff));transform:translateX(-30vw);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
 #cutin.on img{transform:translateX(0)}
-#cutin .t{font-size:min(9vw,84px);font-weight:900;margin-left:4vw;color:#fff;text-shadow:0 0 24px var(--glow,#5fe0ff),0 4px 0 #000;letter-spacing:.12em;transform:translateX(40vw);transition:transform .35s .05s cubic-bezier(.2,1.4,.4,1)}
-#cutin.on .t{transform:translateX(0)}
 .dmg{position:fixed;z-index:4;pointer-events:none;font-weight:900;font-size:28px;color:#fff;text-shadow:0 0 6px #ff5a00,0 2px 0 #000;transform:translate(-50%,-50%);white-space:nowrap}
 #menu{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,rgba(20,40,80,.55),rgba(0,0,0,.85));gap:18px}
 #menu h1{margin:0;font-size:min(10vw,72px);letter-spacing:.15em;color:#fff3c8;text-shadow:0 0 24px #ff9a1f,0 5px 0 #7a2b00}
@@ -275,7 +273,7 @@ body.rotland #c,body.rotland #fx2d{width:var(--lw);height:var(--lh)}
 <div id="mute">🔊</div>
 <div id="rotate"><div class="ph"></div><div>请把手机横过来</div><div style="font-size:14px;opacity:.75">横屏才能看清整个战场</div></div>
 <div id="announce"></div>
-<div id="cutin"><img id="cutimg" alt=""><div class="t" id="cuttxt"></div></div>
+<div id="cutin"><img id="cutimg" alt=""><span id="cuttxt" hidden></span></div>
 <div id="relayHud"></div>
 <div id="tagBtns"><button id="tagSwapB">换人</button><button id="tagAstB">援护</button></div>
 <div id="gauntPick"><h3>过关奖励 · 二选一</h3><button class="big" data-g="hp">回复 20% 生命</button><button class="big" data-g="ki">补一格技能能量</button></div>
