@@ -269,7 +269,7 @@ body.rotland #c,body.rotland #fx2d{width:var(--lw);height:var(--lh)}
   <div id="timer">99</div>
   <div class="combo" id="combo1"><img class="ink" alt=""><div class="num"></div><div class="unit"></div><div class="word"></div><div class="cdmg"></div></div>
   <div class="combo" id="combo2"><img class="ink" alt=""><div class="num"></div><div class="unit"></div><div class="word"></div><div class="cdmg"></div></div>
-  <div id="help">A/D 左右 · W/空格 上升 · S 下降 · <b>J 拳</b> · <b>K 脚</b> · <b>L 闪</b> · 按住 <b>I</b> 运气 ｜ 拳拳拳 三连 · 前+拳 气弹 · <b>下前+拳 暗器</b> · <b>下+拳 贴地</b> · <b>后+拳 吸</b> · <b>近身 拳+脚 抱摔</b> · 后前+拳 突进 · 前+脚 踢飞 · 上+脚 上挑 · <b>1 绝招 · 2 小绝招 · 3 暗器 · 4 贴地 · 5 吸 · 6 突进</b> · 后=防御，时机对=破招 · 闪=瞬身(耗气) · 前前 冲刺 · M 静音</div>
+  <div id="help">A/D 左右 · W/空格 上升 · S 下降 · <b>J 拳</b> · <b>K 脚</b> · <b>L 闪</b> · 按住 <b>I</b> 运气 ｜ 连点 J 四段连打 · 连点 K 四段连踢 · 前+拳 气弹 · <b>下前+拳 暗器</b> · <b>下+拳 贴地</b> · <b>后+拳 吸</b> · <b>近身 拳+脚 抱摔</b> · 后前+拳 突进 · 前+脚 踢飞 · 上+脚 上挑 · <b>1 绝招 · 2 小绝招 · 3 暗器 · 4 贴地 · 5 吸 · 6 突进</b> · 后=防御，时机对=破招 · 闪=瞬身(耗气) · 前前 冲刺 · M 静音</div>
 </div>
 <div id="inkfx"><img alt=""><div class="w"></div></div>
 <div id="mute">🔊</div>
@@ -294,13 +294,13 @@ body.rotland #c,body.rotland #fx2d{width:var(--lw);height:var(--lh)}
     <div class="card" data-c="qiaofeng"><img id="pc_qiaofeng" alt=""><div>乔峰</div><p>金色掌劲 · 绝招「降龙十八掌」</p></div>
   </div>
   <div id="loading">素材加载中…</div>
-  <div id="keys"><b>四个键</b>：J 拳 · K 脚 · L 闪 · 按住 I 运气 ｜ <b>移动</b> A/D 左右，W/空格 上升，S 下降，往后拉=防御<br><b>长按</b> 按住拳松开＝蓄力重拳 · 按住脚松开＝千斤坠 ｜ <b>组合</b> 拳拳拳＝三连击 · 脚脚＝踢飞 · 拳拳脚 · 前+拳＝气弹 · 后前+拳＝突进冲拳 · 前+脚＝重踢击飞 · 上+脚＝上挑 · 空中下+脚＝砸地<br><b>小绝招</b> 前→下→前下 再按拳（画 Z，一格气） · <b>绝招</b> 方向键转一圈再按拳（手机：在右半屏画个圈 / 画 Z）· 对手出招瞬间往后拉＝<b>破招</b> · 前前＝冲刺 · 闪＋前＝瞬移到身后 · 挨打时闪＝脱身<br>连击 3 / 5 / 10 / 15 有不同特效 · 选人后按 <b>回车</b> 或点卡片开打</div>
+  <div id="keys"><b>四个键</b>：J 拳 · K 脚 · L 闪 · 按住 I 运气 ｜ <b>移动</b> A/D 左右，W/空格 上升，S 下降，往后拉=防御<br><b>长按</b> 按住拳松开＝蓄力重拳 · 按住脚松开＝千斤坠 ｜ <b>组合</b> 连按四次拳＝四段连打 · 连按四次脚＝四段连踢 · 拳拳脚 · 前+拳＝气弹 · 后前+拳＝突进冲拳 · 前+脚＝重踢击飞 · 上+脚＝上挑 · 空中下+脚＝砸地<br><b>小绝招</b> 前→下→前下 再按拳（画 Z，一格气） · <b>绝招</b> 方向键转一圈再按拳（手机：在右半屏画个圈 / 画 Z）· 对手出招瞬间往后拉＝<b>破招</b> · 前前＝冲刺 · 闪＋前＝瞬移到身后 · 挨打时闪＝脱身<br>连击 3 / 5 / 10 / 15 有不同特效 · 选人后按 <b>回车</b> 或点卡片开打</div>
 </div>
 <button id="movesBtn" aria-label="招式表">招</button>
 <div id="moves"><div class="card"><h3>招式表</h3><table>
-<tr><td>拳 拳 拳</td><td>三连击</td></tr>
+<tr><td>拳 拳 拳 拳</td><td>四段连打，第四段击退</td></tr>
 <tr><td>按住 拳 松开</td><td>蓄力重拳：手上聚气，一拳打飞，带风压</td></tr><tr><td>按住 脚 松开</td><td>千斤坠：重脚踩下，地面震裂，把对手砸倒</td></tr>
-<tr><td>脚 脚</td><td>连踢，第二脚踢飞</td></tr>
+<tr><td>脚 脚 脚 脚</td><td>四段连踢，第四脚踢飞</td></tr>
 <tr><td>前 + 拳</td><td>气弹（乔峰 降龙掌气 / 段誉 六脉剑气）</td></tr>
 <tr><td>下前 + 拳</td><td>暗器：乔峰 <b>飞碗</b> 连掷三只酒碗 / 段誉 <b>少商剑</b> 三道剑针</td></tr>
 <tr><td>下 + 拳</td><td>贴地：乔峰 <b>震天裂地</b> 地面裂石冲击 / 段誉 <b>中冲剑·地走</b> 贴地剑气。站着挡不住，要飞起来躲</td></tr>
